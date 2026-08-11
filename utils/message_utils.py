@@ -1,0 +1,148 @@
+from interactions import ActionRow, BaseComponent, BaseContext, Embed
+from enums.messages import ReturnField, CardType
+
+CONTENT_CHAR_LIMIT = 2000
+COMPONENT_LIMIT = 25
+EMBED_LIMIT = 10
+
+class DiscordMessageException(Exception):
+    pass
+
+class PlayerMessage:
+    def __init__(self,
+                 *,
+                 playerId: str = "",
+                 playerMessage: str = "",
+                 playerComponents: list[BaseComponent] = None,
+                 playerEmbeds: list[Embed] = None):
+        self.playerId = playerId
+        self.playerMessage = playerMessage
+        self.playerComponents = playerComponents if playerComponents else None
+        self.playerEmbeds = playerEmbeds if playerEmbeds else None
+
+class MessageContents:
+    def __init__(self,
+                 *,
+                 content: str = "",
+                 components: list[BaseComponent] | list[ActionRow] = None,
+                 embeds: list[Embed] = None):
+        self.content = content
+        self.components = components if components else []
+        self.embeds = embeds if embeds else []
+
+async def send_message(send_object,
+                       content: str = "",
+                       *,
+                       components: list[BaseComponent] | list[ActionRow] = [],
+                       embeds: Embed | list[Embed] = [],
+                       ephemeral: bool = True):
+    """Send a message to a context object. If the message is too
+    large for one Discord message, split it into multiple messages
+    as appropriate.
+
+    The one exception is components. This function will reject any
+    attempt to send more than 25 buttons in one message. We cannot
+    split those across multiple messages, for technical reasons.
+    """
+    # Determine the number of components.
+    total_components = 0
+    for component in components:
+        if isinstance(component, ActionRow):
+            total_components += len(component.components)
+        else:
+            total_components += 1
+    if total_components > COMPONENT_LIMIT:
+        raise DiscordMessageException(f"Message has a total of {total_components} components. "
+                                      f"The limit is {COMPONENT_LIMIT} components. These cannot "
+                                      "be spread across multiple messages.")
+
+    # Split the content into groups.
+    content_groups = []
+    if len(content) > CONTENT_CHAR_LIMIT:
+        # Split the content into lines, and add them to groups
+        # to keep each group under 2000 characters.
+        content_lines = content.split("\n")
+        current_content = ""
+        for line in content_lines:
+            if len(current_content) + len(line) + 1 <= CONTENT_CHAR_LIMIT:
+                current_content += f"{line}\n"
+            else:
+                content_groups.append(current_content)
+                current_content = f"{line}\n"
+        # Add the last group.
+        content_groups.append(current_content)
+    else:
+        content_groups = [content]
+
+    # Split the embeds into groups.
+    embed_groups = []
+    if isinstance(embeds, Embed):
+        embed_groups = [embeds]
+    else:
+        # Split the embeds into groups of ten.
+        start_index = 0
+        while len(embeds[start_index:]) > EMBED_LIMIT:
+            embed_groups.append(embeds[start_index:start_index+10])
+            start_index += 10
+        embed_groups.append(embeds[start_index:])
+
+    # Group all of our message information into messages.
+    messages: list[MessageContents] = []
+    current_message = MessageContents()
+    # Start by creating messages of only content, if we have more than
+    # one content group. Do this for every message group except the last.
+    if content_groups:
+        if len(content_groups) > 1:
+            for content_group in content_groups[:-1]:
+                messages.append(MessageContents(content=content_group))
+        current_message.content = content_groups[-1]
+
+    # If we have any embeds, start assigning them next.
+    if embed_groups:
+        current_message.embeds = embed_groups[0]
+        # If there are more embeds, append the current message and
+        # start making more messages.
+        if len(embed_groups) > 1:
+            messages.append(current_message)
+            current_message = MessageContents()
+            for embed_group in embed_groups[1:-1]:
+                messages.append(MessageContents(embeds=embed_group))
+            # Set the new current message to the last group of embeds.
+            current_message = MessageContents(embeds=embed_groups[-1])
+
+    # Lastly, if we have any components, assign those.
+    if components:
+        current_message.components = components
+    # Add this last message to the list.
+    messages.append(current_message)
+
+    # Now send all of the messages.
+    for message in messages:
+        # If we are sending these to a BaseContext object, apply the
+        # ephemeral value.
+        if isinstance(send_object, BaseContext):
+            await send_object.send(content=message.content,
+                                   components=message.components,
+                                   embeds=message.embeds,
+                                   ephemeral=ephemeral)
+        else:
+            await send_object.send(content=message.content,
+                                   components=message.components,
+                                   embeds=message.embeds)
+
+
+def error_embed(message: str) -> dict:
+    embed = Embed(title="Error",
+                  description=message,
+                  color=CardType.Error)
+    embed.set_thumbnail("https://tse1.mm.bing.net/th/id/OIP."
+                        "LMDVPwMTFGpnqJI7U3msywHaHL?r=0&rs=1&pid=ImgDetMain&o=7&rm=3")
+    return {ReturnField.Embeds: embed}
+
+def format_list_with_and(items: list[str]) -> str:
+    if not items:
+        return ""
+    if len(items) == 1:
+        return items[0]
+    all_but_one = ", ".join(items[:-1])
+    return f"{all_but_one} and {items[-1]}"

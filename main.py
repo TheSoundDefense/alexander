@@ -1,0 +1,324 @@
+from interactions import (AutocompleteContext, BaseContext, Client, ComponentContext, component_callback,
+                          Intents, InteractionContext, ModalContext, listen, OptionType, slash_option, Embed,
+                          SlashCommand, SlashCommandChoice, SlashContext, check, is_owner)
+from interactions.client.errors import HTTPException
+
+
+from commands.lock import lock_all_players_backend, lock_player_backend, lockedplayers4autocomplete
+from data_private import admin_userid, backup_admin_userids, gym_leader_userids, private_bot_token, quest_channel, announcements_channel
+from enums.messages import CardType, ReturnField
+from utils.autocomplete import autocomplete_field, autocomplete_handler
+from utils.command import command_handler
+from utils.easy_button import easy_button_callback
+from utils.ez_modal import easy_modal_callback
+from utils.message_utils import send_message
+from utils.registry import PlayerRegistry
+from utils.startup import initialize_caches, startup_cleanup
+
+
+bot = Client(intents=Intents.DEFAULT)
+
+# Listeners
+
+@listen()
+async def on_ready():
+    print("Ready")
+    print(f"This bot is owned by {bot.owner}")
+
+# Slash Commands
+
+dtd = SlashCommand(
+    name="dtd",
+    description="Basic commands for interacting with the DTD bot.")
+
+base_admin_command = SlashCommand(
+    name="dtdadmin",
+    description="Admin commands for interacting with the DTD bot.")
+
+
+def is_admin():
+    """This command may only be ran by an admin."""
+
+    async def check(ctx: BaseContext) -> bool:
+        return ctx.author_id in backup_admin_userids or ctx.author_id == admin_userid
+
+    return check
+
+
+def is_gym_leader():
+    """This command may only be ran by an admin or Gym Leader."""
+
+    async def check(ctx: BaseContext) -> bool:
+        return (ctx.author_id in gym_leader_userids or
+                ctx.author_id in backup_admin_userids or
+                ctx.author_id == admin_userid)
+
+    return check
+
+
+async def process_return_fields(ctx: InteractionContext, return_fields: dict, ephemeral=True):
+    # If a modal is present, we cannot send any other messages
+    # back to the player.
+    if ReturnField.Modal in return_fields:
+        await ctx.send_modal(modal=return_fields[ReturnField.Modal])
+        return
+
+    if ReturnField.OtherPlayerMessages in return_fields:
+        playerMessages = return_fields[ReturnField.OtherPlayerMessages]
+        for message in playerMessages:
+            player_object = await bot.fetch_user(message.playerId)
+            try:
+                await player_object.send(content=message.playerMessage,
+                                        components=message.playerComponents,
+                                        embeds=message.playerEmbeds)
+            except HTTPException as e:
+                print(f"Could not send message to player with ID {message.playerId}.")
+                print(str(e))
+        
+    if ReturnField.AdminMessages in return_fields:
+        adminMessages = return_fields[ReturnField.AdminMessages]
+        admin_object = await bot.fetch_user(admin_userid)
+        for message in adminMessages:
+            await admin_object.send(content=message.playerMessage,
+                                    components=message.playerComponents,
+                                    embeds=message.playerEmbeds)
+
+    if ReturnField.Announcement in return_fields:
+        announcements = return_fields[ReturnField.Announcement]
+        channel = bot.get_channel(announcements_channel)
+        if isinstance(announcements, list):
+            for announcement in announcements:
+                await channel.send(content=announcement.playerMessage,
+                                   components=announcement.playerComponents,
+                                   embeds=announcement.playerEmbeds)
+        else:
+            await channel.send(content=announcements.playerMessage,
+                               components=announcements.playerComponents,
+                               embeds=announcements.playerEmbeds)
+            
+    if ReturnField.QuestChannelMessages in return_fields:
+        questMessages = return_fields[ReturnField.QuestChannelMessages]
+        channel = bot.get_channel(quest_channel)
+        for message in questMessages:
+            await channel.send(content=message.playerMessage,
+                               components=message.playerComponents,
+                               embeds=message.playerEmbeds)
+            
+    defaultMessage = ""
+    defaultComponents = []
+    defaultEmbeds = []
+    if (ReturnField.PreserveLastMessage in return_fields and
+        return_fields[ReturnField.PreserveLastMessage]):
+        defaultMessage = None
+        defaultComponents = None
+        defaultEmbeds = None
+    message = (return_fields[ReturnField.Message]
+               if ReturnField.Message in return_fields
+               else defaultMessage)
+    components = (return_fields[ReturnField.Components]
+                  if ReturnField.Components in return_fields
+                  else defaultComponents)
+    embeds = (return_fields[ReturnField.Embeds]
+              if ReturnField.Embeds in return_fields
+              else defaultEmbeds)
+
+    await send_message(ctx,
+                       content=message,
+                       components=components,
+                       embeds=embeds,
+                       ephemeral=ephemeral)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""register"""
+
+
+# @dtd.subcommand(sub_cmd_name="register",
+#                 sub_cmd_description="Register your character for Pokemon Mystery!")
+# @slash_option(name="player_name", description="As Professor Oak would say: what is your name?",
+#               opt_type=OptionType.STRING, required=True, max_length=79)
+# @command_handler
+# async def register_fn(ctx: SlashContext, player_name: str, role: int):
+
+#     await ctx.defer(ephemeral=True)
+
+#     # Start the registration process
+#     return_fields = register_backend(user_id=str(ctx.author_id),
+#                                      user_name=f"{ctx.user.global_name} - {ctx.user.username}",
+#                                      player_name=player_name,
+#                                      role=PlayerRole(role))
+
+#     # Send a success message to the user
+#     await process_return_fields(ctx, return_fields)
+
+
+# # This function is called when a user confirms their registration.
+# @component_callback("registration_confirm")
+# @command_handler
+# async def reg_confirm_callback(ctx: ComponentContext):
+#     await ctx.defer(edit_origin=True)
+#     return_fields = finalize_registration(user_id=str(ctx.author_id),
+#                                           user_name=f"{ctx.user.global_name} - {ctx.user.username}")
+#     await process_return_fields(ctx, return_fields)
+
+
+# # This function is called when a user cancels their registration.
+# @component_callback("registration_cancel")
+# @command_handler
+# async def reg_cancel_callback(ctx: ComponentContext):
+#     await ctx.defer(edit_origin=True)
+#     return_fields = cancel_registration(str(ctx.author_id))
+#     await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""lock_player"""
+
+
+@base_admin_command.subcommand(sub_cmd_name="lock_player",
+                               sub_cmd_description="Lock a player for editing, so they cannot take any actions.")
+@slash_option(name="player", description="Which player should be locked?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@check(is_admin())
+@command_handler
+async def lock_player(ctx: SlashContext, player: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = lock_player_backend(userid=player, lockingPlayer=True)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@base_admin_command.subcommand(sub_cmd_name="unlock_player",
+                               sub_cmd_description="Unlock a player so they can take actions again.")
+@slash_option(name="player", description="Which player should be unlocked?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@check(is_admin())
+@command_handler
+async def unlock_player(ctx: SlashContext, player: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = lock_player_backend(userid=player, lockingPlayer=False)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@base_admin_command.subcommand(sub_cmd_name="lock_all_players",
+                               sub_cmd_description="Lock all player for editing, so they cannot take any actions.")
+@check(is_admin())
+@command_handler
+async def lock_all_players(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = lock_all_players_backend(lockingPlayers=True)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@base_admin_command.subcommand(sub_cmd_name="unlock_all_players",
+                               sub_cmd_description="Unlock all player for editing, so they can take actions again.")
+@check(is_admin())
+@command_handler
+async def unlock_all_players(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = lock_all_players_backend(lockingPlayers=False)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""actions"""
+
+
+# @dtd.subcommand(sub_cmd_name="actions",
+#                 sub_cmd_description="Check what actions you've taken so far this turn")
+# @command_handler
+# async def actions(ctx: SlashContext):
+#     await ctx.defer(ephemeral=True)
+
+#     return_fields = actions_backend(userid=str(ctx.author_id))
+
+#     await process_return_fields(ctx, return_fields, ephemeral=True)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""players"""
+
+
+# @dtd.subcommand(sub_cmd_name="players",
+#                 sub_cmd_description="Get information about your fellow adventurers")
+# @command_handler
+# async def players(ctx: SlashContext):
+#     await ctx.defer(ephemeral=True)
+
+#     return_fields = players_backend()
+
+#     await process_return_fields(ctx, return_fields, ephemeral=True)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""pokedex"""
+
+
+# @dtd.subcommand(sub_cmd_name="pokedex",
+#                 sub_cmd_description="Get detailed information about a pokemon -- about yourself, by default.")
+# @slash_option(name="pokemon", description="Which pokemon would you like to look up?",
+#               opt_type=OptionType.STRING, required=False, autocomplete=True)
+# @command_handler
+# async def pokedex(ctx: SlashContext, pokemon: str=None):
+#     await ctx.defer(ephemeral=True)
+
+#     return_fields = pokedex_backend(userid=str(ctx.author_id),
+#                                     pokemonInput=pokemon)
+
+#     await process_return_fields(ctx, return_fields, ephemeral=True)
+
+
+### LIST OF COMMANDS TO BE IMPLEMENTED (TBD)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""autocompletes"""
+
+
+@autocomplete_field(lock_player, "player")
+@autocomplete_handler()
+def autocomplete_all_players(ctx: AutocompleteContext):
+    """Fetch a list of all players."""
+    playerRegistry = PlayerRegistry.load()
+    options = []
+    for discordId, registryEntry in playerRegistry:
+        name = f"{registryEntry.playerName} ({registryEntry.discordName})"
+        value = discordId
+        match_words = ([registryEntry.playerName, registryEntry.discordName] +
+                       registryEntry.playerName.split(" ") +
+                       registryEntry.discordName.split(" "))
+        options.append({
+            "name": name,
+            "value": value,
+            "match_words": match_words
+        })
+    return options
+
+
+@autocomplete_field(unlock_player, "player")
+@autocomplete_handler()
+def autocomplete_locked_players(ctx: AutocompleteContext):
+    """Fetch a list of all players that are locked."""
+    return lockedplayers4autocomplete()
+# -------------------------------------------------------------------------------------------------------------------- #
+
+
+# Load anything we need from /gamedata
+
+# Initialize the player caches.
+initialize_caches()
+
+# Any special cleanup.
+startup_cleanup()
+
+# Start!
+
+if __name__ == "__main__":
+    bot.start(private_bot_token)
