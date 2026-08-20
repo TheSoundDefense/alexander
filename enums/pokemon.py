@@ -26,6 +26,14 @@ class Sex(IntEnum):
     Female = auto()
     Undefined = auto()
 
+class Stat(StrEnum):
+    HP = "HP"
+    Atk = "Atk"
+    Def = "Def"
+    SpA = "SpA"
+    SpD = "SpD"
+    Spe = "Spe"
+
 class MoveSource(StrEnum):
     Level = "L"
     Evolution = "V"
@@ -39,16 +47,17 @@ class EvolutionMethod(StrEnum):
     LevelUp = "level-up"
     Trade = "trade"
     UseItem = "use-item"
-    Shed = "shed"
-    Spin = "spin"
-    TowerOfDarkness = "tower-of-darkness"
-    TowerOfWaters = "tower-of-waters"
-    ThreeCriticalHits = "three-critical-hits"
-    TakeDamage = "take-damage"
-    Other = "other"
-    AgileStyleMove = "agile-style-move"
-    StrongStyleMove = "strong-style-move"
-    RecoilDamage = "recoil-damage"
-    UseMove = "use-move"
-    ThreeDefeatedBisharp = "three-defeated-bisharp"
-    GimmighoulCoins = "gimmighoul-coins"
+    TurnsOnTeam = "turns-on-team"
+    OpenSlot = "open-slot"
+    IvanEvent = "ivan-event"
+
+class RideType(StrEnum):
+    Ride = "ride"
+    Surf = "surf"
+    Fly = "fly"
+
+class StarterType(StrEnum):
+    NoStarter = "no-starter"
+    Base = "base"
+    Inexperienced = "inexperienced"
+    GymTrainer = "gym-trainer"

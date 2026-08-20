@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from enums.pokemon import EnergyType, EvolutionMethod, MoveSource, Sex
+from enums.pokemon import EnergyType, EvolutionMethod, MoveSource, RideType, StarterType, Stat
 
 
 @dataclass
@@ -7,28 +7,53 @@ class EvolutionData:
     evolves_into: str
     evolution_type: EvolutionMethod
     evolution_level: int = 0
+    evolution_item: str = ""
+    evolution_turns: int = 0
+
+    def toJson(self):
+        jsonObj = {}
+        jsonObj["evolves_into"] = self.evolves_into
+        jsonObj["evolution_type"] = self.evolution_type.value
+        jsonObj["evolution_level"] = self.evolution_level
+        if self.evolution_item:
+            jsonObj["evolution_item"] = self.evolution_item
+        if self.evolution_turns:
+            jsonObj["evolution_turns"] = self.evolution_turns
+        return jsonObj
 
     @classmethod
     def fromJson(cls, jsonObj):
         evolves_into = jsonObj["evolves_into"]
         evolution_type = EvolutionMethod(jsonObj["evolution_type"])
-        evolution_level = jsonObj["evolution_level"]
+        evolution_level = 0
+        if "evolution_level" in jsonObj:
+            evolution_level = jsonObj["evolution_level"]
+        evolution_item = ""
+        if "evolution_item" in jsonObj:
+            evolution_item = jsonObj["evolution_item"]
+        evolution_turns = 0
+        if "evolution_turns" in jsonObj:
+            evolution_turns = jsonObj["evolution_turns"]
         return cls(evolves_into=evolves_into,
                    evolution_type=evolution_type,
-                   evolution_level=evolution_level)
+                   evolution_level=evolution_level,
+                   evolution_item=evolution_item,
+                   evolution_turns=evolution_turns)
 
 
 @dataclass
-class SpeciesMove:
+class Move:
     name: str
-    level_up_move: bool
+
+    def toJson(self):
+        return {
+            "name": self.name
+        }
 
     @classmethod
     def fromJson(cls, jsonObj):
         name = jsonObj["name"]
-        level_up_move = jsonObj["level_up_move"]
-        return cls(name=name,
-                   level_up_move=level_up_move)
+        return cls(name=name)
 
 
 @dataclass
@@ -37,8 +62,12 @@ class Species:
     displayName: str
     defaultSprite: str
     types: list[EnergyType]
-    moves: list[SpeciesMove]
+    moves: list[Move]
+    weight: float
     evolutions: list[EvolutionData] = field(default_factory=list)
+    stats: dict[Stat, int] = field(default_factory=dict)
+    rideTypes: list[RideType] = field(default_factory=list)
+    starterTypes: list[StarterType] = field(default_factory=list)
 
     @property
     def speciesImageUrl(self) -> str:
@@ -54,22 +83,48 @@ class Species:
         """Returns a multiline string of all moves that can be learned."""
         pass
 
+    def toJson(self):
+        jsonObj = {}
+        jsonObj["name"] = self.name
+        jsonObj["displayName"] = self.displayName
+        jsonObj["defaultSprite"] = self.defaultSprite
+        jsonObj["types"] = [e.value for e in self.types]
+        jsonObj["moves"] = [m.toJson() for m in self.moves]
+        jsonObj["weight"] = self.weight
+        jsonObj["stats"] = {s.value: v for s, v in self.stats.items()}
+        if self.evolutions:
+            jsonObj["evolutions"] = [e.toJson() for e in self.evolutions]
+        if self.rideTypes:
+            jsonObj["rideTypes"] = [r.value for r in self.rideTypes]
+        if self.starterTypes:
+            jsonObj["starterTypes"] = [s.value for s in self.starterTypes]
+        return jsonObj
+        
+
     @classmethod
     def fromJson(cls, jsonObj):
         name = jsonObj["name"]
         displayName = jsonObj["display_name"]
         default_sprite = jsonObj["default_sprite"]
         types = [EnergyType(t) for t in jsonObj["types"]]
+        moves = [Move.fromJson(m) for m in jsonObj["moves"]]
+        weight = jsonObj["weight"]
         evolutions = []
         if "evolutions" in jsonObj:
             evolutions = [EvolutionData.fromJson(e) for e in jsonObj["evolutions"]]
-        moves = [SpeciesMove.fromJson(m) for m in jsonObj["moves"]]
+        stats = {Stat(s): v for s, v in jsonObj["stats"].items()}
+        rideTypes = [RideType(r) for r in jsonObj["rideTypes"]]
+        starterTypes = [StarterType(t) for t in jsonObj["starterTypes"]]
         return cls(name=name,
                    displayName=displayName,
                    default_sprite=default_sprite,
                    types=types,
                    evolutions=evolutions,
-                   moves=moves)
+                   moves=moves,
+                   stats=stats,
+                   weight=weight,
+                   rideTypes=rideTypes,
+                   starterTypes=starterTypes)
 
 # A large dictionary mapping Pokemon names to their Species data.
 SpeciesMap: dict[str, Species] = {}
