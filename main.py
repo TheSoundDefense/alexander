@@ -5,7 +5,8 @@ from interactions.client.errors import HTTPException
 
 
 from commands.lock import lock_all_players_backend, lock_player_backend, lockedplayers4autocomplete
-from data_private import admin_userid, backup_admin_userids, gym_leader_userids, private_bot_token, quest_channel, announcements_channel
+from data_private import (gm_userid, cogm_userids, gym_leader_userids, private_bot_token, leader_alerts_channel,
+                          gm_alerts_channel, announcements_channel)
 from enums.messages import CardType, ReturnField
 from utils.autocomplete import autocomplete_field, autocomplete_handler
 from utils.command import command_handler
@@ -40,7 +41,7 @@ def is_admin():
     """This command may only be ran by an admin."""
 
     async def check(ctx: BaseContext) -> bool:
-        return ctx.author_id in backup_admin_userids or ctx.author_id == admin_userid
+        return ctx.author_id in cogm_userids or ctx.author_id == gm_userid
 
     return check
 
@@ -50,8 +51,8 @@ def is_gym_leader():
 
     async def check(ctx: BaseContext) -> bool:
         return (ctx.author_id in gym_leader_userids or
-                ctx.author_id in backup_admin_userids or
-                ctx.author_id == admin_userid)
+                ctx.author_id in cogm_userids or
+                ctx.author_id == gm_userid)
 
     return check
 
@@ -77,11 +78,11 @@ async def process_return_fields(ctx: InteractionContext, return_fields: dict, ep
         
     if ReturnField.AdminMessages in return_fields:
         adminMessages = return_fields[ReturnField.AdminMessages]
-        admin_object = await bot.fetch_user(admin_userid)
+        channel = bot.get_channel(gm_alerts_channel)
         for message in adminMessages:
-            await admin_object.send(content=message.playerMessage,
-                                    components=message.playerComponents,
-                                    embeds=message.playerEmbeds)
+            await channel.send(content=message.playerMessage,
+                               components=message.playerComponents,
+                               embeds=message.playerEmbeds)
 
     if ReturnField.Announcement in return_fields:
         announcements = return_fields[ReturnField.Announcement]
@@ -96,10 +97,10 @@ async def process_return_fields(ctx: InteractionContext, return_fields: dict, ep
                                components=announcements.playerComponents,
                                embeds=announcements.playerEmbeds)
             
-    if ReturnField.QuestChannelMessages in return_fields:
-        questMessages = return_fields[ReturnField.QuestChannelMessages]
-        channel = bot.get_channel(quest_channel)
-        for message in questMessages:
+    if ReturnField.LeaderMessages in return_fields:
+        leaderMessages = return_fields[ReturnField.LeaderMessages]
+        channel = bot.get_channel(leader_alerts_channel)
+        for message in leaderMessages:
             await channel.send(content=message.playerMessage,
                                components=message.playerComponents,
                                embeds=message.playerEmbeds)

@@ -16,7 +16,6 @@ class ReturnField(StrEnum):
     Modal = "modal"
     OtherPlayerMessages = "playerMessages"
     AdminMessages = "adminMessages"
-    GossipMessages = "gossipMessages"
-    QuestChannelMessages = "questMessages"
+    LeaderMessages = "leaderMessages"
     PreserveLastMessage = "preserveLastMessage"
     Announcement = "announcement"
