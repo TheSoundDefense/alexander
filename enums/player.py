@@ -6,3 +6,8 @@ class Profession(StrEnum):
     AceTrainer = "Ace Trainer"
     Explorer = "Explorer"
     TeamBreak = "Team Break"
+
+class Start(StrEnum):
+    Rookie = "Rookie"
+    Inexperienced = "Inexperienced"
+    GymTrainer = "Gym Trainer"

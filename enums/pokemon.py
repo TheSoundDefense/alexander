@@ -55,9 +55,3 @@ class RideType(StrEnum):
     Ride = "ride"
     Surf = "surf"
     Fly = "fly"
-
-class StarterType(StrEnum):
-    NoStarter = "no-starter"
-    Base = "base"
-    Inexperienced = "inexperienced"
-    GymTrainer = "gym-trainer"
