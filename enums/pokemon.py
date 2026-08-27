@@ -35,13 +35,15 @@ class Stat(StrEnum):
     Spe = "Spe"
 
 class MoveSource(StrEnum):
-    Level = "L"
-    Evolution = "V"
-    Remembered = "R"
-    TM = "M"
-    Egg = "E"
-    Tutor = "T"
-    NotLevel = "O"
+    Level = "level-up"
+    LevelOneOf = "level-up-one-of"
+    Evolution = "evolution"
+    Remembered = "remember"
+    TM = "machine"
+    Egg = "egg"
+    Tutor = "tutor"
+    FormChange = "form-change"
+    NotLevel = "other"
 
 class EvolutionMethod(StrEnum):
     LevelUp = "level-up"

@@ -44,16 +44,24 @@ class EvolutionData:
 @dataclass
 class Move:
     name: str
+    level_learned_at: int
+    move_learn_method: str
 
     def toJson(self):
         return {
-            "name": self.name
+            "name": self.name,
+            "level_learned_at": self.level_learned_at,
+            "move_learn_method": self.move_learn_method
         }
 
     @classmethod
     def fromJson(cls, jsonObj):
         name = jsonObj["name"]
-        return cls(name=name)
+        level_learned_at = jsonObj["level_learned_at"]
+        move_learn_method = jsonObj["move_learn_method"]
+        return cls(name=name,
+                   level_learned_at=level_learned_at,
+                   move_learn_method=move_learn_method)
 
 
 @dataclass
@@ -64,6 +72,7 @@ class Species:
     types: list[EnergyType]
     moves: list[Move]
     weight: float
+    evolvesFrom: str = ""
     evolutions: list[EvolutionData] = field(default_factory=list)
     stats: dict[Stat, int] = field(default_factory=dict)
     rideTypes: list[RideType] = field(default_factory=list)
@@ -89,39 +98,49 @@ class Species:
         jsonObj["displayName"] = self.displayName
         jsonObj["defaultSprite"] = self.defaultSprite
         jsonObj["types"] = [e.value for e in self.types]
-        jsonObj["moves"] = [m.toJson() for m in self.moves]
-        jsonObj["weight"] = self.weight
-        jsonObj["stats"] = {s.value: v for s, v in self.stats.items()}
+        if self.evolvesFrom:
+            jsonObj["evolvesFrom"] = self.evolvesFrom
         if self.evolutions:
             jsonObj["evolutions"] = [e.toJson() for e in self.evolutions]
+        jsonObj["weight"] = self.weight
+        jsonObj["stats"] = {s.value: v for s, v in self.stats.items()}
         if self.rideTypes:
             jsonObj["rideTypes"] = [r.value for r in self.rideTypes]
         if self.starterTypes:
             jsonObj["starterTypes"] = [s.value for s in self.starterTypes]
+        jsonObj["moves"] = [m.toJson() for m in self.moves]
         return jsonObj
         
 
     @classmethod
     def fromJson(cls, jsonObj):
         name = jsonObj["name"]
-        displayName = jsonObj["display_name"]
-        default_sprite = jsonObj["default_sprite"]
+        displayName = jsonObj["displayName"]
+        defaultSprite = jsonObj["defaultSprite"]
         types = [EnergyType(t) for t in jsonObj["types"]]
         moves = [Move.fromJson(m) for m in jsonObj["moves"]]
         weight = jsonObj["weight"]
+        evolvesFrom = ""
+        if "evolvesFrom" in jsonObj:
+            evolvesFrom = jsonObj["evolvesFrom"]
         evolutions = []
         if "evolutions" in jsonObj:
             evolutions = [EvolutionData.fromJson(e) for e in jsonObj["evolutions"]]
         stats = {Stat(s): v for s, v in jsonObj["stats"].items()}
-        rideTypes = [RideType(r) for r in jsonObj["rideTypes"]]
-        starterTypes = [StarterType(t) for t in jsonObj["starterTypes"]]
+        rideTypes = []
+        if "rideTypes" in jsonObj:
+            rideTypes = [RideType(r) for r in jsonObj["rideTypes"]]
+        starterTypes = []
+        if "starterTypes" in jsonObj:
+            starterTypes = [StarterType(t) for t in jsonObj["starterTypes"]]
         return cls(name=name,
                    displayName=displayName,
-                   default_sprite=default_sprite,
+                   defaultSprite=defaultSprite,
                    types=types,
                    evolutions=evolutions,
                    moves=moves,
                    stats=stats,
+                   evolvesFrom=evolvesFrom,
                    weight=weight,
                    rideTypes=rideTypes,
                    starterTypes=starterTypes)
