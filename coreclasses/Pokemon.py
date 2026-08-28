@@ -1,5 +1,9 @@
+from interactions import Embed
+import json
+import uuid
+
 from dataclasses import dataclass, field
-from enums.pokemon import EnergyType, EvolutionMethod, MoveSource, RideType, StarterType, Stat
+from enums.pokemon import EnergyType, EvolutionMethod, MoveSource, RideType, StarterType, Stat, PkmnRegStatus
 
 
 @dataclass
@@ -82,6 +86,18 @@ class Species:
     def speciesImageUrl(self) -> str:
         return self.defaultSprite
 
+    def getAllTypes(self):
+        out = self.types.copy()
+        if self.evolvesFrom:
+            for type in SpeciesMap[self.evolvesFrom].types:
+                if not type in out:
+                    out.append(type)
+        for evo in self.evolutions:
+            for type in SpeciesMap[evo].types:
+                if not type in out:
+                    out.append(type)
+        return out
+
     def canLearn(self, move: str) -> dict | None:
         """Returns true if this species can learn the given move."""
         if move in self.moves:
@@ -91,6 +107,11 @@ class Species:
     def getSortedMoveList(self) -> dict[MoveSource, list]:
         """Returns a multiline string of all moves that can be learned."""
         pass
+
+    def getNewMoves(self, oldLevel: int, newLevel: int) -> list[str]:
+        return [move for move, moveData in self.moves.items()
+                if moveData["source"] == MoveSource.Level
+                and oldLevel < moveData["level"] <= newLevel]
 
     def toJson(self):
         jsonObj = {}
@@ -147,3 +168,262 @@ class Species:
 
 # A large dictionary mapping Pokemon names to their Species data.
 SpeciesMap: dict[str, Species] = {}
+
+
+class RecreateMovesException(Exception):
+    pass
+
+
+# A Pokemon is an instance of a Species. The Krabby line is a Species,
+# but a trainer's specific Krabby is a Pokemon.
+#
+# Even though Species and Trainer are classes, we store the string keys
+# instead of the entire class.
+class Pokemon:
+    def __init__(self,
+                 name: str,
+                 id: str,
+                 species: str,
+                 originalTrainer: str,
+                 level: int,
+                 spriteOverride: str,
+                 moves: list[str],
+                 movementCount: int,
+                 turnsInParty: int,
+                 registration: PkmnRegStatus,
+                 starter: bool,
+                 ace: bool = False):
+        self.name = name
+        self.id = id
+        self.species = species
+        self.originalTrainer = originalTrainer
+        self.level = level
+        self.spriteOverride = spriteOverride
+        self.moves = moves
+        self.movementCount = movementCount
+        self.turnsInParty = turnsInParty
+        self.registration = registration
+        self.starter = starter
+        self.ace = ace
+
+    def __hash__(self):
+        return hash(frozenset(self.toJson().items()))
+
+    def __eq__(self, another):
+        return self.toJson() == another.toJson()
+
+    @property
+    def displayName(self) -> str:
+        return self.name if self.name else self.speciesName
+
+    @property
+    def speciesName(self) -> str:
+        return SpeciesMap[self.species].displayName
+
+    @property
+    def speciesImageUrl(self) -> str:
+        return SpeciesMap[self.species].speciesImageUrl
+
+    @property
+    def spriteImageUrl(self) -> str:
+        if not self.spriteOverride:
+            return self.speciesImageUrl
+        return self.spriteOverride
+
+    @property
+    def types(self) -> list[EnergyType]:
+        return SpeciesMap[self.species].types
+
+    @property
+    def evolutions(self) -> dict[str, 'EvolutionMethod']:
+        return SpeciesMap[self.species].evolutions
+
+    @property
+    def rideCapacity(self) -> int:
+        return SpeciesMap[self.species].ride
+
+    @property
+    def flyCapacity(self) -> int:
+        return SpeciesMap[self.species].fly
+
+    @property
+    def surfCapacity(self) -> int:
+        return SpeciesMap[self.species].surf
+
+    def getBaseSpecies(self) -> Species:
+        return SpeciesMap[self.species].getBaseForm()
+
+    # # This returns a list of tuples with the following:
+    # # - (str) The key name of the species being evolved into.
+    # # - (bool) Whether the evolution is possible.
+    # # - (EvolutionMethod) The evolution method object.
+    # def getPossibleEvolutions(self,
+    #                           trainerItems: list[Item],
+    #                           trainerTile: str,
+    #                           trainerInCave: bool) -> list[tuple[str, bool, 'EvolutionMethod']]:
+    #     return [(evo,
+    #              evoMethod.canEvolve(self, trainerItems, trainerTile, trainerInCave),
+    #              evoMethod)
+    #             for evo, evoMethod in self.evolutions.items()]
+
+    def getLevelEvolutions(self) -> list[tuple[str, int]]:
+        """Return all evolutions that do not depend on items or
+        methods that aren't turns/tiles. This is for the sake of
+        allowing players to specify when caught Pokemon evolved.
+        """
+        return SpeciesMap[self.species].getLevelEvolutions()
+
+    def learnMove(self, move):
+        """Adds a move to the Pokemon's move list if it's not already there."""
+        if move not in self.moves:
+            self.moves.append(move)
+
+    def updateMoves(self, oldLevel: int, levelMod: int):
+        newMoves = SpeciesMap[self.species].getNewMoves(oldLevel, self.level + levelMod)
+        for move in newMoves:
+            self.learnMove(move)
+
+    def createMoves(self):
+        if self.moves:
+            raise RecreateMovesException("This Pokemon already has moves assigned.")
+        speciesData = SpeciesMap[self.species]
+        # levelMoves = []
+        self.moves = []
+        for move, moveData in speciesData.moves.items():
+            source = moveData["source"]
+            if source == MoveSource.Level:
+                if moveData["level"] <= self.level:
+                    self.moves.append(move)
+                    # levelMoves.append((move, moveData["level"]))
+            if source == MoveSource.Evolution and move not in self.moves:
+                self.moves.append(move)
+
+        # Sort the moves by level.
+        # levelMoves.sort(key=lambda x: x[1])
+
+        # Get the last four.
+        # if len(levelMoves) > 4:
+        #     levelMoves = levelMoves[-4:]
+
+        # self.moves = [move[0] for move in levelMoves]
+
+    def toEmbed(self, embedColor: int, trainerLevel: int, levelModifier: int, trainerLevelModifier: int) -> Embed:
+        # Find the pokemon's synergy level
+        pokemon_level = self.level + levelModifier
+        moveset_str = f"{pokemon_level}"
+        if pokemon_level < 5:
+            moveset_str = moveset_str + " (5)"
+        battle_level = min(pokemon_level, trainerLevel)
+        battle_level = max(5, battle_level)
+        if levelModifier == 0:
+            level_str = f"Moveset Level: {moveset_str}"
+        else:
+            level_str = f"Moveset Level: {self.level} + {levelModifier} = {moveset_str}"
+
+        if trainerLevelModifier == 0:
+            battle_str = f"\nBattle Level: {battle_level}"
+        else:
+            battle_str = f"\nBattle Level: {battle_level} + {trainerLevelModifier} = {battle_level + trainerLevelModifier}"
+
+        level_str = level_str + battle_str
+
+        # Figure out how to get these traits from SpeciesMap when they're added there
+        if self.name:
+            friendlyname = f"**{self.name}** "
+        else:
+            friendlyname = f"**{SpeciesMap[self.species].displayName}** "
+
+        # Find the url for the image that will serve as the pokemon's sprite
+        if not self.spriteOverride:
+            if self.species not in [ "igglybuff", "milcery", "goldeen", "rotom", "rotom-wash", "rotom-frost"]:
+                sprite_url = f'https://img.pokemondb.net/sprites/home/normal/1x/{self.species}.png'
+            else:
+                sprite_url = f'https://img.pokemondb.net/sprites/home/normal/{self.species}.png'
+        else:
+            sprite_url = self.spriteOverride
+
+        pokemon_embed = Embed(
+            title=f"{friendlyname} ({SpeciesMap[self.species].displayName})",
+            description=level_str,
+            color=embedColor, )
+        pokemon_embed.add_field(name='Moves',
+                                value=', '.join(self.moves) + ' ')
+        pokemon_embed.set_thumbnail(sprite_url)
+        return pokemon_embed
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["name"] = self.name
+        jsonObj["id"] = self.id
+        jsonObj["species"] = self.species
+        jsonObj["originalTrainer"] = self.originalTrainer
+        jsonObj["level"] = self.level
+        jsonObj["spriteOverride"] = self.spriteOverride
+        jsonObj["moves"] = json.loads(json.dumps(self.moves))
+        jsonObj["movementCount"] = self.movementCount
+        jsonObj["turnsInParty"] = self.turnsInParty
+        jsonObj["registration"] = self.registration.value
+        jsonObj["starter"] = self.starter
+        jsonObj["ace"] = self.ace
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict) -> 'Pokemon|None':
+        if not jsonObj:
+            return None
+        else:
+            name = jsonObj["name"]
+            if "id" in jsonObj:
+                id = jsonObj["id"]
+            else:
+                id = str(uuid.uuid1())
+            species = jsonObj["species"]
+            originalTrainer = jsonObj["originalTrainer"]
+            level = jsonObj["level"]
+            spriteOverride = jsonObj["spriteOverride"]
+            moves = jsonObj["moves"]
+            movementCount = jsonObj["movementCount"]
+            turnsInParty = jsonObj["turnsInParty"]
+            registration = PkmnRegStatus(jsonObj["registration"])
+            starter = jsonObj["starter"]
+            ace = jsonObj["ace"]
+            return cls(name=name,
+                       id=id,
+                       species=species,
+                       originalTrainer=originalTrainer,
+                       level=level,
+                       spriteOverride=spriteOverride,
+                       moves=moves,
+                       movementCount=movementCount,
+                       turnsInParty=turnsInParty,
+                       registration=registration,
+                       starter=starter,
+                       ace=ace)
+
+    @classmethod
+    def createNewCatch(cls,
+                       species: str,
+                       level: int,
+                       trainerName: str,
+                       registration: PkmnRegStatus,
+                       starter: bool = False,
+                       uid: str = "") -> 'Pokemon':
+        if not uid:
+            uid = str(uuid.uuid1())
+        newPokemon = Pokemon(name="",
+                             id=uid,
+                             species=species,
+                             originalTrainer=trainerName,
+                             level=level,
+                             spriteOverride="",
+                             moves=[],
+                             movementCount=0,
+                             turnsInParty=0,
+                             registration=registration,
+                             starter=starter,
+                             ace=False)
+        newPokemon.createMoves()
+        # If the Pokemon is below level 5, give it level 5 moves anyway.
+        if newPokemon.level < 5:
+            newPokemon.moves += SpeciesMap[species].getNewMoves(newPokemon.level, 5)
+        return newPokemon

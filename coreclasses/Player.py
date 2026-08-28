@@ -1,12 +1,13 @@
 import json
 import os
 from pathlib import Path
-from coreclasses.Action import PlayerAction
 from coreclasses.Item import Item, InsufficientItemException, NegativeNumberException
-from coreclasses.Pokemon import SpeciesMap
+from coreclasses.Pokemon import Pokemon
+from coreclasses.Action import PlayerAction
+from coreclasses.Battle import BattleResult
 from coreclasses.GameState import GameState
-from enums.pokemon import EnergyType, MoveSource
-from enums.items import ItemType
+from enums.player import Start, Profession
+from enums.pokemon import EnergyType
 from utils.cache import LockableCache
 from utils.locks import GetFileLock, GetStateLock
 from utils.state_io import read_state_json
@@ -29,17 +30,58 @@ class BasePlayer:
                  discordId: str,
                  discordName: str,
                  playerName: str,
-                 timezone: str = "",
+                 start: Start,
+                 # currentTile: str,
+                 types: list[EnergyType],
+                 money: int = 500,
+                 team: list[Pokemon] = None,
+                 box: list[Pokemon] = None,
                  portrait_url: str = "",
-                 queuedActions: list['PlayerAction'] = None,
-                 inventory: list[Item] = None):
+                 queuedActions: list[PlayerAction] = None,
+                 inventory: list[Item] = None,
+                 basicTasksCompleted: list[str] = None,
+                 intermediateTasksCompleted: list[str] = None,
+                 advancedTasksCompleted: list[str] = None,
+                 badges: list[str] = None,
+                 ratedBattleHistory: list[BattleResult] = None,
+                 duelHistory: list[BattleResult] = None,
+                 exploreCount: int = 0
+                 ):
+        if team is None:
+            team = []
+        if box is None:
+            team = []
+        if basicTasksCompleted is None:
+            basicTasksCompleted = []
+        if intermediateTasksCompleted is None:
+            intermediateTasksCompleted = []
+        if advancedTasksCompleted is None:
+            advancedTasksCompleted = []
+        if badges is None:
+            badges = []
+        if ratedBattleHistory is None:
+            ratedBattleHistory = []
+        if duelHistory is None:
+            duelHistory = []
         self.discordId = discordId
         self.discordName = discordName
         self.playerName = playerName
-        self.timezone = timezone
+        self.start = start
+        # self.currentTile = currentTile
+        self.types = types
+        self.money = money
+        self.team = team
+        self.box = box
         self.portrait_url = portrait_url
         self.queuedActions = queuedActions if queuedActions else []
         self.inventory = inventory if inventory else []
+        self.basicTasksCompleted = basicTasksCompleted
+        self.intermediateTasksCompleted = intermediateTasksCompleted
+        self.advancedTasksCompleted = advancedTasksCompleted
+        self.badges = badges
+        self.ratedBattleHistory = ratedBattleHistory
+        self.duelHistory = duelHistory
+        self.exploreCount = exploreCount
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):

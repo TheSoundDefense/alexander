@@ -1,7 +1,6 @@
 import json
 from pathlib import Path
 
-from enums.player import PlayerRole
 from info.state_files import REGISTRY_FILE
 from utils.cache import LockableCache
 from utils.locks import GetFileLock
