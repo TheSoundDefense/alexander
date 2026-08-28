@@ -238,17 +238,17 @@ class Pokemon:
     def evolutions(self) -> dict[str, 'EvolutionMethod']:
         return SpeciesMap[self.species].evolutions
 
-    @property
-    def rideCapacity(self) -> int:
-        return SpeciesMap[self.species].ride
+    # @property
+    # def rideCapacity(self) -> int:
+    #     return SpeciesMap[self.species].ride
 
-    @property
-    def flyCapacity(self) -> int:
-        return SpeciesMap[self.species].fly
+    # @property
+    # def flyCapacity(self) -> int:
+    #     return SpeciesMap[self.species].fly
 
-    @property
-    def surfCapacity(self) -> int:
-        return SpeciesMap[self.species].surf
+    # @property
+    # def surfCapacity(self) -> int:
+    #     return SpeciesMap[self.species].surf
 
     def getBaseSpecies(self) -> Species:
         return SpeciesMap[self.species].getBaseForm()

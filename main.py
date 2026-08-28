@@ -152,7 +152,7 @@ async def process_return_fields(ctx: InteractionContext, return_fields: dict, ep
 @slash_option(name="starter", description="What kind of pokemon is your starter?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @slash_option(name="second_type", description="(Gym Trainers only) If necessary, declare your second type.",
-              opt_type=OptionType.STRING, required=True,
+              opt_type=OptionType.STRING, required=False,
               choices=[SlashCommandChoice(name=type.name, value=type.name) for type in EnergyType])
 @slash_option(name="second_starter", description="(Gym Trainers only) What kind of pokemon is your other starter?",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
