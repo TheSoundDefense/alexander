@@ -228,12 +228,21 @@ class BasePlayer:
         jsonObj["discordId"] = self.discordId
         jsonObj["discordName"] = self.discordName
         jsonObj["playerName"] = self.playerName
-        if self.timezone:
-            jsonObj["timezone"] = self.timezone
-        if self.portrait_url:
-            jsonObj["portraitURL"] = self.portrait_url
+        jsonObj["start"] = self.start.value
+        jsonObj["types"] = [t.value for t in self.types]
+        jsonObj["money"] = self.money
+        jsonObj["team"] = [pkmn.toJson() for pkmn in self.team]
+        jsonObj["box"] = [pkmn.toJson() for pkmn in self.box]
+        jsonObj["portraitURL"] = self.portrait_url
         jsonObj["queuedActions"] = [a.toJson() for a in self.queuedActions]
         jsonObj["inventory"] = [i.toJson() for i in self.inventory]
+        jsonObj["basicTasksCompleted"] = self.basicTasksCompleted
+        jsonObj["intermediateTasksCompleted"] = self.intermediateTasksCompleted
+        jsonObj["advancedTasksCompleted"] = self.advancedTasksCompleted
+        jsonObj["badges"] = self.badges
+        jsonObj["ratedBattleHistory"] = [battle.toJson() for battle in self.ratedBattleHistory]
+        jsonObj["duelHistory"] = [duel.toJson() for duel in self.duelHistory]
+        jsonObj["exploreCount"] = self.exploreCount
         return jsonObj
     
     @classmethod
@@ -281,23 +290,39 @@ class BasePlayer:
         discordId = jsonObj["discordId"]
         discordName = jsonObj["discordName"]
         playerName = jsonObj["playerName"]
-        timezone = ""
-        if "timezone" in jsonObj:
-            timezone = jsonObj["timezone"]
-        portrait_url = ""
-        if "portraitURL" in jsonObj:
-            portrait_url = jsonObj["portraitURL"]
+        start = Start(jsonObj["start"])
+        types = [EnergyType(t) for t in jsonObj["types"]]
+        money = jsonObj["money"]
+        team = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["team"]]
+        box = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["box"]]
+        portrait_url = jsonObj["portraitURL"]
         queuedActions = [PlayerAction.fromJson(a) for a in jsonObj["queuedActions"]]
-        inventory = []
-        if "inventory" in jsonObj:
-            inventory = [Item.fromJson(i) for i in jsonObj["inventory"]]
+        inventory = [Item.fromJson(i) for i in jsonObj["inventory"]]
+        basicTasksCompleted = jsonObj["basicTasksCompleted"]
+        intermediateTasksCompleted = jsonObj["intermediateTasksCompleted"]
+        advancedTasksCompleted = jsonObj["advancedTasksCompleted"]
+        badges = jsonObj["badges"]
+        ratedBattleHistory = [BattleResult.fromJson(battle) for battle in jsonObj["ratedBattleHistory"]]
+        duelHistory = [BattleResult.fromJson(duel) for duel in jsonObj["duelHistory"]]
+        exploreCount = jsonObj["exploreCount"]
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
-                   timezone=timezone,
+                   start=start,
+                   types=types,
+                   money=money,
+                   team=team,
+                   box=box,
                    portrait_url=portrait_url,
                    queuedActions=queuedActions,
-                   inventory=inventory)
+                   inventory=inventory,
+                   basicTasksCompleted=basicTasksCompleted,
+                   intermediateTasksCompleted=intermediateTasksCompleted,
+                   advancedTasksCompleted=advancedTasksCompleted,
+                   badges=badges,
+                   ratedBattleHistory=ratedBattleHistory,
+                   duelHistory=duelHistory,
+                   exploreCount=exploreCount)
 
 
 class CurrentPlayer(BasePlayer):
