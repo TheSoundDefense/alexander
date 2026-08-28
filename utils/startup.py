@@ -1,13 +1,9 @@
 """Special functions that need to run on startup."""
 
-from coreclasses.Combat import Move, MoveCatalog, MovesByTiers, PlayerMove
 from coreclasses.GameState import GameState
 from coreclasses.Player import BasePlayer, BasePlayerCache, CurrentPlayerCache
 from coreclasses.Pokemon import Species, SpeciesMap
-from coreclasses.Item import ItemCatalog, ItemSpecs, Item, Food, FoodCatalog, Craft, CraftsCatalog
-from enums.player import Stat, ValuePoints
 from utils.locks import GetFileLock
-from utils.moves import getStarterMoves
 from utils.registry import PlayerRegistry
 from utils.state_io import read_state_json
 from pathlib import Path

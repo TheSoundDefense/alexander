@@ -17,7 +17,7 @@ class NegativeNumberException(Exception):
 class WrongItemTypeException(Exception):
     pass
 
-UntradeableItemTypes = {ItemType.MegaItem, ItemType.MegaItem.name}
+# UntradeableItemTypes = {ItemType.MegaItem, ItemType.MegaItem.name}
 
 class Item:
     def __init__(self,
