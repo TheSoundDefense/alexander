@@ -4,10 +4,13 @@ from interactions import (AutocompleteContext, BaseContext, Client, ComponentCon
 from interactions.client.errors import HTTPException
 
 
+from commands.register import register_backend, finalize_registration, cancel_registration, starters4autocomplete
 from commands.lock import lock_all_players_backend, lock_player_backend, lockedplayers4autocomplete
 from data_private import (gm_userid, cogm_userids, gym_leader_userids, private_bot_token, leader_alerts_channel,
                           gm_alerts_channel, announcements_channel)
 from enums.messages import CardType, ReturnField
+from enums.player import Start
+from enums.pokemon import EnergyType
 from utils.autocomplete import autocomplete_field, autocomplete_handler
 from utils.command import command_handler
 from utils.easy_button import easy_button_callback
@@ -134,42 +137,62 @@ async def process_return_fields(ctx: InteractionContext, return_fields: dict, ep
 """register"""
 
 
-# @dtd.subcommand(sub_cmd_name="register",
-#                 sub_cmd_description="Register your character for Pokemon Mystery!")
-# @slash_option(name="player_name", description="As Professor Oak would say: what is your name?",
-#               opt_type=OptionType.STRING, required=True, max_length=79)
-# @command_handler
-# async def register_fn(ctx: SlashContext, player_name: str, role: int):
+@dtd.subcommand(sub_cmd_name="register",
+                sub_cmd_description="Register your character for Destined to Defend!")
+@slash_option(name="player_name", description="What is your character's name?",
+              opt_type=OptionType.STRING, required=True, max_length=79)
+@slash_option(name="start", description="How will your character start their journey? "
+                                       "Please select one from the list in the guide.",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name=start.name, value=start.name) for start in Start])
+@slash_option(name="first_type", description="Trainers in Laurum have two type specializations. "
+                                             "What will be your first?",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name=type.name, value=type.name) for type in EnergyType])
+@slash_option(name="starter", description="What kind of pokemon is your starter?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="second_type", description="(Gym Trainers only) If necessary, declare your second type.",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name=type.name, value=type.name) for type in EnergyType])
+@slash_option(name="second_starter", description="(Gym Trainers only) What kind of pokemon is your other starter?",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@command_handler
+async def register_fn(ctx: SlashContext, player_name: str, start: str, first_type: str, starter: str,
+                      second_type: str =None, second_starter: str =None):
 
-#     await ctx.defer(ephemeral=True)
+    await ctx.defer(ephemeral=True)
 
-#     # Start the registration process
-#     return_fields = register_backend(user_id=str(ctx.author_id),
-#                                      user_name=f"{ctx.user.global_name} - {ctx.user.username}",
-#                                      player_name=player_name,
-#                                      role=PlayerRole(role))
+    # Start the registration process
+    return_fields = register_backend(user_id=str(ctx.author_id),
+                                     user_name=f"{ctx.user.global_name} - {ctx.user.username}",
+                                     player_name=player_name,
+                                     start=Start(start),
+                                     first_type=EnergyType(first_type),
+                                     starter=starter,
+                                     second_type=EnergyType(second_type),
+                                     second_starter=second_starter)
 
-#     # Send a success message to the user
-#     await process_return_fields(ctx, return_fields)
-
-
-# # This function is called when a user confirms their registration.
-# @component_callback("registration_confirm")
-# @command_handler
-# async def reg_confirm_callback(ctx: ComponentContext):
-#     await ctx.defer(edit_origin=True)
-#     return_fields = finalize_registration(user_id=str(ctx.author_id),
-#                                           user_name=f"{ctx.user.global_name} - {ctx.user.username}")
-#     await process_return_fields(ctx, return_fields)
+    # Send a success message to the user
+    await process_return_fields(ctx, return_fields)
 
 
-# # This function is called when a user cancels their registration.
-# @component_callback("registration_cancel")
-# @command_handler
-# async def reg_cancel_callback(ctx: ComponentContext):
-#     await ctx.defer(edit_origin=True)
-#     return_fields = cancel_registration(str(ctx.author_id))
-#     await process_return_fields(ctx, return_fields)
+# This function is called when a user confirms their registration.
+@component_callback("registration_confirm")
+@command_handler
+async def reg_confirm_callback(ctx: ComponentContext):
+    await ctx.defer(edit_origin=True)
+    return_fields = finalize_registration(user_id=str(ctx.author_id),
+                                          user_name=f"{ctx.user.global_name} - {ctx.user.username}")
+    await process_return_fields(ctx, return_fields)
+
+
+# This function is called when a user cancels their registration.
+@component_callback("registration_cancel")
+@command_handler
+async def reg_cancel_callback(ctx: ComponentContext):
+    await ctx.defer(edit_origin=True)
+    return_fields = cancel_registration(str(ctx.author_id))
+    await process_return_fields(ctx, return_fields)
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -308,6 +331,23 @@ def autocomplete_all_players(ctx: AutocompleteContext):
 def autocomplete_locked_players(ctx: AutocompleteContext):
     """Fetch a list of all players that are locked."""
     return lockedplayers4autocomplete()
+
+
+@autocomplete_field(register_fn, "starter")
+@autocomplete_field(register_fn, "second_starter")
+@autocomplete_handler()
+def autocomplete_available_starters(ctx: AutocompleteContext):
+    """Fetch a list of available starters based on a player's chosen registration"""
+    # if len(ctx.args) < 2:
+    #     return [{
+    #         "name": "You must select a name and profession first. "
+    #                 "Please delete the command and try again.",
+    #         "value": "",
+    #         "match_words": []
+    #     }]
+    # options = starters4autocomplete(Start(ctx.args[1]))
+
+    return starters4autocomplete()
 # -------------------------------------------------------------------------------------------------------------------- #
 
 

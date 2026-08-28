@@ -57,3 +57,14 @@ class RideType(StrEnum):
     Ride = "ride"
     Surf = "surf"
     Fly = "fly"
+
+class StarterType(StrEnum):
+    NoStarter = "no-starter"
+    Rookie = "rookie"
+    Inexperienced = "inexperienced"
+    GymTrainer = "gym-trainer"
+
+class PkmnRegStatus(StrEnum):
+    Battle = "Battle"
+    Utility = "Utility"
+    Trade = "Trade"
