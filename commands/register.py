@@ -75,16 +75,16 @@ def register_backend(user_id: str,
     if second_starter:
         second_starter = SpeciesMap[second_starter]
     if start == Start.Rookie and not StarterType.Rookie in starter.starterTypes:
-        return error_embed(f"You signed up as a rookie, but {starter.displayName} is not a valid starter for Rookies.")
+        return error_embed(f"You signed up as a rookie, but {starter.displayName} is not a valid starter for rookies.")
     if start == Start.Inexperienced and not StarterType.Inexperienced in starter.starterTypes:
         return error_embed(f"You signed up as an inexperienced trainer, but {starter.displayName} is not a valid "
                            f"starter for inexperienced trainers.")
     if start == Start.GymTrainer and not StarterType.GymTrainer in starter.starterTypes:
-        return error_embed(f"You signed up as a Gym Trainer, but {starter.displayName} is not a valid starter "
-                           f"for Gym Trainers.")
+        return error_embed(f"You signed up as a Gym trainer, but {starter.displayName} is not a valid starter "
+                           f"for Gym trainers.")
     if start == Start.GymTrainer and not StarterType.GymTrainer in second_starter.starterTypes:
-        return error_embed(f"You signed up as a Gym Trainer, but {second_starter.displayName} is not a valid starter "
-                           f"for Gym Trainers.")
+        return error_embed(f"You signed up as a Gym trainer, but {second_starter.displayName} is not a valid starter "
+                           f"for Gym trainers.")
 
     # Make sure the first and second types are not the same
     if first_type == second_type:
@@ -238,11 +238,13 @@ def starters4autocomplete() -> list[dict]:
     options = []
     for pokemon in SpeciesMap:
         pokemonSpecies = SpeciesMap[pokemon]
+        if not pokemonSpecies.starterTypes:
+            continue
         starterTypes_str = ' | '.join(pokemonSpecies.starterTypes)
         pokemonName = pokemonSpecies.displayName
-        option = [{
+        option = {
             "name": f"{pokemonName} ({starterTypes_str})",
             "value": pokemon,
-            "match_words": pokemonSpecies.starterTypes + ' '.split(pokemonName)}]
+            "match_words": pokemonSpecies.starterTypes + ' '.split(pokemonName)}
         options.append(option)
     return options

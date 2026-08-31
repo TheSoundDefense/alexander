@@ -17,7 +17,7 @@ from utils.easy_button import easy_button_callback
 from utils.ez_modal import easy_modal_callback
 from utils.message_utils import send_message
 from utils.registry import PlayerRegistry
-from utils.startup import initialize_caches, startup_cleanup
+from utils.startup import initialize_caches, startup_cleanup, loadPokedex
 
 
 bot = Client(intents=Intents.DEFAULT)
@@ -152,7 +152,7 @@ async def process_return_fields(ctx: InteractionContext, return_fields: dict, ep
 @slash_option(name="starter", description="What kind of pokemon is your starter?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @slash_option(name="second_type", description="(Gym Trainers only) If necessary, declare your second type.",
-              opt_type=OptionType.STRING, required=True,
+              opt_type=OptionType.STRING, required=False,
               choices=[SlashCommandChoice(name=type.name, value=type.name) for type in EnergyType])
 @slash_option(name="second_starter", description="(Gym Trainers only) What kind of pokemon is your other starter?",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
@@ -162,14 +162,18 @@ async def register_fn(ctx: SlashContext, player_name: str, start: str, first_typ
 
     await ctx.defer(ephemeral=True)
 
+    first_type = EnergyType(first_type)
+    if second_type:
+        second_type = EnergyType(second_type)
+
     # Start the registration process
     return_fields = register_backend(user_id=str(ctx.author_id),
                                      user_name=f"{ctx.user.global_name} - {ctx.user.username}",
                                      player_name=player_name,
                                      start=Start(start),
-                                     first_type=EnergyType(first_type),
+                                     first_type=first_type,
                                      starter=starter,
-                                     second_type=EnergyType(second_type),
+                                     second_type=second_type,
                                      second_starter=second_starter)
 
     # Send a success message to the user
@@ -352,6 +356,7 @@ def autocomplete_available_starters(ctx: AutocompleteContext):
 
 
 # Load anything we need from /gamedata
+loadPokedex()
 
 # Initialize the player caches.
 initialize_caches()

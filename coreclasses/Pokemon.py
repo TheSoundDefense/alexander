@@ -49,7 +49,7 @@ class EvolutionData:
 class Move:
     name: str
     level_learned_at: int
-    move_learn_method: str
+    move_learn_method: MoveSource
 
     def toJson(self):
         return {
@@ -93,7 +93,7 @@ class Species:
                 if not type in out:
                     out.append(type)
         for evo in self.evolutions:
-            for type in SpeciesMap[evo].types:
+            for type in SpeciesMap[evo.evolves_into].types:
                 if not type in out:
                     out.append(type)
         return out
@@ -289,10 +289,11 @@ class Pokemon:
         speciesData = SpeciesMap[self.species]
         # levelMoves = []
         self.moves = []
-        for move, moveData in speciesData.moves.items():
-            source = moveData["source"]
+        for moveData in speciesData.moves:
+            move = moveData.name
+            source = moveData.move_learn_method
             if source == MoveSource.Level:
-                if moveData["level"] <= self.level:
+                if moveData.level_learned_at <= self.level:
                     self.moves.append(move)
                     # levelMoves.append((move, moveData["level"]))
             if source == MoveSource.Evolution and move not in self.moves:

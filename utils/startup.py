@@ -27,3 +27,12 @@ def initialize_caches():
     # just need the keys. They'll be populated on demand.
     BasePlayerCache.initializeKeys(playerIds)
     CurrentPlayerCache.initializeKeys(playerIds)
+
+def loadPokedex():
+    pokedexFile = Path("gamedata") / "pokedex.json"
+    with GetFileLock(str(pokedexFile)):
+        with open(pokedexFile, "r") as f:
+            pokedex = json.load(f)
+
+    for pokemon_name, pokemon_data in pokedex.items():
+        SpeciesMap[pokemon_name] = Species.fromJson(pokemon_data)
