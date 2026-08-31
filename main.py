@@ -144,7 +144,7 @@ async def process_return_fields(ctx: InteractionContext, return_fields: dict, ep
 @slash_option(name="start", description="How will your character start their journey? "
                                        "Please select one from the list in the guide.",
               opt_type=OptionType.STRING, required=True,
-              choices=[SlashCommandChoice(name=start.name, value=start.name) for start in Start])
+              choices=[SlashCommandChoice(name=start.name, value=start.value) for start in Start])
 @slash_option(name="first_type", description="Trainers in Laurum have two type specializations. "
                                              "What will be your first?",
               opt_type=OptionType.STRING, required=True,
