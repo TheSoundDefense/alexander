@@ -29147,7 +29147,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             }
-        ]
+        ],
+        "coastal": true
     },
     "tentacruel": {
         "name": "tentacruel",
@@ -29511,7 +29512,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             }
-        ]
+        ],
+        "coastal": true
     },
     "geodude": {
         "name": "geodude",
@@ -36863,7 +36865,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             }
-        ]
+        ],
+        "coastal": true
     },
     "dewgong": {
         "name": "dewgong",
@@ -37247,7 +37250,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             }
-        ]
+        ],
+        "coastal": true
     },
     "grimer": {
         "name": "grimer",
@@ -39132,7 +39136,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             }
-        ]
+        ],
+        "coastal": true
     },
     "cloyster": {
         "name": "cloyster",
@@ -39441,7 +39446,8 @@
                 "level_learned_at": 53,
                 "move_learn_method": "level-up"
             }
-        ]
+        ],
+        "coastal": true
     },
     "gastly": {
         "name": "gastly",
@@ -51178,7 +51184,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "tutor"
             }
-        ]
+        ],
+        "coastal": true
     },
     "staryu": {
         "name": "staryu",
@@ -127466,7 +127473,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             }
-        ]
+        ],
+        "coastal": true
     },
     "whiscash": {
         "name": "whiscash",
@@ -127810,7 +127818,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             }
-        ]
+        ],
+        "coastal": true
     },
     "corphish": {
         "name": "corphish",
@@ -163723,7 +163732,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             }
-        ]
+        ],
+        "coastal": true
     },
     "snover": {
         "name": "snover",
@@ -167135,7 +167145,423 @@
             "SpD": 115,
             "Spe": 80
         },
-        "moves": []
+        "moves": [
+            {
+                "name": "pound",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "mega-punch",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "fly",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "mega-kick",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "body-slam",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "double-edge",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "growl",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "flamethrower",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "hyper-beam",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "solar-beam",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "thunder-wave",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "psychic",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "light-screen",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "reflect",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "metronome",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "metronome",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "fire-blast",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "swift",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "amnesia",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "sky-attack",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "rest",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "tri-attack",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "tri-attack",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "substitute",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "snore",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "protect",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "sweet-kiss",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "endure",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "charm",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "charm",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "steel-wing",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "attract",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "sleep-talk",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "safeguard",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "safeguard",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "baton-pass",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "baton-pass",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "encore",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "rain-dance",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "sunny-day",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "extreme-speed",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "ancient-power",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "shadow-ball",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "future-sight",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "uproar",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "heat-wave",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "facade",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "follow-me",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "helping-hand",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "trick",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "wish",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "brick-break",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "yawn",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "imprison",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "hyper-voice",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "magical-leaf",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "fling",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "last-resort",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "aura-sphere",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "aura-sphere",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "air-slash",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "air-slash",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "air-slash",
+                "level_learned_at": 0,
+                "move_learn_method": "evolution"
+            },
+            {
+                "name": "drain-punch",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "giga-impact",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "nasty-plot",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "zen-headbutt",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "grass-knot",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "psyshock",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "after-you",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "round",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "stored-power",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "ally-switch",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "retaliate",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "work-up",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "draining-kiss",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "play-rough",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "fairy-wind",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "mystical-fire",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "dazzling-gleam",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "smart-strike",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "life-dew",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "dual-wingbeat",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            }
+        ]
     },
     "yanmega": {
         "name": "yanmega",
@@ -186280,7 +186706,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             }
-        ]
+        ],
+        "coastal": true
     },
     "palpitoad": {
         "name": "palpitoad",
@@ -209322,7 +209749,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             }
-        ]
+        ],
+        "coastal": true
     },
     "eelektrik": {
         "name": "eelektrik",
@@ -209595,7 +210023,8 @@
                 "level_learned_at": 59,
                 "move_learn_method": "level-up"
             }
-        ]
+        ],
+        "coastal": true
     },
     "eelektross": {
         "name": "eelektross",
@@ -214660,7 +215089,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "tutor"
             }
-        ]
+        ],
+        "coastal": true
     },
     "stunfisk-galar": {
         "name": "stunfisk-galar",
@@ -244503,7 +244933,8 @@
                 "level_learned_at": 25,
                 "move_learn_method": "level-up"
             }
-        ]
+        ],
+        "coastal": true
     },
     "minior": {
         "name": "minior",
@@ -258844,7 +259275,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             }
-        ]
+        ],
+        "coastal": true
     },
     "toxel": {
         "name": "toxel",
@@ -275542,7 +275974,7 @@
             {
                 "name": "infestation",
                 "level_learned_at": 0,
-                "move_learn_method": "egg"
+                "move_learn_method": "remember"
             },
             {
                 "name": "pollen-puff",
@@ -275882,7 +276314,7 @@
             {
                 "evolves_into": "stoutland-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 32
+                "evolution_level": 34
             }
         ],
         "weight": 147,
@@ -276448,7 +276880,7 @@
             {
                 "evolves_into": "machoke-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 20
+                "evolution_level": 18
             }
         ],
         "weight": 195,
@@ -276813,7 +277245,7 @@
             {
                 "evolves_into": "machamp-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 34
+                "evolution_level": 36
             }
         ],
         "weight": 705,
@@ -277540,7 +277972,7 @@
             {
                 "evolves_into": "staravia-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 14
+                "evolution_level": 16
             }
         ],
         "weight": 20,
@@ -277806,7 +278238,7 @@
             {
                 "evolves_into": "staraptor-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 34
+                "evolution_level": 36
             }
         ],
         "weight": 155,
@@ -278289,7 +278721,7 @@
             {
                 "evolves_into": "gloom-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 21
+                "evolution_level": 18
             }
         ],
         "weight": 54,
@@ -278569,9 +279001,8 @@
         "evolutions": [
             {
                 "evolves_into": "vileplume-rookie",
-                "evolution_type": "use-item",
-                "evolution_level": 34,
-                "evolution_item": "Leaf Stone"
+                "evolution_type": "level-up",
+                "evolution_level": 34
             }
         ],
         "weight": 86,
@@ -278876,39 +279307,9 @@
                 "move_learn_method": "machine"
             },
             {
-                "name": "acid",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
                 "name": "hyper-beam",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "absorb",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
-                "name": "mega-drain",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
-                "name": "leech-seed",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
-                "name": "growth",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
-                "name": "razor-leaf",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
             },
             {
                 "name": "solar-beam",
@@ -278916,34 +279317,9 @@
                 "move_learn_method": "machine"
             },
             {
-                "name": "poison-powder",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
-                "name": "stun-spore",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
-                "name": "sleep-powder",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
-                "name": "petal-dance",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
                 "name": "toxic",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "toxic",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
             },
             {
                 "name": "rest",
@@ -278954,11 +279330,6 @@
                 "name": "substitute",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "flail",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
             },
             {
                 "name": "protect",
@@ -278976,11 +279347,6 @@
                 "move_learn_method": "machine"
             },
             {
-                "name": "giga-drain",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
                 "name": "endure",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
@@ -278994,21 +279360,6 @@
                 "name": "sleep-talk",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "sweet-scent",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
-                "name": "synthesis",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
-                "name": "moonlight",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
             },
             {
                 "name": "sunny-day",
@@ -279026,24 +279377,9 @@
                 "move_learn_method": "machine"
             },
             {
-                "name": "ingrain",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
-                "name": "teeter-dance",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
                 "name": "weather-ball",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "tickle",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
             },
             {
                 "name": "bullet-seed",
@@ -279101,44 +279437,19 @@
                 "move_learn_method": "machine"
             },
             {
-                "name": "after-you",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
-                "name": "petal-blizzard",
-                "level_learned_at": 0,
-                "move_learn_method": "evolution"
-            },
-            {
                 "name": "petal-blizzard",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             },
             {
                 "name": "grassy-terrain",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
-                "name": "grassy-terrain",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "moonblast",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
             },
             {
                 "name": "dazzling-gleam",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "strength-sap",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
             },
             {
                 "name": "solar-blade",
@@ -279164,6 +279475,81 @@
                 "name": "trailblaze",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
+            },
+            {
+                "name": "petal-blizzard",
+                "level_learned_at": 0,
+                "move_learn_method": "evolution"
+            },
+            {
+                "name": "absorb",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "growth",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "acid",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "sweet-scent",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "mega-drain",
+                "level_learned_at": 12,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "poison-powder",
+                "level_learned_at": 14,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "stun-spore",
+                "level_learned_at": 16,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "sleep-powder",
+                "level_learned_at": 18,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "giga-drain",
+                "level_learned_at": 20,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "toxic",
+                "level_learned_at": 26,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "moonblast",
+                "level_learned_at": 32,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "grassy-terrain",
+                "level_learned_at": 43,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "moonlight",
+                "level_learned_at": 49,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "petal-dance",
+                "level_learned_at": 55,
+                "move_learn_method": "level-up"
             }
         ]
     },
@@ -279179,7 +279565,7 @@
             {
                 "evolves_into": "piloswine-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 27
+                "evolution_level": 14
             }
         ],
         "weight": 65,
@@ -279520,7 +279906,7 @@
             {
                 "evolves_into": "mamoswine-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 38
+                "evolution_level": 36
             }
         ],
         "weight": 558,
@@ -280282,7 +280668,7 @@
             {
                 "evolves_into": "boldore-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 20
+                "evolution_level": 16
             }
         ],
         "weight": 180,
@@ -281013,7 +281399,7 @@
             {
                 "evolves_into": "charjabug-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 20
+                "evolution_level": 18
             }
         ],
         "weight": 44,
@@ -281253,9 +281639,8 @@
         "evolutions": [
             {
                 "evolves_into": "vikavolt-rookie",
-                "evolution_type": "use-item",
-                "evolution_level": 28,
-                "evolution_item": "Thunder Stone"
+                "evolution_type": "level-up",
+                "evolution_level": 34
             }
         ],
         "weight": 105,
@@ -281888,7 +282273,7 @@
             {
                 "evolves_into": "lampent-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 20
+                "evolution_level": 16
             }
         ],
         "weight": 31,
@@ -282213,9 +282598,8 @@
         "evolutions": [
             {
                 "evolves_into": "chandelure-rookie",
-                "evolution_type": "use-item",
-                "evolution_level": 38,
-                "evolution_item": "Fire Stone"
+                "evolution_type": "level-up",
+                "evolution_level": 36
             }
         ],
         "weight": 130,
@@ -282555,11 +282939,6 @@
         },
         "moves": [
             {
-                "name": "ember",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
                 "name": "flamethrower",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
@@ -282580,64 +282959,29 @@
                 "move_learn_method": "machine"
             },
             {
-                "name": "fire-spin",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
                 "name": "psychic",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             },
             {
                 "name": "night-shade",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
-                "name": "night-shade",
-                "level_learned_at": 0,
-                "move_learn_method": "machine"
-            },
-            {
-                "name": "minimize",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
-                "name": "confuse-ray",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             },
             {
                 "name": "confuse-ray",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
-                "name": "haze",
                 "level_learned_at": 0,
-                "move_learn_method": "egg"
+                "move_learn_method": "machine"
             },
             {
                 "name": "haze",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "smog",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
             },
             {
                 "name": "fire-blast",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "acid-armor",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
             },
             {
                 "name": "rest",
@@ -282653,11 +282997,6 @@
                 "name": "thief",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "curse",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
             },
             {
                 "name": "curse",
@@ -282686,11 +283025,6 @@
             },
             {
                 "name": "pain-split",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
-                "name": "pain-split",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             },
@@ -282706,11 +283040,6 @@
             },
             {
                 "name": "shadow-ball",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
-                "name": "shadow-ball",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             },
@@ -282723,16 +283052,6 @@
                 "name": "will-o-wisp",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "will-o-wisp",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
-                "name": "memento",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
             },
             {
                 "name": "facade",
@@ -282755,24 +283074,9 @@
                 "move_learn_method": "machine"
             },
             {
-                "name": "imprison",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
-                "name": "astonish",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
                 "name": "overheat",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "overheat",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
             },
             {
                 "name": "calm-mind",
@@ -282805,34 +283109,14 @@
                 "move_learn_method": "machine"
             },
             {
-                "name": "power-split",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
                 "name": "flame-charge",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             },
             {
-                "name": "clear-smog",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
                 "name": "hex",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "hex",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
-                "name": "inferno",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
             },
             {
                 "name": "skitter-smack",
@@ -282868,6 +283152,86 @@
                 "name": "temper-flare",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
+            },
+            {
+                "name": "astonish",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "smog",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "ember",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "minimize",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "confuse-ray",
+                "level_learned_at": 12,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "hex",
+                "level_learned_at": 16,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "will-o-wisp",
+                "level_learned_at": 20,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "fire-spin",
+                "level_learned_at": 24,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "night-shade",
+                "level_learned_at": 28,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "curse",
+                "level_learned_at": 32,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "shadow-ball",
+                "level_learned_at": 36,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "inferno",
+                "level_learned_at": 42,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "imprison",
+                "level_learned_at": 49,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "pain-split",
+                "level_learned_at": 56,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "overheat",
+                "level_learned_at": 63,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "memento",
+                "level_learned_at": 69,
+                "move_learn_method": "level-up"
             }
         ]
     },
@@ -282882,7 +283246,7 @@
             {
                 "evolves_into": "klang-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 20
+                "evolution_level": 16
             }
         ],
         "weight": 210,
@@ -283102,7 +283466,7 @@
             {
                 "evolves_into": "klinklang-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 32
+                "evolution_level": 34
             }
         ],
         "weight": 510,
@@ -283563,7 +283927,7 @@
             {
                 "evolves_into": "carkol-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 18
+                "evolution_level": 14
             }
         ],
         "weight": 120,
@@ -283819,7 +284183,7 @@
             {
                 "evolves_into": "coalossal-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 30
+                "evolution_level": 34
             }
         ],
         "weight": 780,
@@ -284451,7 +284815,7 @@
             {
                 "evolves_into": "seadra-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 25
+                "evolution_level": 20
             }
         ],
         "weight": 80,
@@ -284710,9 +285074,8 @@
         "evolutions": [
             {
                 "evolves_into": "kingdra-rookie",
-                "evolution_type": "use-item",
-                "evolution_level": 40,
-                "evolution_item": "Water Stone"
+                "evolution_type": "level-up",
+                "evolution_level": 38
             }
         ],
         "weight": 250,
@@ -285594,9 +285957,8 @@
         "evolutions": [
             {
                 "evolves_into": "shiftry-rookie",
-                "evolution_type": "use-item",
-                "evolution_level": 30,
-                "evolution_item": "Leaf Stone"
+                "evolution_type": "level-up",
+                "evolution_level": 30
             }
         ],
         "weight": 280,
@@ -286016,24 +286378,9 @@
                 "move_learn_method": "machine"
             },
             {
-                "name": "whirlwind",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
-                "name": "tackle",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
                 "name": "body-slam",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "take-down",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
             },
             {
                 "name": "take-down",
@@ -286056,31 +286403,6 @@
                 "move_learn_method": "machine"
             },
             {
-                "name": "absorb",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
-                "name": "mega-drain",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
-                "name": "leech-seed",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
-                "name": "growth",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
-                "name": "razor-leaf",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
                 "name": "solar-beam",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
@@ -286089,16 +286411,6 @@
                 "name": "dig",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "quick-attack",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
-                "name": "harden",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
             },
             {
                 "name": "confuse-ray",
@@ -286176,29 +286488,14 @@
                 "move_learn_method": "machine"
             },
             {
-                "name": "rollout",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
                 "name": "false-swipe",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             },
             {
-                "name": "swagger",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
                 "name": "sleep-talk",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "synthesis",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
             },
             {
                 "name": "rain-dance",
@@ -286211,11 +286508,6 @@
                 "move_learn_method": "machine"
             },
             {
-                "name": "sunny-day",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
                 "name": "psych-up",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
@@ -286226,16 +286518,6 @@
                 "move_learn_method": "machine"
             },
             {
-                "name": "beat-up",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
-                "name": "fake-out",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
                 "name": "uproar",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
@@ -286244,11 +286526,6 @@
                 "name": "heat-wave",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "torment",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
             },
             {
                 "name": "will-o-wisp",
@@ -286286,11 +286563,6 @@
                 "move_learn_method": "machine"
             },
             {
-                "name": "astonish",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
                 "name": "weather-ball",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
@@ -286301,19 +286573,9 @@
                 "move_learn_method": "machine"
             },
             {
-                "name": "air-cutter",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
                 "name": "rock-tomb",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "extrasensory",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
             },
             {
                 "name": "bullet-seed",
@@ -286331,34 +286593,14 @@
                 "move_learn_method": "machine"
             },
             {
-                "name": "leaf-blade",
-                "level_learned_at": 0,
-                "move_learn_method": "evolution"
-            },
-            {
                 "name": "tailwind",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             },
             {
-                "name": "payback",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
-            },
-            {
                 "name": "fling",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "worry-seed",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
-                "name": "sucker-punch",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
             },
             {
                 "name": "toxic-spikes",
@@ -286369,11 +286611,6 @@
                 "name": "dark-pulse",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "night-slash",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
             },
             {
                 "name": "seed-bomb",
@@ -286416,11 +286653,6 @@
                 "move_learn_method": "machine"
             },
             {
-                "name": "defog",
-                "level_learned_at": 0,
-                "move_learn_method": "egg"
-            },
-            {
                 "name": "leaf-storm",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
@@ -286444,11 +286676,6 @@
                 "name": "hex",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
-            },
-            {
-                "name": "hurricane",
-                "level_learned_at": 1,
-                "move_learn_method": "level-up"
             },
             {
                 "name": "hurricane",
@@ -286509,6 +286736,121 @@
                 "name": "upper-hand",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
+            },
+            {
+                "name": "leaf-blade",
+                "level_learned_at": 0,
+                "move_learn_method": "evolution"
+            },
+            {
+                "name": "air-cutter",
+                "level_learned_at": 1,
+                "move_learn_method": "remember"
+            },
+            {
+                "name": "torment",
+                "level_learned_at": 1,
+                "move_learn_method": "remember"
+            },
+            {
+                "name": "fake-out",
+                "level_learned_at": 1,
+                "move_learn_method": "remember"
+            },
+            {
+                "name": "swagger",
+                "level_learned_at": 1,
+                "move_learn_method": "remember"
+            },
+            {
+                "name": "explosion",
+                "level_learned_at": 1,
+                "move_learn_method": "remember"
+            },
+            {
+                "name": "hurricane",
+                "level_learned_at": 1,
+                "move_learn_method": "remember"
+            },
+            {
+                "name": "whirlwind",
+                "level_learned_at": 1,
+                "move_learn_method": "remember"
+            },
+            {
+                "name": "beat-up",
+                "level_learned_at": 1,
+                "move_learn_method": "remember"
+            },
+            {
+                "name": "razor-leaf",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "tackle",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "harden",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "absorb",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "astonish",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "growth",
+                "level_learned_at": 9,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "rollout",
+                "level_learned_at": 12,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "mega-drain",
+                "level_learned_at": 18,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "payback",
+                "level_learned_at": 24,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "synthesis",
+                "level_learned_at": 30,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "sunny-day",
+                "level_learned_at": 38,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "extrasensory",
+                "level_learned_at": 46,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "sucker-punch",
+                "level_learned_at": 54,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "leaf-blade",
+                "level_learned_at": 62,
+                "move_learn_method": "level-up"
             }
         ]
     },
@@ -286523,7 +286865,7 @@
             {
                 "evolves_into": "luxio-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 15
+                "evolution_level": 16
             }
         ],
         "weight": 95,
@@ -286853,7 +287195,7 @@
             {
                 "evolves_into": "luxray-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 30
+                "evolution_level": 34
             }
         ],
         "weight": 305,
@@ -287469,7 +287811,7 @@
             {
                 "evolves_into": "gothorita-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 20
+                "evolution_level": 16
             }
         ],
         "weight": 58,
@@ -287809,7 +288151,7 @@
             {
                 "evolves_into": "gothitelle-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 33
+                "evolution_level": 36
             }
         ],
         "weight": 180,
@@ -288461,7 +288803,7 @@
             {
                 "evolves_into": "sealeo-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 28
+                "evolution_level": 18
             }
         ],
         "weight": 395,
@@ -289309,7 +289651,7 @@
             {
                 "evolves_into": "vibrava-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 27
+                "evolution_level": 18
             }
         ],
         "weight": 150,
@@ -289580,7 +289922,7 @@
             {
                 "evolves_into": "flygon-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 37
+                "evolution_level": 38
             }
         ],
         "weight": 153,
@@ -290463,7 +290805,7 @@
             {
                 "evolves_into": "linoone-galar-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 20
+                "evolution_level": 18
             }
         ],
         "weight": 175,
@@ -290799,7 +291141,7 @@
             {
                 "evolves_into": "obstagoon-rookie",
                 "evolution_type": "level-up",
-                "evolution_level": 35
+                "evolution_level": 36
             }
         ],
         "weight": 325,
@@ -291625,9 +291967,8 @@
         "evolutions": [
             {
                 "evolves_into": "togetic-rookie",
-                "evolution_type": "turns-on-team",
-                "evolution_level": 0,
-                "evolution_turns": 3
+                "evolution_type": "level-up",
+                "evolution_level": 14
             }
         ],
         "weight": 15,
@@ -291987,9 +292328,8 @@
         "evolutions": [
             {
                 "evolves_into": "togekiss-rookie",
-                "evolution_type": "use-item",
-                "evolution_level": 36,
-                "evolution_item": "Shiny Stone"
+                "evolution_type": "level-up",
+                "evolution_level": 32
             }
         ],
         "weight": 32,
@@ -292394,6 +292734,316 @@
         },
         "moves": [
             {
+                "name": "mega-punch",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "fly",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "mega-kick",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "body-slam",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "flamethrower",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "hyper-beam",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "solar-beam",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "thunder-wave",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "psychic",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "light-screen",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "reflect",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "metronome",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "fire-blast",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "swift",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "amnesia",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "rest",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "tri-attack",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "substitute",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "snore",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "protect",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "endure",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "charm",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "steel-wing",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "attract",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "sleep-talk",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "safeguard",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "baton-pass",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "encore",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "rain-dance",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "sunny-day",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "shadow-ball",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "future-sight",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "uproar",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "heat-wave",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "facade",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "helping-hand",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "trick",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "brick-break",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "imprison",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "hyper-voice",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "magical-leaf",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "fling",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "aura-sphere",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "air-slash",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "air-slash",
+                "level_learned_at": 0,
+                "move_learn_method": "evolution"
+            },
+            {
+                "name": "drain-punch",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "giga-impact",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "nasty-plot",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "zen-headbutt",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "grass-knot",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "psyshock",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "round",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "stored-power",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "ally-switch",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "retaliate",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "work-up",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "draining-kiss",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "play-rough",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "mystical-fire",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "dazzling-gleam",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "smart-strike",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "dual-wingbeat",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
                 "name": "tackle",
                 "level_learned_at": 1,
                 "move_learn_method": "level-up"
@@ -292439,5 +293089,265 @@
                 "move_learn_method": "level-up"
             }
         ]
+    },
+    "wishiwashi-school": {
+        "name": "wishiwashi-school",
+        "displayName": "Wishiwashi (School Form)",
+        "defaultSprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10127.png",
+        "types": [
+            "Water"
+        ],
+        "weight": 786,
+        "stats": {
+            "HP": 45,
+            "Atk": 140,
+            "Def": 130,
+            "SpA": 140,
+            "SpD": 135,
+            "Spe": 30
+        },
+        "moves": [
+            {
+                "name": "take-down",
+                "level_learned_at": 0,
+                "move_learn_method": "egg"
+            },
+            {
+                "name": "double-edge",
+                "level_learned_at": 48,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "growl",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "mist",
+                "level_learned_at": 0,
+                "move_learn_method": "egg"
+            },
+            {
+                "name": "water-gun",
+                "level_learned_at": 1,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "hydro-pump",
+                "level_learned_at": 44,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "hydro-pump",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "surf",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "ice-beam",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "earthquake",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "waterfall",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "rest",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "substitute",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "snore",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "protect",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "endure",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "attract",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "sleep-talk",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "iron-tail",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "rain-dance",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "whirlpool",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "beat-up",
+                "level_learned_at": 8,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "beat-up",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "uproar",
+                "level_learned_at": 28,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "uproar",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "hail",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "facade",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "helping-hand",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "helping-hand",
+                "level_learned_at": 4,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "endeavor",
+                "level_learned_at": 40,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "dive",
+                "level_learned_at": 20,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "dive",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "muddy-water",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "mud-shot",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "water-pulse",
+                "level_learned_at": 0,
+                "move_learn_method": "egg"
+            },
+            {
+                "name": "brine",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "brine",
+                "level_learned_at": 12,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "u-turn",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "aqua-ring",
+                "level_learned_at": 36,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "aqua-tail",
+                "level_learned_at": 32,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "soak",
+                "level_learned_at": 24,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "round",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "scald",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "bulldoze",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "liquidation",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
+                "name": "tearful-look",
+                "level_learned_at": 16,
+                "move_learn_method": "level-up"
+            },
+            {
+                "name": "scale-shot",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "flip-turn",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            }
+        ],
+        "unsearchable": true
     }
 }
