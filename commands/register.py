@@ -100,6 +100,11 @@ def register_backend(user_id: str,
     if first_type == second_type:
         return error_embed("You selected the same type for both your first and second type specializations!")
 
+    # Make sure the first and second starters are not the same
+    if starter == second_starter:
+        return error_embed(f"I'm sure you really love {starter.displayName} but "
+                           f"sadly you can't have two of the same starter.")
+
     # Make sure the starter(s) match the typing(s) selected
     specializations = [first_type]
     if second_type:
