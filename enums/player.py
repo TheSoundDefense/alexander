@@ -11,3 +11,10 @@ class Start(StrEnum):
     Rookie = "Rookie"
     Inexperienced = "Inexperienced"
     GymTrainer = "Gym Trainer"
+
+class BreakPromotionReq(IntEnum):
+    BreakSummon = 4
+    ChiefDuel = auto()
+    ExecutiveDuel = auto()
+    AdminDuel = auto()
+    BossDuel = auto()

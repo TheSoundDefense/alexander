@@ -6,7 +6,7 @@ from coreclasses.Pokemon import Pokemon
 from coreclasses.Action import PlayerAction
 from coreclasses.Battle import BattleResult
 from coreclasses.GameState import GameState
-from enums.player import Start, Profession
+from enums.player import Start, Profession, BreakPromotionReq
 from enums.pokemon import EnergyType
 from utils.cache import LockableCache
 from utils.locks import GetFileLock, GetStateLock
@@ -45,6 +45,7 @@ class BasePlayer:
                  badges: list[str] = None,
                  ratedBattleHistory: list[BattleResult] = None,
                  duelHistory: list[BattleResult] = None,
+                 breakPromotion: BreakPromotionReq = None,
                  exploreCount: int = 0
                  ):
         if team is None:
@@ -81,6 +82,7 @@ class BasePlayer:
         self.badges = badges
         self.ratedBattleHistory = ratedBattleHistory
         self.duelHistory = duelHistory
+        self.breakPromotion = breakPromotion
         self.exploreCount = exploreCount
 
     @classmethod
@@ -101,6 +103,113 @@ class BasePlayer:
         for action in self.queuedActions:
             actionsLeft -= action.actionCost
         return actionsLeft
+
+    @property
+    def labAssistantLevel(self) -> int:
+        basics2level = {10: 8,
+                        8: 6,
+                        6: 5,
+                        5: 4,
+                        4: 3,
+                        2: 2,
+                        0: 1}
+        intermediates2level = {10: 8,
+                               8: 6,
+                               6: 5,
+                               3: 4,
+                               0: 3}
+        advanceds2level = {7: 8,
+                           4: 7,
+                           0: 6}
+        level = 1
+        for tier in basics2level:
+            if len(self.basicTasksCompleted) >= tier:
+                level = basics2level[tier]
+                break
+        for tier in intermediates2level:
+            if len(self.intermediateTasksCompleted) >= tier and intermediates2level[tier] < level:
+                level = intermediates2level[tier]
+                break
+        for tier in advanceds2level:
+            if len(self.advancedTasksCompleted) >= tier and advanceds2level[tier] < level:
+                level = advanceds2level[tier]
+                break
+        return level
+
+    @property
+    def gymTrainerLevel(self) -> int:
+        badges = len(self.badges)
+        if badges == 0:
+            level = 1
+        elif badges == 1:
+            level = 2
+        elif badges > 8:
+            level = 8
+        else:
+            level = badges
+        return level
+
+    @property
+    def aceTrainerLevel(self) -> int:
+        battles2level = {7: 8,
+                         5: 3,
+                         3: 2,
+                         0: 1}
+        wins2level = {24: 8,
+                      18: 7,
+                      14: 6,
+                      8: 5,
+                      3: 4,
+                      2: 3,
+                      1: 2,
+                      0: 1}
+
+        level = 1
+        battles = len(self.ratedBattleHistory)
+        wins = sum([1 for battle in self.ratedBattleHistory if battle.wasWon == True])
+
+        for tier in battles2level:
+            if battles >= tier and battles2level[tier]:
+                level = battles2level[tier]
+                break
+        for tier in wins2level:
+            if wins >= tier and wins2level[tier] < level:
+                level = wins2level[tier]
+                break
+        return level
+
+    @property
+    def explorerLevel(self) -> int:
+        actions = self.exploreCount
+        if self.start == Start.Inexperienced:
+            actions -= 3
+
+        actions2level = {36: 8,
+                         32: 7,
+                         28: 6,
+                         22: 5,
+                         15: 4,
+                         8: 3,
+                         4: 2,
+                         0: 1}
+        level = 0
+        for tier in actions2level:
+            if actions >= tier:
+                level = actions2level[tier]
+                break
+        return level
+
+    @property
+    def teamBreakLevel(self) -> int:
+        wins = sum([1 for battle in self.duelHistory if battle.wasWon == True])
+        if wins < 1:
+            return 1
+        if wins < 3:
+            return 2
+        level = 3
+        if self.breakPromotion:
+            level = self.breakPromotion.value
+        return level
 
     def queueAction(self, action: PlayerAction):
         """Add a PlayerAction to the player's action queue."""
@@ -232,7 +341,7 @@ class BasePlayer:
         jsonObj["types"] = [t.value for t in self.types]
         jsonObj["money"] = self.money
         jsonObj["team"] = [pkmn.toJson() for pkmn in self.team]
-        jsonObj["box"] = [pkmn.toJson() for pkmn in self.box]
+        jsonObj["box"] = [] if not self.box else [pkmn.toJson() for pkmn in self.box]
         jsonObj["portraitURL"] = self.portrait_url
         jsonObj["queuedActions"] = [a.toJson() for a in self.queuedActions]
         jsonObj["inventory"] = [i.toJson() for i in self.inventory]
@@ -242,6 +351,7 @@ class BasePlayer:
         jsonObj["badges"] = self.badges
         jsonObj["ratedBattleHistory"] = [battle.toJson() for battle in self.ratedBattleHistory]
         jsonObj["duelHistory"] = [duel.toJson() for duel in self.duelHistory]
+        jsonObj["breakPromotion"] = None if not self.breakPromotion else self.breakPromotion.value
         jsonObj["exploreCount"] = self.exploreCount
         return jsonObj
     
@@ -304,6 +414,7 @@ class BasePlayer:
         badges = jsonObj["badges"]
         ratedBattleHistory = [BattleResult.fromJson(battle) for battle in jsonObj["ratedBattleHistory"]]
         duelHistory = [BattleResult.fromJson(duel) for duel in jsonObj["duelHistory"]]
+        breakPromotion = None if not jsonObj["breakPromotion"] else BreakPromotionReq(jsonObj["breakPromotion"])
         exploreCount = jsonObj["exploreCount"]
         return cls(discordId=discordId,
                    discordName=discordName,
@@ -322,6 +433,7 @@ class BasePlayer:
                    badges=badges,
                    ratedBattleHistory=ratedBattleHistory,
                    duelHistory=duelHistory,
+                   breakPromotion=breakPromotion,
                    exploreCount=exploreCount)
 
 
