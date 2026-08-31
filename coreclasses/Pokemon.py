@@ -81,6 +81,8 @@ class Species:
     stats: dict[Stat, int] = field(default_factory=dict)
     rideTypes: list[RideType] = field(default_factory=list)
     starterTypes: list[StarterType] = field(default_factory=list)
+    coastal: bool = False
+    unsearchable: bool = False
 
     @property
     def speciesImageUrl(self) -> str:
@@ -130,6 +132,10 @@ class Species:
         if self.starterTypes:
             jsonObj["starterTypes"] = [s.value for s in self.starterTypes]
         jsonObj["moves"] = [m.toJson() for m in self.moves]
+        if self.coastal:
+            jsonObj["coastal"] = self.coastal
+        if self.unsearchable:
+            jsonObj["unsearchable"] = self.unsearchable
         return jsonObj
         
 
@@ -154,6 +160,15 @@ class Species:
         starterTypes = []
         if "starterTypes" in jsonObj:
             starterTypes = [StarterType(t) for t in jsonObj["starterTypes"]]
+        unsearchable = False
+        if "unsearchable" in jsonObj:
+            unsearchable = jsonObj["unsearchable"]
+        coastal = False
+        if "coastal" in jsonObj:
+            coastal = jsonObj["coastal"]
+        unsearchable = False
+        if "unsearchable" in jsonObj:
+            unsearchable = jsonObj["unsearchable"]
         return cls(name=name,
                    displayName=displayName,
                    defaultSprite=defaultSprite,
@@ -164,7 +179,9 @@ class Species:
                    evolvesFrom=evolvesFrom,
                    weight=weight,
                    rideTypes=rideTypes,
-                   starterTypes=starterTypes)
+                   starterTypes=starterTypes,
+                   coastal=coastal,
+                   unsearchable=unsearchable)
 
 # A large dictionary mapping Pokemon names to their Species data.
 SpeciesMap: dict[str, Species] = {}
@@ -239,16 +256,16 @@ class Pokemon:
         return SpeciesMap[self.species].evolutions
 
     @property
-    def rideCapacity(self) -> int:
-        return SpeciesMap[self.species].ride
+    def ride(self) -> bool:
+        return RideType.Ride in SpeciesMap[self.species].rideTypes
 
     @property
-    def flyCapacity(self) -> int:
-        return SpeciesMap[self.species].fly
+    def fly(self) -> bool:
+        return RideType.Fly in SpeciesMap[self.species].rideTypes
 
     @property
-    def surfCapacity(self) -> int:
-        return SpeciesMap[self.species].surf
+    def surf(self) -> bool:
+        return RideType.Surf in SpeciesMap[self.species].rideTypes
 
     def getBaseSpecies(self) -> Species:
         return SpeciesMap[self.species].getBaseForm()
