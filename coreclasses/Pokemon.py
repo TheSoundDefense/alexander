@@ -81,7 +81,6 @@ class Species:
     stats: dict[Stat, int] = field(default_factory=dict)
     rideTypes: list[RideType] = field(default_factory=list)
     starterTypes: list[StarterType] = field(default_factory=list)
-    fishingWeight: float = 0.0
     coastal: bool = False
     unsearchable: bool = False
 
@@ -133,8 +132,6 @@ class Species:
         if self.starterTypes:
             jsonObj["starterTypes"] = [s.value for s in self.starterTypes]
         jsonObj["moves"] = [m.toJson() for m in self.moves]
-        if self.fishingWeight:
-            jsonObj["fishingWeight"] = self.fishingWeight
         if self.coastal:
             jsonObj["coastal"] = self.coastal
         if self.unsearchable:
@@ -166,9 +163,6 @@ class Species:
         unsearchable = False
         if "unsearchable" in jsonObj:
             unsearchable = jsonObj["unsearchable"]
-        fishingWeight = 0.0
-        if "fishingWeight" in jsonObj:
-            fishingWeight = jsonObj["fishingWeight"]
         coastal = False
         if "coastal" in jsonObj:
             coastal = jsonObj["coastal"]
@@ -186,7 +180,6 @@ class Species:
                    weight=weight,
                    rideTypes=rideTypes,
                    starterTypes=starterTypes,
-                   fishingWeight=fishingWeight,
                    coastal=coastal,
                    unsearchable=unsearchable)
 
