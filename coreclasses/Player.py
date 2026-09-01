@@ -28,6 +28,10 @@ class CurrentPlayerException(Exception):
     pass
 
 
+class PokemonNotFoundException(Exception):
+    pass
+
+
 class BasePlayer:
     def __init__(self,
                  discordId: str,
@@ -197,6 +201,13 @@ class BasePlayer:
     def queueAction(self, action: PlayerAction):
         """Add a PlayerAction to the player's action queue."""
         self.queuedActions.append(action)
+
+    def getPokemon(self, pokemonId: str) -> Pokemon:
+        for pkmn in (self.team + self.box + self.pendingFromBox):
+            if pkmn.id == pokemonId:
+                return pkmn
+        raise PokemonNotFoundException("No Pokemon with this ID was found "
+                                       f"on the team or in the box: {pokemonId}")
 
     # Retrieves this item from the Player's inventory.
     # If the Player doesn't have any, None is returned.

@@ -6,6 +6,8 @@ from interactions.client.errors import HTTPException
 
 from commands.register import register_backend, finalize_registration, cancel_registration, starters4autocomplete
 from commands.card import trainer_card_backend
+from commands.user_updates import (nickname_backend, sprite_override_backend, my_actions_backend, players_backend,
+                                   party4autocomplete, currentparty4autocomplete)
 from commands.lock import lock_all_players_backend, lock_player_backend, lockedplayers4autocomplete
 from data_private import (gm_userid, cogm_userids, gym_leader_userids, private_bot_token, leader_alerts_channel,
                           gm_alerts_channel, announcements_channel)
@@ -207,7 +209,7 @@ async def reg_cancel_callback(ctx: ComponentContext):
 
 @dtd.subcommand(sub_cmd_name="card",
                 sub_cmd_description="Generate your trainer card. Only you will be able to see it.")
-@lock_handler
+@command_handler
 async def trainer_card(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
 
@@ -223,12 +225,94 @@ async def trainer_card(ctx: SlashContext):
 
 @dtd.subcommand(sub_cmd_name="battlecard",
                 sub_cmd_description="Generate your battle card. Only you will be able to see it.")
-@lock_handler
+@command_handler
 async def battle_card(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
 
     cardType = CardType.Battle
     return_fields = trainer_card_backend(userid=str(ctx.author_id), card_type=cardType)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""actions"""
+
+
+@dtd.subcommand(sub_cmd_name="actions",
+                sub_cmd_description="Check what actions you've taken so far this turn")
+@command_handler
+async def actions(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = my_actions_backend(userid=str(ctx.author_id))
+
+    await process_return_fields(ctx, return_fields, ephemeral=True)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""players"""
+
+
+@dtd.subcommand(sub_cmd_name="players",
+                sub_cmd_description="Get information about your fellow adventurers")
+@command_handler
+async def players(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = players_backend()
+
+    await process_return_fields(ctx, return_fields, ephemeral=True)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""nickname"""
+
+
+@dtd.subcommand(sub_cmd_name="nickname",
+               sub_cmd_description="Give your pokemon a nickname!")
+@slash_option(name="pokemon", description="Whose name will be changed?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="new_name", description="What should we call your partner from now on?",
+              opt_type=OptionType.STRING, required=True, max_length=60)
+@command_handler
+async def nickname(ctx: SlashContext, pokemon, new_name):
+    await ctx.defer(ephemeral=True)
+    # Sanitize pokemon selection
+    if pokemon not in [p['value'] for p in party4autocomplete(str(ctx.author_id))]:
+        error = Embed(title="Something went wrong",
+                      description='Please make sure you select one of the options offered in the `Pokemon` field.',
+                      color=CardType.Trainer)
+        await ctx.send(embeds=error, ephemeral=True)
+        return
+
+    return_fields = nickname_backend(userid=str(ctx.author_id), pokemon_id=pokemon, new_name=new_name)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""sprite_override"""
+
+
+@dtd.subcommand(sub_cmd_name="sprite_override",
+               sub_cmd_description="Change your pokemon's sprite!")
+@slash_option(name="pokemon", description="Whose sprite will be changed?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="image_url", description="Please input a url that points to the desired sprite.",
+              opt_type=OptionType.STRING, required=True)
+@command_handler
+async def sprite_override(ctx: SlashContext, pokemon, image_url):
+    await ctx.defer(ephemeral=True)
+    # Sanitize pokemon selection
+    if pokemon not in [p['value'] for p in party4autocomplete(str(ctx.author_id))]:
+        error = Embed(title="Something went wrong",
+                      description='Please make sure you select one of the options offered in the `Pokemon` field.',
+                      color=CardType.Trainer)
+        await ctx.send(embeds=error, ephemeral=True)
+        return
+
+    return_fields = sprite_override_backend(userid=str(ctx.author_id), pokemon_id=pokemon, image_url=image_url)
 
     await process_return_fields(ctx, return_fields)
 
@@ -287,36 +371,6 @@ async def unlock_all_players(ctx: SlashContext):
     return_fields = lock_all_players_backend(lockingPlayers=False)
 
     await process_return_fields(ctx, return_fields)
-
-
-# -------------------------------------------------------------------------------------------------------------------- #
-"""actions"""
-
-
-# @dtd.subcommand(sub_cmd_name="actions",
-#                 sub_cmd_description="Check what actions you've taken so far this turn")
-# @command_handler
-# async def actions(ctx: SlashContext):
-#     await ctx.defer(ephemeral=True)
-
-#     return_fields = actions_backend(userid=str(ctx.author_id))
-
-#     await process_return_fields(ctx, return_fields, ephemeral=True)
-
-
-# -------------------------------------------------------------------------------------------------------------------- #
-"""players"""
-
-
-# @dtd.subcommand(sub_cmd_name="players",
-#                 sub_cmd_description="Get information about your fellow adventurers")
-# @command_handler
-# async def players(ctx: SlashContext):
-#     await ctx.defer(ephemeral=True)
-
-#     return_fields = players_backend()
-
-#     await process_return_fields(ctx, return_fields, ephemeral=True)
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -386,6 +440,26 @@ def autocomplete_available_starters(ctx: AutocompleteContext):
     # options = starters4autocomplete(Start(ctx.args[1]))
 
     return starters4autocomplete()
+
+
+@autocomplete_field(nickname, "pokemon")
+@autocomplete_field(sprite_override, "pokemon")
+@autocomplete_handler()
+def autocomplete_party(ctx: AutocompleteContext):
+    """Fetch a list of all pokemon in the player's party as it was at the start of the turn"""
+
+    party = party4autocomplete(str(ctx.author.id))
+
+    return party
+
+
+@autocomplete_handler()
+def autocomplete_currentparty(ctx: AutocompleteContext):
+    """Fetch a list of all pokemon in the player's current party"""
+
+    party = currentparty4autocomplete(str(ctx.author.id))
+
+    return party
 # -------------------------------------------------------------------------------------------------------------------- #
 
 

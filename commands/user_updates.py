@@ -1,0 +1,118 @@
+from pathlib import Path
+from interactions import Embed
+import json
+
+from utils.locks import GetFileLock
+from coreclasses.Player import BasePlayer, CurrentPlayer
+from coreclasses.Pokemon import SpeciesMap
+from utils.registry import PlayerRegistry
+# from Item import Item, ItemCatalog, ItemType
+# from Tile import tile_valid
+# from locations import location_names
+from utils.message_utils import error_embed
+from utils.autocomplete import autocomplete_filter
+from enums.messages import CardType, ReturnField
+from coreclasses.GameState import GameState
+
+
+def game_end_check():
+    gameState = GameState.load()
+    if gameState.turn <= 13:
+        return True, ""
+    else:
+        return False, ("The game is now over. The only permitted actions are "
+                       "ending your current turn and checking your player card.\n\n"
+                       "Thank you for journeying through Kalos with us!")
+
+
+def nickname_backend(userid, pokemon_id, new_name) -> dict:
+    ok, errMessage = game_end_check()
+    if not ok:
+        return error_embed(errMessage)
+    player = BasePlayer.load(userid)
+    pokemon = player.getPokemon(pokemon_id)
+    pokemon.name = new_name
+    player.save()
+
+    # Generate what the user will receive as a success message
+    message = f"Congratulations! Your {pokemon.speciesName} is now called {pokemon.name}."
+    embed = pokemon.toEmbed(embedColor=CardType.Trainer,
+                            trainerLevel=player.level)
+    return {
+        ReturnField.Message: message,
+        ReturnField.Embeds: [embed]
+    }
+
+
+def sprite_override_backend(userid, pokemon_id, image_url) -> dict:
+    ok, errMessage = game_end_check()
+    if not ok:
+        return error_embed(errMessage)
+    player = BasePlayer.load(userid)
+    pokemon = player.getPokemon(pokemon_id)
+    pokemon.spriteOverride = image_url
+    player.save()
+
+    # Generate what the user will receive as a success message
+    message = (f"Congratulations! Your {pokemon.speciesName} is looking mighty fresh, indeed.")
+    embed = pokemon.toEmbed(embedColor=CardType.Trainer,
+                            trainerLevel=player.level)
+    return {
+        ReturnField.Message: message,
+        ReturnField.Embeds: [embed]
+    }
+
+
+def my_actions_backend(userid):
+    ok, errMessage = game_end_check()
+    if not ok:
+        return error_embed(errMessage)
+    player = BasePlayer.load(userid)
+    if not player.queuedActions:
+        acts = "You have not taken any actions this turn."
+    else:
+        acts = '\n'.join([action.displayString for action in player.queuedActions])
+    actionsLeft = f"Actions remaining: {player.actionsRemaining}"
+    # movementLeft = f"Movement remaining: {player.getCurrentPlayer().movement}"
+    return {ReturnField.Message: f"Your actions this turn:\n\n{acts}\n\n{actionsLeft}"}  # \n{movementLeft}"
+
+
+def players_backend():
+    ok, errMessage = game_end_check()
+    if not ok:
+        return error_embed(errMessage)
+    registry = PlayerRegistry.load()
+    players = [BasePlayer.load(user[0]) for user in registry]
+    embed = Embed(
+        title="Destined to Defend Players",
+        color=CardType.Trainer)
+    players_string = '\n'.join([f"**{p.playerName}** | {p.discordName}" for p in players])
+    if players_string:
+        embed.add_field(name='All players:', value=players_string, inline=True)
+
+    return {ReturnField.Embeds: embed}
+
+def party4autocomplete(userid):
+    player = BasePlayer.load(userid)
+    party_autocomplete = []
+    for Pkmn in player.team:
+        nickname = Pkmn.name if Pkmn.name else "no nickname"
+        species_name = Pkmn.speciesName
+        autocomplete_name = f"{species_name} ({nickname})"
+        party_autocomplete.append({'name': autocomplete_name,
+                                   'value': Pkmn.id,
+                                   'match_words': [species_name, nickname.split()]})
+    return party_autocomplete
+
+
+def currentparty4autocomplete(userid):
+    player = CurrentPlayer.load(userid)
+    party_autocomplete = []
+    for Pkmn in player.team:
+        nickname = Pkmn.name if Pkmn.name else "no nickname"
+        species_name = Pkmn.speciesName
+        autocomplete_name = f"{species_name} ({nickname})"
+        party_autocomplete.append({'name': autocomplete_name,
+                                   'value': Pkmn.id,
+                                   'match_words': [species_name, nickname.split()]})
+    return party_autocomplete
