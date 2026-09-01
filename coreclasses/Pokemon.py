@@ -49,7 +49,7 @@ class EvolutionData:
 class Move:
     name: str
     level_learned_at: int
-    move_learn_method: str
+    move_learn_method: MoveSource
 
     def toJson(self):
         return {
@@ -88,16 +88,32 @@ class Species:
     def speciesImageUrl(self) -> str:
         return self.defaultSprite
 
-    def getAllTypes(self):
+    def getAllTypes(self) -> list[EnergyType]:
         out = self.types.copy()
         if self.evolvesFrom:
             for type in SpeciesMap[self.evolvesFrom].types:
                 if not type in out:
                     out.append(type)
         for evo in self.evolutions:
-            for type in SpeciesMap[evo].types:
+            for type in SpeciesMap[evo.evolves_into].types:
                 if not type in out:
                     out.append(type)
+        return out
+
+    def getFinalEvoTypes(self) -> list[EnergyType]:
+        out = []
+        for evo in self.evolutions:
+            if SpeciesMap[evo.evolves_into].evolutions:
+                for evo in SpeciesMap[evo.evolves_into].evolutions:
+                    for type in SpeciesMap[evo.evolves_into].types:
+                        if not type in out:
+                            out.append(type)
+            else:
+                for type in SpeciesMap[evo.evolves_into].types:
+                    if not type in out:
+                        out.append(type)
+        if not out:
+            out = self.types
         return out
 
     def canLearn(self, move: str) -> dict | None:
@@ -204,7 +220,7 @@ class Pokemon:
                  originalTrainer: str,
                  level: int,
                  spriteOverride: str,
-                 moves: list[str],
+                 moves: list[str],  # TODO: change to list[Move] once the move catalog is finished
                  movementCount: int,
                  turnsInParty: int,
                  registration: PkmnRegStatus,
@@ -306,10 +322,11 @@ class Pokemon:
         speciesData = SpeciesMap[self.species]
         # levelMoves = []
         self.moves = []
-        for move, moveData in speciesData.moves.items():
-            source = moveData["source"]
+        for moveData in speciesData.moves:
+            move = moveData.name
+            source = moveData.move_learn_method
             if source == MoveSource.Level:
-                if moveData["level"] <= self.level:
+                if moveData.level_learned_at <= self.level:
                     self.moves.append(move)
                     # levelMoves.append((move, moveData["level"]))
             if source == MoveSource.Evolution and move not in self.moves:
@@ -324,31 +341,27 @@ class Pokemon:
 
         # self.moves = [move[0] for move in levelMoves]
 
-    def toEmbed(self, embedColor: int, trainerLevel: int, levelModifier: int, trainerLevelModifier: int) -> Embed:
-        # Find the pokemon's synergy level
-        pokemon_level = self.level + levelModifier
+    def toEmbed(self, embedColor: int, trainerLevel: int) -> Embed:
+        # Find the pokemon's effective level
+        blah = self.evolutions
+        pokemon_level = self.level
         moveset_str = f"{pokemon_level}"
         if pokemon_level < 5:
             moveset_str = moveset_str + " (5)"
         battle_level = min(pokemon_level, trainerLevel)
         battle_level = max(5, battle_level)
-        if levelModifier == 0:
-            level_str = f"Moveset Level: {moveset_str}"
-        else:
-            level_str = f"Moveset Level: {self.level} + {levelModifier} = {moveset_str}"
 
-        if trainerLevelModifier == 0:
-            battle_str = f"\nBattle Level: {battle_level}"
-        else:
-            battle_str = f"\nBattle Level: {battle_level} + {trainerLevelModifier} = {battle_level + trainerLevelModifier}"
-
+        level_str = f"Moveset Level: {moveset_str}"
+        battle_str = f"\nBattle Level: {battle_level}"
         level_str = level_str + battle_str
 
-        # Figure out how to get these traits from SpeciesMap when they're added there
+        # Figure out what to call this pokemon
         if self.name:
             friendlyname = f"**{self.name}** "
+            title_str = f"{friendlyname} ({SpeciesMap[self.species].displayName})"
         else:
             friendlyname = f"**{SpeciesMap[self.species].displayName}** "
+            title_str = SpeciesMap[self.species].displayName
 
         # Find the url for the image that will serve as the pokemon's sprite
         if not self.spriteOverride:
@@ -360,7 +373,7 @@ class Pokemon:
             sprite_url = self.spriteOverride
 
         pokemon_embed = Embed(
-            title=f"{friendlyname} ({SpeciesMap[self.species].displayName})",
+            title=title_str,
             description=level_str,
             color=embedColor, )
         pokemon_embed.add_field(name='Moves',

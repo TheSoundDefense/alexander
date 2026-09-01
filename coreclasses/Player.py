@@ -1,3 +1,4 @@
+from interactions import Embed
 import json
 import os
 from pathlib import Path
@@ -6,11 +7,13 @@ from coreclasses.Pokemon import Pokemon
 from coreclasses.Action import PlayerAction
 from coreclasses.Battle import BattleResult
 from coreclasses.GameState import GameState
-from enums.player import Start, Profession
+from enums.player import Start, Profession, BreakPromotionReq
 from enums.pokemon import EnergyType
 from utils.cache import LockableCache
 from utils.locks import GetFileLock, GetStateLock
+from utils.message_utils import CardType
 from utils.state_io import read_state_json
+from info.professions import *
 
 
 ##########
@@ -25,6 +28,10 @@ class CurrentPlayerException(Exception):
     pass
 
 
+class PokemonNotFoundException(Exception):
+    pass
+
+
 class BasePlayer:
     def __init__(self,
                  discordId: str,
@@ -33,9 +40,11 @@ class BasePlayer:
                  start: Start,
                  # currentTile: str,
                  types: list[EnergyType],
+                 level: int = 5,
                  money: int = 500,
                  team: list[Pokemon] = None,
                  box: list[Pokemon] = None,
+                 pendingFromBox: list[Pokemon] = None,
                  portrait_url: str = "",
                  queuedActions: list[PlayerAction] = None,
                  inventory: list[Item] = None,
@@ -45,12 +54,15 @@ class BasePlayer:
                  badges: list[str] = None,
                  ratedBattleHistory: list[BattleResult] = None,
                  duelHistory: list[BattleResult] = None,
+                 breakPromotion: BreakPromotionReq = None,
                  exploreCount: int = 0
                  ):
         if team is None:
             team = []
         if box is None:
-            team = []
+            box = []
+        if pendingFromBox is None:
+            pendingFromBox = []
         if basicTasksCompleted is None:
             basicTasksCompleted = []
         if intermediateTasksCompleted is None:
@@ -69,9 +81,11 @@ class BasePlayer:
         self.start = start
         # self.currentTile = currentTile
         self.types = types
+        self.level = level
         self.money = money
         self.team = team
         self.box = box
+        self.pendingFromBox = pendingFromBox
         self.portrait_url = portrait_url
         self.queuedActions = queuedActions if queuedActions else []
         self.inventory = inventory if inventory else []
@@ -81,6 +95,7 @@ class BasePlayer:
         self.badges = badges
         self.ratedBattleHistory = ratedBattleHistory
         self.duelHistory = duelHistory
+        self.breakPromotion = breakPromotion
         self.exploreCount = exploreCount
 
     @classmethod
@@ -102,9 +117,97 @@ class BasePlayer:
             actionsLeft -= action.actionCost
         return actionsLeft
 
+    @property
+    def ratedWins(self) -> int:
+        wins = sum([1 for battle in self.ratedBattleHistory if battle.wasWon == True])
+        return wins
+
+    @property
+    def duelWins(self) -> int:
+        wins = sum([1 for battle in self.duelHistory if battle.wasWon == True])
+        return wins
+
+    @property
+    def labAssistantLevel(self) -> int:
+        level = 1
+        for tier in labBasicTasks2Level:
+            if len(self.basicTasksCompleted) >= tier:
+                level = labBasicTasks2Level[tier]
+                break
+        for tier in labIntermediateTasks2Level:
+            if len(self.intermediateTasksCompleted) >= tier and labIntermediateTasks2Level[tier] < level:
+                level = labIntermediateTasks2Level[tier]
+                break
+        for tier in labAdvancedTasks2Level:
+            if len(self.advancedTasksCompleted) >= tier and labAdvancedTasks2Level[tier] < level:
+                level = labAdvancedTasks2Level[tier]
+                break
+        return level
+
+    @property
+    def gymTrainerLevel(self) -> int:
+        badges = len(self.badges)
+        if badges == 0:
+            level = 1
+        elif badges == 1:
+            level = 2
+        elif badges > 8:
+            level = 8
+        else:
+            level = badges
+        return level
+
+    @property
+    def aceTrainerLevel(self) -> int:
+        level = 1
+        battles = len(self.ratedBattleHistory)
+        wins = self.ratedWins
+
+        for tier in aceBattles2Level:
+            if battles >= tier and aceBattles2Level[tier]:
+                level = aceBattles2Level[tier]
+                break
+        for tier in aceWins2Level:
+            if wins >= tier and aceWins2Level[tier] < level:
+                level = aceWins2Level[tier]
+                break
+        return level
+
+    @property
+    def explorerLevel(self) -> int:
+        actions = self.exploreCount
+        if self.start == Start.Inexperienced:
+            actions -= 3
+
+        level = 0
+        for tier in exploreActions2Level:
+            if actions >= tier:
+                level = exploreActions2Level[tier]
+                break
+        return level
+
+    @property
+    def teamBreakLevel(self) -> int:
+        wins = self.duelWins
+        if wins < 1:
+            return 1
+        if wins < 3:
+            return 2
+        level = 3
+        if self.breakPromotion:
+            level = self.breakPromotion.value
+        return level
+
     def queueAction(self, action: PlayerAction):
         """Add a PlayerAction to the player's action queue."""
         self.queuedActions.append(action)
+
+    def getPokemon(self, pokemonId: str) -> Pokemon:
+        for pkmn in (self.team + self.box + self.pendingFromBox):
+            if pkmn.id == pokemonId:
+                return pkmn
+        raise PokemonNotFoundException("No Pokemon with this ID was found "
+                                       f"on the team or in the box: {pokemonId}")
 
     # Retrieves this item from the Player's inventory.
     # If the Player doesn't have any, None is returned.
@@ -143,6 +246,100 @@ class BasePlayer:
         if not itemFound:
             raise InsufficientItemException(f"Player does not have any {item.displayName}.")
         self.items = [item for item in self.inventory if item.quantity > 0]
+
+    def generateTrainerCard(self) -> Embed:
+        # # Establish the current location, converting coordinates to names where possible
+        # location = player.currentTile
+        # if location in location_names:
+        #     location = location_names[location]
+        # else:
+        #     location = f"Tile {location}"
+
+        # Gather the win/loss record from the battle results list
+        # win, loss = self.getWinLossRecord()
+
+        descriptionString = f"LP: {self.money}"  # TODO: add location, battle history summary, and wild points
+
+        # Create string for Lab Assistant info
+        labLevel = self.labAssistantLevel
+        basic = len(self.basicTasksCompleted)
+        med = len(self.intermediateTasksCompleted)
+        advanced = len(self.advancedTasksCompleted)
+        if basic >= max(labBasicTasks2Level) or labLevel+1 not in labBasicTasks2Level.values():
+            basics2nextRank = ''
+        else:
+            basics2nextRank = '/' + str(next(k for k, v in labBasicTasks2Level.items() if v == labLevel+1))
+        if med >= max(labIntermediateTasks2Level) or labLevel+1 not in labIntermediateTasks2Level.values():
+            meds2nextRank = ''
+        else:
+            meds2nextRank = '/' + str(next(k for k, v in aceBattles2Level.items() if v == labLevel+1))
+        if advanced >= max(labAdvancedTasks2Level) or labLevel+1 not in labAdvancedTasks2Level.values():
+            advanceds2nextRank = ''
+        else:
+            advanceds2nextRank = '/' + str(next(k for k, v in aceBattles2Level.items() if v == labLevel+1))
+        labAssistant_string = (f"Rank {labLevel} - {labTitle[labLevel]}\n"
+                               f"Basic tasks: {basic}{basics2nextRank}\n"
+                               f"Intermediate tasks: {med}{meds2nextRank}\n"
+                               f"Advanced tasks: {advanced}{advanceds2nextRank}")
+
+        # Create string for Gym Trainer info
+        gymLevel = self.gymTrainerLevel
+        gymTrainer_string = f"Rank {gymLevel} - {gymTitle[gymLevel]}\n" + '\n'.join(self.badges)
+
+        # Create string for Ace Trainer info
+        aceLevel = self.aceTrainerLevel
+        battles = len(self.ratedBattleHistory)
+        wins = self.ratedWins
+        if battles >= max(aceBattles2Level) or aceLevel+1 not in aceBattles2Level.values():
+            battles2nextRank = ''
+        else:
+            battles2nextRank = '/' + str(next(k for k, v in aceBattles2Level.items() if v == aceLevel+1))
+        if wins >= max(aceWins2Level) or aceLevel+1 not in aceWins2Level.values():
+            wins2nextRank = ''
+        else:
+            wins2nextRank = '/' + str(next(k for k, v in aceWins2Level.items() if v == aceLevel+1))
+        aceTrainer_string = (f"Rank {aceLevel} - {aceTitle[aceLevel]}\n"
+                             f"Battles fought: {battles}{battles2nextRank}\n"
+                             f"Battles won: {wins}{wins2nextRank}")
+
+        # Create string for Explorer info
+        explorerLevel = self.aceTrainerLevel
+        if self.exploreCount >= max(exploreActions2Level):
+            explorations2nextRank = ''
+        else:
+            explorations2nextRank = '/' + str(next(k for k, v in exploreActions2Level.items() if v == explorerLevel+1))
+        explorer_string = (f"Rank {explorerLevel} - {explorerTitle[explorerLevel]}\n"
+                             f"Explorations: {self.exploreCount}{explorations2nextRank}")
+
+        # Create string for Team Break info
+        breakLevel = self.teamBreakLevel
+        nextRank_string = "Complete"
+        if breakLevel == 1:
+            nextRank_string = "0/1 duel wins"
+        elif breakLevel == 2:
+            nextRank_string = f"{self.duelWins}/3 duel wins"
+        elif breakLevel == 3:
+            nextRank_string = f"Execute Break Summon"
+        elif breakLevel < 8:
+            nextRank_string = f"{breakTitle[breakLevel+1]} Promotion Duel"
+        teamBreak_string = (f"Rank {breakLevel} - {breakTitle[breakLevel]}\n"
+                            f"Next Rank: {nextRank_string}")
+
+        # Create the embed, which summarizes the trainer's status
+        trainer_embed = Embed(
+            title=f"{self.playerName} [Level {self.level}]",
+            description=descriptionString,
+            color=CardType.Trainer)
+        trainer_embed.add_field(name='Lab Assistant', value=labAssistant_string+' ', inline=True)
+        trainer_embed.add_field(name='Ace Trainer', value=aceTrainer_string+' ', inline=True)
+        trainer_embed.add_field(name='Explorer', value=explorer_string+' ', inline=True)
+        trainer_embed.add_field(name='Gym Trainer', value=gymTrainer_string+' ', inline=True)
+        trainer_embed.add_field(name='Team Break', value=teamBreak_string+' ', inline=True)
+
+        if self.portrait_url:
+            trainer_embed.set_thumbnail(self.portrait_url)
+
+        return trainer_embed
 
     def save(self):
         """Saves the Player object to file, and to the cache.
@@ -228,12 +425,25 @@ class BasePlayer:
         jsonObj["discordId"] = self.discordId
         jsonObj["discordName"] = self.discordName
         jsonObj["playerName"] = self.playerName
-        if self.timezone:
-            jsonObj["timezone"] = self.timezone
+        jsonObj["start"] = self.start.value
+        jsonObj["types"] = [t.value for t in self.types]
+        jsonObj["level"] = self.level
+        jsonObj["money"] = self.money
+        jsonObj["team"] = [pkmn.toJson() for pkmn in self.team]
+        jsonObj["box"] = [] if not self.box else [pkmn.toJson() for pkmn in self.box]
+        jsonObj["pendingFromBox"] = [] if not self.pendingFromBox else [pkmn.toJson() for pkmn in self.pendingFromBox]
         if self.portrait_url:
             jsonObj["portraitURL"] = self.portrait_url
         jsonObj["queuedActions"] = [a.toJson() for a in self.queuedActions]
         jsonObj["inventory"] = [i.toJson() for i in self.inventory]
+        jsonObj["basicTasksCompleted"] = self.basicTasksCompleted
+        jsonObj["intermediateTasksCompleted"] = self.intermediateTasksCompleted
+        jsonObj["advancedTasksCompleted"] = self.advancedTasksCompleted
+        jsonObj["badges"] = self.badges
+        jsonObj["ratedBattleHistory"] = [battle.toJson() for battle in self.ratedBattleHistory]
+        jsonObj["duelHistory"] = [duel.toJson() for duel in self.duelHistory]
+        jsonObj["breakPromotion"] = None if not self.breakPromotion else self.breakPromotion.value
+        jsonObj["exploreCount"] = self.exploreCount
         return jsonObj
     
     @classmethod
@@ -281,23 +491,47 @@ class BasePlayer:
         discordId = jsonObj["discordId"]
         discordName = jsonObj["discordName"]
         playerName = jsonObj["playerName"]
-        timezone = ""
-        if "timezone" in jsonObj:
-            timezone = jsonObj["timezone"]
-        portrait_url = ""
-        if "portraitURL" in jsonObj:
+        start = Start(jsonObj["start"])
+        types = [EnergyType(t) for t in jsonObj["types"]]
+        level = jsonObj["level"]
+        money = jsonObj["money"]
+        team = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["team"]]
+        box = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["box"]]
+        pendingFromBox = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["pendingFromBox"]]
+        portrait_url = ''
+        if 'portrait_url' in jsonObj:
             portrait_url = jsonObj["portraitURL"]
         queuedActions = [PlayerAction.fromJson(a) for a in jsonObj["queuedActions"]]
-        inventory = []
-        if "inventory" in jsonObj:
-            inventory = [Item.fromJson(i) for i in jsonObj["inventory"]]
+        inventory = [Item.fromJson(i) for i in jsonObj["inventory"]]
+        basicTasksCompleted = jsonObj["basicTasksCompleted"]
+        intermediateTasksCompleted = jsonObj["intermediateTasksCompleted"]
+        advancedTasksCompleted = jsonObj["advancedTasksCompleted"]
+        badges = jsonObj["badges"]
+        ratedBattleHistory = [BattleResult.fromJson(battle) for battle in jsonObj["ratedBattleHistory"]]
+        duelHistory = [BattleResult.fromJson(duel) for duel in jsonObj["duelHistory"]]
+        breakPromotion = None if not jsonObj["breakPromotion"] else BreakPromotionReq(jsonObj["breakPromotion"])
+        exploreCount = jsonObj["exploreCount"]
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
-                   timezone=timezone,
+                   start=start,
+                   types=types,
+                   level=level,
+                   money=money,
+                   team=team,
+                   box=box,
+                   pendingFromBox=pendingFromBox,
                    portrait_url=portrait_url,
                    queuedActions=queuedActions,
-                   inventory=inventory)
+                   inventory=inventory,
+                   basicTasksCompleted=basicTasksCompleted,
+                   intermediateTasksCompleted=intermediateTasksCompleted,
+                   advancedTasksCompleted=advancedTasksCompleted,
+                   badges=badges,
+                   ratedBattleHistory=ratedBattleHistory,
+                   duelHistory=duelHistory,
+                   breakPromotion=breakPromotion,
+                   exploreCount=exploreCount)
 
 
 class CurrentPlayer(BasePlayer):

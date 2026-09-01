@@ -8,7 +8,7 @@ from enums.messages import CardType, ReturnField
 from enums.player import Start, Profession
 from enums.pokemon import EnergyType, StarterType, PkmnRegStatus
 from utils.registry import PlayerRegistry, RegistryEntry
-from utils.message_utils import error_embed
+from utils.message_utils import error_embed, clean_and_split
 
 class PendingRegistration:
     def __init__(self,
@@ -69,47 +69,72 @@ def register_backend(user_id: str,
     if start != start.GymTrainer and (second_starter or second_type):
         return error_embed("Declaring a second starter or a second type are only for "
                            "players with the Gym Trainer start.")
+    if start == start.GymTrainer and not second_starter:
+        return error_embed("Gym trainers must select two starters before they set off on their journey.")
 
-    # Make sure the starter is matches the trainer's type
+    # Get the starter(s)
+    if starter not in SpeciesMap:
+        return error_embed(f"{starter} is not a recognizable pokemon. Please make sure to pick one "
+                           f"of the options provided in the dropdown menu.")
+    if second_starter and not second_starter in SpeciesMap:
+        return error_embed(f"{second_starter} is not a recognizable pokemon. Please make sure to pick one "
+                           f"of the options provided in the dropdown menu.")
     starter = SpeciesMap[starter]
     if second_starter:
         second_starter = SpeciesMap[second_starter]
+
+    # Make sure the starter is matches the trainer's type
     if start == Start.Rookie and not StarterType.Rookie in starter.starterTypes:
-        return error_embed(f"You signed up as a rookie, but {starter.displayName} is not a valid starter for Rookies.")
+        return error_embed(f"You signed up as a rookie, but {starter.displayName} is not a valid starter for rookies.")
     if start == Start.Inexperienced and not StarterType.Inexperienced in starter.starterTypes:
         return error_embed(f"You signed up as an inexperienced trainer, but {starter.displayName} is not a valid "
                            f"starter for inexperienced trainers.")
     if start == Start.GymTrainer and not StarterType.GymTrainer in starter.starterTypes:
-        return error_embed(f"You signed up as a Gym Trainer, but {starter.displayName} is not a valid starter "
-                           f"for Gym Trainers.")
+        return error_embed(f"You signed up as a Gym trainer, but {starter.displayName} is not a valid starter "
+                           f"for Gym trainers.")
     if start == Start.GymTrainer and not StarterType.GymTrainer in second_starter.starterTypes:
-        return error_embed(f"You signed up as a Gym Trainer, but {second_starter.displayName} is not a valid starter "
-                           f"for Gym Trainers.")
+        return error_embed(f"You signed up as a Gym trainer, but {second_starter.displayName} is not a valid starter "
+                           f"for Gym trainers.")
 
     # Make sure the first and second types are not the same
     if first_type == second_type:
         return error_embed("You selected the same type for both your first and second type specializations!")
+
+    # Make sure the first and second starters are not the same unless it's a starter with a branching evolution path
+    if starter == second_starter:
+        branches = False
+        if hasattr(starter, "evolutions"):
+            if len(starter.evolutions) > 1:
+                branches = True
+            else:
+                evolution = starter.evolutions[0]
+                if hasattr(evolution, "evolutions"):
+                    if len(evolution.evolutions) > 1:
+                        branches = True
+        if not branches:
+            return error_embed(f"I'm sure you really love {starter.displayName} but "
+                               f"sadly you can't have two of the same starter unless it has branching evolutions.")
 
     # Make sure the starter(s) match the typing(s) selected
     specializations = [first_type]
     if second_type:
         specializations.append(second_type)
     if start != Start.GymTrainer:
-        if first_type not in starter.getAllTypes():
+        if first_type not in starter.getFinalEvoTypes():
             return error_embed(f"A {first_type.name} specialist with a {starter.displayName} for a starter?\n"
                                f"You gotta be kiddin' me -- those types don't match at all!")
     else:
-        if set(starter.getAllTypes()).isdisjoint(specializations):
+        if set(starter.getFinalEvoTypes()).isdisjoint(specializations):
             return error_embed(f"A {' and '.join([spec.name for spec in specializations])} specialist with a "
                                f"{starter.displayName} for a starter?\n"
                                f"You gotta be kiddin' me -- those types don't match at all!")
-        if set(second_starter.getAllTypes()).isdisjoint(specializations):
+        if set(second_starter.getFinalEvoTypes()).isdisjoint(specializations):
             return error_embed(f"A {' and '.join([spec.name for spec in specializations])} specialist with a "
                                f"{second_starter.displayName} for a starter?\n"
                                f"You gotta be kiddin' me -- those types don't match at all!")
 
     # Make sure a second type is not being unnecessarily declared
-    if start == Start.GymTrainer:
+    if start == Start.GymTrainer and second_type:
         for t in specializations:
             if t in starter.getAllTypes() and t in second_starter.getAllTypes():
                 return error_embed(f"You don't need to declare both of your type specializations just yet -- you can "
@@ -217,10 +242,20 @@ def finalize_registration(user_id: str, user_name: str):
     new_player.save()
 
     # Compose a confirmation embed to send back to the user.
+    second_starter_str = ''
+    if second_starter:
+        second_starter_str = f" and {second_starter.displayName}"
+    startName = 'ERROR'
+    if start == Start.GymTrainer:
+        startName = "a Gym trainer"
+    elif start == Start.Inexperienced:
+        startName = "an inexperienced trainer"
+    elif start == Start.Rookie:
+        startName = "a rookie trainer"
     embed = Embed(title="Welcome to the world of Pokemon!",
                   description=(f"You have registered your character {player_name} "
-                               f"as a trainer in the Laurum Region. They will be starting off as a(n) {start.name} "
-                               f"with their faithful {starter.displayName}.\n\n"
+                               f"as {startName} in the Laurum Region. They will be setting off "
+                               f"with their faithful {starter.displayName}{second_starter_str}.\n\n"
                                f"Get ready for a new Pokemon adventure!"),
                   color=CardType.Trainer)
     embed.set_thumbnail("https://media.discordapp.net/attachments/1457436938456928431/1542393339733872710/"
@@ -231,18 +266,24 @@ def finalize_registration(user_id: str, user_name: str):
 
 def cancel_registration(user_id: str):
     RegistrationDict.pop(user_id, None)
-    return "Your registration has been canceled."
+    return {ReturnField.Message: "Your registration has been canceled."}
 
 
 def starters4autocomplete() -> list[dict]:
     options = []
     for pokemon in SpeciesMap:
         pokemonSpecies = SpeciesMap[pokemon]
-        starterTypes_str = ' | '.join(pokemonSpecies.starterTypes)
+        starter_types = pokemonSpecies.starterTypes
+        if not starter_types:
+            continue
+        if StarterType.Rookie in starter_types:
+            starterTypes_str = ''
+        else:
+            starterTypes_str =f" ({' | '.join(pokemonSpecies.starterTypes)})"
         pokemonName = pokemonSpecies.displayName
-        option = [{
-            "name": f"{pokemonName} ({starterTypes_str})",
+        option = {
+            "name": pokemonName + starterTypes_str,
             "value": pokemon,
-            "match_words": pokemonSpecies.starterTypes + ' '.split(pokemonName)}]
+            "match_words": pokemonSpecies.starterTypes + clean_and_split(pokemonName)}
         options.append(option)
     return options

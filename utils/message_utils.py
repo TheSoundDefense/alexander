@@ -146,3 +146,7 @@ def format_list_with_and(items: list[str]) -> str:
         return items[0]
     all_but_one = ", ".join(items[:-1])
     return f"{all_but_one} and {items[-1]}"
+
+def clean_and_split(text: str) -> list[str]:
+    clean_text = ''.join(char for char in text if char.isalnum() or char.isspace())
+    return clean_text.split()
