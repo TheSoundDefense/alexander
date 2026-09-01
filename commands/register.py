@@ -100,10 +100,20 @@ def register_backend(user_id: str,
     if first_type == second_type:
         return error_embed("You selected the same type for both your first and second type specializations!")
 
-    # Make sure the first and second starters are not the same
+    # Make sure the first and second starters are not the same unless it's a starter with a branching evolution path
     if starter == second_starter:
-        return error_embed(f"I'm sure you really love {starter.displayName} but "
-                           f"sadly you can't have two of the same starter.")
+        branches = False
+        if hasattr(starter, "evolutions"):
+            if len(starter.evolutions) > 1:
+                branches = True
+            else:
+                evolution = starter.evolutions[0]
+                if hasattr(evolution, "evolutions"):
+                    if len(evolution.evolutions) > 1:
+                        branches = True
+        if not branches:
+            return error_embed(f"I'm sure you really love {starter.displayName} but "
+                               f"sadly you can't have two of the same starter unless it has branching evolutions.")
 
     # Make sure the starter(s) match the typing(s) selected
     specializations = [first_type]
