@@ -88,7 +88,7 @@ class Species:
     def speciesImageUrl(self) -> str:
         return self.defaultSprite
 
-    def getAllTypes(self):
+    def getAllTypes(self) -> list[EnergyType]:
         out = self.types.copy()
         if self.evolvesFrom:
             for type in SpeciesMap[self.evolvesFrom].types:
@@ -98,6 +98,22 @@ class Species:
             for type in SpeciesMap[evo.evolves_into].types:
                 if not type in out:
                     out.append(type)
+        return out
+
+    def getFinalEvoTypes(self) -> list[EnergyType]:
+        out = []
+        for evo in self.evolutions:
+            if SpeciesMap[evo.evolves_into].evolutions:
+                for evo in SpeciesMap[evo.evolves_into].evolutions:
+                    for type in SpeciesMap[evo.evolves_into].types:
+                        if not type in out:
+                            out.append(type)
+            else:
+                for type in SpeciesMap[evo.evolves_into].types:
+                    if not type in out:
+                        out.append(type)
+        if not out:
+            out = self.types
         return out
 
     def canLearn(self, move: str) -> dict | None:

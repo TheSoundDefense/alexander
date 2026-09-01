@@ -120,15 +120,15 @@ def register_backend(user_id: str,
     if second_type:
         specializations.append(second_type)
     if start != Start.GymTrainer:
-        if first_type not in starter.getAllTypes():
+        if first_type not in starter.getFinalEvoTypes():
             return error_embed(f"A {first_type.name} specialist with a {starter.displayName} for a starter?\n"
                                f"You gotta be kiddin' me -- those types don't match at all!")
     else:
-        if set(starter.getAllTypes()).isdisjoint(specializations):
+        if set(starter.getFinalEvoTypes()).isdisjoint(specializations):
             return error_embed(f"A {' and '.join([spec.name for spec in specializations])} specialist with a "
                                f"{starter.displayName} for a starter?\n"
                                f"You gotta be kiddin' me -- those types don't match at all!")
-        if set(second_starter.getAllTypes()).isdisjoint(specializations):
+        if set(second_starter.getFinalEvoTypes()).isdisjoint(specializations):
             return error_embed(f"A {' and '.join([spec.name for spec in specializations])} specialist with a "
                                f"{second_starter.displayName} for a starter?\n"
                                f"You gotta be kiddin' me -- those types don't match at all!")
