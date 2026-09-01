@@ -62,7 +62,7 @@ class StarterType(StrEnum):
     NoStarter = "no starter"
     Rookie = "rookie"
     Inexperienced = "inexperienced"
-    GymTrainer = "Gym trainer"
+    GymTrainer = "gym-trainer"
 
 class PkmnRegStatus(StrEnum):
     Battle = "Battle"
