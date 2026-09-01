@@ -339,11 +339,13 @@ class Pokemon:
         battle_str = f"\nBattle Level: {battle_level}"
         level_str = level_str + battle_str
 
-        # Figure out how to get these traits from SpeciesMap when they're added there
+        # Figure out what to call this pokemon
         if self.name:
             friendlyname = f"**{self.name}** "
+            title_str = f"{friendlyname} ({SpeciesMap[self.species].displayName})"
         else:
             friendlyname = f"**{SpeciesMap[self.species].displayName}** "
+            title_str = SpeciesMap[self.species].displayName
 
         # Find the url for the image that will serve as the pokemon's sprite
         if not self.spriteOverride:
@@ -355,7 +357,7 @@ class Pokemon:
             sprite_url = self.spriteOverride
 
         pokemon_embed = Embed(
-            title=f"{friendlyname} ({SpeciesMap[self.species].displayName})",
+            title=title_str,
             description=level_str,
             color=embedColor, )
         pokemon_embed.add_field(name='Moves',
