@@ -5,6 +5,7 @@ from interactions.client.errors import HTTPException
 
 
 from commands.register import register_backend, finalize_registration, cancel_registration, starters4autocomplete
+from commands.card import trainer_card_backend
 from commands.lock import lock_all_players_backend, lock_player_backend, lockedplayers4autocomplete
 from data_private import (gm_userid, cogm_userids, gym_leader_userids, private_bot_token, leader_alerts_channel,
                           gm_alerts_channel, announcements_channel)
@@ -18,6 +19,7 @@ from utils.ez_modal import easy_modal_callback
 from utils.message_utils import send_message
 from utils.registry import PlayerRegistry
 from utils.startup import initialize_caches, startup_cleanup, loadPokedex
+from utils.cache import lock_handler, autocomplete_lock_handler
 
 
 bot = Client(intents=Intents.DEFAULT)
@@ -196,6 +198,38 @@ async def reg_confirm_callback(ctx: ComponentContext):
 async def reg_cancel_callback(ctx: ComponentContext):
     await ctx.defer(edit_origin=True)
     return_fields = cancel_registration(str(ctx.author_id))
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""card"""
+
+
+@dtd.subcommand(sub_cmd_name="card",
+                sub_cmd_description="Generate your trainer card. Only you will be able to see it.")
+@lock_handler
+async def trainer_card(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    cardType = CardType.Trainer
+    return_fields = trainer_card_backend(userid=str(ctx.author_id), card_type=cardType)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""battlecard"""
+
+
+@dtd.subcommand(sub_cmd_name="battlecard",
+                sub_cmd_description="Generate your battle card. Only you will be able to see it.")
+@lock_handler
+async def battle_card(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    cardType = CardType.Battle
+    return_fields = trainer_card_backend(userid=str(ctx.author_id), card_type=cardType)
+
     await process_return_fields(ctx, return_fields)
 
 

@@ -204,7 +204,7 @@ class Pokemon:
                  originalTrainer: str,
                  level: int,
                  spriteOverride: str,
-                 moves: list[str],
+                 moves: list[str],  # TODO: change to list[Move] once the move catalog is finished
                  movementCount: int,
                  turnsInParty: int,
                  registration: PkmnRegStatus,
@@ -325,24 +325,18 @@ class Pokemon:
 
         # self.moves = [move[0] for move in levelMoves]
 
-    def toEmbed(self, embedColor: int, trainerLevel: int, levelModifier: int, trainerLevelModifier: int) -> Embed:
-        # Find the pokemon's synergy level
-        pokemon_level = self.level + levelModifier
+    def toEmbed(self, embedColor: int, trainerLevel: int) -> Embed:
+        # Find the pokemon's effective level
+        blah = self.evolutions
+        pokemon_level = self.level
         moveset_str = f"{pokemon_level}"
         if pokemon_level < 5:
             moveset_str = moveset_str + " (5)"
         battle_level = min(pokemon_level, trainerLevel)
         battle_level = max(5, battle_level)
-        if levelModifier == 0:
-            level_str = f"Moveset Level: {moveset_str}"
-        else:
-            level_str = f"Moveset Level: {self.level} + {levelModifier} = {moveset_str}"
 
-        if trainerLevelModifier == 0:
-            battle_str = f"\nBattle Level: {battle_level}"
-        else:
-            battle_str = f"\nBattle Level: {battle_level} + {trainerLevelModifier} = {battle_level + trainerLevelModifier}"
-
+        level_str = f"Moveset Level: {moveset_str}"
+        battle_str = f"\nBattle Level: {battle_level}"
         level_str = level_str + battle_str
 
         # Figure out how to get these traits from SpeciesMap when they're added there
