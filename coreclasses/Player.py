@@ -303,7 +303,7 @@ class BasePlayer:
                              f"Battles won: {wins}{wins2nextRank}")
 
         # Create string for Explorer info
-        explorerLevel = self.aceTrainerLevel
+        explorerLevel = self.explorerLevel
         if self.exploreCount >= max(exploreActions2Level):
             explorations2nextRank = ''
         else:
