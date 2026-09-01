@@ -288136,6 +288136,11 @@
                 "name": "psychic-noise",
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
+            },
+            {
+                "name": "rock-tomb",
+                "level_learned_at": 10,
+                "move_learn_method": "level-up"
             }
         ]
     },

@@ -21,7 +21,6 @@ from utils.ez_modal import easy_modal_callback
 from utils.message_utils import send_message
 from utils.registry import PlayerRegistry
 from utils.startup import initialize_caches, startup_cleanup, loadPokedex
-from utils.cache import lock_handler, autocomplete_lock_handler
 
 
 bot = Client(intents=Intents.DEFAULT)
