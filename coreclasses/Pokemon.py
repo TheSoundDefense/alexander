@@ -343,7 +343,6 @@ class Pokemon:
 
     def toEmbed(self, embedColor: int, trainerLevel: int) -> Embed:
         # Find the pokemon's effective level
-        blah = self.evolutions
         pokemon_level = self.level
         moveset_str = f"{pokemon_level}"
         if pokemon_level < 5:
@@ -361,7 +360,7 @@ class Pokemon:
             title_str = f"{friendlyname} ({SpeciesMap[self.species].displayName})"
         else:
             friendlyname = f"**{SpeciesMap[self.species].displayName}** "
-            title_str = SpeciesMap[self.species].displayName
+            title_str = friendlyname
 
         # Find the url for the image that will serve as the pokemon's sprite
         if not self.spriteOverride:

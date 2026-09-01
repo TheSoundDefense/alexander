@@ -11,7 +11,7 @@ labTitle = {
 
 gymTitle = {
     1: "Beginner Trainer",
-    2: "Jr Trainer",
+    2: "Jr. Trainer",
     3: "Apprentice Trainer",
     4: "Pokemon Trainer",
     5: "Cool Trainer",
