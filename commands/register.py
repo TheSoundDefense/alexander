@@ -245,9 +245,16 @@ def finalize_registration(user_id: str, user_name: str):
     second_starter_str = ''
     if second_starter:
         second_starter_str = f" and {second_starter.displayName}"
+    startName = 'ERROR'
+    if start == Start.GymTrainer:
+        startName = "a Gym trainer"
+    elif start == Start.Inexperienced:
+        startName = "an inexperienced trainer"
+    elif start == Start.Rookie:
+        startName = "a rookie trainer"
     embed = Embed(title="Welcome to the world of Pokemon!",
                   description=(f"You have registered your character {player_name} "
-                               f"as a(n) {start.name} in the Laurum Region. They will be setting off "
+                               f"as {startName} in the Laurum Region. They will be setting off "
                                f"with their faithful {starter.displayName}{second_starter_str}.\n\n"
                                f"Get ready for a new Pokemon adventure!"),
                   color=CardType.Trainer)

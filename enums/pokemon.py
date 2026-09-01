@@ -59,10 +59,10 @@ class RideType(StrEnum):
     Fly = "fly"
 
 class StarterType(StrEnum):
-    NoStarter = "no-starter"
+    NoStarter = "no starter"
     Rookie = "rookie"
     Inexperienced = "inexperienced"
-    GymTrainer = "gym-trainer"
+    GymTrainer = "Gym trainer"
 
 class PkmnRegStatus(StrEnum):
     Battle = "Battle"
