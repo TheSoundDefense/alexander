@@ -432,7 +432,8 @@ class BasePlayer:
         jsonObj["team"] = [pkmn.toJson() for pkmn in self.team]
         jsonObj["box"] = [] if not self.box else [pkmn.toJson() for pkmn in self.box]
         jsonObj["pendingFromBox"] = [] if not self.pendingFromBox else [pkmn.toJson() for pkmn in self.pendingFromBox]
-        jsonObj["portraitURL"] = self.portrait_url
+        if self.portrait_url:
+            jsonObj["portraitURL"] = self.portrait_url
         jsonObj["queuedActions"] = [a.toJson() for a in self.queuedActions]
         jsonObj["inventory"] = [i.toJson() for i in self.inventory]
         jsonObj["basicTasksCompleted"] = self.basicTasksCompleted
@@ -497,7 +498,9 @@ class BasePlayer:
         team = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["team"]]
         box = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["box"]]
         pendingFromBox = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["pendingFromBox"]]
-        portrait_url = jsonObj["portraitURL"]
+        portrait_url = ''
+        if 'portrait_url' in jsonObj:
+            portrait_url = jsonObj["portraitURL"]
         queuedActions = [PlayerAction.fromJson(a) for a in jsonObj["queuedActions"]]
         inventory = [Item.fromJson(i) for i in jsonObj["inventory"]]
         basicTasksCompleted = jsonObj["basicTasksCompleted"]
