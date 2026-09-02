@@ -41,12 +41,12 @@ class BasePlayer:
                  # currentTile: str,
                  types: list[EnergyType],
                  level: int = 5,
-                 currency = {
-                     Currency.LeaguePoints: int,
-                     Currency.WildsPoints: int,
-                     Currency.AnglerCoins: int,
-                     Currency.BugCatcherPoints: int,
-                     Currency.ArchaeologicalCredit: int
+                 currency: dict[Currency, int] = {
+                     Currency.LeaguePoints: 0,
+                     Currency.WildsPoints: 0,
+                     Currency.AnglerCoins: 0,
+                     Currency.BugCatcherPoints: 0,
+                     Currency.ArchaeologicalCredit: 0
                  },
                  team: list[Pokemon] = None,
                  box: list[Pokemon] = None,
