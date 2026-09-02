@@ -7,7 +7,7 @@ from coreclasses.Pokemon import Pokemon
 from coreclasses.Action import PlayerAction
 from coreclasses.Battle import BattleResult
 from coreclasses.GameState import GameState
-from enums.player import Start, Profession, BreakPromotionReq
+from enums.player import Start, Profession, BreakPromotionReq, Currency
 from enums.pokemon import EnergyType
 from utils.cache import LockableCache
 from utils.locks import GetFileLock, GetStateLock
@@ -41,7 +41,13 @@ class BasePlayer:
                  # currentTile: str,
                  types: list[EnergyType],
                  level: int = 5,
-                 money: int = 500,
+                 currency = {
+                     Currency.LeaguePoints: int,
+                     Currency.WildsPoints: int,
+                     Currency.AnglerCoins: int,
+                     Currency.BugCatcherPoints: int,
+                     Currency.ArchaeologicalCredit: int
+                 },
                  team: list[Pokemon] = None,
                  box: list[Pokemon] = None,
                  pendingFromBox: list[Pokemon] = None,
@@ -82,7 +88,7 @@ class BasePlayer:
         # self.currentTile = currentTile
         self.types = types
         self.level = level
-        self.money = money
+        self.currency = currency
         self.team = team
         self.box = box
         self.pendingFromBox = pendingFromBox
