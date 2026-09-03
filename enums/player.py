@@ -18,3 +18,10 @@ class BreakPromotionReq(IntEnum):
     ExecutiveDuel = auto()
     AdminDuel = auto()
     BossDuel = auto()
+
+class Currency(StrEnum):
+    LeaguePoints = "League Points"
+    WildsPoints = "Wilds Points"
+    AnglerCoins = "Angler Coins"
+    BugCatcherPoints = "Bug Catcher Points"
+    ArchaeologicalCredit = "Archaeological Credit"
