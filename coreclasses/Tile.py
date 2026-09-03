@@ -42,7 +42,7 @@ class Sextant:
 
     @classmethod
     def fromJson(cls, jsonObj) -> 'Sextant':
-        direction = Direction(jsonObj["direction"])
+        direction = Direction[jsonObj["direction"]]
         isRoute = jsonObj["isRoute"]
         isOceanRoute = jsonObj["isOceanRoute"]
         return cls(direction=direction,
@@ -55,12 +55,14 @@ class Tile:
                  column: int,
                  terrain: Terrain,
                  sextants: list[Sextant],
-                 name: str = ""):
+                 name: str = "",
+                 hiddenLocation: str = ""):
         self.name = name
         self.row = row
         self.column = column
         self.sextants = sextants
         self.terrain = terrain
+        self.hiddenLocation = hiddenLocation
         
     def getTileString(self) -> str:
         """Returns the coordinate string for the tile."""
@@ -78,11 +80,15 @@ class Tile:
         name = ""
         if "name" in jsonObj:
             name = jsonObj["name"]
+        hiddenLocation = ""
+        if "hiddenLocation" in jsonObj:
+            hiddenLocation = jsonObj["hiddenLocation"]
         row = jsonObj["row"]
         column = jsonObj["column"]
         sextants = [Sextant.fromJson(s) for s in jsonObj["sextants"]]
         terrain = Terrain(jsonObj["terrain"])
         return cls(name=name,
+                   hiddenLocation=hiddenLocation,
                    row=row,
                    column=column,
                    sextants=sextants,
