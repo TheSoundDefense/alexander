@@ -41,13 +41,7 @@ class BasePlayer:
                  # currentTile: str,
                  types: list[EnergyType],
                  level: int = 5,
-                 currency: dict[Currency, int] = {
-                     Currency.LeaguePoints: 0,
-                     Currency.WildsPoints: 0,
-                     Currency.AnglerCoins: 0,
-                     Currency.BugCatcherPoints: 0,
-                     Currency.ArchaeologicalCredit: 0
-                 },
+                 currency = None,
                  team: list[Pokemon] = None,
                  box: list[Pokemon] = None,
                  pendingFromBox: list[Pokemon] = None,
@@ -63,6 +57,14 @@ class BasePlayer:
                  breakPromotion: BreakPromotionReq = None,
                  exploreCount: int = 0
                  ):
+        if currency is None:
+            currency = {
+                Currency.LeaguePoints: 0,
+                Currency.WildsPoints: 0,
+                Currency.AnglerCoins: 0,
+                Currency.BugCatcherPoints: 0,
+                Currency.ArchaeologicalCredit: 0
+            }
         if team is None:
             team = []
         if box is None:
@@ -268,6 +270,7 @@ class BasePlayer:
 
         # Create string for Lab Assistant info
         labLevel = self.labAssistantLevel
+
         basic = len(self.basicTasksCompleted)
         med = len(self.intermediateTasksCompleted)
         advanced = len(self.advancedTasksCompleted)
@@ -434,7 +437,7 @@ class BasePlayer:
         jsonObj["start"] = self.start.value
         jsonObj["types"] = [t.value for t in self.types]
         jsonObj["level"] = self.level
-        jsonObj["money"] = self.money
+        jsonObj["currency"] = {k.value: v for k, v in self.currency.items()}
         jsonObj["team"] = [pkmn.toJson() for pkmn in self.team]
         jsonObj["box"] = [] if not self.box else [pkmn.toJson() for pkmn in self.box]
         jsonObj["pendingFromBox"] = [] if not self.pendingFromBox else [pkmn.toJson() for pkmn in self.pendingFromBox]
@@ -500,7 +503,7 @@ class BasePlayer:
         start = Start(jsonObj["start"])
         types = [EnergyType(t) for t in jsonObj["types"]]
         level = jsonObj["level"]
-        money = jsonObj["money"]
+        currency = {Currency(k): v for k, v in jsonObj["currency"].items()}
         team = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["team"]]
         box = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["box"]]
         pendingFromBox = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["pendingFromBox"]]
@@ -523,7 +526,7 @@ class BasePlayer:
                    start=start,
                    types=types,
                    level=level,
-                   money=money,
+                   currency=currency,
                    team=team,
                    box=box,
                    pendingFromBox=pendingFromBox,
