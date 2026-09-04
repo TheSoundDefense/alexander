@@ -22,6 +22,7 @@ class Terrain(StrEnum):
     MistyGlade = "Misty Glade"
     Ocean = "Ocean"
     PineForest = "Pine Forest"
+    PolarTundra = "Polar Tundra"
     Rainforest = "Rainforest"
     RockyShores = "Rocky Shores"
     SacredSite = "Sacred Site"
