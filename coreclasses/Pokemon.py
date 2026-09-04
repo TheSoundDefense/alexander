@@ -223,6 +223,7 @@ class Pokemon:
                  moves: list[str],  # TODO: change to list[Move] once the move catalog is finished
                  movementCount: int,
                  turnsInParty: int,
+                 battles: int,
                  registration: PkmnRegStatus,
                  starter: bool,
                  ace: bool = False):
@@ -235,6 +236,7 @@ class Pokemon:
         self.moves = moves
         self.movementCount = movementCount
         self.turnsInParty = turnsInParty
+        self.battles = battles
         self.registration = registration
         self.starter = starter
         self.ace = ace
@@ -391,6 +393,7 @@ class Pokemon:
         jsonObj["moves"] = json.loads(json.dumps(self.moves))
         jsonObj["movementCount"] = self.movementCount
         jsonObj["turnsInParty"] = self.turnsInParty
+        jsonObj["battles"] = self.battles
         jsonObj["registration"] = self.registration.value
         jsonObj["starter"] = self.starter
         jsonObj["ace"] = self.ace
@@ -413,6 +416,7 @@ class Pokemon:
             moves = jsonObj["moves"]
             movementCount = jsonObj["movementCount"]
             turnsInParty = jsonObj["turnsInParty"]
+            battles = jsonObj["battles"]
             registration = PkmnRegStatus(jsonObj["registration"])
             starter = jsonObj["starter"]
             ace = jsonObj["ace"]
@@ -425,6 +429,7 @@ class Pokemon:
                        moves=moves,
                        movementCount=movementCount,
                        turnsInParty=turnsInParty,
+                       battles=battles,
                        registration=registration,
                        starter=starter,
                        ace=ace)
@@ -448,6 +453,7 @@ class Pokemon:
                              moves=[],
                              movementCount=0,
                              turnsInParty=0,
+                             battles=0,
                              registration=registration,
                              starter=starter,
                              ace=False)
