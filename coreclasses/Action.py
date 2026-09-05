@@ -135,11 +135,6 @@ class NormalBattleAction(PlayerAction):
                         if isinstance(action, NormalBattleAction) or isinstance(action, NormalMultiBattleAction)]) < 2:
                     player.aceStanding += self.aceStanding_inc
 
-            # Increase the battle count of all battle pokemon in the player's party
-            for pokemon in player.team:
-                if pokemon.registration == PkmnRegStatus.Battle:
-                    pokemon.battles += 1
-
     def toJson(self) -> dict:
         return {
             "actionType": self.actionType,
@@ -239,11 +234,6 @@ class NormalMultiBattleAction(PlayerAction):
                 if sum([1 for action in player.queuedActions[:thisActionIndex-1]
                         if isinstance(action, NormalBattleAction) or isinstance(action, NormalMultiBattleAction)]) < 2:
                     player.aceStanding += self.aceStanding_inc
-
-            # Increase the battle count of all battle pokemon in the player's party
-            for pokemon in player.team:
-                if pokemon.registration == PkmnRegStatus.Battle:
-                    pokemon.battles += 1
 
     def toJson(self) -> dict:
         return {
