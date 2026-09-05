@@ -468,6 +468,13 @@ class RatedBattle(Battle):
                       description=f"{message}{stipend_string}{standing_string}{following_string}{level_string}"
                                   f"{hotshot_string}{unfainted_string}",
                       color=CardType.Battle)
+        if self.resultReports[player.discordId] == ResultReport.Win:
+            embed.set_thumbnail('https://archives.bulbagarden.net/media/upload/thumb/a/a1/ORAS_Ace_Trainer_M.png/'
+                                '143px-ORAS_Ace_Trainer_M.png')
+        else:
+            embed.set_thumbnail('https://media.discordapp.net/attachments/1457436938456928431/1545576913290928238/'
+                                'image.psd29.png?ex=6a9ca62b&is=6a9b54ab&hm=1ea6d7b30feeb64023d4a5bdc3dfc803547f79'
+                                '70df545002e6b2b54f4b3a4a77&=&format=webp&quality=lossless')
         messageObj = PlayerMessage(playerId=player.discordId, playerEmbeds=[embed])
         return [messageObj]
 
