@@ -321,8 +321,8 @@ def complete_battle(battle: Battle, recordingUnfainted: bool):
                                      if hasattr(action, 'battleId') and action.battleId == battle.battleId][0]
         action.result = battle.resultReports[player.discordId]
 
-        # Duels are added to a player's duel history
-        if battle.battleType == BattleType.Duel:
+        # Duels are added to a player's duel history IF they are the one who used the Duel action
+        if battle.battleType == BattleType.Duel and player.discordId == battle.sender:
             player.duelHistory.append(battle.get_BattleResult_obj(player.discordId))
 
         # Rated battles are added to a player's rated battle history
