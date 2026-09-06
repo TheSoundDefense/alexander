@@ -9,6 +9,7 @@ from commands.card import trainer_card_backend
 from commands.user_updates import (nickname_backend, sprite_override_backend, my_actions_backend, players_backend,
                                    party4autocomplete, currentparty4autocomplete)
 from commands.lock import lock_all_players_backend, lock_player_backend, lockedplayers4autocomplete
+from commands.wallet import wallet_display
 from data_private import (gm_userid, cogm_userids, gym_leader_userids, private_bot_token, leader_alerts_channel,
                           gm_alerts_channel, announcements_channel)
 from enums.messages import CardType, ReturnField
@@ -233,6 +234,16 @@ async def battle_card(ctx: SlashContext):
 
     await process_return_fields(ctx, return_fields)
 
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""wallet"""
+@dtd.subcommand(sub_cmd_name="wallet",
+                sub_cmd_description="Check your wallet.")
+@command_handler
+async def wallet(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+    return_fields = wallet_display(userid=str(ctx.author_id))
+    await process_return_fields(ctx, return_fields  )
 
 # -------------------------------------------------------------------------------------------------------------------- #
 """actions"""

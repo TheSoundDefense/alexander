@@ -266,7 +266,7 @@ class BasePlayer:
         # Gather the win/loss record from the battle results list
         # win, loss = self.getWinLossRecord()
 
-        descriptionString = f"LP: {self.money}"  # TODO: add location, battle history summary, and wild points
+        descriptionString = f"LP: {self.currency[Currency.LeaguePoints]}"  # TODO: add location, battle history summary, and wild points
 
         # Create string for Lab Assistant info
         labLevel = self.labAssistantLevel
