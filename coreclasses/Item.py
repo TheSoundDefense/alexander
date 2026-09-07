@@ -28,6 +28,26 @@ class Item:
         self.quantity = quantity
         self.untradeableQuantity = untradeableQuantity
 
+    @property
+    def displayName(self) -> str:
+        return ItemCatalog[self.name].displayName
+
+    @property
+    def types(self) -> list[ItemType]:
+        return ItemCatalog[self.name].types
+
+    @property
+    def max(self) -> int:
+        return ItemCatalog[self.name].max
+
+    @property
+    def lpCost(self) -> int:
+        return ItemCatalog[self.name].lpCost
+
+    @property
+    def wildPointCost(self) -> int:
+        return ItemCatalog[self.name].wildPointCost
+
     # This function will use some quantity of this item.
     # It preferentially chooses to use non-tradeable versions
     # of the item.
@@ -80,30 +100,50 @@ class ItemSpecs:
                  name: str,
                  displayName: str,
                  types: list[ItemType],
-                 max: int):
+                 max: int = None,
+                 lpCost: int = 0,
+                 wildPointCost: int = 0):
         self.name = name
         self.displayName = displayName
         self.types = types
         self.max = max
+        self.lpCost = lpCost
+        self.wildPointCost = wildPointCost
 
     @classmethod
     def fromJson(cls, jsonObj) -> 'ItemSpecs':
         name = jsonObj["name"]
         displayName = jsonObj["displayName"]
         types = [ItemType[type] for type in jsonObj["types"]]
-        max = jsonObj["max"]
+        max = 0
+        if "max" in jsonObj:
+            max = jsonObj["max"]
+        lpCost = 0
+        if "lpCost" in jsonObj:
+            lpCost = jsonObj["lpCost"]
+        wildPointCost = 0
+        if "wildPointCost" in jsonObj:
+            wildPointCost = jsonObj["wildPointCost"]
         return cls(name=name,
                    displayName=displayName,
                    types=types,
-                   max=max)
+                   max=max,
+                   lpCost=lpCost,
+                   wildPointCost=wildPointCost)
 
     def toJson(self) -> dict:
-        return {
+        jsonObj = {
             "name": self.name,
             "displayName": self.displayName,
-            "types": json.loads(json.dumps(self.types)),
-            "max": self.max
+            "types": json.loads(json.dumps(self.types))
         }
+        if self.max:
+            jsonObj["max"] = self.max
+        if self.lpCost:
+            jsonObj["lpCost"] = self.lpCost
+        if self.wildPointCost:
+            jsonObj["wildPointCost"] = self.wildPointCost
+        return jsonObj
 
 
 ItemCatalog: dict[str, ItemSpecs] = {}
