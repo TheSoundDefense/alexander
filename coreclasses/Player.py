@@ -4,11 +4,12 @@ import os
 from pathlib import Path
 from coreclasses.Item import Item, InsufficientItemException, NegativeNumberException
 from coreclasses.Pokemon import Pokemon
-from coreclasses.Action import PlayerAction
+from coreclasses.Action import PlayerAction, RatedBattleAction
 from coreclasses.Battle import BattleResult
 from coreclasses.GameState import GameState
 from enums.player import Start, Profession, BreakPromotionReq, Currency
 from enums.pokemon import EnergyType
+from enums.battle import ResultReport
 from utils.cache import LockableCache
 from utils.locks import GetFileLock, GetStateLock
 from utils.message_utils import CardType
@@ -41,6 +42,7 @@ class BasePlayer:
                  # currentTile: str,
                  types: list[EnergyType],
                  level: int = 5,
+                 movement: int = 6,
                  currency = None,
                  team: list[Pokemon] = None,
                  box: list[Pokemon] = None,
@@ -55,7 +57,13 @@ class BasePlayer:
                  ratedBattleHistory: list[BattleResult] = None,
                  duelHistory: list[BattleResult] = None,
                  breakPromotion: BreakPromotionReq = None,
-                 exploreCount: int = 0
+                 exploreCount: int = 0,
+                 aceStanding: int = 0,
+                 streamerFollowing: int = 0,
+                 aceHotshotWins: int = 0,
+                 aceNewStarCount: int = 0,
+                 stipend: bool = False,
+                 packsToOpen: int = 0
                  ):
         if currency is None:
             currency = {
@@ -91,6 +99,7 @@ class BasePlayer:
         self.types = types
         self.level = level
         self.currency = currency
+        self.movement = movement
         self.team = team
         self.box = box
         self.pendingFromBox = pendingFromBox
@@ -105,6 +114,12 @@ class BasePlayer:
         self.duelHistory = duelHistory
         self.breakPromotion = breakPromotion
         self.exploreCount = exploreCount
+        self.aceStanding = aceStanding
+        self.streamerFollowing = streamerFollowing
+        self.aceHotshotWins = aceHotshotWins
+        self.aceNewStarCount = aceNewStarCount
+        self.stipend = stipend
+        self.packsToOpen = packsToOpen
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):
@@ -126,8 +141,17 @@ class BasePlayer:
         return actionsLeft
 
     @property
+    def ratedBattles(self) -> int:
+        battles = len(self.ratedBattleHistory)
+        # battles_this_turn = sum([1 for action in self.queuedActions
+        #                          if isinstance(action, RatedBattleAction) and action.result != ResultReport.Unreported])
+        return battles
+
+    @property
     def ratedWins(self) -> int:
         wins = sum([1 for battle in self.ratedBattleHistory if battle.wasWon == True])
+        # wins_this_turn = sum([1 for action in self.queuedActions
+        #                       if isinstance(action, RatedBattleAction) and action.result == ResultReport.Win])
         return wins
 
     @property
@@ -143,12 +167,14 @@ class BasePlayer:
                 level = labBasicTasks2Level[tier]
                 break
         for tier in labIntermediateTasks2Level:
-            if len(self.intermediateTasksCompleted) >= tier and labIntermediateTasks2Level[tier] < level:
-                level = labIntermediateTasks2Level[tier]
+            if len(self.intermediateTasksCompleted) >= tier:
+                if labIntermediateTasks2Level[tier] < level:
+                    level = labIntermediateTasks2Level[tier]
                 break
         for tier in labAdvancedTasks2Level:
-            if len(self.advancedTasksCompleted) >= tier and labAdvancedTasks2Level[tier] < level:
-                level = labAdvancedTasks2Level[tier]
+            if len(self.advancedTasksCompleted) >= tier:
+                if labAdvancedTasks2Level[tier] < level:
+                    level = labAdvancedTasks2Level[tier]
                 break
         return level
 
@@ -168,7 +194,7 @@ class BasePlayer:
     @property
     def aceTrainerLevel(self) -> int:
         level = 1
-        battles = len(self.ratedBattleHistory)
+        battles = self.ratedBattles
         wins = self.ratedWins
 
         for tier in aceBattles2Level:
@@ -176,8 +202,9 @@ class BasePlayer:
                 level = aceBattles2Level[tier]
                 break
         for tier in aceWins2Level:
-            if wins >= tier and aceWins2Level[tier] < level:
-                level = aceWins2Level[tier]
+            if wins >= tier:
+                if aceWins2Level[tier] < level:
+                    level = aceWins2Level[tier]
                 break
         return level
 
@@ -205,6 +232,17 @@ class BasePlayer:
         if self.breakPromotion:
             level = self.breakPromotion.value
         return level
+
+    @property
+    def stipendPayout(self) -> int:
+        payout = 0
+        if not self.stipend:
+            gymLevel = self.gymTrainerLevel
+            for tier in stipends:
+                if gymLevel >= tier:
+                    payout = stipends[tier]
+                    break
+        return payout
 
     def queueAction(self, action: PlayerAction):
         """Add a PlayerAction to the player's action queue."""
@@ -266,7 +304,7 @@ class BasePlayer:
         # Gather the win/loss record from the battle results list
         # win, loss = self.getWinLossRecord()
 
-        descriptionString = f"LP: {self.money}"  # TODO: add location, battle history summary, and wild points
+        descriptionString = f"LP: {self.currency[Currency.LeaguePoints]}"  # TODO: add location, battle history summary, and wild points
 
         # Create string for Lab Assistant info
         labLevel = self.labAssistantLevel
@@ -299,6 +337,9 @@ class BasePlayer:
         aceLevel = self.aceTrainerLevel
         battles = len(self.ratedBattleHistory)
         wins = self.ratedWins
+        standing_str = f"\nAce Standing: {self.aceStanding}" if self.aceStanding else ''
+        following_str = f"\nStream Following: {self.streamerFollowing}" if self.streamerFollowing else ''
+        funding_str = f"\nLP per turn: {60*self.aceHotshotWins + 50*self.aceNewStarCount}" if self.aceHotshotWins else ''
         if battles >= max(aceBattles2Level) or aceLevel+1 not in aceBattles2Level.values():
             battles2nextRank = ''
         else:
@@ -309,14 +350,18 @@ class BasePlayer:
             wins2nextRank = '/' + str(next(k for k, v in aceWins2Level.items() if v == aceLevel+1))
         aceTrainer_string = (f"Rank {aceLevel} - {aceTitle[aceLevel]}\n"
                              f"Battles fought: {battles}{battles2nextRank}\n"
-                             f"Battles won: {wins}{wins2nextRank}")
+                             f"Battles won: {wins}{wins2nextRank}"
+                             f"{standing_str}{following_str}{funding_str}")
 
         # Create string for Explorer info
-        explorerLevel = self.aceTrainerLevel
+        explorerLevel = self.explorerLevel
         if self.exploreCount >= max(exploreActions2Level):
             explorations2nextRank = ''
         else:
-            explorations2nextRank = '/' + str(next(k for k, v in exploreActions2Level.items() if v == explorerLevel+1))
+            if self.start == Start.Inexperienced:
+                explorations2nextRank = '/' + str(next(k for k, v in exploreActions2Level.items() if v == explorerLevel+1)+3)
+            else:
+                explorations2nextRank = '/' + str(next(k for k, v in exploreActions2Level.items() if v == explorerLevel+1))
         explorer_string = (f"Rank {explorerLevel} - {explorerTitle[explorerLevel]}\n"
                              f"Explorations: {self.exploreCount}{explorations2nextRank}")
 
@@ -340,10 +385,10 @@ class BasePlayer:
             description=descriptionString,
             color=CardType.Trainer)
         trainer_embed.add_field(name='Lab Assistant', value=labAssistant_string+' ', inline=True)
-        trainer_embed.add_field(name='Ace Trainer', value=aceTrainer_string+' ', inline=True)
         trainer_embed.add_field(name='Explorer', value=explorer_string+' ', inline=True)
-        trainer_embed.add_field(name='Gym Trainer', value=gymTrainer_string+' ', inline=True)
         trainer_embed.add_field(name='Team Break', value=teamBreak_string+' ', inline=True)
+        trainer_embed.add_field(name='Gym Trainer', value=gymTrainer_string+' ', inline=True)
+        trainer_embed.add_field(name='Ace Trainer', value=aceTrainer_string+' ', inline=True)
 
         if self.portrait_url:
             trainer_embed.set_thumbnail(self.portrait_url)
@@ -437,6 +482,7 @@ class BasePlayer:
         jsonObj["start"] = self.start.value
         jsonObj["types"] = [t.value for t in self.types]
         jsonObj["level"] = self.level
+        jsonObj["movement"] = self.movement
         jsonObj["currency"] = {k.value: v for k, v in self.currency.items()}
         jsonObj["team"] = [pkmn.toJson() for pkmn in self.team]
         jsonObj["box"] = [] if not self.box else [pkmn.toJson() for pkmn in self.box]
@@ -453,6 +499,18 @@ class BasePlayer:
         jsonObj["duelHistory"] = [duel.toJson() for duel in self.duelHistory]
         jsonObj["breakPromotion"] = None if not self.breakPromotion else self.breakPromotion.value
         jsonObj["exploreCount"] = self.exploreCount
+        if self.aceStanding:
+            jsonObj["aceStanding"] = self.aceStanding
+        if self.streamerFollowing:
+            jsonObj["streamerFollowing"] = self.streamerFollowing
+        if self.aceHotshotWins:
+            jsonObj["aceHotshotWins"] = self.aceHotshotWins
+        if self.aceNewStarCount:
+            jsonObj["aceNewStarCount"] = self.aceNewStarCount
+        if self.stipend:
+            jsonObj["stipend"] = self.stipend
+        if self.packsToOpen:
+            jsonObj["packsToOpen"] = self.packsToOpen
         return jsonObj
     
     @classmethod
@@ -496,13 +554,14 @@ class BasePlayer:
         return cls.fromJson(jsonObj)
 
     @classmethod
-    def fromJson(cls, jsonObj: dict):
+    def fromJson(cls, jsonObj: dict) -> BasePlayer:
         discordId = jsonObj["discordId"]
         discordName = jsonObj["discordName"]
         playerName = jsonObj["playerName"]
         start = Start(jsonObj["start"])
         types = [EnergyType(t) for t in jsonObj["types"]]
         level = jsonObj["level"]
+        movement = jsonObj["movement"]
         currency = {Currency(k): v for k, v in jsonObj["currency"].items()}
         team = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["team"]]
         box = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["box"]]
@@ -520,6 +579,24 @@ class BasePlayer:
         duelHistory = [BattleResult.fromJson(duel) for duel in jsonObj["duelHistory"]]
         breakPromotion = None if not jsonObj["breakPromotion"] else BreakPromotionReq(jsonObj["breakPromotion"])
         exploreCount = jsonObj["exploreCount"]
+        aceStanding = 0
+        if 'aceStanding' in jsonObj:
+            aceStanding = jsonObj["aceStanding"]
+        streamerFollowing = 0
+        if 'streamerFollowing' in jsonObj:
+            streamerFollowing = jsonObj["streamerFollowing"]
+        aceHotshotWins = 0
+        if 'aceHotshotWins' in jsonObj:
+            aceHotshotWins = jsonObj["aceHotshotWins"]
+        aceNewStarCount = 0
+        if 'aceNewStarCount' in jsonObj:
+            aceNewStarCount = jsonObj["aceNewStarCount"]
+        stipend = False
+        if 'stipend' in jsonObj:
+            stipend = jsonObj["stipend"]
+        packsToOpen = 0
+        if 'packsToOpen' in jsonObj:
+            packsToOpen = jsonObj["packsToOpen"]
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
@@ -527,6 +604,7 @@ class BasePlayer:
                    types=types,
                    level=level,
                    currency=currency,
+                   movement=movement,
                    team=team,
                    box=box,
                    pendingFromBox=pendingFromBox,
@@ -540,7 +618,13 @@ class BasePlayer:
                    ratedBattleHistory=ratedBattleHistory,
                    duelHistory=duelHistory,
                    breakPromotion=breakPromotion,
-                   exploreCount=exploreCount)
+                   exploreCount=exploreCount,
+                   aceStanding=aceStanding,
+                   streamerFollowing=streamerFollowing,
+                   aceHotshotWins=aceHotshotWins,
+                   aceNewStarCount=aceNewStarCount,
+                   stipend=stipend,
+                   packsToOpen=packsToOpen)
 
 
 class CurrentPlayer(BasePlayer):

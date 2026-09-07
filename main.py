@@ -8,9 +8,13 @@ from commands.register import register_backend, finalize_registration, cancel_re
 from commands.card import trainer_card_backend
 from commands.user_updates import (nickname_backend, sprite_override_backend, my_actions_backend, players_backend,
                                    party4autocomplete, currentparty4autocomplete)
+from commands.battle_management import (battle_backend, respond_backend, cancel_backend, cancel_rated_backend,
+                                        report_results_backend, close_rated_signups_backend, leader_rated_input_backend,
+                                        trainers4autocomplete, mybattles4autocomplete, reset_rated_signups_backend)
 from commands.lock import lock_all_players_backend, lock_player_backend, lockedplayers4autocomplete
 from data_private import (gm_userid, cogm_userids, gym_leader_userids, private_bot_token, leader_alerts_channel,
                           gm_alerts_channel, announcements_channel)
+from enums.battle import BattleType
 from enums.messages import CardType, ReturnField
 from enums.player import Start
 from enums.pokemon import EnergyType
@@ -37,6 +41,10 @@ async def on_ready():
 dtd = SlashCommand(
     name="dtd",
     description="Basic commands for interacting with the DTD bot.")
+
+battle = SlashCommand(
+    name="dtdbattle",
+    description="Commands for managing battles.")
 
 base_admin_command = SlashCommand(
     name="dtdadmin",
@@ -317,6 +325,229 @@ async def sprite_override(ctx: SlashContext, pokemon, image_url):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""unrated"""
+
+
+@battle.subcommand(sub_cmd_name="unrated",
+                sub_cmd_description="Take on a fellow trainer on the casual")
+@slash_option(name="opponent", description="Who will you be challenging to a battle?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def unrated(ctx: SlashContext, opponent: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = battle_backend(battleType=BattleType.Unrated,
+                                   senderId=str(ctx.author_id), opponentId=opponent)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""unrated_multi"""
+
+
+@battle.subcommand(sub_cmd_name="unrated_multi",
+                   sub_cmd_description="Challenge two other players -- and invite an ally to stand with you")
+@slash_option(name="opponent", description="Who will you be challenging to a battle?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="opponent_two", description="Who else will you be challenging to a battle?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="ally", description="Who will you invite to be on your team?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def unrated_multi(ctx: SlashContext, opponent: str, ally: str, opponent_two: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = battle_backend(battleType=BattleType.UnratedMulti,
+                                   senderId=str(ctx.author_id), opponentId=opponent,
+                                   allyId=ally, opponent2Id=opponent_two)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""duel"""
+
+
+@battle.subcommand(sub_cmd_name="duel",
+                   sub_cmd_description="Challenge a trainer to a duel played through the Pokemon TCG")
+@slash_option(name="opponent", description="Who will you be challenging?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def duel(ctx: SlashContext, opponent: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = battle_backend(battleType=BattleType.Duel, senderId=str(ctx.author_id), opponentId=opponent)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""rated"""
+
+
+@battle.subcommand(sub_cmd_name="rated",
+                   sub_cmd_description="Sign up for a rated battle! Matchups announced 24h after turn start")
+@command_handler
+async def rated(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = battle_backend(battleType=BattleType.Rated, senderId=str(ctx.author_id))
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""respond"""
+
+
+@battle.subcommand(sub_cmd_name="respond",
+                   sub_cmd_description="Someone has challenged you to a battle. How will you respond?")
+@slash_option(name="challenge", description="Which challenge will you be responding to?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="response", description="How will you respond?",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name="Accept the challenge", value="True"),
+                       SlashCommandChoice(name="Reject the challenge", value="False")])
+@command_handler
+async def respond(ctx: SlashContext, challenge: str, response: str):
+    await ctx.defer(ephemeral=True)
+
+    # Convert the response option to the right type.
+    if response == 'True':
+        response = True
+    else:
+        response = False
+
+    return_fields = respond_backend(userid=str(ctx.author_id), battleId=challenge, accept=response)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""cancel"""
+
+
+@battle.subcommand(sub_cmd_name="cancel",
+                   sub_cmd_description="Cancel a battle. To cancel a rated battle, use /cancel_rated")
+@slash_option(name="battle", description="Which battle would you like to cancel?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def cancel(ctx: SlashContext, battle: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = cancel_backend(userid=str(ctx.author_id), battleId=battle)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""cancel_rated"""
+
+
+@battle.subcommand(sub_cmd_name="cancel_rated",
+                   sub_cmd_description="Cancel all your rated battles. Cannot be done after matchups are set")
+@command_handler
+async def cancel_rated(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = cancel_rated_backend(userid=str(ctx.author_id))
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""report_result"""
+
+
+@battle.subcommand(sub_cmd_name="report_result",
+                   sub_cmd_description="Everyone please report who won. Rated battles: also report unfainted pokemon")
+@slash_option(name="battle", description="Which challenge are you reporting on?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="win_loss", description="Is it so over? Or are we so back?",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name="I won", value="True"),
+                       SlashCommandChoice(name="I lost", value="False")])
+@slash_option(name="my_unfainted_pkmn", description="Rated battles: How many pokemon were left standing on your team?",
+              opt_type=OptionType.INTEGER, required=False)
+@slash_option(name="opp_unfainted_pkmn", description="Rated battles: How many pokemon were left standing "
+                                                     "on your opponent's team?",
+              opt_type=OptionType.INTEGER, required=False)
+@command_handler
+async def report_result(ctx: SlashContext, battle: str, win_loss: str,
+                        my_unfainted_pkmn: int = None, opp_unfainted_pkmn: int = None):
+    await ctx.defer(ephemeral=True)
+
+    # Convert the win_loss option to the right type.
+    if win_loss == 'True':
+        win_loss = True
+    else:
+        win_loss = False
+
+    return_fields = report_results_backend(userid=str(ctx.author_id), battleId=battle, won=win_loss,
+                                           my_unfainted=my_unfainted_pkmn, opponent_unfainted=opp_unfainted_pkmn)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""close_rated_signups"""
+
+
+@base_admin_command.subcommand(sub_cmd_name="close_rated_signups",
+                   sub_cmd_description="Close signups for rated battles, calculate matchups and announce them")
+@command_handler
+async def close_rated_signups(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = close_rated_signups_backend()
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""reset_rated_signups"""
+
+
+@base_admin_command.subcommand(sub_cmd_name="reset_rated_signups",
+                               sub_cmd_description="Close signups for rated battles, calculate matchups and announce them")
+@command_handler
+async def reset_rated_signups(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = reset_rated_signups_backend()
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""leader_ratedBattle_input"""
+
+
+@base_admin_command.subcommand(sub_cmd_name="leader_ratedbattle_input",
+                               sub_cmd_description="Input the result of a rated battle")
+@slash_option(name="player_won", description="Did the player win?",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name="Yes, the player won :)", value="True"),
+                       SlashCommandChoice(name="No, I won :3", value="False")])
+@slash_option(name="player_mons_left", description="How many pokemon were left unfeinted on the player's team (not your team)",
+              opt_type=OptionType.INTEGER, required=True)
+@command_handler
+async def leader_ratedBattle_input(ctx: SlashContext, player_won: str, player_mons_left: int):
+    await ctx.defer(ephemeral=True)
+
+    # Convert the player_won option to the right type.
+    if player_won == 'True':
+        player_won = True
+    else:
+        player_won = False
+
+    return_fields = leader_rated_input_backend(player_won=player_won, player_mons_left=player_mons_left)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """lock_player"""
 
 
@@ -451,7 +682,6 @@ def autocomplete_party(ctx: AutocompleteContext):
 
     return party
 
-
 @autocomplete_handler()
 def autocomplete_currentparty(ctx: AutocompleteContext):
     """Fetch a list of all pokemon in the player's current party"""
@@ -459,6 +689,39 @@ def autocomplete_currentparty(ctx: AutocompleteContext):
     party = currentparty4autocomplete(str(ctx.author.id))
 
     return party
+
+@autocomplete_field(unrated, "opponent")
+@autocomplete_field(unrated_multi, "opponent")
+@autocomplete_field(unrated_multi, "ally")
+@autocomplete_field(unrated_multi, "opponent_two")
+@autocomplete_field(duel, "opponent")
+@autocomplete_handler()
+def autocomplete_trainers(ctx: AutocompleteContext):
+    """Fetch a list of all trainers playing Destined to Defend"""
+
+    party = trainers4autocomplete()
+
+    return party
+
+@autocomplete_field(cancel, "battle")
+@autocomplete_field(report_result, "battle")
+@autocomplete_handler()
+def autocomplete_my_battles(ctx: AutocompleteContext):
+    """Fetch a list of all battles in active_battles that the user is involved in"""
+
+    party = mybattles4autocomplete(str(ctx.author.id), only_unconfirmed=False)
+
+    return party
+
+@autocomplete_field(respond, "challenge")
+@autocomplete_handler()
+def autocomplete_my_unconfirmed_battles(ctx: AutocompleteContext):
+    """Fetch a list of only the battles that the user has yet to RSVP for"""
+
+    party = mybattles4autocomplete(str(ctx.author.id), only_unconfirmed=True)
+
+    return party
+
 # -------------------------------------------------------------------------------------------------------------------- #
 
 
