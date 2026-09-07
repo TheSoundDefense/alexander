@@ -77,8 +77,7 @@ class NormalBattleAction(PlayerAction):
                  turn: int,
                  battleId: str,
                  result: ResultReport = ResultReport.Unreported,
-                 aceStanding_inc: int = None,
-                 actionType: ActionType = ActionType.NormalBattle):
+                 aceStanding_inc: int = None):
         self.opponent_id = opponent_id
         self.opponent_name = opponent_name
         self.actionTurn = turn
@@ -87,7 +86,7 @@ class NormalBattleAction(PlayerAction):
         self.aceStanding_inc = aceStanding_inc
         if aceStanding_inc == None:
             self.aceStanding_inc = randint(1, 2)
-        self.actionType = actionType
+        self.actionType = ActionType.NormalBattle
 
     @property
     def actionCost(self) -> int:
@@ -131,7 +130,7 @@ class NormalBattleAction(PlayerAction):
             # Increase Ace Standing if ace level is at least 2 and this is one of the first two unranked battles this turn
             if player.aceTrainerLevel >= 2:
                 thisActionIndex = player.queuedActions.index(self)
-                if sum([1 for action in player.queuedActions[:thisActionIndex-1]
+                if sum([1 for action in player.queuedActions[:thisActionIndex]
                         if isinstance(action, NormalBattleAction) or isinstance(action, NormalMultiBattleAction)]) < 2:
                     player.aceStanding += self.aceStanding_inc
 
@@ -180,8 +179,7 @@ class NormalMultiBattleAction(PlayerAction):
                  turn: int,
                  battleId: str,
                  result: ResultReport = ResultReport.Unreported,
-                 aceStanding_inc: int = None,
-                 actionType: ActionType = ActionType.NormalMultiBattle):
+                 aceStanding_inc: int = None):
         self.participants = participants
         self.opponent_name = opponent_name
         self.ally_name = ally_name
@@ -192,7 +190,7 @@ class NormalMultiBattleAction(PlayerAction):
         self.aceStanding_inc = aceStanding_inc
         if aceStanding_inc == None:
             self.aceStanding_inc = randint(1, 2)
-        self.actionType = actionType
+        self.actionType = ActionType.NormalMultiBattle
 
     @property
     def actionCost(self) -> int:
@@ -236,7 +234,7 @@ class NormalMultiBattleAction(PlayerAction):
             # Increase Ace Standing if ace level is at least 2 and this is one of the first two unranked battles this turn
             if player.aceTrainerLevel >= 2:
                 thisActionIndex = player.queuedActions.index(self)
-                if sum([1 for action in player.queuedActions[:thisActionIndex-1]
+                if sum([1 for action in player.queuedActions[:thisActionIndex]
                         if isinstance(action, NormalBattleAction) or isinstance(action, NormalMultiBattleAction)]) < 2:
                     player.aceStanding += self.aceStanding_inc
 
@@ -293,8 +291,7 @@ class RatedBattleAction(PlayerAction):
                  opp_mons_left: int|None = None,
                  result: ResultReport = ResultReport.Unreported,
                  lossStanding_inc: int = None,
-                 following_inc: int = None,
-                 actionType: ActionType = ActionType.RatedBattle):
+                 following_inc: int = None):
         self.opponent_id = opponent_id
         self.opponent_name = opponent_name
         self.player_mons_left = player_mons_left
@@ -309,7 +306,7 @@ class RatedBattleAction(PlayerAction):
         self.following_inc = following_inc
         if following_inc == None:
             self.following_inc = randint(5, 9)
-        self.actionType = actionType
+        self.actionType = ActionType.RatedBattle
 
 
     @property
@@ -436,15 +433,14 @@ class DuelAction(PlayerAction):
                  turn: int,
                  battleId: str,
                  result: ResultReport = ResultReport.Unreported,
-                 free: bool = False,
-                 actionType: ActionType = ActionType.Duel):
+                 free: bool = False):
         self.opponent_id = opponent_id
         self.opponent_name = opponent_name
         self.actionTurn = turn
         self.battleId = battleId
         self.result = result
         self.free = free
-        self.actionType = actionType
+        self.actionType = ActionType.Duel
 
     @property
     def actionCost(self) -> int:
@@ -505,7 +501,7 @@ class DuelAction(PlayerAction):
             player.packsToOpen += 2
             if breakLevel == 3:
                 thisActionIndex = player.queuedActions.index(self)
-                if not any([True for action in player.queuedActions[:thisActionIndex-1]
+                if not any([True for action in player.queuedActions[:thisActionIndex]
                             if isinstance(action, DuelAction)]):
                     player.packsToOpen += 1
             if breakLevel >= 4:
@@ -552,14 +548,13 @@ class DuelReceiveAction(PlayerAction):
                  opponent_name: str,
                  turn: int,
                  battleId: str,
-                 result: ResultReport = ResultReport.Unreported,
-                 actionType: ActionType = ActionType.DuelReceive):
+                 result: ResultReport = ResultReport.Unreported):
         self.opponent_id = opponent_id
         self.opponent_name = opponent_name
         self.actionTurn = turn
         self.battleId = battleId
         self.result = result
-        self.actionType = actionType
+        self.actionType = ActionType.DuelReceive
 
     @property
     def actionCost(self) -> int:
