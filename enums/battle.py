@@ -12,7 +12,8 @@ class ResultReport(IntEnum):
     Loss = auto()
 
 class ParticipantType(IntEnum):
+    # Do not change any of these values!
     Sender = 0
-    Opponent = auto()
-    Ally = auto()
-    Opponent2 = auto()
+    Opponent = 1
+    Ally = 2
+    Opponent2 = 3

@@ -8,7 +8,6 @@ __pycache__/
 
 # Private game information
 *_private.py
-gamedata/
 gamestate/
 players/
 backups/

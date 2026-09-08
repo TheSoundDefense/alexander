@@ -1,4 +1,27 @@
-from enum import StrEnum, IntEnum, auto
+from enum import StrEnum
 
 class ItemType(StrEnum):
-    pass
+    AceStarter = "Ace & Starter Only"
+    Berry = "Berry"
+    BerryCrafting = "Berry Crafting"
+    Consumable = "Consumable"
+    Crafting = "Crafting"
+    DamageBooster = "Damage Booster"
+    Evolution = "Evolution"
+    Fossil = "Fossil"
+    GreatTierBall = "Great Tier Ball"
+    HeldItem = "Held Item"
+    IncompletePlate = "Incomplete Plate"
+    Miscellaneous = "Miscellaneous"
+    PinchBerry = "Pinch Berry"
+    Plate = "Plate"
+    PokeBall = "Poke Ball"
+    PokeBallCrafting = "Poke Ball Crafting"
+    PokeTierBall = "Poke Tier Ball"
+    StatusCureBerry = "Status Cure Berry"
+    TMCrafting = "TM Crafting"
+    TypeResistBerry = "Type Resist Berry"
+    TypeShard = "Type Shard"
+    UltraTierBall = "Ultra Tier Ball"
+    Untradeable = "Untradeable"
+    WeatherStone = "Weather Stone"

@@ -1,0 +1,2559 @@
+{
+    "destiny-knot": {
+        "name": "destiny-knot",
+        "displayName": "Destiny Knot",
+        "lpCost": "400",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "metal-powder": {
+        "name": "metal-powder",
+        "displayName": "Metal Powder",
+        "lpCost": "600",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "quick-powder": {
+        "name": "quick-powder",
+        "displayName": "Quick Powder",
+        "lpCost": "600",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "iron-ball": {
+        "name": "iron-ball",
+        "displayName": "Iron Ball",
+        "lpCost": "600",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "mental-herb": {
+        "name": "mental-herb",
+        "displayName": "Mental Herb",
+        "lpCost": "600",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "grip-claw": {
+        "name": "grip-claw",
+        "displayName": "Grip Claw",
+        "lpCost": "800",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "ability-shield": {
+        "name": "ability-shield",
+        "displayName": "Ability Shield",
+        "lpCost": "1000",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "lagging-tail": {
+        "name": "lagging-tail",
+        "displayName": "Lagging Tail",
+        "lpCost": "1000",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "full-incense": {
+        "name": "full-incense",
+        "displayName": "Full Incense",
+        "lpCost": "1000",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "shell-bell": {
+        "name": "shell-bell",
+        "displayName": "Shell Bell",
+        "lpCost": "1500",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "sticky-barb": {
+        "name": "sticky-barb",
+        "displayName": "Sticky Barb",
+        "lpCost": "1500",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "mirror-herb": {
+        "name": "mirror-herb",
+        "displayName": "Mirror Herb",
+        "lpCost": "1500",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "protective-pads": {
+        "name": "protective-pads",
+        "displayName": "Protective Pads",
+        "lpCost": "1500",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "ring-target": {
+        "name": "ring-target",
+        "displayName": "Ring Target",
+        "lpCost": "1500",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "blunder-policy": {
+        "name": "blunder-policy",
+        "displayName": "Blunder Policy",
+        "lpCost": "2000",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "eject-button": {
+        "name": "eject-button",
+        "displayName": "Eject Button",
+        "lpCost": "2000",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "eject-pack": {
+        "name": "eject-pack",
+        "displayName": "Eject Pack",
+        "lpCost": "2500",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "snowball": {
+        "name": "snowball",
+        "displayName": "Snowball",
+        "lpCost": "1500",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "Consumable",
+            "HeldItem"
+        ]
+    },
+    "wide-lens": {
+        "name": "wide-lens",
+        "displayName": "Wide Lens",
+        "lpCost": "3000",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "luminous-moss": {
+        "name": "luminous-moss",
+        "displayName": "Luminous Moss",
+        "lpCost": "3000",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "room-service": {
+        "name": "room-service",
+        "displayName": "Room Service",
+        "lpCost": "3000",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "white-herb": {
+        "name": "white-herb",
+        "displayName": "White Herb",
+        "lpCost": "3000",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "red-card": {
+        "name": "red-card",
+        "displayName": "Red Card",
+        "lpCost": "3500",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "light-clay": {
+        "name": "light-clay",
+        "displayName": "Light Clay",
+        "lpCost": "6500",
+        "wildPointCost": 0,
+        "types": [
+            "Miscellaneous",
+            "HeldItem"
+        ]
+    },
+    "poke-ball": {
+        "name": "poke-ball",
+        "displayName": "Poke Ball",
+        "lpCost": "400",
+        "wildPointCost": 0,
+        "types": [
+            "Crafting",
+            "PokeBall"
+        ]
+    },
+    "t1-tm-disc": {
+        "name": "t1-tm-disc",
+        "displayName": "T1 TM Disc",
+        "lpCost": "500",
+        "wildPointCost": "10",
+        "types": [
+            "Crafting",
+            "TMCrafting"
+        ]
+    },
+    "t2-tm-disc": {
+        "name": "t2-tm-disc",
+        "displayName": "T2 TM Disc",
+        "lpCost": "750",
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "TMCrafting"
+        ]
+    },
+    "t3-tm-disc": {
+        "name": "t3-tm-disc",
+        "displayName": "T3 TM Disc",
+        "lpCost": "1000",
+        "wildPointCost": "40",
+        "types": [
+            "Crafting",
+            "TMCrafting"
+        ]
+    },
+    "t4-tm-disc": {
+        "name": "t4-tm-disc",
+        "displayName": "T4 TM Disc",
+        "lpCost": "1250",
+        "wildPointCost": "60",
+        "types": [
+            "Crafting",
+            "TMCrafting"
+        ]
+    },
+    "t5-tm-disc": {
+        "name": "t5-tm-disc",
+        "displayName": "T5 TM Disc",
+        "lpCost": "1500",
+        "wildPointCost": "90",
+        "types": [
+            "Crafting",
+            "TMCrafting"
+        ]
+    },
+    "air-balloon": {
+        "name": "air-balloon",
+        "displayName": "Air Balloon",
+        "lpCost": "4500",
+        "wildPointCost": 0,
+        "types": [
+            "AceStarter",
+            "HeldItem"
+        ]
+    },
+    "power-herb": {
+        "name": "power-herb",
+        "displayName": "Power Herb",
+        "lpCost": "4500",
+        "wildPointCost": 0,
+        "types": [
+            "AceStarter",
+            "HeldItem"
+        ]
+    },
+    "covert-cloak": {
+        "name": "covert-cloak",
+        "displayName": "Covert Cloak",
+        "lpCost": "5000",
+        "wildPointCost": 0,
+        "types": [
+            "AceStarter",
+            "HeldItem"
+        ]
+    },
+    "throat-spray": {
+        "name": "throat-spray",
+        "displayName": "Throat Spray",
+        "lpCost": "6000",
+        "wildPointCost": 0,
+        "types": [
+            "AceStarter",
+            "HeldItem"
+        ]
+    },
+    "eviolite": {
+        "name": "eviolite",
+        "displayName": "Eviolite",
+        "lpCost": "5000",
+        "wildPointCost": 0,
+        "types": [
+            "AceStarter",
+            "HeldItem"
+        ]
+    },
+    "loaded-dice": {
+        "name": "loaded-dice",
+        "displayName": "Loaded Dice",
+        "lpCost": "6000",
+        "wildPointCost": 0,
+        "types": [
+            "AceStarter",
+            "HeldItem"
+        ]
+    },
+    "weakness-policy": {
+        "name": "weakness-policy",
+        "displayName": "Weakness Policy",
+        "lpCost": "5000",
+        "wildPointCost": 0,
+        "types": [
+            "AceStarter",
+            "HeldItem"
+        ]
+    },
+    "choice-scarf": {
+        "name": "choice-scarf",
+        "displayName": "Choice Scarf",
+        "lpCost": "7500",
+        "wildPointCost": 0,
+        "types": [
+            "AceStarter",
+            "HeldItem"
+        ]
+    },
+    "lucky-punch": {
+        "name": "lucky-punch",
+        "displayName": "Lucky Punch",
+        "lpCost": "1000",
+        "wildPointCost": 0,
+        "types": [
+            "DamageBooster",
+            "HeldItem"
+        ]
+    },
+    "metronome": {
+        "name": "metronome",
+        "displayName": "Metronome",
+        "lpCost": "1500",
+        "wildPointCost": 0,
+        "types": [
+            "DamageBooster",
+            "HeldItem"
+        ]
+    },
+    "punching-glove": {
+        "name": "punching-glove",
+        "displayName": "Punching Glove",
+        "lpCost": "2000",
+        "wildPointCost": 0,
+        "types": [
+            "DamageBooster",
+            "HeldItem"
+        ]
+    },
+    "razor-claw": {
+        "name": "razor-claw",
+        "displayName": "Razor Claw",
+        "lpCost": "2500",
+        "wildPointCost": "25",
+        "types": [
+            "DamageBooster",
+            "Evolution",
+            "HeldItem"
+        ]
+    },
+    "scope-lens": {
+        "name": "scope-lens",
+        "displayName": "Scope Lens",
+        "lpCost": "2500",
+        "wildPointCost": 0,
+        "types": [
+            "DamageBooster",
+            "HeldItem"
+        ]
+    },
+    "muscle-band": {
+        "name": "muscle-band",
+        "displayName": "Muscle Band",
+        "lpCost": "3000",
+        "wildPointCost": 0,
+        "types": [
+            "DamageBooster",
+            "HeldItem"
+        ]
+    },
+    "wise-glasses": {
+        "name": "wise-glasses",
+        "displayName": "Wise Glasses",
+        "lpCost": "3000",
+        "wildPointCost": 0,
+        "types": [
+            "DamageBooster",
+            "HeldItem"
+        ]
+    },
+    "expert-belt": {
+        "name": "expert-belt",
+        "displayName": "Expert Belt",
+        "lpCost": "5000",
+        "wildPointCost": 0,
+        "types": [
+            "DamageBooster",
+            "HeldItem"
+        ]
+    },
+    "misty-seed": {
+        "name": "misty-seed",
+        "displayName": "Misty Seed",
+        "lpCost": "1000",
+        "wildPointCost": 0,
+        "types": [
+            "Consumable",
+            "HeldItem"
+        ]
+    },
+    "psychic-seed": {
+        "name": "psychic-seed",
+        "displayName": "Psychic Seed",
+        "lpCost": "1000",
+        "wildPointCost": 0,
+        "types": [
+            "Consumable",
+            "HeldItem"
+        ]
+    },
+    "electric-seed": {
+        "name": "electric-seed",
+        "displayName": "Electric Seed",
+        "lpCost": "1000",
+        "wildPointCost": 0,
+        "types": [
+            "Consumable",
+            "HeldItem"
+        ]
+    },
+    "grassy-seed": {
+        "name": "grassy-seed",
+        "displayName": "Grassy Seed",
+        "lpCost": "1000",
+        "wildPointCost": 0,
+        "types": [
+            "Consumable",
+            "HeldItem"
+        ]
+    },
+    "absorb-bulb": {
+        "name": "absorb-bulb",
+        "displayName": "Absorb Bulb",
+        "lpCost": "1500",
+        "wildPointCost": 0,
+        "types": [
+            "Consumable",
+            "HeldItem"
+        ]
+    },
+    "cell-battery": {
+        "name": "cell-battery",
+        "displayName": "Cell Battery",
+        "lpCost": "1500",
+        "wildPointCost": 0,
+        "types": [
+            "Consumable",
+            "HeldItem"
+        ]
+    },
+    "apricorn": {
+        "name": "apricorn",
+        "displayName": "Apricorn",
+        "lpCost": 0,
+        "wildPointCost": "5",
+        "types": [
+            "Crafting",
+            "PokeBallCrafting"
+        ]
+    },
+    "tumblestone": {
+        "name": "tumblestone",
+        "displayName": "Tumblestone",
+        "lpCost": 0,
+        "wildPointCost": "5",
+        "types": [
+            "Crafting",
+            "PokeBallCrafting"
+        ]
+    },
+    "black-tumblestone": {
+        "name": "black-tumblestone",
+        "displayName": "Black Tumblestone",
+        "lpCost": 0,
+        "wildPointCost": "10",
+        "types": [
+            "Crafting",
+            "PokeBallCrafting"
+        ]
+    },
+    "pink-chunk": {
+        "name": "pink-chunk",
+        "displayName": "Pink Chunk",
+        "lpCost": 0,
+        "wildPointCost": "5",
+        "types": [
+            "Crafting",
+            "PokeBallCrafting"
+        ]
+    },
+    "iron-chunk": {
+        "name": "iron-chunk",
+        "displayName": "Iron Chunk",
+        "lpCost": 0,
+        "wildPointCost": "5",
+        "types": [
+            "Crafting",
+            "PokeBallCrafting"
+        ]
+    },
+    "light-chunk": {
+        "name": "light-chunk",
+        "displayName": "Light Chunk",
+        "lpCost": 0,
+        "wildPointCost": "5",
+        "types": [
+            "Crafting",
+            "PokeBallCrafting"
+        ]
+    },
+    "sky-chunk": {
+        "name": "sky-chunk",
+        "displayName": "Sky Chunk",
+        "lpCost": 0,
+        "wildPointCost": "5",
+        "types": [
+            "Crafting",
+            "PokeBallCrafting"
+        ]
+    },
+    "tiny-chunk": {
+        "name": "tiny-chunk",
+        "displayName": "Tiny Chunk",
+        "lpCost": 0,
+        "wildPointCost": "5",
+        "types": [
+            "Crafting",
+            "PokeBallCrafting"
+        ]
+    },
+    "heavy-chunk": {
+        "name": "heavy-chunk",
+        "displayName": "Heavy Chunk",
+        "lpCost": 0,
+        "wildPointCost": "5",
+        "types": [
+            "Crafting",
+            "PokeBallCrafting"
+        ]
+    },
+    "wet-chunk": {
+        "name": "wet-chunk",
+        "displayName": "Wet Chunk",
+        "lpCost": 0,
+        "wildPointCost": "5",
+        "types": [
+            "Crafting",
+            "PokeBallCrafting"
+        ]
+    },
+    "type-shard": {
+        "name": "type-shard",
+        "displayName": "Type Shard",
+        "lpCost": 0,
+        "wildPointCost": "5",
+        "types": [
+            "Crafting",
+            "TMCrafting"
+        ]
+    },
+    "fire-stone": {
+        "name": "fire-stone",
+        "displayName": "Fire Stone",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Evolution"
+        ]
+    },
+    "water-stone": {
+        "name": "water-stone",
+        "displayName": "Water Stone",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Evolution"
+        ]
+    },
+    "thunder-stone": {
+        "name": "thunder-stone",
+        "displayName": "Thunder Stone",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Evolution"
+        ]
+    },
+    "leaf-stone": {
+        "name": "leaf-stone",
+        "displayName": "Leaf Stone",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Evolution"
+        ]
+    },
+    "moon-stone": {
+        "name": "moon-stone",
+        "displayName": "Moon Stone",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Evolution"
+        ]
+    },
+    "sun-stone": {
+        "name": "sun-stone",
+        "displayName": "Sun Stone",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Evolution"
+        ]
+    },
+    "shiny-stone": {
+        "name": "shiny-stone",
+        "displayName": "Shiny Stone",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Evolution"
+        ]
+    },
+    "dusk-stone": {
+        "name": "dusk-stone",
+        "displayName": "Dusk Stone",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Evolution"
+        ]
+    },
+    "dawn-stone": {
+        "name": "dawn-stone",
+        "displayName": "Dawn Stone",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Evolution"
+        ]
+    },
+    "ice-stone": {
+        "name": "ice-stone",
+        "displayName": "Ice Stone",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Evolution"
+        ]
+    },
+    "black-augurite": {
+        "name": "black-augurite",
+        "displayName": "Black Augurite",
+        "lpCost": 0,
+        "wildPointCost": "45",
+        "types": [
+            "Evolution"
+        ]
+    },
+    "galarica-cuff": {
+        "name": "galarica-cuff",
+        "displayName": "Galarica Cuff",
+        "lpCost": 0,
+        "wildPointCost": "30",
+        "types": [
+            "Evolution"
+        ]
+    },
+    "galarica-wreath": {
+        "name": "galarica-wreath",
+        "displayName": "Galarica Wreath",
+        "lpCost": 0,
+        "wildPointCost": "30",
+        "types": [
+            "Evolution"
+        ]
+    },
+    "deep-sea-scale": {
+        "name": "deep-sea-scale",
+        "displayName": "Deep Sea Scale",
+        "lpCost": 0,
+        "wildPointCost": "15",
+        "types": [
+            "Evolution",
+            "HeldItem"
+        ]
+    },
+    "deep-sea-tooth": {
+        "name": "deep-sea-tooth",
+        "displayName": "Deep Sea Tooth",
+        "lpCost": 0,
+        "wildPointCost": "15",
+        "types": [
+            "Evolution",
+            "HeldItem"
+        ]
+    },
+    "dubious-disc": {
+        "name": "dubious-disc",
+        "displayName": "Dubious Disc",
+        "lpCost": 0,
+        "wildPointCost": "25",
+        "types": [
+            "Evolution"
+        ]
+    },
+    "kings-rock": {
+        "name": "kings-rock",
+        "displayName": "King's Rock",
+        "lpCost": 0,
+        "wildPointCost": "25",
+        "types": [
+            "Evolution"
+        ]
+    },
+    "metal-alloy": {
+        "name": "metal-alloy",
+        "displayName": "Metal Alloy",
+        "lpCost": 0,
+        "wildPointCost": "25",
+        "types": [
+            "Evolution"
+        ]
+    },
+    "razor-fang": {
+        "name": "razor-fang",
+        "displayName": "Razor Fang",
+        "lpCost": 0,
+        "wildPointCost": "25",
+        "types": [
+            "Evolution"
+        ]
+    },
+    "upgrade": {
+        "name": "upgrade",
+        "displayName": "Upgrade",
+        "lpCost": 0,
+        "wildPointCost": "15",
+        "types": [
+            "Evolution"
+        ]
+    },
+    "sweet-heart": {
+        "name": "sweet-heart",
+        "displayName": "Sweet Heart",
+        "lpCost": 0,
+        "wildPointCost": "35",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "thorns": {
+        "name": "thorns",
+        "displayName": "Thorns",
+        "lpCost": 0,
+        "wildPointCost": "15",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "energy-powder": {
+        "name": "energy-powder",
+        "displayName": "Energy Powder",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "weakening-powder": {
+        "name": "weakening-powder",
+        "displayName": "Weakening Powder",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "strengthening-powder": {
+        "name": "strengthening-powder",
+        "displayName": "Strengthening Powder",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "power-powder": {
+        "name": "power-powder",
+        "displayName": "Power Powder",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "bracing-powder": {
+        "name": "bracing-powder",
+        "displayName": "Bracing Powder",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "fleeting-powder": {
+        "name": "fleeting-powder",
+        "displayName": "Fleeting Powder",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "striking-powder": {
+        "name": "striking-powder",
+        "displayName": "Striking Powder",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "lucky-powder": {
+        "name": "lucky-powder",
+        "displayName": "Lucky Powder",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "strength-balm": {
+        "name": "strength-balm",
+        "displayName": "Strength Balm",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "adrenaline-balm": {
+        "name": "adrenaline-balm",
+        "displayName": "Adrenaline Balm",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "antidote-balm": {
+        "name": "antidote-balm",
+        "displayName": "Antidote Balm",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "soothing-balm": {
+        "name": "soothing-balm",
+        "displayName": "Soothing Balm",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "boiling-balm": {
+        "name": "boiling-balm",
+        "displayName": "Boiling Balm",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "clearing-balm": {
+        "name": "clearing-balm",
+        "displayName": "Clearing Balm",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "heating-balm": {
+        "name": "heating-balm",
+        "displayName": "Heating Balm",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "grounding-balm": {
+        "name": "grounding-balm",
+        "displayName": "Grounding Balm",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "burning-balm": {
+        "name": "burning-balm",
+        "displayName": "Burning Balm",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "shocking-balm": {
+        "name": "shocking-balm",
+        "displayName": "Shocking Balm",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "smothering-balm": {
+        "name": "smothering-balm",
+        "displayName": "Smothering Balm",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "ephemeral-balm": {
+        "name": "ephemeral-balm",
+        "displayName": "Ephemeral Balm",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "freezing-balm": {
+        "name": "freezing-balm",
+        "displayName": "Freezing Balm",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "advanced-balm": {
+        "name": "advanced-balm",
+        "displayName": "Advanced Balm",
+        "lpCost": 0,
+        "wildPointCost": "20",
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
+    "big-root": {
+        "name": "big-root",
+        "displayName": "Big Root",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Miscellaneous"
+        ]
+    },
+    "binding-band": {
+        "name": "binding-band",
+        "displayName": "Binding Band",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Miscellaneous"
+        ]
+    },
+    "float-stone": {
+        "name": "float-stone",
+        "displayName": "Float Stone",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Miscellaneous"
+        ]
+    },
+    "shed-shell": {
+        "name": "shed-shell",
+        "displayName": "Shed Shell",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Miscellaneous"
+        ]
+    },
+    "soothe-bell": {
+        "name": "soothe-bell",
+        "displayName": "Soothe Bell",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem"
+        ]
+    },
+    "utility-umbrella": {
+        "name": "utility-umbrella",
+        "displayName": "Utility Umbrella",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Miscellaneous"
+        ]
+    },
+    "zoom-lens": {
+        "name": "zoom-lens",
+        "displayName": "Zoom Lens",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Miscellaneous"
+        ]
+    },
+    "black-belt": {
+        "name": "black-belt",
+        "displayName": "Black Belt",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "DamageBooster"
+        ]
+    },
+    "black-glasses": {
+        "name": "black-glasses",
+        "displayName": "Black Glasses",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem"
+        ]
+    },
+    "charcoal": {
+        "name": "charcoal",
+        "displayName": "Charcoal",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "DamageBooster"
+        ]
+    },
+    "draco-plate": {
+        "name": "draco-plate",
+        "displayName": "Draco Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Plate"
+        ]
+    },
+    "dragon-fang": {
+        "name": "dragon-fang",
+        "displayName": "Dragon Fang",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "DamageBooster"
+        ]
+    },
+    "dread-plate": {
+        "name": "dread-plate",
+        "displayName": "Dread Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Plate"
+        ]
+    },
+    "earth-plate": {
+        "name": "earth-plate",
+        "displayName": "Earth Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Plate"
+        ]
+    },
+    "fairy-feather": {
+        "name": "fairy-feather",
+        "displayName": "Fairy Feather",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "DamageBooster"
+        ]
+    },
+    "fist-plate": {
+        "name": "fist-plate",
+        "displayName": "Fist Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Plate"
+        ]
+    },
+    "flame-plate": {
+        "name": "flame-plate",
+        "displayName": "Flame Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Plate"
+        ]
+    },
+    "hard-stone": {
+        "name": "hard-stone",
+        "displayName": "Hard Stone",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "DamageBooster"
+        ]
+    },
+    "icicle-plate": {
+        "name": "icicle-plate",
+        "displayName": "Icicle Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Plate"
+        ]
+    },
+    "insect-plate": {
+        "name": "insect-plate",
+        "displayName": "Insect Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Plate"
+        ]
+    },
+    "iron-plate": {
+        "name": "iron-plate",
+        "displayName": "Iron Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Plate"
+        ]
+    },
+    "magnet": {
+        "name": "magnet",
+        "displayName": "Magnet",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "DamageBooster"
+        ]
+    },
+    "meadow-plate": {
+        "name": "meadow-plate",
+        "displayName": "Meadow Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Plate"
+        ]
+    },
+    "metal-coat": {
+        "name": "metal-coat",
+        "displayName": "Metal Coat",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "DamageBooster"
+        ]
+    },
+    "mind-plate": {
+        "name": "mind-plate",
+        "displayName": "Mind Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Plate"
+        ]
+    },
+    "miracle-seed": {
+        "name": "miracle-seed",
+        "displayName": "Miracle Seed",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "DamageBooster"
+        ]
+    },
+    "mystic-water": {
+        "name": "mystic-water",
+        "displayName": "Mystic Water",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "DamageBooster"
+        ]
+    },
+    "never-melt-ice": {
+        "name": "never-melt-ice",
+        "displayName": "Never-Melt Ice",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "DamageBooster"
+        ]
+    },
+    "pixie-plate": {
+        "name": "pixie-plate",
+        "displayName": "Pixie Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Plate"
+        ]
+    },
+    "poison-barb": {
+        "name": "poison-barb",
+        "displayName": "Poison Barb",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "DamageBooster"
+        ]
+    },
+    "sharp-beak": {
+        "name": "sharp-beak",
+        "displayName": "Sharp Beak",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "DamageBooster"
+        ]
+    },
+    "silk-scarf": {
+        "name": "silk-scarf",
+        "displayName": "Silk Scarf",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "DamageBooster"
+        ]
+    },
+    "silver-powder": {
+        "name": "silver-powder",
+        "displayName": "Silver Powder",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "DamageBooster"
+        ]
+    },
+    "sky-plate": {
+        "name": "sky-plate",
+        "displayName": "Sky Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Plate"
+        ]
+    },
+    "soft-sand": {
+        "name": "soft-sand",
+        "displayName": "Soft Sand",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "DamageBooster"
+        ]
+    },
+    "spell-tag": {
+        "name": "spell-tag",
+        "displayName": "Spell Tag",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "DamageBooster"
+        ]
+    },
+    "splash-plate": {
+        "name": "splash-plate",
+        "displayName": "Splash Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Plate"
+        ]
+    },
+    "spooky-plate": {
+        "name": "spooky-plate",
+        "displayName": "Spooky Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Plate"
+        ]
+    },
+    "stone-plate": {
+        "name": "stone-plate",
+        "displayName": "Stone Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Plate"
+        ]
+    },
+    "toxic-plate": {
+        "name": "toxic-plate",
+        "displayName": "Toxic Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Plate"
+        ]
+    },
+    "twisted-spoon": {
+        "name": "twisted-spoon",
+        "displayName": "Twisted Spoon",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "DamageBooster"
+        ]
+    },
+    "zap-plate": {
+        "name": "zap-plate",
+        "displayName": "Zap Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Plate"
+        ]
+    },
+    "clear-amulet": {
+        "name": "clear-amulet",
+        "displayName": "Clear Amulet",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Untradeable"
+        ]
+    },
+    "damp-rock": {
+        "name": "damp-rock",
+        "displayName": "Damp Rock",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "WeatherStone"
+        ]
+    },
+    "heat-rock": {
+        "name": "heat-rock",
+        "displayName": "Heat Rock",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "WeatherStone"
+        ]
+    },
+    "heavy-duty-boots": {
+        "name": "heavy-duty-boots",
+        "displayName": "Heavy-Duty Boots",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Untradeable"
+        ]
+    },
+    "icy-rock": {
+        "name": "icy-rock",
+        "displayName": "Icy Rock",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "WeatherStone"
+        ]
+    },
+    "smooth-rock": {
+        "name": "smooth-rock",
+        "displayName": "Smooth Rock",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "WeatherStone"
+        ]
+    },
+    "terrain-extender": {
+        "name": "terrain-extender",
+        "displayName": "Terrain Extender",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem",
+            "Untradeable"
+        ]
+    },
+    "leek": {
+        "name": "leek",
+        "displayName": "Leek",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem"
+        ]
+    },
+    "thick-club": {
+        "name": "thick-club",
+        "displayName": "Thick Club",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem"
+        ]
+    },
+    "odd-incense": {
+        "name": "odd-incense",
+        "displayName": "Odd Incense",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem"
+        ]
+    },
+    "wave-incense": {
+        "name": "wave-incense",
+        "displayName": "Wave Incense",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem"
+        ]
+    },
+    "sea-incense": {
+        "name": "sea-incense",
+        "displayName": "Sea Incense",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem"
+        ]
+    },
+    "helix-fossil": {
+        "name": "helix-fossil",
+        "displayName": "Helix Fossil",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Fossil"
+        ]
+    },
+    "dome-fossil": {
+        "name": "dome-fossil",
+        "displayName": "Dome Fossil",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Fossil"
+        ]
+    },
+    "old-amber": {
+        "name": "old-amber",
+        "displayName": "Old Amber",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Fossil"
+        ]
+    },
+    "root-fossil": {
+        "name": "root-fossil",
+        "displayName": "Root Fossil",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Fossil"
+        ]
+    },
+    "claw-fossil": {
+        "name": "claw-fossil",
+        "displayName": "Claw Fossil",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Fossil"
+        ]
+    },
+    "skull-fossil": {
+        "name": "skull-fossil",
+        "displayName": "Skull Fossil",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Fossil"
+        ]
+    },
+    "armor-fossil": {
+        "name": "armor-fossil",
+        "displayName": "Armor Fossil",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Fossil"
+        ]
+    },
+    "cover-fossil": {
+        "name": "cover-fossil",
+        "displayName": "Cover Fossil",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Fossil"
+        ]
+    },
+    "plume-fossil": {
+        "name": "plume-fossil",
+        "displayName": "Plume Fossil",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Fossil"
+        ]
+    },
+    "fossilized-bird": {
+        "name": "fossilized-bird",
+        "displayName": "Fossilized Bird",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Fossil"
+        ]
+    },
+    "fossilized-fish": {
+        "name": "fossilized-fish",
+        "displayName": "Fossilized Fish",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Fossil"
+        ]
+    },
+    "fossilized-drake": {
+        "name": "fossilized-drake",
+        "displayName": "Fossilized Drake",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Fossil"
+        ]
+    },
+    "fossilized-dino": {
+        "name": "fossilized-dino",
+        "displayName": "Fossilized Dino",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Fossil"
+        ]
+    },
+    "black-sludge": {
+        "name": "black-sludge",
+        "displayName": "Black Sludge",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "AceStarter",
+            "HeldItem"
+        ]
+    },
+    "rocky-helmet": {
+        "name": "rocky-helmet",
+        "displayName": "Rocky Helmet",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "AceStarter",
+            "HeldItem"
+        ]
+    },
+    "safety-goggles": {
+        "name": "safety-goggles",
+        "displayName": "Safety Goggles",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "AceStarter",
+            "HeldItem"
+        ]
+    },
+    "inc-blank-plate": {
+        "name": "inc-blank-plate",
+        "displayName": "Inc. Blank Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "IncompletePlate"
+        ]
+    },
+    "inc-fist-plate": {
+        "name": "inc-fist-plate",
+        "displayName": "Inc. Fist Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "IncompletePlate"
+        ]
+    },
+    "inc-sky-plate": {
+        "name": "inc-sky-plate",
+        "displayName": "Inc. Sky Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "IncompletePlate"
+        ]
+    },
+    "inc-toxic-plate": {
+        "name": "inc-toxic-plate",
+        "displayName": "Inc. Toxic Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "IncompletePlate"
+        ]
+    },
+    "inc-earth-plate": {
+        "name": "inc-earth-plate",
+        "displayName": "Inc. Earth Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "IncompletePlate"
+        ]
+    },
+    "inc-stone-plate": {
+        "name": "inc-stone-plate",
+        "displayName": "Inc. Stone Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "IncompletePlate"
+        ]
+    },
+    "inc-insect-plate": {
+        "name": "inc-insect-plate",
+        "displayName": "Inc. Insect Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "IncompletePlate"
+        ]
+    },
+    "inc-spooky-plate": {
+        "name": "inc-spooky-plate",
+        "displayName": "Inc. Spooky Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "IncompletePlate"
+        ]
+    },
+    "inc-iron-plate": {
+        "name": "inc-iron-plate",
+        "displayName": "Inc. Iron Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "IncompletePlate"
+        ]
+    },
+    "inc-flame-plate": {
+        "name": "inc-flame-plate",
+        "displayName": "Inc Flame Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "IncompletePlate"
+        ]
+    },
+    "inc-splash-plate": {
+        "name": "inc-splash-plate",
+        "displayName": "Inc. Splash Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "IncompletePlate"
+        ]
+    },
+    "inc-meadow-plate": {
+        "name": "inc-meadow-plate",
+        "displayName": "Inc. Meadow Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "IncompletePlate"
+        ]
+    },
+    "inc-zap-plate": {
+        "name": "inc-zap-plate",
+        "displayName": "Inc. Zap Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "IncompletePlate"
+        ]
+    },
+    "inc-mind-plate": {
+        "name": "inc-mind-plate",
+        "displayName": "Inc. Mind Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "IncompletePlate"
+        ]
+    },
+    "inc-icicle-plate": {
+        "name": "inc-icicle-plate",
+        "displayName": "Inc. Icicle Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "IncompletePlate"
+        ]
+    },
+    "inc-draco-plate": {
+        "name": "inc-draco-plate",
+        "displayName": "Inc. Draco Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "IncompletePlate"
+        ]
+    },
+    "inc-dread-plate": {
+        "name": "inc-dread-plate",
+        "displayName": "Inc. Dread Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "IncompletePlate"
+        ]
+    },
+    "inc-pixie-plate": {
+        "name": "inc-pixie-plate",
+        "displayName": "Inc. Pixie Plate",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "IncompletePlate"
+        ]
+    },
+    "normal-shard": {
+        "name": "normal-shard",
+        "displayName": "Normal Shard",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TypeShard"
+        ]
+    },
+    "fighting-shard": {
+        "name": "fighting-shard",
+        "displayName": "Fighting Shard",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TypeShard"
+        ]
+    },
+    "flying-shard": {
+        "name": "flying-shard",
+        "displayName": "Flying Shard",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TypeShard"
+        ]
+    },
+    "poison-shard": {
+        "name": "poison-shard",
+        "displayName": "Poison Shard",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TypeShard"
+        ]
+    },
+    "ground-shard": {
+        "name": "ground-shard",
+        "displayName": "Ground Shard",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TypeShard"
+        ]
+    },
+    "rock-shard": {
+        "name": "rock-shard",
+        "displayName": "Rock Shard",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TypeShard"
+        ]
+    },
+    "bug-shard": {
+        "name": "bug-shard",
+        "displayName": "Bug Shard",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TypeShard"
+        ]
+    },
+    "ghost-shard": {
+        "name": "ghost-shard",
+        "displayName": "Ghost Shard",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TypeShard"
+        ]
+    },
+    "steel-shard": {
+        "name": "steel-shard",
+        "displayName": "Steel Shard",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TypeShard"
+        ]
+    },
+    "fire-shard": {
+        "name": "fire-shard",
+        "displayName": "Fire Shard",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TypeShard"
+        ]
+    },
+    "water-shard": {
+        "name": "water-shard",
+        "displayName": "Water Shard",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TypeShard"
+        ]
+    },
+    "grass-shard": {
+        "name": "grass-shard",
+        "displayName": "Grass Shard",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TypeShard"
+        ]
+    },
+    "electric-shard": {
+        "name": "electric-shard",
+        "displayName": "Electric Shard",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TypeShard"
+        ]
+    },
+    "psychic-shard": {
+        "name": "psychic-shard",
+        "displayName": "Psychic Shard",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TypeShard"
+        ]
+    },
+    "ice-shard": {
+        "name": "ice-shard",
+        "displayName": "Ice Shard",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TypeShard"
+        ]
+    },
+    "dragon-shard": {
+        "name": "dragon-shard",
+        "displayName": "Dragon Shard",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TypeShard"
+        ]
+    },
+    "dark-shard": {
+        "name": "dark-shard",
+        "displayName": "Dark Shard",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TypeShard"
+        ]
+    },
+    "fairy-shard": {
+        "name": "fairy-shard",
+        "displayName": "Fairy Shard",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TypeShard"
+        ]
+    },
+    "support-shard": {
+        "name": "support-shard",
+        "displayName": "Support Shard",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TypeShard"
+        ]
+    },
+    "red-fragment": {
+        "name": "red-fragment",
+        "displayName": "Red Fragment",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": []
+    },
+    "green-fragment": {
+        "name": "green-fragment",
+        "displayName": "Green Fragment",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": []
+    },
+    "yellow-fragment": {
+        "name": "yellow-fragment",
+        "displayName": "Yellow Fragment",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": []
+    },
+    "blue-fragment": {
+        "name": "blue-fragment",
+        "displayName": "Blue Fragment",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": []
+    },
+    "antique": {
+        "name": "antique",
+        "displayName": "Antique",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": []
+    },
+    "oran-berry": {
+        "name": "oran-berry",
+        "displayName": "Oran Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry"
+        ]
+    },
+    "berry-juice": {
+        "name": "berry-juice",
+        "displayName": "Berry Juice",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry"
+        ]
+    },
+    "cheri-berry": {
+        "name": "cheri-berry",
+        "displayName": "Cheri Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "StatusCureBerry"
+        ]
+    },
+    "chesto-berry": {
+        "name": "chesto-berry",
+        "displayName": "Chesto Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "StatusCureBerry"
+        ]
+    },
+    "pecha-berry": {
+        "name": "pecha-berry",
+        "displayName": "Pecha Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "StatusCureBerry"
+        ]
+    },
+    "rawst-berry": {
+        "name": "rawst-berry",
+        "displayName": "Rawst Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "StatusCureBerry"
+        ]
+    },
+    "aspear-berry": {
+        "name": "aspear-berry",
+        "displayName": "Aspear Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "StatusCureBerry"
+        ]
+    },
+    "lum-berry": {
+        "name": "lum-berry",
+        "displayName": "Lum Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "StatusCureBerry"
+        ]
+    },
+    "figy-berry": {
+        "name": "figy-berry",
+        "displayName": "Figy Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "PinchBerry"
+        ]
+    },
+    "wiki-berry": {
+        "name": "wiki-berry",
+        "displayName": "Wiki Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "PinchBerry"
+        ]
+    },
+    "mago-berry": {
+        "name": "mago-berry",
+        "displayName": "Mago Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "PinchBerry"
+        ]
+    },
+    "aguav-berry": {
+        "name": "aguav-berry",
+        "displayName": "Aguav Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "PinchBerry"
+        ]
+    },
+    "tapapa-berry": {
+        "name": "tapapa-berry",
+        "displayName": "Tapapa Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "PinchBerry"
+        ]
+    },
+    "occa-berry": {
+        "name": "occa-berry",
+        "displayName": "Occa Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "TypeResistBerry"
+        ]
+    },
+    "passho-berry": {
+        "name": "passho-berry",
+        "displayName": "Passho Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "TypeResistBerry"
+        ]
+    },
+    "wacan-berry": {
+        "name": "wacan-berry",
+        "displayName": "Wacan Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "TypeResistBerry"
+        ]
+    },
+    "rindo-berry": {
+        "name": "rindo-berry",
+        "displayName": "Rindo Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "TypeResistBerry"
+        ]
+    },
+    "yache-berry": {
+        "name": "yache-berry",
+        "displayName": "Yache Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "TypeResistBerry"
+        ]
+    },
+    "chople-berry": {
+        "name": "chople-berry",
+        "displayName": "Chople Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "TypeResistBerry"
+        ]
+    },
+    "kebia-berry": {
+        "name": "kebia-berry",
+        "displayName": "Kebia Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "TypeResistBerry"
+        ]
+    },
+    "shuca-berry": {
+        "name": "shuca-berry",
+        "displayName": "Shuca Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "TypeResistBerry"
+        ]
+    },
+    "coba-berry": {
+        "name": "coba-berry",
+        "displayName": "Coba Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "TypeResistBerry"
+        ]
+    },
+    "payapa-berry": {
+        "name": "payapa-berry",
+        "displayName": "Payapa Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "TypeResistBerry"
+        ]
+    },
+    "tanga-berry": {
+        "name": "tanga-berry",
+        "displayName": "Tanga Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "TypeResistBerry"
+        ]
+    },
+    "charti-berry": {
+        "name": "charti-berry",
+        "displayName": "Charti Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "TypeResistBerry"
+        ]
+    },
+    "kasib-berry": {
+        "name": "kasib-berry",
+        "displayName": "Kasib Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "TypeResistBerry"
+        ]
+    },
+    "haban-berry": {
+        "name": "haban-berry",
+        "displayName": "Haban Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "TypeResistBerry"
+        ]
+    },
+    "colbur-berry": {
+        "name": "colbur-berry",
+        "displayName": "Colbur Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "TypeResistBerry"
+        ]
+    },
+    "babiri-berry": {
+        "name": "babiri-berry",
+        "displayName": "Babiri Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "TypeResistBerry"
+        ]
+    },
+    "chilan-berry": {
+        "name": "chilan-berry",
+        "displayName": "Chilan Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "TypeResistBerry"
+        ]
+    },
+    "roseli-berry": {
+        "name": "roseli-berry",
+        "displayName": "Roseli Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "TypeResistBerry"
+        ]
+    },
+    "great-ball": {
+        "name": "great-ball",
+        "displayName": "Great Ball ",
+        "lpCost": "900",
+        "wildPointCost": 0,
+        "types": [
+            "PokeBall",
+            "GreatTierBall"
+        ]
+    },
+    "friend-ball": {
+        "name": "friend-ball",
+        "displayName": "Friend Ball",
+        "lpCost": "900",
+        "wildPointCost": 0,
+        "types": [
+            "PokeBall",
+            "GreatTierBall"
+        ]
+    },
+    "heavy-ball": {
+        "name": "heavy-ball",
+        "displayName": "Heavy Ball",
+        "lpCost": "900",
+        "wildPointCost": 0,
+        "types": [
+            "PokeBall",
+            "GreatTierBall"
+        ]
+    },
+    "fast-ball": {
+        "name": "fast-ball",
+        "displayName": "Fast Ball",
+        "lpCost": "900",
+        "wildPointCost": 0,
+        "types": [
+            "PokeBall",
+            "GreatTierBall"
+        ]
+    },
+    "repeat-ball": {
+        "name": "repeat-ball",
+        "displayName": "Repeat Ball",
+        "lpCost": "900",
+        "wildPointCost": 0,
+        "types": [
+            "PokeBall",
+            "GreatTierBall"
+        ]
+    },
+    "nest-ball": {
+        "name": "nest-ball",
+        "displayName": "Nest Ball",
+        "lpCost": "900",
+        "wildPointCost": 0,
+        "types": [
+            "PokeBall",
+            "GreatTierBall"
+        ]
+    },
+    "ultra-ball": {
+        "name": "ultra-ball",
+        "displayName": "Ultra Ball",
+        "lpCost": "1500",
+        "wildPointCost": 0,
+        "types": [
+            "PokeBall",
+            "UltraTierBall"
+        ]
+    },
+    "heart-scale": {
+        "name": "heart-scale",
+        "displayName": "Heart Scale",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": []
+    },
+    "luxury-ball": {
+        "name": "luxury-ball",
+        "displayName": "Luxury Ball",
+        "lpCost": "1500",
+        "wildPointCost": 0,
+        "types": [
+            "PokeBall",
+            "UltraTierBall"
+        ]
+    },
+    "timer-ball": {
+        "name": "timer-ball",
+        "displayName": "Timer Ball",
+        "lpCost": "1500",
+        "wildPointCost": 0,
+        "types": [
+            "PokeBall",
+            "UltraTierBall"
+        ]
+    },
+    "dusk-ball": {
+        "name": "dusk-ball",
+        "displayName": "Dusk Ball",
+        "lpCost": "1500",
+        "wildPointCost": 0,
+        "types": [
+            "PokeBall",
+            "UltraTierBall"
+        ]
+    },
+    "net-ball": {
+        "name": "net-ball",
+        "displayName": "Net Ball",
+        "lpCost": "1500",
+        "wildPointCost": 0,
+        "types": [
+            "PokeBall",
+            "UltraTierBall"
+        ]
+    },
+    "dive-ball": {
+        "name": "dive-ball",
+        "displayName": "Dive Ball",
+        "lpCost": "1500",
+        "wildPointCost": 0,
+        "types": [
+            "PokeBall",
+            "UltraTierBall"
+        ]
+    },
+    "quick-ball": {
+        "name": "quick-ball",
+        "displayName": "Quick Ball",
+        "lpCost": "1500",
+        "wildPointCost": 0,
+        "types": [
+            "PokeBall",
+            "UltraTierBall"
+        ]
+    },
+    "level-ball": {
+        "name": "level-ball",
+        "displayName": "Level Ball",
+        "lpCost": "1500",
+        "wildPointCost": 0,
+        "types": [
+            "PokeBall",
+            "UltraTierBall"
+        ]
+    }
+}

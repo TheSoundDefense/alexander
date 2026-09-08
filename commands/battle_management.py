@@ -317,8 +317,7 @@ def complete_battle(battle: Battle, recordingUnfainted: bool):
 
     for player in participants:
         # Report the result to the action
-        action: RatedBattleAction = [action for action in player.queuedActions
-                                     if hasattr(action, 'battleId') and action.battleId == battle.battleId][0]
+        action = battle.linkedAction(player)
         action.result = battle.resultReports[player.discordId]
 
         # Duels are added to a player's duel history IF they are the one who used the Duel action
@@ -390,7 +389,7 @@ def close_rated_signups_backend():
         oddPlayer = BasePlayer.load(pool.oddOneOut["userid"])
         oddAction = [action for action in oddPlayer.queuedActions
                   if action.actionType == ActionType.RatedBattle and action.opponent_id == ''][0]
-        oddAction.opponent_id = "319472632493768705"
+        oddAction.opponent_id = None
         oddAction.opponent_name = 'Gym Leader'
         oddAction.battleId = None
         oddPlayer.save()

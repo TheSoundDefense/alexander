@@ -8,6 +8,7 @@ import json
 from info.state_files import ACTIVE_BATTLES_STATE_FILE, FINISHED_BATTLES_STATE_FILE, RATED_POOL_STATE_FILE
 from enums.actions import ActionType
 from enums.battle import BattleType, ResultReport, ParticipantType
+from utils.locks import GetStateLock
 from utils.state_io import read_state_json, write_state_json
 from utils.message_utils import PlayerMessage, CardType, format_list_with_and
 
@@ -72,15 +73,11 @@ class Battle(ABC):
 
     @property
     def allConfirmed(self) -> bool:
-        if all([True if b in self.confirmedParticipants else False for b in self.participantIDs]):
-            return True
-        return False
+        return all([True if b in self.confirmedParticipants else False for b in self.participantIDs])
 
     @property
     def allReported(self) -> bool:
-        if all([True if b in list(self.resultReports.keys()) else False for b in self.participantIDs]):
-            return True
-        return False
+        return all([True if b in list(self.resultReports.keys()) else False for b in self.participantIDs])
 
     @property
     def reportsAgree(self) -> bool:
@@ -235,13 +232,15 @@ class Battle(ABC):
         pass
 
     def save(self):
-        active_battles = read_state_json(ACTIVE_BATTLES_STATE_FILE)
-        active_battles[self.battleId] = self.toJson()
-        write_state_json(ACTIVE_BATTLES_STATE_FILE, active_battles)
+        with GetStateLock(ACTIVE_BATTLES_STATE_FILE):
+            active_battles = read_state_json(ACTIVE_BATTLES_STATE_FILE)
+            active_battles[self.battleId] = self.toJson()
+            write_state_json(ACTIVE_BATTLES_STATE_FILE, active_battles)
 
     @classmethod
     def load(cls, battleId) -> Battle:
-        active_battles = read_state_json(ACTIVE_BATTLES_STATE_FILE)
+        with GetStateLock(ACTIVE_BATTLES_STATE_FILE):
+            active_battles = read_state_json(ACTIVE_BATTLES_STATE_FILE)
         if battleId not in active_battles:
             raise InvalidBattleException(f"No active battle found with ID {battleId}.")
         return cls.fromJson(active_battles[battleId])
@@ -263,7 +262,7 @@ class Battle(ABC):
     def get_BattleResult_obj(self, userid: str, score_excused: bool = True) -> BattleResult:
         if not self.reportsAgree or (isinstance(self, RatedBattle) and (not score_excused and not self.scoresAgree)):
             raise UnfinishedBattleException(f"The {self.battleType.value} with ID {self.battleId} "
-                                            f"is not fully reported yet, so a BattleReport object can't be made")
+                                            f"is not fully reported yet, so a BattleResult object can't be made")
         if isinstance(self, UnratedMultiBattle):
             opponents = self.opponentTeam(userid)
             ally = self.ally
@@ -279,9 +278,10 @@ class Battle(ABC):
         return battleResult
 
     def delete(self):
-        active_battles = read_state_json(ACTIVE_BATTLES_STATE_FILE)
-        active_battles.pop(self.battleId)
-        write_state_json(ACTIVE_BATTLES_STATE_FILE, active_battles)
+        with GetStateLock(ACTIVE_BATTLES_STATE_FILE):
+            active_battles = read_state_json(ACTIVE_BATTLES_STATE_FILE)
+            active_battles.pop(self.battleId)
+            write_state_json(ACTIVE_BATTLES_STATE_FILE, active_battles)
 
     def move_to_finished_battles(self):
         finished_battles = FinishedBattles.load()
@@ -796,12 +796,14 @@ class RatedPool:
         self.save()
 
     def save(self):
-        pool = self.toJson()
-        write_state_json(RATED_POOL_STATE_FILE, pool)
+        with GetStateLock(RATED_POOL_STATE_FILE):
+            pool = self.toJson()
+            write_state_json(RATED_POOL_STATE_FILE, pool)
 
     @classmethod
     def load(cls) -> RatedPool:
-        pool = read_state_json(RATED_POOL_STATE_FILE)
+        with GetStateLock(RATED_POOL_STATE_FILE):
+            pool = read_state_json(RATED_POOL_STATE_FILE)
         if not pool:
             pool = RatedPool(openForSignups=True)
             return pool
@@ -848,12 +850,14 @@ class ActiveBattles:
         return cls(battles=battles)
 
     def save(self):
-        active_battles = self.toJson()
-        write_state_json(ACTIVE_BATTLES_STATE_FILE, active_battles)
+        with GetStateLock(ACTIVE_BATTLES_STATE_FILE):
+            active_battles = self.toJson()
+            write_state_json(ACTIVE_BATTLES_STATE_FILE, active_battles)
 
     @classmethod
     def load(cls) -> ActiveBattles:
-        active_battles = read_state_json(ACTIVE_BATTLES_STATE_FILE)
+        with GetStateLock(ACTIVE_BATTLES_STATE_FILE):
+            active_battles = read_state_json(ACTIVE_BATTLES_STATE_FILE)
         return cls.fromJson(active_battles)
 
 
@@ -883,10 +887,12 @@ class FinishedBattles:
         return cls(battles=battles)
 
     def save(self):
-        finished_battles = self.toJson()
-        write_state_json(FINISHED_BATTLES_STATE_FILE, finished_battles)
+        with GetStateLock(FINISHED_BATTLES_STATE_FILE):
+            finished_battles = self.toJson()
+            write_state_json(FINISHED_BATTLES_STATE_FILE, finished_battles)
 
     @classmethod
     def load(cls) -> FinishedBattles:
-        finished_battles = read_state_json(FINISHED_BATTLES_STATE_FILE)
+        with GetStateLock(FINISHED_BATTLES_STATE_FILE):
+            finished_battles = read_state_json(FINISHED_BATTLES_STATE_FILE)
         return cls.fromJson(finished_battles)
