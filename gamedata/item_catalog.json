@@ -343,7 +343,7 @@
     "eviolite": {
         "name": "eviolite",
         "displayName": "Eviolite",
-        "lpCost": "5000",
+        "lpCost": "6000",
         "wildPointCost": 0,
         "types": [
             "AceStarter",
@@ -1477,8 +1477,7 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "HeldItem",
-            "Untradeable"
+            "HeldItem"
         ]
     },
     "damp-rock": {
@@ -1537,8 +1536,7 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "HeldItem",
-            "Untradeable"
+            "HeldItem"
         ]
     },
     "leek": {
@@ -1592,7 +1590,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "dome-fossil": {
@@ -1601,7 +1600,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "old-amber": {
@@ -1610,7 +1610,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "root-fossil": {
@@ -1619,7 +1620,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "claw-fossil": {
@@ -1628,7 +1630,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "skull-fossil": {
@@ -1637,7 +1640,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "armor-fossil": {
@@ -1646,7 +1650,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "cover-fossil": {
@@ -1655,7 +1660,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "plume-fossil": {
@@ -1664,7 +1670,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "fossilized-bird": {
@@ -1673,7 +1680,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "fossilized-fish": {
@@ -1682,7 +1690,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "fossilized-drake": {
@@ -1691,7 +1700,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "fossilized-dino": {
@@ -1700,7 +1710,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "black-sludge": {
