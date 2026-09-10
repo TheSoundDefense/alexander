@@ -46,22 +46,22 @@ NO_VALUE = "EZBNONE"
 
 def build_easy_button(name: str, label: str, *args: str) -> Button:
     argValues = [a if a else NO_VALUE for a in args]
-    validationRegex = re.compile("^\w+$")
+    validationRegex = re.compile(r"^\w+$")
     for arg in argValues:
         if not validationRegex.match(arg):
             raise EasyButtonException(f"Easy button argument {arg} "
                                         "contains invalid characters.")
     buttonId = f"{name}_{DELIMETER.join(argValues)}"
     return Button(
-        style=ButtonStyle.BLUE,
+        style=ButtonStyle.PRIMARY,
         label=label,
         custom_id=buttonId
     )
 
 def easy_button_callback(buttonName: str, *args: str):
     def easy_button_decorator(callbackFn):
-        matchStr = DELIMETER.join(["(\w+)" for _ in args])
-        buttonRegex = re.compile(f"^{buttonName}_{matchStr}$")
+        matchStr = DELIMETER.join([r"(\w+)" for _ in args])
+        buttonRegex = re.compile(fr"^{buttonName}_{matchStr}$")
 
         @component_callback(buttonRegex)
         @general_exception_handler

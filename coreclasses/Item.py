@@ -48,6 +48,9 @@ class Item:
     def wildPointCost(self) -> int:
         return ItemCatalog[self.name].wildPointCost
 
+    def getInventoryString(self) -> str:
+        return f"{self.displayName} ({self.quantity})"
+
     # This function will use some quantity of this item.
     # It preferentially chooses to use non-tradeable versions
     # of the item.
