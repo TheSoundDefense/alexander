@@ -138,11 +138,11 @@ def lock_handler(func):
         try:
             await func(ctx, *args, **kwargs)
         except CacheItemLockedException:
-            embed = Embed(title="This player is locked.",
+            embed = Embed(title="This file is locked.",
                           description=("If you're seeing this message, the bot owner "
-                                       "is probably making direct edits to your player "
+                                       "is probably making direct edits to a key game "
                                        "file. You have been prevented from issuing "
-                                       "commands as a safety precaution. Please "
+                                       "this command as a safety precaution. Please "
                                        "try again in a few minutes."))
             await ctx.send(content="",components=[],embeds=[embed])
     return wrapper
@@ -154,7 +154,7 @@ def autocomplete_lock_handler(func):
             await func(ctx)
         except CacheItemLockedException:
             await ctx.send(choices=[{
-                "name": "Player locked for editing. Try again later.",
+                "name": "File locked for editing. Try again later.",
                 "value": ""
             }])
     return wrapper
