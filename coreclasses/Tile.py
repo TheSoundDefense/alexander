@@ -31,36 +31,20 @@ class Direction(IntEnum):
     def facingWest(self):
         return self.value in [Direction.NW, Direction.SW]
 
-class Sextant:
-    def __init__(self,
-                 direction: Direction,
-                 isRoute: bool,
-                 isOceanRoute: bool):
-        self.direction = direction
-        self.isRoute = isRoute
-        self.isOceanRoute = isOceanRoute
-
-    @classmethod
-    def fromJson(cls, jsonObj) -> 'Sextant':
-        direction = Direction[jsonObj["direction"]]
-        isRoute = jsonObj["isRoute"]
-        isOceanRoute = jsonObj["isOceanRoute"]
-        return cls(direction=direction,
-                   isRoute=isRoute,
-                   isOceanRoute=isOceanRoute)
-
 class Tile:
     def __init__(self,
                  row: int,
                  column: int,
                  terrain: Terrain,
-                 sextants: list[Sextant],
+                 isRoute: bool,
+                 isOceanRoute: bool,
                  name: str = "",
                  hiddenLocation: str = ""):
         self.name = name
         self.row = row
         self.column = column
-        self.sextants = sextants
+        self.isRoute = isRoute
+        self.isOceanRoute = isOceanRoute
         self.terrain = terrain
         self.hiddenLocation = hiddenLocation
         
@@ -75,8 +59,8 @@ class Tile:
         else:
             return f"{self.getTileString()} ({self.terrain.value})"
 
-    def getNeighbor(self, direction: Direction) -> tuple['Tile', Sextant]:
-        # Return the tile in that direction, and the matching sextant.
+    def getNeighbor(self, direction: Direction) -> 'Tile':
+        # Return the tile in that direction.
         if not WorldMap:
             raise DataNotLoadedException("Tried to access a tile before the WorldMap was loaded.")
         row = self.row
@@ -101,10 +85,9 @@ class Tile:
             raise ValueError(f"Cannot travel in direction {direction.name} from tile {self.column},{self.row}.")
         neighborCoords = f"{column},{row}"
         neighborTile = WorldMap[neighborCoords]
-        neighborSextant = neighborTile.getSextant(direction.oppositeDirection)
-        return neighborTile, neighborSextant
+        return neighborTile
     
-    def getAllNeighbors(self) -> list[tuple['Tile', Sextant]]:
+    def getAllNeighbors(self) -> list['Tile']:
         neighbors = []
         for direction in Direction:
             try:
@@ -123,13 +106,15 @@ class Tile:
             hiddenLocation = jsonObj["hiddenLocation"]
         row = jsonObj["row"]
         column = jsonObj["column"]
-        sextants = [Sextant.fromJson(s) for s in jsonObj["sextants"]]
+        isRoute = jsonObj["isRoute"]
+        isOceanRoute = jsonObj["isOceanRoute"]
         terrain = Terrain(jsonObj["terrain"])
         return cls(name=name,
                    hiddenLocation=hiddenLocation,
                    row=row,
                    column=column,
-                   sextants=sextants,
+                   isRoute=isRoute,
+                   isOceanRoute=isOceanRoute,
                    terrain=terrain)
 
 WorldMap: dict[str, Tile] = {}
