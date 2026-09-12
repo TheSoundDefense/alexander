@@ -1,10 +1,9 @@
 # Any global game state, shared by everyone, belongs here.
+from info.state_files import GAME_STATE_FILE
 from utils.state_io import read_state_json, write_state_json
 
 class WrongPeriodException(Exception):
     pass
-
-GAME_STATE_FILE = "game_state.json"
 
 class GameState:
     # This class can only be instantiated from JSON.

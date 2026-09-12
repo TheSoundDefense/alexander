@@ -2,7 +2,6 @@ import json
 from pathlib import Path
 
 from info.state_files import REGISTRY_FILE
-from utils.cache import LockableCache
 from utils.locks import GetFileLock
 from utils.state_io import read_state_json, write_state_json
 

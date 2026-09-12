@@ -1,10 +1,12 @@
 REGISTRY_FILE = 'users_registry.json'
+GAME_STATE_FILE = 'game_state.json'
 ACTIVE_BATTLES_STATE_FILE = 'active_battles.json'
 FINISHED_BATTLES_STATE_FILE = 'finished_battles.json'
 RATED_POOL_STATE_FILE = 'rated_pool.json'
 
 ALL_STATE_FILES = [
     REGISTRY_FILE,
+    GAME_STATE_FILE,
     ACTIVE_BATTLES_STATE_FILE,
     FINISHED_BATTLES_STATE_FILE,
     RATED_POOL_STATE_FILE
