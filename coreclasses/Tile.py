@@ -66,7 +66,7 @@ class Tile:
         
     def getTileString(self) -> str:
         """Returns the coordinate string for the tile."""
-        return f"{self.row},{self.column}"
+        return f"{self.column},{self.row}"
     
     def getDisplayString(self) -> str:
         """Returns a nicely-formatted name for the tile."""
@@ -74,6 +74,44 @@ class Tile:
             return f"{self.name} ({self.getTileString()})"
         else:
             return f"{self.getTileString()} ({self.terrain.value})"
+
+    def getNeighbor(self, direction: Direction) -> tuple['Tile', Sextant]:
+        # Return the tile in that direction, and the matching sextant.
+        if not WorldMap:
+            raise DataNotLoadedException("Tried to access a tile before the WorldMap was loaded.")
+        row = self.row
+        column = self.column
+        if direction == Direction.N:
+            row -= 1
+        elif direction == Direction.S:
+            row += 1
+        else:
+            if direction.facingEast:
+                column += 1
+            elif direction.facingWest:
+                column -= 1
+            columnIsEven = self.column % 2 == 0
+            if columnIsEven:
+                if direction.facingSouth:
+                    row += 1
+            else:
+                if direction.facingNorth:
+                    row -= 1
+        if column > 37 or row > 21:
+            raise ValueError(f"Cannot travel in direction {direction.name} from tile {self.column},{self.row}.")
+        neighborCoords = f"{column},{row}"
+        neighborTile = WorldMap[neighborCoords]
+        neighborSextant = neighborTile.getSextant(direction.oppositeDirection)
+        return neighborTile, neighborSextant
+    
+    def getAllNeighbors(self) -> list[tuple['Tile', Sextant]]:
+        neighbors = []
+        for direction in Direction:
+            try:
+                neighbors.append(self.getNeighbor(direction))
+            except ValueError:
+                continue
+        return neighbors
 
     @classmethod
     def fromJson(cls, jsonObj: dict) -> 'Tile':

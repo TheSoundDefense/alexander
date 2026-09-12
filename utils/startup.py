@@ -4,8 +4,10 @@ import json
 from pathlib import Path
 
 from coreclasses.GameState import GameState
+from coreclasses.Item import ItemCatalog, ItemSpecs
 from coreclasses.Player import BasePlayer, BasePlayerCache, CurrentPlayerCache
 from coreclasses.Pokemon import Species, SpeciesMap
+from coreclasses.Tile import Tile, WorldMap
 from info.state_files import ALL_STATE_FILES
 from utils.locks import GetFileLock
 from utils.registry import PlayerRegistry
@@ -41,3 +43,21 @@ def loadPokedex():
 
     for pokemon_name, pokemon_data in pokedex.items():
         SpeciesMap[pokemon_name] = Species.fromJson(pokemon_data)
+
+def loadWorldMap():
+    worldMapFile = Path("gamedata") / "tiles.json"
+    with GetFileLock(str(worldMapFile)):
+        with open(worldMapFile, "r") as f:
+            worldMap = json.load(f)
+
+    for coords, tileData in worldMap.items():
+        WorldMap[coords] = Tile.fromJson(tileData)
+
+def loadItemCatalog():
+    itemCatalogFile = Path("gamedata") / "item_catalog.json"
+    with GetFileLock(str(itemCatalogFile)):
+        with open(itemCatalogFile, "r") as f:
+            itemCatalog = json.load(f)
+
+    for itemName, itemData in itemCatalog.items():
+        ItemCatalog[itemName] = ItemSpecs.fromJson(itemData)

@@ -2074,7 +2074,7 @@
     "18,1": {
         "row": 1,
         "column": 18,
-        "terrain": "CoralReef",
+        "terrain": "Coral Reef",
         "sextants": [
             {
                 "direction": "N",
@@ -3480,7 +3480,7 @@
     "18,2": {
         "row": 2,
         "column": 18,
-        "terrain": "CoralReef",
+        "terrain": "Coral Reef",
         "sextants": [
             {
                 "direction": "N",
@@ -3517,7 +3517,7 @@
     "19,2": {
         "row": 2,
         "column": 19,
-        "terrain": "CoralReef",
+        "terrain": "Coral Reef",
         "sextants": [
             {
                 "direction": "N",
@@ -3702,7 +3702,7 @@
     "24,2": {
         "row": 2,
         "column": 24,
-        "terrain": "TropicalRainforest",
+        "terrain": "Tropical Rainforest",
         "hiddenLocation": "Tangled Nest",
         "sextants": [
             {
@@ -3740,7 +3740,7 @@
     "25,2": {
         "row": 2,
         "column": 25,
-        "terrain": "TropicalRainforest",
+        "terrain": "Tropical Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -4517,7 +4517,7 @@
     "8,3": {
         "row": 3,
         "column": 8,
-        "terrain": "SafariPark",
+        "terrain": "Safari Park",
         "sextants": [
             {
                 "direction": "N",
@@ -4591,7 +4591,7 @@
     "10,3": {
         "row": 3,
         "column": 10,
-        "terrain": "SafariPark",
+        "terrain": "Safari Park",
         "sextants": [
             {
                 "direction": "N",
@@ -5146,7 +5146,7 @@
     "25,3": {
         "row": 3,
         "column": 25,
-        "terrain": "TropicalRainforest",
+        "terrain": "Tropical Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -5923,7 +5923,7 @@
     "8,4": {
         "row": 4,
         "column": 8,
-        "terrain": "SafariPark",
+        "terrain": "Safari Park",
         "sextants": [
             {
                 "direction": "N",
@@ -5960,7 +5960,7 @@
     "9,4": {
         "row": 4,
         "column": 9,
-        "terrain": "SafariPark",
+        "terrain": "Safari Park",
         "sextants": [
             {
                 "direction": "N",
@@ -6516,7 +6516,7 @@
     "24,4": {
         "row": 4,
         "column": 24,
-        "terrain": "TropicalRainforest",
+        "terrain": "Tropical Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -6553,7 +6553,7 @@
     "25,4": {
         "row": 4,
         "column": 25,
-        "terrain": "TropicalRainforest",
+        "terrain": "Tropical Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -6590,7 +6590,7 @@
     "26,4": {
         "row": 4,
         "column": 26,
-        "terrain": "TropicalRainforest",
+        "terrain": "Tropical Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -6627,7 +6627,7 @@
     "27,4": {
         "row": 4,
         "column": 27,
-        "terrain": "TropicalRainforest",
+        "terrain": "Tropical Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -6664,7 +6664,7 @@
     "28,4": {
         "row": 4,
         "column": 28,
-        "terrain": "TropicalRainforest",
+        "terrain": "Tropical Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -7367,7 +7367,7 @@
     "9,5": {
         "row": 5,
         "column": 9,
-        "terrain": "SafariPark",
+        "terrain": "Safari Park",
         "sextants": [
             {
                 "direction": "N",
@@ -7589,7 +7589,7 @@
     "15,5": {
         "row": 5,
         "column": 15,
-        "terrain": "CoastalDesert",
+        "terrain": "Coastal Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -7626,7 +7626,7 @@
     "16,5": {
         "row": 5,
         "column": 16,
-        "terrain": "CoastalDesert",
+        "terrain": "Coastal Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -7663,7 +7663,7 @@
     "17,5": {
         "row": 5,
         "column": 17,
-        "terrain": "CoastalDesert",
+        "terrain": "Coastal Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -7885,7 +7885,7 @@
     "23,5": {
         "row": 5,
         "column": 23,
-        "terrain": "ForestHills",
+        "terrain": "Forest Hills",
         "sextants": [
             {
                 "direction": "N",
@@ -7922,7 +7922,7 @@
     "24,5": {
         "row": 5,
         "column": 24,
-        "terrain": "TropicalRainforest",
+        "terrain": "Tropical Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -7959,7 +7959,7 @@
     "25,5": {
         "row": 5,
         "column": 25,
-        "terrain": "TropicalRainforest",
+        "terrain": "Tropical Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -7996,7 +7996,7 @@
     "26,5": {
         "row": 5,
         "column": 26,
-        "terrain": "TropicalRainforest",
+        "terrain": "Tropical Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -8033,7 +8033,7 @@
     "27,5": {
         "row": 5,
         "column": 27,
-        "terrain": "TropicalRainforest",
+        "terrain": "Tropical Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -8070,7 +8070,7 @@
     "28,5": {
         "row": 5,
         "column": 28,
-        "terrain": "TropicalRainforest",
+        "terrain": "Tropical Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -8107,7 +8107,7 @@
     "29,5": {
         "row": 5,
         "column": 29,
-        "terrain": "TropicalRainforest",
+        "terrain": "Tropical Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -8144,7 +8144,7 @@
     "30,5": {
         "row": 5,
         "column": 30,
-        "terrain": "CoralReef",
+        "terrain": "Coral Reef",
         "sextants": [
             {
                 "direction": "N",
@@ -8995,7 +8995,7 @@
     "15,6": {
         "row": 6,
         "column": 15,
-        "terrain": "CoastalDesert",
+        "terrain": "Coastal Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -9032,7 +9032,7 @@
     "16,6": {
         "row": 6,
         "column": 16,
-        "terrain": "CoastalDesert",
+        "terrain": "Coastal Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -9069,7 +9069,7 @@
     "17,6": {
         "row": 6,
         "column": 17,
-        "terrain": "SandDunes",
+        "terrain": "Sand Dunes",
         "sextants": [
             {
                 "direction": "N",
@@ -9106,7 +9106,7 @@
     "18,6": {
         "row": 6,
         "column": 18,
-        "terrain": "SandDunes",
+        "terrain": "Sand Dunes",
         "sextants": [
             {
                 "direction": "N",
@@ -9143,7 +9143,7 @@
     "19,6": {
         "row": 6,
         "column": 19,
-        "terrain": "SandDunes",
+        "terrain": "Sand Dunes",
         "sextants": [
             {
                 "direction": "N",
@@ -9217,7 +9217,7 @@
     "21,6": {
         "row": 6,
         "column": 21,
-        "terrain": "GreenMountains",
+        "terrain": "Green Mountains",
         "hiddenLocation": "Mirror Zone",
         "sextants": [
             {
@@ -9255,7 +9255,7 @@
     "22,6": {
         "row": 6,
         "column": 22,
-        "terrain": "ForestHills",
+        "terrain": "Forest Hills",
         "sextants": [
             {
                 "direction": "N",
@@ -9292,7 +9292,7 @@
     "23,6": {
         "row": 6,
         "column": 23,
-        "terrain": "ForestHills",
+        "terrain": "Forest Hills",
         "sextants": [
             {
                 "direction": "N",
@@ -9329,7 +9329,7 @@
     "24,6": {
         "row": 6,
         "column": 24,
-        "terrain": "DenseRainforest",
+        "terrain": "Dense Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -9404,7 +9404,7 @@
     "26,6": {
         "row": 6,
         "column": 26,
-        "terrain": "DenseRainforest",
+        "terrain": "Dense Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -9441,7 +9441,7 @@
     "27,6": {
         "row": 6,
         "column": 27,
-        "terrain": "TropicalRainforest",
+        "terrain": "Tropical Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -9478,7 +9478,7 @@
     "28,6": {
         "row": 6,
         "column": 28,
-        "terrain": "TropicalRainforest",
+        "terrain": "Tropical Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -9553,7 +9553,7 @@
     "30,6": {
         "row": 6,
         "column": 30,
-        "terrain": "CoralReef",
+        "terrain": "Coral Reef",
         "sextants": [
             {
                 "direction": "N",
@@ -9590,7 +9590,7 @@
     "31,6": {
         "row": 6,
         "column": 31,
-        "terrain": "CoralReef",
+        "terrain": "Coral Reef",
         "sextants": [
             {
                 "direction": "N",
@@ -10442,7 +10442,7 @@
     "16,7": {
         "row": 7,
         "column": 16,
-        "terrain": "CoastalDesert",
+        "terrain": "Coastal Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -10479,7 +10479,7 @@
     "17,7": {
         "row": 7,
         "column": 17,
-        "terrain": "SandDunes",
+        "terrain": "Sand Dunes",
         "sextants": [
             {
                 "direction": "N",
@@ -10516,7 +10516,7 @@
     "18,7": {
         "row": 7,
         "column": 18,
-        "terrain": "SandDunes",
+        "terrain": "Sand Dunes",
         "sextants": [
             {
                 "direction": "N",
@@ -10553,7 +10553,7 @@
     "19,7": {
         "row": 7,
         "column": 19,
-        "terrain": "SandDunes",
+        "terrain": "Sand Dunes",
         "sextants": [
             {
                 "direction": "N",
@@ -10627,7 +10627,7 @@
     "21,7": {
         "row": 7,
         "column": 21,
-        "terrain": "GreenMountains",
+        "terrain": "Green Mountains",
         "sextants": [
             {
                 "direction": "N",
@@ -10664,7 +10664,7 @@
     "22,7": {
         "row": 7,
         "column": 22,
-        "terrain": "ForestHills",
+        "terrain": "Forest Hills",
         "sextants": [
             {
                 "direction": "N",
@@ -10701,7 +10701,7 @@
     "23,7": {
         "row": 7,
         "column": 23,
-        "terrain": "TemperateRainforest",
+        "terrain": "Temperate Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -10738,7 +10738,7 @@
     "24,7": {
         "row": 7,
         "column": 24,
-        "terrain": "TemperateRainforest",
+        "terrain": "Temperate Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -10775,7 +10775,7 @@
     "25,7": {
         "row": 7,
         "column": 25,
-        "terrain": "TemperateRainforest",
+        "terrain": "Temperate Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -10812,7 +10812,7 @@
     "26,7": {
         "row": 7,
         "column": 26,
-        "terrain": "DenseRainforest",
+        "terrain": "Dense Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -10849,7 +10849,7 @@
     "27,7": {
         "row": 7,
         "column": 27,
-        "terrain": "TropicalRainforest",
+        "terrain": "Tropical Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -10923,7 +10923,7 @@
     "29,7": {
         "row": 7,
         "column": 29,
-        "terrain": "CoralReef",
+        "terrain": "Coral Reef",
         "sextants": [
             {
                 "direction": "N",
@@ -10997,7 +10997,7 @@
     "31,7": {
         "row": 7,
         "column": 31,
-        "terrain": "CoralReef",
+        "terrain": "Coral Reef",
         "sextants": [
             {
                 "direction": "N",
@@ -11849,7 +11849,7 @@
     "16,8": {
         "row": 8,
         "column": 16,
-        "terrain": "SacredSite",
+        "terrain": "Sacred Site",
         "sextants": [
             {
                 "direction": "N",
@@ -11886,7 +11886,7 @@
     "17,8": {
         "row": 8,
         "column": 17,
-        "terrain": "SandDunes",
+        "terrain": "Sand Dunes",
         "sextants": [
             {
                 "direction": "N",
@@ -11923,7 +11923,7 @@
     "18,8": {
         "row": 8,
         "column": 18,
-        "terrain": "SandDunes",
+        "terrain": "Sand Dunes",
         "sextants": [
             {
                 "direction": "N",
@@ -11960,7 +11960,7 @@
     "19,8": {
         "row": 8,
         "column": 19,
-        "terrain": "SandDunes",
+        "terrain": "Sand Dunes",
         "sextants": [
             {
                 "direction": "N",
@@ -12034,7 +12034,7 @@
     "21,8": {
         "row": 8,
         "column": 21,
-        "terrain": "GreenMountains",
+        "terrain": "Green Mountains",
         "sextants": [
             {
                 "direction": "N",
@@ -12071,7 +12071,7 @@
     "22,8": {
         "row": 8,
         "column": 22,
-        "terrain": "ForestHills",
+        "terrain": "Forest Hills",
         "sextants": [
             {
                 "direction": "N",
@@ -12108,7 +12108,7 @@
     "23,8": {
         "row": 8,
         "column": 23,
-        "terrain": "TemperateRainforest",
+        "terrain": "Temperate Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -12145,7 +12145,7 @@
     "24,8": {
         "row": 8,
         "column": 24,
-        "terrain": "TemperateRainforest",
+        "terrain": "Temperate Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -12182,7 +12182,7 @@
     "25,8": {
         "row": 8,
         "column": 25,
-        "terrain": "DenseRainforest",
+        "terrain": "Dense Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -12219,7 +12219,7 @@
     "26,8": {
         "row": 8,
         "column": 26,
-        "terrain": "DenseRainforest",
+        "terrain": "Dense Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -12256,7 +12256,7 @@
     "27,8": {
         "row": 8,
         "column": 27,
-        "terrain": "DenseRainforest",
+        "terrain": "Dense Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -13107,7 +13107,7 @@
     "12,9": {
         "row": 9,
         "column": 12,
-        "terrain": "DesertRoute",
+        "terrain": "Desert Route",
         "sextants": [
             {
                 "direction": "N",
@@ -13144,7 +13144,7 @@
     "13,9": {
         "row": 9,
         "column": 13,
-        "terrain": "DesertRoute",
+        "terrain": "Desert Route",
         "sextants": [
             {
                 "direction": "N",
@@ -13181,7 +13181,7 @@
     "14,9": {
         "row": 9,
         "column": 14,
-        "terrain": "DesertRoute",
+        "terrain": "Desert Route",
         "sextants": [
             {
                 "direction": "N",
@@ -13218,7 +13218,7 @@
     "15,9": {
         "row": 9,
         "column": 15,
-        "terrain": "DesertRoute",
+        "terrain": "Desert Route",
         "sextants": [
             {
                 "direction": "N",
@@ -13255,7 +13255,7 @@
     "16,9": {
         "row": 9,
         "column": 16,
-        "terrain": "DesertRoute",
+        "terrain": "Desert Route",
         "sextants": [
             {
                 "direction": "N",
@@ -13292,7 +13292,7 @@
     "17,9": {
         "row": 9,
         "column": 17,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -13329,7 +13329,7 @@
     "18,9": {
         "row": 9,
         "column": 18,
-        "terrain": "SandDunes",
+        "terrain": "Sand Dunes",
         "sextants": [
             {
                 "direction": "N",
@@ -13366,7 +13366,7 @@
     "19,9": {
         "row": 9,
         "column": 19,
-        "terrain": "SandDunes",
+        "terrain": "Sand Dunes",
         "sextants": [
             {
                 "direction": "N",
@@ -13403,7 +13403,7 @@
     "20,9": {
         "row": 9,
         "column": 20,
-        "terrain": "DesiccatedMountains",
+        "terrain": "Desiccated Mountains",
         "sextants": [
             {
                 "direction": "N",
@@ -13440,7 +13440,7 @@
     "21,9": {
         "row": 9,
         "column": 21,
-        "terrain": "GreenMountains",
+        "terrain": "Green Mountains",
         "sextants": [
             {
                 "direction": "N",
@@ -13477,7 +13477,7 @@
     "22,9": {
         "row": 9,
         "column": 22,
-        "terrain": "GreenMountains",
+        "terrain": "Green Mountains",
         "sextants": [
             {
                 "direction": "N",
@@ -13514,7 +13514,7 @@
     "23,9": {
         "row": 9,
         "column": 23,
-        "terrain": "LushHills",
+        "terrain": "Lush Hills",
         "sextants": [
             {
                 "direction": "N",
@@ -13588,7 +13588,7 @@
     "25,9": {
         "row": 9,
         "column": 25,
-        "terrain": "TemperateRainforest",
+        "terrain": "Temperate Rainforest",
         "sextants": [
             {
                 "direction": "N",
@@ -13625,7 +13625,7 @@
     "26,9": {
         "row": 9,
         "column": 26,
-        "terrain": "TamedGrasslands",
+        "terrain": "Tamed Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -13662,7 +13662,7 @@
     "27,9": {
         "row": 9,
         "column": 27,
-        "terrain": "TamedGrasslands",
+        "terrain": "Tamed Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -13848,7 +13848,7 @@
     "32,9": {
         "row": 9,
         "column": 32,
-        "terrain": "RockyShores",
+        "terrain": "Rocky Shores",
         "sextants": [
             {
                 "direction": "N",
@@ -13885,7 +13885,7 @@
     "33,9": {
         "row": 9,
         "column": 33,
-        "terrain": "RockyShores",
+        "terrain": "Rocky Shores",
         "sextants": [
             {
                 "direction": "N",
@@ -14514,7 +14514,7 @@
     "12,10": {
         "row": 10,
         "column": 12,
-        "terrain": "DesertRoute",
+        "terrain": "Desert Route",
         "sextants": [
             {
                 "direction": "N",
@@ -14589,7 +14589,7 @@
     "14,10": {
         "row": 10,
         "column": 14,
-        "terrain": "DeepDesert",
+        "terrain": "Deep Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -14626,7 +14626,7 @@
     "15,10": {
         "row": 10,
         "column": 15,
-        "terrain": "DesertRoute",
+        "terrain": "Desert Route",
         "sextants": [
             {
                 "direction": "N",
@@ -14663,7 +14663,7 @@
     "16,10": {
         "row": 10,
         "column": 16,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -14700,7 +14700,7 @@
     "17,10": {
         "row": 10,
         "column": 17,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -14776,7 +14776,7 @@
     "19,10": {
         "row": 10,
         "column": 19,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -14813,7 +14813,7 @@
     "20,10": {
         "row": 10,
         "column": 20,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -14850,7 +14850,7 @@
     "21,10": {
         "row": 10,
         "column": 21,
-        "terrain": "DesiccatedMountains",
+        "terrain": "Desiccated Mountains",
         "sextants": [
             {
                 "direction": "N",
@@ -14925,7 +14925,7 @@
     "23,10": {
         "row": 10,
         "column": 23,
-        "terrain": "LushHills",
+        "terrain": "Lush Hills",
         "sextants": [
             {
                 "direction": "N",
@@ -14962,7 +14962,7 @@
     "24,10": {
         "row": 10,
         "column": 24,
-        "terrain": "ForestHills",
+        "terrain": "Forest Hills",
         "sextants": [
             {
                 "direction": "N",
@@ -15036,7 +15036,7 @@
     "26,10": {
         "row": 10,
         "column": 26,
-        "terrain": "WildGrasslands",
+        "terrain": "Wild Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -15073,7 +15073,7 @@
     "27,10": {
         "row": 10,
         "column": 27,
-        "terrain": "TamedGrasslands",
+        "terrain": "Tamed Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -15110,7 +15110,7 @@
     "28,10": {
         "row": 10,
         "column": 28,
-        "terrain": "TamedGrasslands",
+        "terrain": "Tamed Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -15258,7 +15258,7 @@
     "32,10": {
         "row": 10,
         "column": 32,
-        "terrain": "RockyShores",
+        "terrain": "Rocky Shores",
         "sextants": [
             {
                 "direction": "N",
@@ -15295,7 +15295,7 @@
     "33,10": {
         "row": 10,
         "column": 33,
-        "terrain": "RockyShores",
+        "terrain": "Rocky Shores",
         "sextants": [
             {
                 "direction": "N",
@@ -15887,7 +15887,7 @@
     "11,11": {
         "row": 11,
         "column": 11,
-        "terrain": "DesertRoute",
+        "terrain": "Desert Route",
         "sextants": [
             {
                 "direction": "N",
@@ -15924,7 +15924,7 @@
     "12,11": {
         "row": 11,
         "column": 12,
-        "terrain": "DesertRoute",
+        "terrain": "Desert Route",
         "sextants": [
             {
                 "direction": "N",
@@ -15961,7 +15961,7 @@
     "13,11": {
         "row": 11,
         "column": 13,
-        "terrain": "DeepDesert",
+        "terrain": "Deep Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -15998,7 +15998,7 @@
     "14,11": {
         "row": 11,
         "column": 14,
-        "terrain": "DeepDesert",
+        "terrain": "Deep Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -16035,7 +16035,7 @@
     "15,11": {
         "row": 11,
         "column": 15,
-        "terrain": "DeepDesert",
+        "terrain": "Deep Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -16072,7 +16072,7 @@
     "16,11": {
         "row": 11,
         "column": 16,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -16109,7 +16109,7 @@
     "17,11": {
         "row": 11,
         "column": 17,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -16146,7 +16146,7 @@
     "18,11": {
         "row": 11,
         "column": 18,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -16183,7 +16183,7 @@
     "19,11": {
         "row": 11,
         "column": 19,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -16220,7 +16220,7 @@
     "20,11": {
         "row": 11,
         "column": 20,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -16257,7 +16257,7 @@
     "21,11": {
         "row": 11,
         "column": 21,
-        "terrain": "DesertRoute",
+        "terrain": "Desert Route",
         "sextants": [
             {
                 "direction": "N",
@@ -16294,7 +16294,7 @@
     "22,11": {
         "row": 11,
         "column": 22,
-        "terrain": "DesiccatedMountains",
+        "terrain": "Desiccated Mountains",
         "sextants": [
             {
                 "direction": "N",
@@ -16331,7 +16331,7 @@
     "23,11": {
         "row": 11,
         "column": 23,
-        "terrain": "GreenMountains",
+        "terrain": "Green Mountains",
         "hiddenLocation": "Hidden Realm",
         "sextants": [
             {
@@ -16369,7 +16369,7 @@
     "24,11": {
         "row": 11,
         "column": 24,
-        "terrain": "ForestHills",
+        "terrain": "Forest Hills",
         "sextants": [
             {
                 "direction": "N",
@@ -16406,7 +16406,7 @@
     "25,11": {
         "row": 11,
         "column": 25,
-        "terrain": "LushHills",
+        "terrain": "Lush Hills",
         "sextants": [
             {
                 "direction": "N",
@@ -16443,7 +16443,7 @@
     "26,11": {
         "row": 11,
         "column": 26,
-        "terrain": "WildGrasslands",
+        "terrain": "Wild Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -16480,7 +16480,7 @@
     "27,11": {
         "row": 11,
         "column": 27,
-        "terrain": "TamedGrasslands",
+        "terrain": "Tamed Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -16517,7 +16517,7 @@
     "28,11": {
         "row": 11,
         "column": 28,
-        "terrain": "WildGrasslands",
+        "terrain": "Wild Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -17294,7 +17294,7 @@
     "11,12": {
         "row": 12,
         "column": 11,
-        "terrain": "DesertRoute",
+        "terrain": "Desert Route",
         "sextants": [
             {
                 "direction": "N",
@@ -17331,7 +17331,7 @@
     "12,12": {
         "row": 12,
         "column": 12,
-        "terrain": "DeepDesert",
+        "terrain": "Deep Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -17368,7 +17368,7 @@
     "13,12": {
         "row": 12,
         "column": 13,
-        "terrain": "DeepDesert",
+        "terrain": "Deep Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -17405,7 +17405,7 @@
     "14,12": {
         "row": 12,
         "column": 14,
-        "terrain": "DeepDesert",
+        "terrain": "Deep Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -17442,7 +17442,7 @@
     "15,12": {
         "row": 12,
         "column": 15,
-        "terrain": "DeepDesert",
+        "terrain": "Deep Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -17479,7 +17479,7 @@
     "16,12": {
         "row": 12,
         "column": 16,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -17516,7 +17516,7 @@
     "17,12": {
         "row": 12,
         "column": 17,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -17553,7 +17553,7 @@
     "18,12": {
         "row": 12,
         "column": 18,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -17590,7 +17590,7 @@
     "19,12": {
         "row": 12,
         "column": 19,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -17627,7 +17627,7 @@
     "20,12": {
         "row": 12,
         "column": 20,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -17664,7 +17664,7 @@
     "21,12": {
         "row": 12,
         "column": 21,
-        "terrain": "DesiccatedMountains",
+        "terrain": "Desiccated Mountains",
         "sextants": [
             {
                 "direction": "N",
@@ -17701,7 +17701,7 @@
     "22,12": {
         "row": 12,
         "column": 22,
-        "terrain": "DesiccatedMountains",
+        "terrain": "Desiccated Mountains",
         "sextants": [
             {
                 "direction": "N",
@@ -17738,7 +17738,7 @@
     "23,12": {
         "row": 12,
         "column": 23,
-        "terrain": "GreenMountains",
+        "terrain": "Green Mountains",
         "sextants": [
             {
                 "direction": "N",
@@ -17775,7 +17775,7 @@
     "24,12": {
         "row": 12,
         "column": 24,
-        "terrain": "ForestHills",
+        "terrain": "Forest Hills",
         "sextants": [
             {
                 "direction": "N",
@@ -17812,7 +17812,7 @@
     "25,12": {
         "row": 12,
         "column": 25,
-        "terrain": "LushHills",
+        "terrain": "Lush Hills",
         "sextants": [
             {
                 "direction": "N",
@@ -17849,7 +17849,7 @@
     "26,12": {
         "row": 12,
         "column": 26,
-        "terrain": "WildGrasslands",
+        "terrain": "Wild Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -17886,7 +17886,7 @@
     "27,12": {
         "row": 12,
         "column": 27,
-        "terrain": "WildGrasslands",
+        "terrain": "Wild Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -17923,7 +17923,7 @@
     "28,12": {
         "row": 12,
         "column": 28,
-        "terrain": "WildGrasslands",
+        "terrain": "Wild Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -17960,7 +17960,7 @@
     "29,12": {
         "row": 12,
         "column": 29,
-        "terrain": "DocileGrasslands",
+        "terrain": "Docile Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -17997,7 +17997,7 @@
     "30,12": {
         "row": 12,
         "column": 30,
-        "terrain": "DocileGrasslands",
+        "terrain": "Docile Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -18626,7 +18626,7 @@
     "9,13": {
         "row": 13,
         "column": 9,
-        "terrain": "MistyGlade",
+        "terrain": "Misty Glade",
         "name": "Myst Island",
         "sextants": [
             {
@@ -18701,7 +18701,7 @@
     "11,13": {
         "row": 13,
         "column": 11,
-        "terrain": "DesertRoute",
+        "terrain": "Desert Route",
         "sextants": [
             {
                 "direction": "N",
@@ -18738,7 +18738,7 @@
     "12,13": {
         "row": 13,
         "column": 12,
-        "terrain": "DeepDesert",
+        "terrain": "Deep Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -18775,7 +18775,7 @@
     "13,13": {
         "row": 13,
         "column": 13,
-        "terrain": "DeepDesert",
+        "terrain": "Deep Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -18812,7 +18812,7 @@
     "14,13": {
         "row": 13,
         "column": 14,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -18849,7 +18849,7 @@
     "15,13": {
         "row": 13,
         "column": 15,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -18923,7 +18923,7 @@
     "17,13": {
         "row": 13,
         "column": 17,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -18960,7 +18960,7 @@
     "18,13": {
         "row": 13,
         "column": 18,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -18997,7 +18997,7 @@
     "19,13": {
         "row": 13,
         "column": 19,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -19034,7 +19034,7 @@
     "20,13": {
         "row": 13,
         "column": 20,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -19108,7 +19108,7 @@
     "22,13": {
         "row": 13,
         "column": 22,
-        "terrain": "GreenMountains",
+        "terrain": "Green Mountains",
         "sextants": [
             {
                 "direction": "N",
@@ -19145,7 +19145,7 @@
     "23,13": {
         "row": 13,
         "column": 23,
-        "terrain": "ForestHills",
+        "terrain": "Forest Hills",
         "sextants": [
             {
                 "direction": "N",
@@ -19219,7 +19219,7 @@
     "25,13": {
         "row": 13,
         "column": 25,
-        "terrain": "LushHills",
+        "terrain": "Lush Hills",
         "sextants": [
             {
                 "direction": "N",
@@ -19368,7 +19368,7 @@
     "29,13": {
         "row": 13,
         "column": 29,
-        "terrain": "DocileGrasslands",
+        "terrain": "Docile Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -19405,7 +19405,7 @@
     "30,13": {
         "row": 13,
         "column": 30,
-        "terrain": "DocileGrasslands",
+        "terrain": "Docile Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -19442,7 +19442,7 @@
     "31,13": {
         "row": 13,
         "column": 31,
-        "terrain": "DocileGrasslands",
+        "terrain": "Docile Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -19479,7 +19479,7 @@
     "32,13": {
         "row": 13,
         "column": 32,
-        "terrain": "PineForest",
+        "terrain": "Pine Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -19516,7 +19516,7 @@
     "33,13": {
         "row": 13,
         "column": 33,
-        "terrain": "PineForest",
+        "terrain": "Pine Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -19553,7 +19553,7 @@
     "34,13": {
         "row": 13,
         "column": 34,
-        "terrain": "PineForest",
+        "terrain": "Pine Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -20071,7 +20071,7 @@
     "10,14": {
         "row": 14,
         "column": 10,
-        "terrain": "DeepDesert",
+        "terrain": "Deep Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -20146,7 +20146,7 @@
     "12,14": {
         "row": 14,
         "column": 12,
-        "terrain": "DeepDesert",
+        "terrain": "Deep Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -20183,7 +20183,7 @@
     "13,14": {
         "row": 14,
         "column": 13,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -20220,7 +20220,7 @@
     "14,14": {
         "row": 14,
         "column": 14,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -20331,7 +20331,7 @@
     "17,14": {
         "row": 14,
         "column": 17,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -20368,7 +20368,7 @@
     "18,14": {
         "row": 14,
         "column": 18,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -20405,7 +20405,7 @@
     "19,14": {
         "row": 14,
         "column": 19,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -20442,7 +20442,7 @@
     "20,14": {
         "row": 14,
         "column": 20,
-        "terrain": "SteelixHive",
+        "terrain": "Steelix Hive",
         "sextants": [
             {
                 "direction": "N",
@@ -20516,7 +20516,7 @@
     "22,14": {
         "row": 14,
         "column": 22,
-        "terrain": "GreenMountains",
+        "terrain": "Green Mountains",
         "sextants": [
             {
                 "direction": "N",
@@ -20553,7 +20553,7 @@
     "23,14": {
         "row": 14,
         "column": 23,
-        "terrain": "ForestHills",
+        "terrain": "Forest Hills",
         "sextants": [
             {
                 "direction": "N",
@@ -20627,7 +20627,7 @@
     "25,14": {
         "row": 14,
         "column": 25,
-        "terrain": "LushHills",
+        "terrain": "Lush Hills",
         "sextants": [
             {
                 "direction": "N",
@@ -20738,7 +20738,7 @@
     "28,14": {
         "row": 14,
         "column": 28,
-        "terrain": "DocileGrasslands",
+        "terrain": "Docile Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -20775,7 +20775,7 @@
     "29,14": {
         "row": 14,
         "column": 29,
-        "terrain": "DocileGrasslands",
+        "terrain": "Docile Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -20812,7 +20812,7 @@
     "30,14": {
         "row": 14,
         "column": 30,
-        "terrain": "DocileGrasslands",
+        "terrain": "Docile Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -20849,7 +20849,7 @@
     "31,14": {
         "row": 14,
         "column": 31,
-        "terrain": "DocileGrasslands",
+        "terrain": "Docile Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -20886,7 +20886,7 @@
     "32,14": {
         "row": 14,
         "column": 32,
-        "terrain": "PineForest",
+        "terrain": "Pine Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -20961,7 +20961,7 @@
     "34,14": {
         "row": 14,
         "column": 34,
-        "terrain": "PineForest",
+        "terrain": "Pine Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -21479,7 +21479,7 @@
     "10,15": {
         "row": 15,
         "column": 10,
-        "terrain": "DriedForest",
+        "terrain": "Dried Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -21516,7 +21516,7 @@
     "11,15": {
         "row": 15,
         "column": 11,
-        "terrain": "DeepDesert",
+        "terrain": "Deep Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -21553,7 +21553,7 @@
     "12,15": {
         "row": 15,
         "column": 12,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -21590,7 +21590,7 @@
     "13,15": {
         "row": 15,
         "column": 13,
-        "terrain": "EmptyDesert",
+        "terrain": "Empty Desert",
         "sextants": [
             {
                 "direction": "N",
@@ -21812,7 +21812,7 @@
     "19,15": {
         "row": 15,
         "column": 19,
-        "terrain": "SteelixHive",
+        "terrain": "Steelix Hive",
         "sextants": [
             {
                 "direction": "N",
@@ -21849,7 +21849,7 @@
     "20,15": {
         "row": 15,
         "column": 20,
-        "terrain": "SteelixHive",
+        "terrain": "Steelix Hive",
         "sextants": [
             {
                 "direction": "N",
@@ -21960,7 +21960,7 @@
     "23,15": {
         "row": 15,
         "column": 23,
-        "terrain": "ForestHills",
+        "terrain": "Forest Hills",
         "sextants": [
             {
                 "direction": "N",
@@ -22183,7 +22183,7 @@
     "29,15": {
         "row": 15,
         "column": 29,
-        "terrain": "DocileGrasslands",
+        "terrain": "Docile Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -22220,7 +22220,7 @@
     "30,15": {
         "row": 15,
         "column": 30,
-        "terrain": "DocileGrasslands",
+        "terrain": "Docile Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -22257,7 +22257,7 @@
     "31,15": {
         "row": 15,
         "column": 31,
-        "terrain": "PineForest",
+        "terrain": "Pine Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -22294,7 +22294,7 @@
     "32,15": {
         "row": 15,
         "column": 32,
-        "terrain": "PineForest",
+        "terrain": "Pine Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -22331,7 +22331,7 @@
     "33,15": {
         "row": 15,
         "column": 33,
-        "terrain": "PineForest",
+        "terrain": "Pine Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -22849,7 +22849,7 @@
     "9,16": {
         "row": 16,
         "column": 9,
-        "terrain": "DriedForest",
+        "terrain": "Dried Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -22886,7 +22886,7 @@
     "10,16": {
         "row": 16,
         "column": 10,
-        "terrain": "DriedForest",
+        "terrain": "Dried Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -22923,7 +22923,7 @@
     "11,16": {
         "row": 16,
         "column": 11,
-        "terrain": "DriedForest",
+        "terrain": "Dried Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -22960,7 +22960,7 @@
     "12,16": {
         "row": 16,
         "column": 12,
-        "terrain": "DriedForest",
+        "terrain": "Dried Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -23294,7 +23294,7 @@
     "21,16": {
         "row": 16,
         "column": 21,
-        "terrain": "CoastalCliffs",
+        "terrain": "Coastal Cliffs",
         "sextants": [
             {
                 "direction": "N",
@@ -23368,7 +23368,7 @@
     "23,16": {
         "row": 16,
         "column": 23,
-        "terrain": "CoastalCliffs",
+        "terrain": "Coastal Cliffs",
         "sextants": [
             {
                 "direction": "N",
@@ -23405,7 +23405,7 @@
     "24,16": {
         "row": 16,
         "column": 24,
-        "terrain": "CoastalCliffs",
+        "terrain": "Coastal Cliffs",
         "sextants": [
             {
                 "direction": "N",
@@ -23442,7 +23442,7 @@
     "25,16": {
         "row": 16,
         "column": 25,
-        "terrain": "CoastalCliffs",
+        "terrain": "Coastal Cliffs",
         "sextants": [
             {
                 "direction": "N",
@@ -23627,7 +23627,7 @@
     "30,16": {
         "row": 16,
         "column": 30,
-        "terrain": "DocileGrasslands",
+        "terrain": "Docile Grasslands",
         "sextants": [
             {
                 "direction": "N",
@@ -24257,7 +24257,7 @@
     "9,17": {
         "row": 17,
         "column": 9,
-        "terrain": "DriedForest",
+        "terrain": "Dried Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -24294,7 +24294,7 @@
     "10,17": {
         "row": 17,
         "column": 10,
-        "terrain": "DesiccatedForest",
+        "terrain": "Desiccated Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -24331,7 +24331,7 @@
     "11,17": {
         "row": 17,
         "column": 11,
-        "terrain": "DriedForest",
+        "terrain": "Dried Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -24368,7 +24368,7 @@
     "12,17": {
         "row": 17,
         "column": 12,
-        "terrain": "DesiccatedForest",
+        "terrain": "Desiccated Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -24516,7 +24516,7 @@
     "16,17": {
         "row": 17,
         "column": 16,
-        "terrain": "PolarTundra",
+        "terrain": "Polar Tundra",
         "sextants": [
             {
                 "direction": "N",
@@ -25626,7 +25626,7 @@
     "8,18": {
         "row": 18,
         "column": 8,
-        "terrain": "DriedForest",
+        "terrain": "Dried Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -25663,7 +25663,7 @@
     "9,18": {
         "row": 18,
         "column": 9,
-        "terrain": "DriedForest",
+        "terrain": "Dried Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -25700,7 +25700,7 @@
     "10,18": {
         "row": 18,
         "column": 10,
-        "terrain": "DesiccatedForest",
+        "terrain": "Desiccated Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -25737,7 +25737,7 @@
     "11,18": {
         "row": 18,
         "column": 11,
-        "terrain": "DesiccatedForest",
+        "terrain": "Desiccated Forest",
         "sextants": [
             {
                 "direction": "N",
@@ -27069,7 +27069,7 @@
     "9,19": {
         "row": 19,
         "column": 9,
-        "terrain": "DesiccatedForest",
+        "terrain": "Desiccated Forest",
         "sextants": [
             {
                 "direction": "N",

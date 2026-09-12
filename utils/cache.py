@@ -52,7 +52,7 @@ class CacheItemLockedException(Exception):
     pass
 
 class LockableCache(Generic[T]):
-    """A cache for managing data items.
+    r"""A cache for managing data items.
     
     Each cache entry can be locked, which prevents all access to that
     cache item and throws an error. It also invalidates the cache item
@@ -60,7 +60,7 @@ class LockableCache(Generic[T]):
     repopulated.
 
     A type should be provided when instantiating a LockacheCache, e.g.
-    LockableCache\[Player\]().
+    LockableCache\[BasePlayer\]().
     """
     def __init__(self):
         self.contentMap: dict[str, T | None] = {}
