@@ -11,7 +11,7 @@ from commands.user_updates import (nickname_backend, sprite_override_backend, my
 from commands.battle_management import (battle_backend, respond_backend, cancel_backend, cancel_rated_backend,
                                         report_results_backend, close_rated_signups_backend, leader_rated_input_backend,
                                         trainers4autocomplete, mybattles4autocomplete, reset_rated_signups_backend)
-from commands.lock import lock_all_players_backend, lock_player_backend, lockedplayers4autocomplete
+from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
 from commands.wallet import wallet_display
 from data_private import (gm_userid, cogm_userids, gym_leader_userids, private_bot_token, leader_alerts_channel,
                           gm_alerts_channel, announcements_channel)
@@ -19,13 +19,15 @@ from enums.battle import BattleType
 from enums.messages import CardType, ReturnField
 from enums.player import Start
 from enums.pokemon import EnergyType
+from info.state_files import ALL_STATE_FILES
 from utils.autocomplete import autocomplete_field, autocomplete_handler
 from utils.command import command_handler
+from utils.confirmation import confirmation_message_callback, createConfirmationMessage
 from utils.easy_button import easy_button_callback
 from utils.ez_modal import easy_modal_callback
 from utils.message_utils import send_message
 from utils.registry import PlayerRegistry
-from utils.startup import initialize_caches, startup_cleanup, loadPokedex
+from utils.startup import initialize_caches, startup_cleanup, loadPokedex, loadWorldMap, loadItemCatalog
 
 
 bot = Client(intents=Intents.DEFAULT)
@@ -590,26 +592,54 @@ async def unlock_player(ctx: SlashContext, player: str):
     await process_return_fields(ctx, return_fields)
 
 
-@base_admin_command.subcommand(sub_cmd_name="lock_all_players",
-                               sub_cmd_description="Lock all player for editing, so they cannot take any actions.")
+@base_admin_command.subcommand(sub_cmd_name="lock_state",
+                               sub_cmd_description="Lock a state file for editing.")
+@slash_option(name="state_file", description="Which file should be locked?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
 @check(is_admin())
 @command_handler
-async def lock_all_players(ctx: SlashContext):
+async def lock_state(ctx: SlashContext, state_file: str):
     await ctx.defer(ephemeral=True)
 
-    return_fields = lock_all_players_backend(lockingPlayers=True)
+    return_fields = lock_file_backend(filename=state_file, lockingFile=True)
 
     await process_return_fields(ctx, return_fields)
 
 
-@base_admin_command.subcommand(sub_cmd_name="unlock_all_players",
-                               sub_cmd_description="Unlock all player for editing, so they can take actions again.")
+@base_admin_command.subcommand(sub_cmd_name="unlock_state",
+                               sub_cmd_description="Unlock a state file.")
+@slash_option(name="state_file", description="Which player should be unlocked?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
 @check(is_admin())
 @command_handler
-async def unlock_all_players(ctx: SlashContext):
+async def unlock_state(ctx: SlashContext, state_file: str):
     await ctx.defer(ephemeral=True)
 
-    return_fields = lock_all_players_backend(lockingPlayers=False)
+    return_fields = lock_file_backend(filename=state_file, lockingFile=False)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@base_admin_command.subcommand(sub_cmd_name="lock_all_caches",
+                               sub_cmd_description="Lock all caches for editing, so nobody can take any actions.")
+@check(is_admin())
+@command_handler
+async def lock_all_caches(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = lock_all_caches_backend(lockingPlayers=True)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@base_admin_command.subcommand(sub_cmd_name="unlock_all_caches",
+                               sub_cmd_description="Unlock all caches for editing, so players can take actions again.")
+@check(is_admin())
+@command_handler
+async def unlock_all_caches(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = lock_all_caches_backend(lockingPlayers=False)
 
     await process_return_fields(ctx, return_fields)
 
@@ -664,6 +694,27 @@ def autocomplete_all_players(ctx: AutocompleteContext):
 def autocomplete_locked_players(ctx: AutocompleteContext):
     """Fetch a list of all players that are locked."""
     return lockedplayers4autocomplete()
+
+
+@autocomplete_field(lock_state, "state_file")
+@autocomplete_handler()
+def autocomplete_all_state_files(ctx: AutocompleteContext):
+    """Fetch a list of all state files."""
+    options = []
+    for state_file in ALL_STATE_FILES:
+        options.append({
+            "name": state_file,
+            "value": str(state_file),
+            "match_words": state_file.split("_")
+        })
+    return options
+
+
+@autocomplete_field(unlock_state, "state_file")
+@autocomplete_handler()
+def autocomplete_locked_state_files(ctx: AutocompleteContext):
+    """Fetch a list of all players that are locked."""
+    return lockedfiles4autocomplete()
 
 
 @autocomplete_field(register_fn, "starter")
@@ -738,6 +789,8 @@ def autocomplete_my_unconfirmed_battles(ctx: AutocompleteContext):
 
 # Load anything we need from /gamedata
 loadPokedex()
+loadWorldMap()
+loadItemCatalog()
 
 # Initialize the player caches.
 initialize_caches()

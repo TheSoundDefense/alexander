@@ -1,35 +1,6 @@
-from enum import auto, IntEnum
-
 from coreclasses.Exceptions import DataNotLoadedException
-from enums.world import Terrain
-
-class Direction(IntEnum):
-    N = 0
-    NE = auto()
-    SE = auto()
-    S = auto()
-    SW = auto()
-    NW = auto()
-
-    @property
-    def oppositeDirection(self):
-        return Direction((self.value + 3) % 6)
-    
-    @property
-    def facingNorth(self):
-        return self.value in [Direction.N, Direction.NE, Direction.NW]
-    
-    @property
-    def facingSouth(self):
-        return self.value in [Direction.S, Direction.SE, Direction.SW]
-    
-    @property
-    def facingEast(self):
-        return self.value in [Direction.NE, Direction.SE]
-    
-    @property
-    def facingWest(self):
-        return self.value in [Direction.NW, Direction.SW]
+from enums.world import Direction, Terrain
+from info.world import MovementCostMap
 
 class Tile:
     def __init__(self,
@@ -58,6 +29,10 @@ class Tile:
             return f"{self.name} ({self.getTileString()})"
         else:
             return f"{self.getTileString()} ({self.terrain.value})"
+
+    @property
+    def entryCost(self) -> int:
+        return MovementCostMap[self.terrain]
 
     def getNeighbor(self, direction: Direction) -> 'Tile':
         # Return the tile in that direction.
@@ -95,6 +70,10 @@ class Tile:
             except ValueError:
                 continue
         return neighbors
+
+    @classmethod
+    def fromCoords(cls, coords: str) -> 'Tile':
+        return WorldMap[coords]
 
     @classmethod
     def fromJson(cls, jsonObj: dict) -> 'Tile':
