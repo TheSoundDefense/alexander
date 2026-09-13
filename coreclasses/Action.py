@@ -78,9 +78,9 @@ class NormalBattleAction(PlayerAction):
                  battleId: str,
                  result: ResultReport = ResultReport.Unreported,
                  aceStanding_inc: int = None):
+        super().__init__(turn)
         self.opponent_id = opponent_id
         self.opponent_name = opponent_name
-        self.actionTurn = turn
         self.battleId = battleId
         self.result = result
         self.aceStanding_inc = aceStanding_inc
@@ -99,10 +99,6 @@ class NormalBattleAction(PlayerAction):
     @property
     def skippable(self) -> bool:
         return True
-
-    @property
-    def turn(self) -> int:
-        return self.actionTurn
 
     @property
     def isActionLocked(self) -> bool:
@@ -144,7 +140,7 @@ class NormalBattleAction(PlayerAction):
             "actionType": self.actionType,
             "opponentID": self.opponent_id,
             "opponentName": self.opponent_name,
-            "turn": self.actionTurn,
+            "turn": self.turn,
             "battleId": self.battleId,
             "result": self.result,
             "aceStandingInc": self.aceStanding_inc
@@ -154,14 +150,14 @@ class NormalBattleAction(PlayerAction):
     def fromJson(cls, jsonObj: dict) -> NormalBattleAction:
         opponent_id = jsonObj["opponentID"]
         opponent_name = jsonObj["opponentName"]
-        actionTurn = jsonObj["turn"]
+        turn = jsonObj["turn"]
         battleId = jsonObj["battleId"]
         result = jsonObj["result"]
         aceStanding_inc = jsonObj["aceStandingInc"]
         actionType = jsonObj["actionType"]
         return cls(opponent_id=opponent_id,
                    opponent_name=opponent_name,
-                   turn=actionTurn,
+                   turn=turn,
                    battleId=battleId,
                    result=result,
                    aceStanding_inc=aceStanding_inc,
@@ -180,11 +176,11 @@ class NormalMultiBattleAction(PlayerAction):
                  battleId: str,
                  result: ResultReport = ResultReport.Unreported,
                  aceStanding_inc: int = None):
+        super().__init__(turn)
         self.participants = participants
         self.opponent_name = opponent_name
         self.ally_name = ally_name
         self.opponent2_name = opponent2_name
-        self.actionTurn = turn
         self.battleId = battleId
         self.result = result
         self.aceStanding_inc = aceStanding_inc
@@ -203,10 +199,6 @@ class NormalMultiBattleAction(PlayerAction):
     @property
     def skippable(self) -> bool:
         return True
-
-    @property
-    def turn(self) -> int:
-        return self.actionTurn
 
     @property
     def isActionLocked(self) -> bool:
@@ -250,7 +242,7 @@ class NormalMultiBattleAction(PlayerAction):
             "opponentName": self.opponent_name,
             "allyName": self.ally_name,
             "opponent2Name": self.opponent2_name,
-            "turn": self.actionTurn,
+            "turn": self.turn,
             "battleId": self.battleId,
             "result": self.result,
             "aceStandingInc": self.aceStanding_inc
@@ -262,7 +254,7 @@ class NormalMultiBattleAction(PlayerAction):
         opponent_name = jsonObj["opponentName"]
         ally_name = jsonObj["allyName"]
         opponent2_name = jsonObj["opponent2Name"]
-        actionTurn = jsonObj["turn"]
+        turn = jsonObj["turn"]
         battleId = jsonObj["battleId"]
         result = jsonObj["result"]
         aceStanding_inc = jsonObj["aceStandingInc"]
@@ -271,7 +263,7 @@ class NormalMultiBattleAction(PlayerAction):
                    opponent_name=opponent_name,
                    ally_name=ally_name,
                    opponent2_name=opponent2_name,
-                   turn=actionTurn,
+                   turn=turn,
                    battleId=battleId,
                    result=result,
                    aceStanding_inc=aceStanding_inc,
@@ -292,12 +284,12 @@ class RatedBattleAction(PlayerAction):
                  result: ResultReport = ResultReport.Unreported,
                  lossStanding_inc: int = None,
                  following_inc: int = None):
+        super().__init__(turn)
         self.opponent_id = opponent_id
         self.opponent_name = opponent_name
         self.player_mons_left = player_mons_left
         self.opp_mons_left = opp_mons_left
         self.second_battle = second_battle
-        self.actionTurn = turn
         self.battleId = battleId
         self.result = result
         self.lossStanding_inc = lossStanding_inc
@@ -320,10 +312,6 @@ class RatedBattleAction(PlayerAction):
     @property
     def skippable(self) -> bool:
         return True
-
-    @property
-    def turn(self) -> int:
-        return self.actionTurn
 
     @property
     def isActionLocked(self) -> bool:
@@ -391,7 +379,7 @@ class RatedBattleAction(PlayerAction):
             "playerMonsLeft": self.player_mons_left,
             "oppMonsLeft": self.opp_mons_left,
             "secondBattle": self.second_battle,
-            "turn": self.actionTurn,
+            "turn": self.turn,
             "battleId": self.battleId,
             "result": self.result,
             "lossStanding_inc": self.lossStanding_inc,
@@ -405,7 +393,7 @@ class RatedBattleAction(PlayerAction):
         player_mons_left = jsonObj["playerMonsLeft"]
         opp_mons_left = jsonObj["oppMonsLeft"]
         second_battle = jsonObj["secondBattle"]
-        actionTurn = jsonObj["turn"]
+        turn = jsonObj["turn"]
         battleId = jsonObj["battleId"]
         result = jsonObj["result"]
         lossStanding_inc = jsonObj["lossStanding_inc"]
@@ -416,7 +404,7 @@ class RatedBattleAction(PlayerAction):
                    player_mons_left=player_mons_left,
                    opp_mons_left=opp_mons_left,
                    second_battle=second_battle,
-                   turn=actionTurn,
+                   turn=turn,
                    battleId=battleId,
                    result=result,
                    lossStanding_inc=lossStanding_inc,
@@ -434,9 +422,9 @@ class DuelAction(PlayerAction):
                  battleId: str,
                  result: ResultReport = ResultReport.Unreported,
                  free: bool = False):
+        super().__init__(turn)
         self.opponent_id = opponent_id
         self.opponent_name = opponent_name
-        self.actionTurn = turn
         self.battleId = battleId
         self.result = result
         self.free = free
@@ -456,10 +444,6 @@ class DuelAction(PlayerAction):
     @property
     def skippable(self) -> bool:
         return True
-
-    @property
-    def turn(self) -> int:
-        return self.actionTurn
 
     @property
     def isActionLocked(self) -> bool:
@@ -517,7 +501,7 @@ class DuelAction(PlayerAction):
             "actionType": self.actionType,
             "opponentID": self.opponent_id,
             "opponentName": self.opponent_name,
-            "turn": self.actionTurn,
+            "turn": self.turn,
             "battleId": self.battleId,
             "result": self.result,
             "free": self.free
@@ -527,14 +511,14 @@ class DuelAction(PlayerAction):
     def fromJson(cls, jsonObj: dict) -> DuelAction:
         opponent_id = jsonObj["opponentID"]
         opponent_name = jsonObj["opponentName"]
-        actionTurn = jsonObj["turn"]
+        turn = jsonObj["turn"]
         battleId = jsonObj["battleId"]
         result = jsonObj["result"]
         free = jsonObj["free"]
         actionType = jsonObj["actionType"]
         return cls(opponent_id=opponent_id,
                    opponent_name=opponent_name,
-                   turn=actionTurn,
+                   turn=turn,
                    battleId=battleId,
                    result=result,
                    free=free,
@@ -549,9 +533,9 @@ class DuelReceiveAction(PlayerAction):
                  turn: int,
                  battleId: str,
                  result: ResultReport = ResultReport.Unreported):
+        super().__init__(turn)
         self.opponent_id = opponent_id
         self.opponent_name = opponent_name
-        self.actionTurn = turn
         self.battleId = battleId
         self.result = result
         self.actionType = ActionType.DuelReceive
@@ -567,10 +551,6 @@ class DuelReceiveAction(PlayerAction):
     @property
     def skippable(self) -> bool:
         return True
-
-    @property
-    def turn(self) -> int:
-        return self.actionTurn
 
     @property
     def isActionLocked(self) -> bool:
@@ -609,7 +589,7 @@ class DuelReceiveAction(PlayerAction):
             "actionType": self.actionType,
             "opponentID": self.opponent_id,
             "opponentName": self.opponent_name,
-            "turn": self.actionTurn,
+            "turn": self.turn,
             "battleId": self.battleId,
             "result": self.result,
         }
@@ -618,13 +598,70 @@ class DuelReceiveAction(PlayerAction):
     def fromJson(cls, jsonObj: dict) -> DuelReceiveAction:
         opponent_id = jsonObj["opponentID"]
         opponent_name = jsonObj["opponentName"]
-        actionTurn = jsonObj["turn"]
+        turn = jsonObj["turn"]
         battleId = jsonObj["battleId"]
         result = jsonObj["result"]
         actionType = jsonObj["actionType"]
         return cls(opponent_id=opponent_id,
                    opponent_name=opponent_name,
-                   turn=actionTurn,
+                   turn=turn,
                    battleId=battleId,
                    result=result,
                    actionType=actionType)
+
+# Move
+
+# class MoveAction(ABC):
+#     @abstractmethod
+#     def __init__(self, turn):
+#         super().__init__(turn)
+
+#     @property
+#     @abstractmethod
+#     def actionCost(self) -> int:
+#         pass
+
+#     @property
+#     @abstractmethod
+#     def skippable(self) -> bool:
+#         pass
+
+#     @property
+#     @abstractmethod
+#     def isActionLocked(self) -> bool:
+#         pass
+
+#     @property
+#     @abstractmethod
+#     def displayString(self) -> str:
+#         pass
+
+#     @abstractmethod
+#     def lockAction(self):
+#         pass
+
+#     @abstractmethod
+#     def updatePlayer(self, player):
+#         # This function applies the changes to the provided CurrentPlayer
+#         # object. Most of the time, this will be a copy of the
+#         # original Player.
+#         pass
+
+#     @abstractmethod
+#     def toJson(self) -> dict:
+#         pass
+
+#     @classmethod
+#     def fromJson(cls, jsonObj: dict):
+#         actionType = ActionType(jsonObj["actionType"])
+#         if actionType == ActionType.NormalBattle:
+#             return NormalBattleAction.fromJson(jsonObj)
+#         if actionType == ActionType.NormalMultiBattle:
+#             return NormalMultiBattleAction.fromJson(jsonObj)
+#         if actionType == ActionType.RatedBattle:
+#             return RatedBattleAction.fromJson(jsonObj)
+#         if actionType == ActionType.Duel:
+#             return DuelAction.fromJson(jsonObj)
+#         if actionType == ActionType.DuelReceive:
+#             return DuelReceiveAction.fromJson(jsonObj)
+#         return NotImplemented
