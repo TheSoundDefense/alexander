@@ -1,1 +1,116 @@
-from coreclasses.Tile import WorldMap
+from interactions import Embed
+
+from coreclasses.Action import MoveAction
+from coreclasses.GameState import GameState
+from coreclasses.Player import BasePlayer, CurrentPlayer
+from coreclasses.Tile import Tile, WorldMap
+from enums.messages import CardType, ReturnField
+from enums.world import Direction, Terrain
+from utils.action_guards import ActionGuard, execute_single_player_checks
+from utils.message_utils import error_embed
+
+def getMovementCost(player: CurrentPlayer, destTile: Tile) -> tuple[int, bool]:
+    currentTile = player.currentTile
+    movementCost = destTile.entryCost
+    isRoute = currentTile.isRoute or destTile.isRoute
+    isOceanRoute = currentTile.isOceanRoute or destTile.isOceanRoute
+
+    useRoute = False
+    if player.routeMovement > 0:
+        if isRoute or (isOceanRoute and player.surf):
+            useRoute = True
+            movementCost = 1
+
+    return (movementCost, useRoute)
+
+def move_backend(userid: str, directionInt: int):
+    ok, err = execute_single_player_checks(userid, [ActionGuard.ActionsRemaining])
+    if not ok:
+        return error_embed(err)
+
+    currentPlayer = CurrentPlayer.load(userid)
+    direction = Direction(directionInt)
+    currentTile = currentPlayer.currentTile
+    destTile = currentTile.getNeighbor(direction)
+    movementCost, useRoute = getMovementCost(currentPlayer, destTile)
+
+    if not useRoute and currentPlayer.totalMovement < movementCost:
+        errEmbed = Embed(title="Not enough movement!",
+                         description=(f"Moving to this tile requires {movementCost} movement, "
+                                      f"but you only have {currentPlayer.totalMovement} movement."),
+                         color=CardType.Trainer)
+        return {ReturnField.Embeds: [errEmbed]}
+
+    # Determine how the movement will be paid for.
+    movementUsed = 0
+    rideBonusUsed = False
+    routeMovementUsed = 0
+    # If this is a route movement, all that gets used is the one
+    # route movement.
+    if useRoute:
+        routeMovementUsed = 1
+    else:
+        # Regular movement gets used first, then the ride bonus, then
+        # route movement.
+        if currentPlayer.movement >= movementCost:
+            movementUsed = movementCost
+        else:
+            movementUsed = currentPlayer.movement
+            movementCost -= movementUsed
+            # Check for a Ride Pokemon bonus.
+            if currentPlayer.rideBonusAvailable:
+                rideBonusUsed = True
+                movementCost -= 1
+            # If there's any more cost left, use route movement.
+            if movementCost > 0:
+                routeMovementUsed = movementCost
+
+    # Create the MoveAction.
+    basePlayer = BasePlayer.load(userid)
+    moveAction = MoveAction(destTile=destTile,
+                            turn=GameState.load().turn,
+                            movementUsed=movementUsed,
+                            rideBonusUsed=rideBonusUsed,
+                            routeMovementUsed=routeMovementUsed)
+    basePlayer.queueAction(moveAction)
+    basePlayer.save()
+
+    # Create the response embed.
+    remainingMovement = currentPlayer.totalMovement - movementCost
+    trekMessage = ""
+    if movementCost <= 1:
+        trekMessage = "After a leisurely stroll"
+    elif movementCost == 2:
+        trekMessage = "After a short walk"
+    elif movementCost == 3:
+        trekMessage = "After a vigorous hike"
+    elif movementCost == 4:
+        trekMessage = "After a difficult trek"
+    elif movementCost == 5:
+        trekMessage = "After an arduous journey"
+    else:
+        trekMessage = "After an exhausting slog"
+    description = (f"{trekMessage}, you have arrived at {destTile.getDisplayString()}!\n\n"
+                   f"You have {remainingMovement} total movement remaining.")
+    embed = Embed(title="You made it!",
+                  description=description,
+                  color=CardType.Trainer)
+    embed.set_thumbnail("https://static.vecteezy.com/system/resources/previews/035/157/354/non_2x/"
+                        "cute-cartoon-map-illustration-2d-or-flat-design-style-with-ornament-on-the-map-children-style-use-for-icon-game-game-design-children-book-story-book-vector.jpg")
+    return {ReturnField.Embeds: [embed]}
+
+def movedestinations4autocomplete(userid: str):
+    currentPlayer = CurrentPlayer.load(userid)
+    neighbors = currentPlayer.currentTile.getAllNeighbors()
+    options = []
+    for direction, neighbor in neighbors:
+        movementCost, useRoute = getMovementCost(currentPlayer, neighbor)
+        routeStr = "route " if useRoute else ""
+        costString = f"{movementCost} {routeStr}movement"
+        name = f"{direction.name}: {neighbor.getDisplayString()} ({costString})"
+        options.append({
+            "name": name,
+            "value": direction.value,
+            "match_words": name.split(" ")
+        })
+    return options

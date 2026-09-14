@@ -2,10 +2,12 @@ from abc import ABC, abstractmethod
 from enum import auto, StrEnum
 from random import randint
 
+from coreclasses.Tile import Tile
 from enums.actions import ActionType
 from enums.battle import ResultReport
 from enums.pokemon import PkmnRegStatus
 from enums.player import Currency
+from utils.message_utils import format_list_with_and
 
 # Every player action class must inherit from this class.
 class PlayerAction(ABC):
@@ -15,16 +17,25 @@ class PlayerAction(ABC):
         # property in the __init__ method.
         self.turn = turn
 
+    # This is 1 for non-profession actions that cost one of the 4 actions.
     @property
     @abstractmethod
     def actionCost(self) -> int:
         pass
 
+    # This is 1 for profession actions.
+    @property
+    @abstractmethod
+    def professionActionCost(self) -> int:
+        pass
+
+    # This returns true if this action can be skipped in the undo queue.
     @property
     @abstractmethod
     def skippable(self) -> bool:
         pass
 
+    # This is true if this action cannot be undone.
     @property
     @abstractmethod
     def isActionLocked(self) -> bool:
@@ -63,6 +74,8 @@ class PlayerAction(ABC):
             return DuelAction.fromJson(jsonObj)
         if actionType == ActionType.DuelReceive:
             return DuelReceiveAction.fromJson(jsonObj)
+        if actionType == ActionType.Move:
+            return MoveAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -611,57 +624,93 @@ class DuelReceiveAction(PlayerAction):
 
 # Move
 
-# class MoveAction(ABC):
-#     @abstractmethod
-#     def __init__(self, turn):
-#         super().__init__(turn)
+class MoveAction(PlayerAction):
+    def __init__(self,
+                 destTile: Tile,
+                 turn: int,
+                 movementUsed: int = 0,
+                 rideBonusUsed: bool = False,
+                 routeMovementUsed: int = 0,
+                 locked: bool = False):
+        super().__init__(turn)
+        self.destTile = destTile
+        self.movementUsed = movementUsed
+        self.rideBonusUsed = rideBonusUsed
+        self.routeMovementUsed = routeMovementUsed
+        self.locked = locked
+        self.actionType = ActionType.Move
 
-#     @property
-#     @abstractmethod
-#     def actionCost(self) -> int:
-#         pass
+    @property
+    def actionCost(self) -> int:
+        return 0
 
-#     @property
-#     @abstractmethod
-#     def skippable(self) -> bool:
-#         pass
+    @property
+    def professionActionCost(self) -> int:
+        return 0
 
-#     @property
-#     @abstractmethod
-#     def isActionLocked(self) -> bool:
-#         pass
+    @property
+    def skippable(self) -> bool:
+        return False
 
-#     @property
-#     @abstractmethod
-#     def displayString(self) -> str:
-#         pass
+    @property
+    def isActionLocked(self) -> bool:
+        return self.locked
 
-#     @abstractmethod
-#     def lockAction(self):
-#         pass
+    @property
+    def displayString(self) -> str:
+        usedMovement = []
+        if self.movementUsed:
+            usedMovement += f"{self.movementUsed} standard movement"
+        if self.rideBonusUsed:
+            usedMovement += "Ride Pokemon bonus"
+        if self.routeMovementUsed:
+            usedMovement += f"{self.routeMovementUsed} route movement"
+        usedMovementString = format_list_with_and(usedMovement)
+        return f"Moved to {self.destTile.getDisplayString()} (cost {usedMovementString})"
 
-#     @abstractmethod
-#     def updatePlayer(self, player):
-#         # This function applies the changes to the provided CurrentPlayer
-#         # object. Most of the time, this will be a copy of the
-#         # original Player.
-#         pass
+    def lockAction(self):
+        self.locked = True
 
-#     @abstractmethod
-#     def toJson(self) -> dict:
-#         pass
+    def updatePlayer(self, player):
+        player.currentTile = self.destTile
+        if self.movementUsed:
+            player.useMovement(self.movementUsed)
+        if self.rideBonusUsed:
+            player.useRideBonus()
+        if self.routeMovementUsed:
+            player.useRouteMovement(self.routeMovementUsed)
 
-#     @classmethod
-#     def fromJson(cls, jsonObj: dict):
-#         actionType = ActionType(jsonObj["actionType"])
-#         if actionType == ActionType.NormalBattle:
-#             return NormalBattleAction.fromJson(jsonObj)
-#         if actionType == ActionType.NormalMultiBattle:
-#             return NormalMultiBattleAction.fromJson(jsonObj)
-#         if actionType == ActionType.RatedBattle:
-#             return RatedBattleAction.fromJson(jsonObj)
-#         if actionType == ActionType.Duel:
-#             return DuelAction.fromJson(jsonObj)
-#         if actionType == ActionType.DuelReceive:
-#             return DuelReceiveAction.fromJson(jsonObj)
-#         return NotImplemented
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["destTile"] = self.destTile.getCoordsString()
+        jsonObj["turn"] = self.turn
+        if self.movementUsed:
+            jsonObj["movementUsed"] = self.movementUsed
+        if self.rideBonusUsed:
+            jsonObj["rideBonusUsed"] = self.rideBonusUsed
+        if self.routeMovementUsed:
+            jsonObj["routeMovementUsed"] = self.routeMovementUsed
+        jsonObj["locked"] = self.locked
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        destTile = Tile.fromCoords(jsonObj["destTile"])
+        turn = jsonObj["turn"]
+        movementUsed = 0
+        if "movementUsed" in jsonObj:
+            movementUsed = jsonObj["movementUsed"]
+        rideBonusUsed = False
+        if "rideBonusUsed" in jsonObj:
+            rideBonusUsed = jsonObj["rideBonusUsed"]
+        routeMovementUsed = 0
+        if "routeMovementUsed" in jsonObj:
+            routeMovementUsed = jsonObj["routeMovementUsed"]
+        locked = jsonObj["locked"]
+        return cls(destTile=destTile,
+                   turn=turn,
+                   movementUsed=movementUsed,
+                   rideBonusUsed=rideBonusUsed,
+                   routeMovementUsed=routeMovementUsed,
+                   locked=locked)

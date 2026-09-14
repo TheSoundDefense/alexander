@@ -19,16 +19,16 @@ class Tile:
         self.terrain = terrain
         self.hiddenLocation = hiddenLocation
         
-    def getTileString(self) -> str:
+    def getCoordsString(self) -> str:
         """Returns the coordinate string for the tile."""
         return f"{self.column},{self.row}"
     
     def getDisplayString(self) -> str:
         """Returns a nicely-formatted name for the tile."""
         if self.name:
-            return f"{self.name} ({self.getTileString()})"
+            return f"{self.name} ({self.getCoordsString()})"
         else:
-            return f"{self.getTileString()} ({self.terrain.value})"
+            return f"{self.getCoordsString()} ({self.terrain.value})"
 
     @property
     def entryCost(self) -> int:
@@ -62,11 +62,11 @@ class Tile:
         neighborTile = WorldMap[neighborCoords]
         return neighborTile
     
-    def getAllNeighbors(self) -> list['Tile']:
+    def getAllNeighbors(self) -> list[tuple[Direction, 'Tile']]:
         neighbors = []
         for direction in Direction:
             try:
-                neighbors.append(self.getNeighbor(direction))
+                neighbors.append((direction, self.getNeighbor(direction)))
             except ValueError:
                 continue
         return neighbors
