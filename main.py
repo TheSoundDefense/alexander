@@ -11,7 +11,8 @@ from commands.user_updates import (nickname_backend, sprite_override_backend, my
 from commands.battle_management import (battle_backend, respond_backend, cancel_backend, cancel_rated_backend,
                                         report_results_backend, close_rated_signups_backend, leader_rated_input_backend,
                                         trainers4autocomplete, mybattles4autocomplete, reset_rated_signups_backend)
-from commands.lock import lock_all_players_backend, lock_player_backend, lockedplayers4autocomplete
+from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
+from commands.move import move_backend, movedestinations4autocomplete
 from commands.wallet import wallet_display
 from data_private import (gm_userid, cogm_userids, gym_leader_userids, private_bot_token, leader_alerts_channel,
                           gm_alerts_channel, announcements_channel)
@@ -19,13 +20,16 @@ from enums.battle import BattleType
 from enums.messages import CardType, ReturnField
 from enums.player import Start
 from enums.pokemon import EnergyType
+from info.state_files import ALL_STATE_FILES
+from info.world import Cities
 from utils.autocomplete import autocomplete_field, autocomplete_handler
 from utils.command import command_handler
+from utils.confirmation import confirmation_message_callback, createConfirmationMessage
 from utils.easy_button import easy_button_callback
 from utils.ez_modal import easy_modal_callback
 from utils.message_utils import send_message
 from utils.registry import PlayerRegistry
-from utils.startup import initialize_caches, startup_cleanup, loadPokedex
+from utils.startup import initialize_caches, startup_cleanup, loadPokedex, loadWorldMap, loadItemCatalog
 
 
 bot = Client(intents=Intents.DEFAULT)
@@ -46,6 +50,10 @@ dtd = SlashCommand(
 battle = SlashCommand(
     name="dtdbattle",
     description="Commands for managing battles.")
+
+move = SlashCommand(
+    name="dtdmove",
+    description="Commands for movement.")
 
 base_admin_command = SlashCommand(
     name="dtdadmin",
@@ -157,6 +165,9 @@ async def process_return_fields(ctx: InteractionContext, return_fields: dict, ep
                                        "Please select one from the list in the guide.",
               opt_type=OptionType.STRING, required=True,
               choices=[SlashCommandChoice(name=start.name, value=start.value) for start in Start])
+@slash_option(name="city", description="Which city will your trainer begin their journey in?",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name=f"{n} ({c})", value=c) for c, n in Cities.items()])
 @slash_option(name="first_type", description="Trainers in Laurum have two type specializations. "
                                              "What will be your first?",
               opt_type=OptionType.STRING, required=True,
@@ -169,7 +180,7 @@ async def process_return_fields(ctx: InteractionContext, return_fields: dict, ep
 @slash_option(name="second_starter", description="(Gym Trainers only) What kind of pokemon is your other starter?",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
 @command_handler
-async def register_fn(ctx: SlashContext, player_name: str, start: str, first_type: str, starter: str,
+async def register_fn(ctx: SlashContext, player_name: str, start: str, city: str, first_type: str, starter: str,
                       second_type: str =None, second_starter: str =None):
 
     await ctx.defer(ephemeral=True)
@@ -183,6 +194,7 @@ async def register_fn(ctx: SlashContext, player_name: str, start: str, first_typ
                                      user_name=f"{ctx.user.global_name} - {ctx.user.username}",
                                      player_name=player_name,
                                      start=Start(start),
+                                     start_coords=city,
                                      first_type=first_type,
                                      starter=starter,
                                      second_type=second_type,
@@ -559,6 +571,24 @@ async def leader_ratedBattle_input(ctx: SlashContext, player_won: str, player_mo
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""travel"""
+
+
+@move.subcommand(sub_cmd_name="travel",
+                 sub_cmd_description="Travel by foot to a new location.")
+@slash_option(name="destination", description="Which tile are you moving to?",
+              opt_type=OptionType.INTEGER, required=True, autocomplete=True)
+@command_handler
+async def travel_command(ctx: SlashContext, destination: int):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = move_backend(userid=str(ctx.author_id),
+                                 directionInt=destination)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """lock_player"""
 
 
@@ -590,26 +620,54 @@ async def unlock_player(ctx: SlashContext, player: str):
     await process_return_fields(ctx, return_fields)
 
 
-@base_admin_command.subcommand(sub_cmd_name="lock_all_players",
-                               sub_cmd_description="Lock all player for editing, so they cannot take any actions.")
+@base_admin_command.subcommand(sub_cmd_name="lock_state",
+                               sub_cmd_description="Lock a state file for editing.")
+@slash_option(name="state_file", description="Which file should be locked?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
 @check(is_admin())
 @command_handler
-async def lock_all_players(ctx: SlashContext):
+async def lock_state(ctx: SlashContext, state_file: str):
     await ctx.defer(ephemeral=True)
 
-    return_fields = lock_all_players_backend(lockingPlayers=True)
+    return_fields = lock_file_backend(filename=state_file, lockingFile=True)
 
     await process_return_fields(ctx, return_fields)
 
 
-@base_admin_command.subcommand(sub_cmd_name="unlock_all_players",
-                               sub_cmd_description="Unlock all player for editing, so they can take actions again.")
+@base_admin_command.subcommand(sub_cmd_name="unlock_state",
+                               sub_cmd_description="Unlock a state file.")
+@slash_option(name="state_file", description="Which player should be unlocked?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
 @check(is_admin())
 @command_handler
-async def unlock_all_players(ctx: SlashContext):
+async def unlock_state(ctx: SlashContext, state_file: str):
     await ctx.defer(ephemeral=True)
 
-    return_fields = lock_all_players_backend(lockingPlayers=False)
+    return_fields = lock_file_backend(filename=state_file, lockingFile=False)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@base_admin_command.subcommand(sub_cmd_name="lock_all_caches",
+                               sub_cmd_description="Lock all caches for editing, so nobody can take any actions.")
+@check(is_admin())
+@command_handler
+async def lock_all_caches(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = lock_all_caches_backend(lockingPlayers=True)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@base_admin_command.subcommand(sub_cmd_name="unlock_all_caches",
+                               sub_cmd_description="Unlock all caches for editing, so players can take actions again.")
+@check(is_admin())
+@command_handler
+async def unlock_all_caches(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = lock_all_caches_backend(lockingPlayers=False)
 
     await process_return_fields(ctx, return_fields)
 
@@ -664,6 +722,34 @@ def autocomplete_all_players(ctx: AutocompleteContext):
 def autocomplete_locked_players(ctx: AutocompleteContext):
     """Fetch a list of all players that are locked."""
     return lockedplayers4autocomplete()
+
+
+@autocomplete_field(travel_command, "destination")
+@autocomplete_handler(use_cache=False)
+def autocomplete_travel_destinations(ctx: AutocompleteContext):
+    """Fetch a list of all adjacent tiles to move to."""
+    return movedestinations4autocomplete(userid=str(ctx.author_id))
+
+
+@autocomplete_field(lock_state, "state_file")
+@autocomplete_handler()
+def autocomplete_all_state_files(ctx: AutocompleteContext):
+    """Fetch a list of all state files."""
+    options = []
+    for state_file in ALL_STATE_FILES:
+        options.append({
+            "name": state_file,
+            "value": str(state_file),
+            "match_words": state_file.split("_")
+        })
+    return options
+
+
+@autocomplete_field(unlock_state, "state_file")
+@autocomplete_handler()
+def autocomplete_locked_state_files(ctx: AutocompleteContext):
+    """Fetch a list of all players that are locked."""
+    return lockedfiles4autocomplete()
 
 
 @autocomplete_field(register_fn, "starter")
@@ -738,6 +824,8 @@ def autocomplete_my_unconfirmed_battles(ctx: AutocompleteContext):
 
 # Load anything we need from /gamedata
 loadPokedex()
+loadWorldMap()
+loadItemCatalog()
 
 # Initialize the player caches.
 initialize_caches()

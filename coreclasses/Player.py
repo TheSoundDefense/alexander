@@ -7,6 +7,7 @@ from coreclasses.Pokemon import Pokemon
 from coreclasses.Action import PlayerAction, RatedBattleAction
 from coreclasses.Battle import BattleResult
 from coreclasses.GameState import GameState
+from coreclasses.Tile import Tile
 from enums.player import Start, Profession, BreakPromotionReq, Currency
 from enums.pokemon import EnergyType
 from enums.battle import ResultReport
@@ -33,16 +34,22 @@ class PokemonNotFoundException(Exception):
     pass
 
 
+class MovementException(Exception):
+    pass
+
+
 class BasePlayer:
     def __init__(self,
                  discordId: str,
                  discordName: str,
                  playerName: str,
                  start: Start,
-                 # currentTile: str,
+                 currentTile: Tile,
                  types: list[EnergyType],
                  level: int = 5,
                  movement: int = 6,
+                 routeMovement: int = 2,
+                 rideBonusUsed: bool = False,
                  currency = None,
                  team: list[Pokemon] = None,
                  box: list[Pokemon] = None,
@@ -95,11 +102,13 @@ class BasePlayer:
         self.discordName = discordName
         self.playerName = playerName
         self.start = start
-        # self.currentTile = currentTile
+        self.currentTile = currentTile
         self.types = types
         self.level = level
         self.currency = currency
         self.movement = movement
+        self.routeMovement = routeMovement
+        self.rideBonusUsed = rideBonusUsed
         self.team = team
         self.box = box
         self.pendingFromBox = pendingFromBox
@@ -139,6 +148,54 @@ class BasePlayer:
         for action in self.queuedActions:
             actionsLeft -= action.actionCost
         return actionsLeft
+
+    @property
+    def baseMovement(self) -> int:
+        return 6
+
+    @property
+    def baseRouteMovement(self) -> int:
+        return 2
+
+    @property
+    def rideBonusAvailable(self) -> bool:
+        return self.ride and not self.rideBonusUsed
+
+    @property
+    def totalMovement(self) -> int:
+        availableMovement = self.movement + self.routeMovement
+        if self.rideBonusAvailable:
+            availableMovement += 1
+        return availableMovement
+
+    def useMovement(self, movement: int):
+        if movement > self.movement:
+            raise MovementException(f"Player cannot use {movement} movement as "
+                                    f"they only have {self.totalMovement} movement.")
+        self.movement -= movement
+
+    def useRideBonus(self):
+        if self.rideBonusUsed:
+            raise MovementException(f"Player has already used their Ride Pokemon bonus.")
+        self.rideBonusUsed = True
+
+    def useRouteMovement(self, routeMovement: int):
+        if routeMovement > self.routeMovement:
+            raise MovementException(f"Player cannot use {routeMovement} route movement as "
+                                    f"they only have {self.routeMovement} route movement.")
+        self.routeMovement -= routeMovement
+
+    @property
+    def ride(self) -> bool:
+        return any([p for p in self.team if p.ride])
+
+    @property
+    def fly(self) -> bool:
+        return any([p for p in self.team if p.fly])
+
+    @property
+    def surf(self) -> bool:
+        return any([p for p in self.team if p.surf])
 
     @property
     def ratedBattles(self) -> int:
@@ -480,9 +537,12 @@ class BasePlayer:
         jsonObj["discordName"] = self.discordName
         jsonObj["playerName"] = self.playerName
         jsonObj["start"] = self.start.value
+        jsonObj["currentTile"] = self.currentTile.getCoordsString()
         jsonObj["types"] = [t.value for t in self.types]
         jsonObj["level"] = self.level
         jsonObj["movement"] = self.movement
+        jsonObj["routeMovement"] = self.routeMovement
+        jsonObj["rideBonusUsed"] = self.rideBonusUsed
         jsonObj["currency"] = {k.value: v for k, v in self.currency.items()}
         jsonObj["team"] = [pkmn.toJson() for pkmn in self.team]
         jsonObj["box"] = [] if not self.box else [pkmn.toJson() for pkmn in self.box]
@@ -559,9 +619,12 @@ class BasePlayer:
         discordName = jsonObj["discordName"]
         playerName = jsonObj["playerName"]
         start = Start(jsonObj["start"])
+        currentTile = Tile.fromCoords(jsonObj["currentTile"])
         types = [EnergyType(t) for t in jsonObj["types"]]
         level = jsonObj["level"]
         movement = jsonObj["movement"]
+        routeMovement = jsonObj["routeMovement"]
+        rideBonusUsed = jsonObj["rideBonusUsed"]
         currency = {Currency(k): v for k, v in jsonObj["currency"].items()}
         team = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["team"]]
         box = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["box"]]
@@ -601,10 +664,13 @@ class BasePlayer:
                    discordName=discordName,
                    playerName=playerName,
                    start=start,
+                   currentTile=currentTile,
                    types=types,
                    level=level,
                    currency=currency,
                    movement=movement,
+                   routeMovement=routeMovement,
+                   rideBonusUsed=rideBonusUsed,
                    team=team,
                    box=box,
                    pendingFromBox=pendingFromBox,

@@ -1,5 +1,16 @@
 from enums.world import Terrain
 
+Cities = {
+    "16,4": "Whiterock",
+    "29,6": "Azur City",
+    "28,9": "Emerald City",
+    "18,10": "Halley Town",
+    "22,10": "Split Peaks",
+    "11,14": "Torne",
+    "33,14": "Breenth",
+    "16,16": "Lysen"
+}
+
 MovementCostMap = {
     Terrain.City: 1,
     Terrain.Coastal: 4,

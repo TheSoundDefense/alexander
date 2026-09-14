@@ -1,4 +1,32 @@
-from enum import StrEnum
+from enum import IntEnum, StrEnum
+
+class Direction(IntEnum):
+    N = 0
+    NE = 1
+    SE = 2
+    S = 3
+    SW = 4
+    NW = 5
+
+    @property
+    def oppositeDirection(self):
+        return Direction((self.value + 3) % 6)
+    
+    @property
+    def facingNorth(self):
+        return self.value in [Direction.N, Direction.NE, Direction.NW]
+    
+    @property
+    def facingSouth(self):
+        return self.value in [Direction.S, Direction.SE, Direction.SW]
+    
+    @property
+    def facingEast(self):
+        return self.value in [Direction.NE, Direction.SE]
+    
+    @property
+    def facingWest(self):
+        return self.value in [Direction.NW, Direction.SW]
 
 class Terrain(StrEnum):
     City = "City"

@@ -7,3 +7,4 @@ class ActionType(StrEnum):
     Duel = "Duel"
     DuelReceive = "Receive Duel"
     PromotionDuel = "Promotion Duel"
+    Move = "Move"

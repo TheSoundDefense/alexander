@@ -17,7 +17,6 @@ class ItemType(StrEnum):
     Plate = "Plate"
     PokeBall = "Poke Ball"
     PokeBallCrafting = "Poke Ball Crafting"
-    PokeTierBall = "Poke Tier Ball"
     StatusCureBerry = "Status Cure Berry"
     TMCrafting = "TM Crafting"
     TypeResistBerry = "Type Resist Berry"

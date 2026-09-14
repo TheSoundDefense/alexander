@@ -81,11 +81,11 @@ def easy_modal_callback(modalName: str, *args: str):
             try:
                 await callbackFn(ctx, *matches, **responses)
             except CacheItemLockedException:
-                embed = Embed(title="This player is locked.",
+                embed = Embed(title="This file is locked.",
                               description=("If you're seeing this message, the bot owner "
-                                           "is probably making direct edits to your player "
+                                           "is probably making direct edits to a key game "
                                            "file. You have been prevented from issuing "
-                                           "commands as a safety precaution. Please "
+                                           "this command as a safety precaution. Please "
                                            "try again in a few minutes."))
                 await ctx.send(content="",components=[],embeds=[embed])
         return wrapper

@@ -343,7 +343,7 @@
     "eviolite": {
         "name": "eviolite",
         "displayName": "Eviolite",
-        "lpCost": "5000",
+        "lpCost": "6000",
         "wildPointCost": 0,
         "types": [
             "AceStarter",
@@ -1477,8 +1477,7 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "HeldItem",
-            "Untradeable"
+            "HeldItem"
         ]
     },
     "damp-rock": {
@@ -1537,8 +1536,7 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "HeldItem",
-            "Untradeable"
+            "HeldItem"
         ]
     },
     "leek": {
@@ -1592,7 +1590,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "dome-fossil": {
@@ -1601,7 +1600,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "old-amber": {
@@ -1610,7 +1610,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "root-fossil": {
@@ -1619,7 +1620,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "claw-fossil": {
@@ -1628,7 +1630,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "skull-fossil": {
@@ -1637,7 +1640,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "armor-fossil": {
@@ -1646,7 +1650,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "cover-fossil": {
@@ -1655,7 +1660,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "plume-fossil": {
@@ -1664,7 +1670,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "fossilized-bird": {
@@ -1673,7 +1680,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "fossilized-fish": {
@@ -1682,7 +1690,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "fossilized-drake": {
@@ -1691,7 +1700,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "fossilized-dino": {
@@ -1700,7 +1710,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Fossil"
+            "Fossil",
+            "Untradeable"
         ]
     },
     "black-sludge": {
@@ -1901,7 +1912,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "TypeShard"
+            "TypeShard",
+            "Crafting"
         ]
     },
     "fighting-shard": {
@@ -1910,7 +1922,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "TypeShard"
+            "TypeShard",
+            "Crafting"
         ]
     },
     "flying-shard": {
@@ -1919,7 +1932,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "TypeShard"
+            "TypeShard",
+            "Crafting"
         ]
     },
     "poison-shard": {
@@ -1928,7 +1942,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "TypeShard"
+            "TypeShard",
+            "Crafting"
         ]
     },
     "ground-shard": {
@@ -1937,7 +1952,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "TypeShard"
+            "TypeShard",
+            "Crafting"
         ]
     },
     "rock-shard": {
@@ -1946,7 +1962,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "TypeShard"
+            "TypeShard",
+            "Crafting"
         ]
     },
     "bug-shard": {
@@ -1955,7 +1972,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "TypeShard"
+            "TypeShard",
+            "Crafting"
         ]
     },
     "ghost-shard": {
@@ -1964,7 +1982,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "TypeShard"
+            "TypeShard",
+            "Crafting"
         ]
     },
     "steel-shard": {
@@ -1973,7 +1992,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "TypeShard"
+            "TypeShard",
+            "Crafting"
         ]
     },
     "fire-shard": {
@@ -1982,7 +2002,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "TypeShard"
+            "TypeShard",
+            "Crafting"
         ]
     },
     "water-shard": {
@@ -1991,7 +2012,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "TypeShard"
+            "TypeShard",
+            "Crafting"
         ]
     },
     "grass-shard": {
@@ -2000,7 +2022,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "TypeShard"
+            "TypeShard",
+            "Crafting"
         ]
     },
     "electric-shard": {
@@ -2009,7 +2032,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "TypeShard"
+            "TypeShard",
+            "Crafting"
         ]
     },
     "psychic-shard": {
@@ -2018,7 +2042,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "TypeShard"
+            "TypeShard",
+            "Crafting"
         ]
     },
     "ice-shard": {
@@ -2027,7 +2052,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "TypeShard"
+            "TypeShard",
+            "Crafting"
         ]
     },
     "dragon-shard": {
@@ -2036,7 +2062,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "TypeShard"
+            "TypeShard",
+            "Crafting"
         ]
     },
     "dark-shard": {
@@ -2045,7 +2072,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "TypeShard"
+            "TypeShard",
+            "Crafting"
         ]
     },
     "fairy-shard": {
@@ -2054,7 +2082,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "TypeShard"
+            "TypeShard",
+            "Crafting"
         ]
     },
     "support-shard": {
@@ -2063,7 +2092,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "TypeShard"
+            "TypeShard",
+            "Crafting"
         ]
     },
     "red-fragment": {
@@ -2107,7 +2137,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Berry"
+            "Berry",
+            "Consumable"
         ]
     },
     "berry-juice": {
@@ -2116,7 +2147,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Berry"
+            "Berry",
+            "Consumable"
         ]
     },
     "cheri-berry": {
@@ -2126,7 +2158,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "StatusCureBerry"
+            "StatusCureBerry",
+            "Consumable"
         ]
     },
     "chesto-berry": {
@@ -2136,7 +2169,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "StatusCureBerry"
+            "StatusCureBerry",
+            "Consumable"
         ]
     },
     "pecha-berry": {
@@ -2146,7 +2180,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "StatusCureBerry"
+            "StatusCureBerry",
+            "Consumable"
         ]
     },
     "rawst-berry": {
@@ -2156,7 +2191,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "StatusCureBerry"
+            "StatusCureBerry",
+            "Consumable"
         ]
     },
     "aspear-berry": {
@@ -2166,7 +2202,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "StatusCureBerry"
+            "StatusCureBerry",
+            "Consumable"
         ]
     },
     "lum-berry": {
@@ -2176,7 +2213,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "StatusCureBerry"
+            "StatusCureBerry",
+            "Consumable"
         ]
     },
     "figy-berry": {
@@ -2186,7 +2224,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "PinchBerry"
+            "PinchBerry",
+            "Consumable"
         ]
     },
     "wiki-berry": {
@@ -2196,7 +2235,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "PinchBerry"
+            "PinchBerry",
+            "Consumable"
         ]
     },
     "mago-berry": {
@@ -2206,7 +2246,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "PinchBerry"
+            "PinchBerry",
+            "Consumable"
         ]
     },
     "aguav-berry": {
@@ -2216,7 +2257,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "PinchBerry"
+            "PinchBerry",
+            "Consumable"
         ]
     },
     "tapapa-berry": {
@@ -2226,7 +2268,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "PinchBerry"
+            "PinchBerry",
+            "Consumable"
         ]
     },
     "occa-berry": {
@@ -2236,7 +2279,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "TypeResistBerry"
+            "TypeResistBerry",
+            "Consumable"
         ]
     },
     "passho-berry": {
@@ -2246,7 +2290,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "TypeResistBerry"
+            "TypeResistBerry",
+            "Consumable"
         ]
     },
     "wacan-berry": {
@@ -2256,7 +2301,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "TypeResistBerry"
+            "TypeResistBerry",
+            "Consumable"
         ]
     },
     "rindo-berry": {
@@ -2266,7 +2312,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "TypeResistBerry"
+            "TypeResistBerry",
+            "Consumable"
         ]
     },
     "yache-berry": {
@@ -2276,7 +2323,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "TypeResistBerry"
+            "TypeResistBerry",
+            "Consumable"
         ]
     },
     "chople-berry": {
@@ -2286,7 +2334,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "TypeResistBerry"
+            "TypeResistBerry",
+            "Consumable"
         ]
     },
     "kebia-berry": {
@@ -2296,7 +2345,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "TypeResistBerry"
+            "TypeResistBerry",
+            "Consumable"
         ]
     },
     "shuca-berry": {
@@ -2306,7 +2356,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "TypeResistBerry"
+            "TypeResistBerry",
+            "Consumable"
         ]
     },
     "coba-berry": {
@@ -2316,7 +2367,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "TypeResistBerry"
+            "TypeResistBerry",
+            "Consumable"
         ]
     },
     "payapa-berry": {
@@ -2326,7 +2378,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "TypeResistBerry"
+            "TypeResistBerry",
+            "Consumable"
         ]
     },
     "tanga-berry": {
@@ -2336,7 +2389,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "TypeResistBerry"
+            "TypeResistBerry",
+            "Consumable"
         ]
     },
     "charti-berry": {
@@ -2346,7 +2400,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "TypeResistBerry"
+            "TypeResistBerry",
+            "Consumable"
         ]
     },
     "kasib-berry": {
@@ -2356,7 +2411,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "TypeResistBerry"
+            "TypeResistBerry",
+            "Consumable"
         ]
     },
     "haban-berry": {
@@ -2366,7 +2422,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "TypeResistBerry"
+            "TypeResistBerry",
+            "Consumable"
         ]
     },
     "colbur-berry": {
@@ -2376,7 +2433,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "TypeResistBerry"
+            "TypeResistBerry",
+            "Consumable"
         ]
     },
     "babiri-berry": {
@@ -2386,7 +2444,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "TypeResistBerry"
+            "TypeResistBerry",
+            "Consumable"
         ]
     },
     "chilan-berry": {
@@ -2396,7 +2455,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "TypeResistBerry"
+            "TypeResistBerry",
+            "Consumable"
         ]
     },
     "roseli-berry": {
@@ -2406,7 +2466,8 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
-            "TypeResistBerry"
+            "TypeResistBerry",
+            "Consumable"
         ]
     },
     "great-ball": {
