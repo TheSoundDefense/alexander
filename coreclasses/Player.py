@@ -8,7 +8,7 @@ from coreclasses.Action import PlayerAction, RatedBattleAction
 from coreclasses.Battle import BattleResult
 from coreclasses.GameState import GameState
 from coreclasses.Tile import Tile
-from enums.items import Badge
+from enums.items import Badge, Plushie
 from enums.player import Start, Profession, BreakPromotionReq, Currency
 from enums.pokemon import EnergyType
 from utils.cache import LockableCache
@@ -70,7 +70,8 @@ class BasePlayer:
                  aceHotshotWins: int = 0,
                  aceNewStarCount: int = 0,
                  stipend: bool = False,
-                 packsToOpen: int = 0
+                 packsToOpen: int = 0,
+                 plushies: list[Plushie] = None,
                  ):
         if currency is None:
             currency = {
@@ -98,6 +99,8 @@ class BasePlayer:
             ratedBattleHistory = []
         if duelHistory is None:
             duelHistory = []
+        if plushies == None:
+            self.plushies = []
         self.discordId = discordId
         self.discordName = discordName
         self.playerName = playerName
@@ -129,6 +132,7 @@ class BasePlayer:
         self.aceNewStarCount = aceNewStarCount
         self.stipend = stipend
         self.packsToOpen = packsToOpen
+        self.plushies = plushies
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):
@@ -571,6 +575,8 @@ class BasePlayer:
             jsonObj["stipend"] = self.stipend
         if self.packsToOpen:
             jsonObj["packsToOpen"] = self.packsToOpen
+        if self.plushies:
+            jsonObj["plushies"] = [p.value for p in self.plushies]
         return jsonObj
     
     @classmethod
@@ -660,6 +666,9 @@ class BasePlayer:
         packsToOpen = 0
         if 'packsToOpen' in jsonObj:
             packsToOpen = jsonObj["packsToOpen"]
+        plushies = []
+        if 'plushies' in jsonObj:
+            plushies = [Plushie(p) for p in jsonObj["plushies"]]
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
@@ -690,7 +699,8 @@ class BasePlayer:
                    aceHotshotWins=aceHotshotWins,
                    aceNewStarCount=aceNewStarCount,
                    stipend=stipend,
-                   packsToOpen=packsToOpen)
+                   packsToOpen=packsToOpen,
+                   plushies=plushies)
 
 
 class CurrentPlayer(BasePlayer):
