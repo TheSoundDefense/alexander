@@ -24,3 +24,13 @@ class ItemType(StrEnum):
     UltraTierBall = "Ultra Tier Ball"
     Untradeable = "Untradeable"
     WeatherStone = "Weather Stone"
+
+class Badge(StrEnum):  # TODO: input ACTUAL DtD badges
+    Morgan = "Rumble Badge"
+    Daphne = "Plant Badge"
+    Frederick = "Fairy Badge"
+    Antonio = "Psychic Badge"
+    Ivan = "Iceberg Badge"
+    Eloise = "Blaze Badge"
+    Callum = "Detox Badge"
+    Florence = "Hunt Badge"
