@@ -8,9 +8,9 @@ from coreclasses.Action import PlayerAction, RatedBattleAction
 from coreclasses.Battle import BattleResult
 from coreclasses.GameState import GameState
 from coreclasses.Tile import Tile
+from enums.items import Badge
 from enums.player import Start, Profession, BreakPromotionReq, Currency
 from enums.pokemon import EnergyType
-from enums.battle import ResultReport
 from utils.cache import LockableCache
 from utils.locks import GetFileLock, GetStateLock
 from utils.message_utils import CardType
@@ -60,7 +60,7 @@ class BasePlayer:
                  basicTasksCompleted: list[str] = None,
                  intermediateTasksCompleted: list[str] = None,
                  advancedTasksCompleted: list[str] = None,
-                 badges: list[str] = None,
+                 badges: list[Badge] = None,
                  ratedBattleHistory: list[BattleResult] = None,
                  duelHistory: list[BattleResult] = None,
                  breakPromotion: BreakPromotionReq = None,
@@ -388,7 +388,7 @@ class BasePlayer:
 
         # Create string for Gym Trainer info
         gymLevel = self.gymTrainerLevel
-        gymTrainer_string = f"Rank {gymLevel} - {gymTitle[gymLevel]}\n" + '\n'.join(self.badges)
+        gymTrainer_string = f"Rank {gymLevel} - {gymTitle[gymLevel]}\n" + '\n'.join([b.name for b in self.badges])
 
         # Create string for Ace Trainer info
         aceLevel = self.aceTrainerLevel
@@ -554,7 +554,7 @@ class BasePlayer:
         jsonObj["basicTasksCompleted"] = self.basicTasksCompleted
         jsonObj["intermediateTasksCompleted"] = self.intermediateTasksCompleted
         jsonObj["advancedTasksCompleted"] = self.advancedTasksCompleted
-        jsonObj["badges"] = self.badges
+        jsonObj["badges"] = [b.value for b in self.badges]
         jsonObj["ratedBattleHistory"] = [battle.toJson() for battle in self.ratedBattleHistory]
         jsonObj["duelHistory"] = [duel.toJson() for duel in self.duelHistory]
         jsonObj["breakPromotion"] = None if not self.breakPromotion else self.breakPromotion.value
@@ -637,7 +637,7 @@ class BasePlayer:
         basicTasksCompleted = jsonObj["basicTasksCompleted"]
         intermediateTasksCompleted = jsonObj["intermediateTasksCompleted"]
         advancedTasksCompleted = jsonObj["advancedTasksCompleted"]
-        badges = jsonObj["badges"]
+        badges = [Badge(b) for b in jsonObj["badges"]]
         ratedBattleHistory = [BattleResult.fromJson(battle) for battle in jsonObj["ratedBattleHistory"]]
         duelHistory = [BattleResult.fromJson(duel) for duel in jsonObj["duelHistory"]]
         breakPromotion = None if not jsonObj["breakPromotion"] else BreakPromotionReq(jsonObj["breakPromotion"])
