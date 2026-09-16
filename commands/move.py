@@ -15,6 +15,13 @@ def getMovementCost(player: CurrentPlayer, destTile: Tile) -> tuple[int, bool]:
     isRoute = currentTile.isRoute or destTile.isRoute
     isOceanRoute = currentTile.isOceanRoute or destTile.isOceanRoute
 
+    # If the destination is a hidden tile, and this player discovered
+    # it, the movement cost is zero.
+    if destTile.isHidden:
+        discoverer = GameState.load().getHiddenBiomeDiscoverer(destTile.getCoordsString())
+        if discoverer == player.discordId:
+            return (0, False)
+
     useRoute = False
     if player.routeMovement > 0:
         if isRoute or (isOceanRoute and player.surf):
@@ -29,9 +36,15 @@ def move_backend(userid: str, directionInt: int):
         return error_embed(err)
 
     currentPlayer = CurrentPlayer.load(userid)
+    # If directionInt is 100 or greater, we're moving to a hidden tile.
+    isHidden = directionInt >= 100
+    if isHidden:
+        directionInt -= 100
     direction = Direction(directionInt)
     currentTile = currentPlayer.currentTile
-    destTile = currentTile.getNeighbor(direction)
+    destTile = (currentTile.getHiddenNeighbor(direction)
+                if isHidden
+                else currentTile.getNeighbor(direction))
     movementCost, useRoute = getMovementCost(currentPlayer, destTile)
 
     if not useRoute and currentPlayer.totalMovement < movementCost:
@@ -108,9 +121,13 @@ def movedestinations4autocomplete(userid: str):
         routeStr = "route " if useRoute else ""
         costString = f"{movementCost} {routeStr}movement"
         name = f"{direction.name}: {neighbor.getDisplayString()} ({costString})"
+        value = direction.value
+        if neighbor.isHidden:
+            # We'll add 100, arbitrarily chosen.
+            value += 100
         options.append({
             "name": name,
-            "value": direction.value,
+            "value": value,
             "match_words": name.split(" ")
         })
     return options

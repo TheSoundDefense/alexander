@@ -1,4 +1,5 @@
 from coreclasses.Exceptions import DataNotLoadedException
+from coreclasses.GameState import GameState
 from enums.world import Direction, Terrain
 from info.world import MovementCostMap
 
@@ -10,32 +11,34 @@ class Tile:
                  isRoute: bool,
                  isOceanRoute: bool,
                  name: str = "",
-                 hiddenLocation: str = ""):
+                 isHidden: bool = False):
         self.name = name
         self.row = row
         self.column = column
         self.isRoute = isRoute
         self.isOceanRoute = isOceanRoute
         self.terrain = terrain
-        self.hiddenLocation = hiddenLocation
+        self.isHidden = isHidden
         
     def getCoordsString(self) -> str:
         """Returns the coordinate string for the tile."""
-        return f"{self.column},{self.row}"
+        hiddenSuffix = "-h" if self.isHidden else ""
+        return f"{self.column},{self.row}{hiddenSuffix}"
     
     def getDisplayString(self) -> str:
         """Returns a nicely-formatted name for the tile."""
+        coordsString = f"{self.column},{self.row}"
         if self.name:
-            return f"{self.name} ({self.getCoordsString()})"
+            return f"{self.name} ({coordsString})"
         else:
-            return f"{self.getCoordsString()} ({self.terrain.value})"
+            return f"{coordsString} ({self.terrain.value})"
 
     @property
     def entryCost(self) -> int:
         return MovementCostMap[self.terrain]
 
-    def getNeighbor(self, direction: Direction) -> 'Tile':
-        # Return the tile in that direction.
+    def getCoordsInDirection(self, direction: Direction) -> str:
+        # Return the coordinates of the tile in that direction.
         if not WorldMap:
             raise DataNotLoadedException("Tried to access a tile before the WorldMap was loaded.")
         row = self.row
@@ -58,15 +61,31 @@ class Tile:
                     row -= 1
         if column > 37 or row > 21:
             raise ValueError(f"Cannot travel in direction {direction.name} from tile {self.column},{self.row}.")
-        neighborCoords = f"{column},{row}"
-        neighborTile = WorldMap[neighborCoords]
-        return neighborTile
+        return f"{column},{row}"
+
+    def getNeighbor(self, direction: Direction) -> 'Tile':
+        # Return the tile in that direction.
+        neighborCoords = self.getCoordsInDirection(direction)
+        return WorldMap[neighborCoords]
+
+    def getHiddenNeighbor(self, direction: Direction) -> 'Tile' | None:
+        # Search for a hidden neighbor tile in that direction.
+        neighborCoords = self.getCoordsInDirection(direction)
+        hiddenCoords = f"{neighborCoords}-h"
+        if hiddenCoords not in WorldMap:
+            return None
+        if not GameState.load().isHiddenBiomeDiscovered(hiddenCoords):
+            return None
+        return WorldMap[hiddenCoords]
     
     def getAllNeighbors(self) -> list[tuple[Direction, 'Tile']]:
         neighbors = []
         for direction in Direction:
             try:
                 neighbors.append((direction, self.getNeighbor(direction)))
+                hiddenNeighbor = self.getHiddenNeighbor(direction)
+                if hiddenNeighbor:
+                    neighbors.append((direction, hiddenNeighbor))
             except ValueError:
                 continue
         return neighbors
@@ -80,20 +99,20 @@ class Tile:
         name = ""
         if "name" in jsonObj:
             name = jsonObj["name"]
-        hiddenLocation = ""
-        if "hiddenLocation" in jsonObj:
-            hiddenLocation = jsonObj["hiddenLocation"]
         row = jsonObj["row"]
         column = jsonObj["column"]
         isRoute = jsonObj["isRoute"]
         isOceanRoute = jsonObj["isOceanRoute"]
         terrain = Terrain(jsonObj["terrain"])
+        isHidden = False
+        if "isHidden" in jsonObj:
+            isHidden = jsonObj["isHidden"]
         return cls(name=name,
-                   hiddenLocation=hiddenLocation,
                    row=row,
                    column=column,
                    isRoute=isRoute,
                    isOceanRoute=isOceanRoute,
-                   terrain=terrain)
+                   terrain=terrain,
+                   isHidden=isHidden)
 
 WorldMap: dict[str, Tile] = {}

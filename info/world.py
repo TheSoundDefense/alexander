@@ -12,6 +12,8 @@ Cities = {
 }
 
 MovementCostMap = {
+    Terrain.AscendantPlane: 4,
+    Terrain.Boneyard: 1,
     Terrain.City: 1,
     Terrain.Coastal: 4,
     Terrain.CoastalCliffs: 6,
@@ -28,8 +30,11 @@ MovementCostMap = {
     Terrain.Foothills: 5,
     Terrain.ForestHills: 5,
     Terrain.GreenMountains: 6,
+    Terrain.HiddenRealm: 6,
+    Terrain.HollowWorld: 6,
     Terrain.LushHills: 5,
     Terrain.Marshlands: 3,
+    Terrain.MirrorZone: 6,
     Terrain.MistyGlade: 5,
     Terrain.Ocean: 5,
     Terrain.PineForest: 2,
@@ -44,6 +49,7 @@ MovementCostMap = {
     Terrain.SteelixHive: 5,
     Terrain.Swamp: 3,
     Terrain.TamedGrasslands: 1,
+    Terrain.TangledNest: 2,
     Terrain.TemperateRainforest: 2,
     Terrain.Town: 1,
     Terrain.TropicalRainforest: 2,

@@ -57751,7 +57751,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "tutor"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "omastar": {
         "name": "omastar",
@@ -58065,7 +58066,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "tutor"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "kabuto": {
         "name": "kabuto",
@@ -58387,7 +58389,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "tutor"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "kabutops": {
         "name": "kabutops",
@@ -58751,7 +58754,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "tutor"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "aerodactyl": {
         "name": "aerodactyl",
@@ -59111,7 +59115,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "tutor"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "snorlax": {
         "name": "snorlax",
@@ -84176,7 +84181,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "sneasel": {
         "name": "sneasel",
@@ -129583,7 +129589,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "tutor"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "cradily": {
         "name": "cradily",
@@ -129874,7 +129881,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "tutor"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "anorith": {
         "name": "anorith",
@@ -130136,7 +130144,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "tutor"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "armaldo": {
         "name": "armaldo",
@@ -130427,7 +130436,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "tutor"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "feebas": {
         "name": "feebas",
@@ -146255,7 +146265,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "rampardos": {
         "name": "rampardos",
@@ -146668,7 +146679,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "shieldon": {
         "name": "shieldon",
@@ -197826,7 +197838,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "tutor"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "carracosta": {
         "name": "carracosta",
@@ -198167,7 +198180,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "tutor"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "archen": {
         "name": "archen",
@@ -198514,7 +198528,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "tutor"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "archeops": {
         "name": "archeops",
@@ -198855,7 +198870,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "tutor"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "trubbish": {
         "name": "trubbish",
@@ -227432,7 +227448,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "tutor"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "rowlet": {
         "name": "rowlet",
@@ -249091,7 +249108,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "tutor"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "grookey": {
         "name": "grookey",
@@ -274219,7 +274237,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "lokix": {
         "name": "lokix",
@@ -274525,7 +274544,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "tatsugiri": {
         "name": "tatsugiri",
@@ -275050,7 +275070,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "slither-wing": {
         "name": "slither-wing",
@@ -275395,7 +275416,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "sandy-shocks": {
         "name": "sandy-shocks",
@@ -275730,7 +275752,8 @@
                 "level_learned_at": 0,
                 "move_learn_method": "machine"
             }
-        ]
+        ],
+        "unsearchable": true
     },
     "dipplin": {
         "name": "dipplin",
