@@ -169,24 +169,15 @@ class BasePlayer:
         return availableMovement
 
     def useMovement(self, movement: int):
-        if movement > self.totalMovement:
+        if movement > self.movement:
             raise MovementException(f"Player cannot use {movement} movement as "
                                     f"they only have {self.totalMovement} movement.")
-        # Movement should be used in the following order: normal movement,
-        # then ride bonus, then route movement.
-        if self.movement >= movement:
-            self.movement -= movement
-            return
-        # Normal movement isn't enough.
-        movement -= self.movement
-        self.movement = 0
-        # See if a ride bonus can be used.
-        if self.rideBonusAvailable:
-            movement -= 1
-            self.rideBonusUsed = True
-        # If anything is left, take it from route movement.
-        if movement > 0:
-            self.routeMovement -= movement
+        self.movement -= movement
+
+    def useRideBonus(self):
+        if self.rideBonusUsed:
+            raise MovementException(f"Player has already used their Ride Pokemon bonus.")
+        self.rideBonusUsed = True
 
     def useRouteMovement(self, routeMovement: int):
         if routeMovement > self.routeMovement:
@@ -546,7 +537,7 @@ class BasePlayer:
         jsonObj["discordName"] = self.discordName
         jsonObj["playerName"] = self.playerName
         jsonObj["start"] = self.start.value
-        jsonObj["currentTile"] = self.currentTile.getTileString()
+        jsonObj["currentTile"] = self.currentTile.getCoordsString()
         jsonObj["types"] = [t.value for t in self.types]
         jsonObj["level"] = self.level
         jsonObj["movement"] = self.movement

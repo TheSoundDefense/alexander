@@ -4,9 +4,11 @@ from interactions import Button, ButtonStyle, spread_to_rows, Embed
 
 from coreclasses.Player import BasePlayer
 from coreclasses.Pokemon import Species, SpeciesMap, Pokemon
+from coreclasses.Tile import Tile
 from enums.messages import CardType, ReturnField
 from enums.player import Start, Profession
 from enums.pokemon import EnergyType, StarterType, PkmnRegStatus
+from info.world import Cities
 from utils.registry import PlayerRegistry, RegistryEntry
 from utils.message_utils import error_embed, clean_and_split
 
@@ -16,6 +18,7 @@ class PendingRegistration:
                  user_name: str,
                  player_name: str,
                  start: Start,
+                 start_coords: str,
                  first_type: EnergyType,
                  starter: Species,
                  second_type: EnergyType|None,
@@ -24,6 +27,7 @@ class PendingRegistration:
         self.user_name = user_name
         self.player_name = player_name
         self.start = start
+        self.start_coords = start_coords
         self.first_type = first_type
         self.starter = starter
         self.second_type = second_type
@@ -38,6 +42,7 @@ def register_backend(user_id: str,
                      user_name: str,
                      player_name: str,
                      start: Start,
+                     start_coords: str,
                      first_type: EnergyType,
                      starter: str,
                      second_type: EnergyType,
@@ -64,6 +69,10 @@ def register_backend(user_id: str,
         if reg_user_info.playerName == player_name and reg_user_id != user_id:
             msg = "There is already a player with this name! Please choose another."
             return {ReturnField.Message: msg}
+
+    # Make sure this is an actual city they're starting in.
+    if start_coords not in Cities:
+        return error_embed("Your starting location is not a valid city.")
 
     # Make sure there's a second starter/type IFF player is a gym trainer
     if start != start.GymTrainer and (second_starter or second_type):
@@ -142,8 +151,15 @@ def register_backend(user_id: str,
                                    f"starters with your {t.name} specialization alone.")
 
     # Create a PendingRegistration.
-    new_registration = PendingRegistration(user_id, user_name, player_name, start, first_type, starter,
-                                           second_type, second_starter)
+    new_registration = PendingRegistration(user_id=user_id,
+                                           user_name=user_name,
+                                           player_name=player_name,
+                                           start=start,
+                                           start_coords=start_coords,
+                                           first_type=first_type,
+                                           starter=starter,
+                                           second_type=second_type,
+                                           second_starter=second_starter)
     RegistrationDict[user_id] = new_registration
 
     # Create the "yes" and "no" buttons to be used in the confirmation message.
@@ -167,10 +183,13 @@ def register_backend(user_id: str,
         starter_str = f"Starters: {starter.displayName} & {second_starter.displayName}"
     else:
         starter_str = f"Starter: {starter.displayName}"
+    start_tile = Tile.fromCoords(start_coords)
+    city_str = start_tile.getDisplayString()
     message = (f"{warning_message}"
                f"Your character information:\n\n"
                f"Name: {player_name}\n"
                f"Start: {start.name}\n"
+               f"Starting city: {city_str}\n"
                f"{starter_str}\n\n"
                "Is this correct?")
     return {
@@ -187,6 +206,7 @@ def finalize_registration(user_id: str, user_name: str):
     user_name = user_registration.user_name
     player_name = user_registration.player_name
     start = user_registration.start
+    start_coords = user_registration.start_coords
     first_type = user_registration.first_type
     starter = user_registration.starter
     second_type = user_registration.second_type
@@ -220,8 +240,8 @@ def finalize_registration(user_id: str, user_name: str):
                             discordName=user_name,
                             playerName=player_name,
                             types=specializations,
-                            start=start)
-                            # TODO currentTile
+                            start=start,
+                            currentTile=Tile.fromCoords(start_coords))
 
     # Give the player their starter(s)
     starterObj = Pokemon.createNewCatch(species=starter.name,
@@ -252,10 +272,13 @@ def finalize_registration(user_id: str, user_name: str):
         startName = "an inexperienced trainer"
     elif start == Start.Rookie:
         startName = "a rookie trainer"
+    start_tile = Tile.fromCoords(start_coords)
+    city_str = start_tile.getDisplayString()
     embed = Embed(title="Welcome to the world of Pokemon!",
                   description=(f"You have registered your character {player_name} "
                                f"as {startName} in the Laurum Region. They will be setting off "
-                               f"with their faithful {starter.displayName}{second_starter_str}.\n\n"
+                               f"with their faithful {starter.displayName}{second_starter_str} "
+                               f"from {city_str}.\n\n"
                                f"Get ready for a new Pokemon adventure!"),
                   color=CardType.Trainer)
     embed.set_thumbnail("https://media.discordapp.net/attachments/1457436938456928431/1542393339733872710/"

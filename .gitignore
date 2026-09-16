@@ -13,6 +13,9 @@ players/
 backups/
 api-data-master/
 
+# Scripts
+Scripts/
+
 # Distribution / packaging
 .Python
 build/
