@@ -18,6 +18,7 @@ class ItemType(StrEnum):
     Miscellaneous = "Miscellaneous"
     PinchBerry = "Pinch Berry"
     Plate = "Plate"
+    Plushie = "Plushie"
     PokeBall = "Poke Ball"
     PokeBallCrafting = "Poke Ball Crafting"
     StatusCureBerry = "Status Cure Berry"
