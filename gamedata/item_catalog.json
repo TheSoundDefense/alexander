@@ -1099,6 +1099,7 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
+            "KeyItem",
             "HeldItem"
         ]
     },
@@ -1591,7 +1592,8 @@
         "wildPointCost": 0,
         "types": [
             "Fossil",
-            "Untradeable"
+            "Untradeable",
+            "Miscellaneous"
         ]
     },
     "dome-fossil": {
@@ -1601,7 +1603,8 @@
         "wildPointCost": 0,
         "types": [
             "Fossil",
-            "Untradeable"
+            "Untradeable",
+            "Miscellaneous"
         ]
     },
     "old-amber": {
@@ -1611,7 +1614,8 @@
         "wildPointCost": 0,
         "types": [
             "Fossil",
-            "Untradeable"
+            "Untradeable",
+            "Miscellaneous"
         ]
     },
     "root-fossil": {
@@ -1621,7 +1625,8 @@
         "wildPointCost": 0,
         "types": [
             "Fossil",
-            "Untradeable"
+            "Untradeable",
+            "Miscellaneous"
         ]
     },
     "claw-fossil": {
@@ -1631,7 +1636,8 @@
         "wildPointCost": 0,
         "types": [
             "Fossil",
-            "Untradeable"
+            "Untradeable",
+            "Miscellaneous"
         ]
     },
     "skull-fossil": {
@@ -1641,7 +1647,8 @@
         "wildPointCost": 0,
         "types": [
             "Fossil",
-            "Untradeable"
+            "Untradeable",
+            "Miscellaneous"
         ]
     },
     "armor-fossil": {
@@ -1651,7 +1658,8 @@
         "wildPointCost": 0,
         "types": [
             "Fossil",
-            "Untradeable"
+            "Untradeable",
+            "Miscellaneous"
         ]
     },
     "cover-fossil": {
@@ -1661,7 +1669,8 @@
         "wildPointCost": 0,
         "types": [
             "Fossil",
-            "Untradeable"
+            "Untradeable",
+            "Miscellaneous"
         ]
     },
     "plume-fossil": {
@@ -1671,7 +1680,8 @@
         "wildPointCost": 0,
         "types": [
             "Fossil",
-            "Untradeable"
+            "Untradeable",
+            "Miscellaneous"
         ]
     },
     "fossilized-bird": {
@@ -1681,7 +1691,8 @@
         "wildPointCost": 0,
         "types": [
             "Fossil",
-            "Untradeable"
+            "Untradeable",
+            "Miscellaneous"
         ]
     },
     "fossilized-fish": {
@@ -1691,7 +1702,8 @@
         "wildPointCost": 0,
         "types": [
             "Fossil",
-            "Untradeable"
+            "Untradeable",
+            "Miscellaneous"
         ]
     },
     "fossilized-drake": {
@@ -1701,7 +1713,8 @@
         "wildPointCost": 0,
         "types": [
             "Fossil",
-            "Untradeable"
+            "Untradeable",
+            "Miscellaneous"
         ]
     },
     "fossilized-dino": {
@@ -1711,7 +1724,8 @@
         "wildPointCost": 0,
         "types": [
             "Fossil",
-            "Untradeable"
+            "Untradeable",
+            "Miscellaneous"
         ]
     },
     "black-sludge": {
@@ -1750,7 +1764,9 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "IncompletePlate"
+            "IncompletePlate",
+            "EventItem",
+            "Untradeable"
         ]
     },
     "inc-fist-plate": {
@@ -1759,7 +1775,9 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "IncompletePlate"
+            "IncompletePlate",
+            "EventItem",
+            "Untradeable"
         ]
     },
     "inc-sky-plate": {
@@ -1768,7 +1786,9 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "IncompletePlate"
+            "IncompletePlate",
+            "EventItem",
+            "Untradeable"
         ]
     },
     "inc-toxic-plate": {
@@ -1777,7 +1797,9 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "IncompletePlate"
+            "IncompletePlate",
+            "EventItem",
+            "Untradeable"
         ]
     },
     "inc-earth-plate": {
@@ -1786,7 +1808,9 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "IncompletePlate"
+            "IncompletePlate",
+            "EventItem",
+            "Untradeable"
         ]
     },
     "inc-stone-plate": {
@@ -1795,7 +1819,9 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "IncompletePlate"
+            "IncompletePlate",
+            "EventItem",
+            "Untradeable"
         ]
     },
     "inc-insect-plate": {
@@ -1804,7 +1830,9 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "IncompletePlate"
+            "IncompletePlate",
+            "EventItem",
+            "Untradeable"
         ]
     },
     "inc-spooky-plate": {
@@ -1813,7 +1841,9 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "IncompletePlate"
+            "IncompletePlate",
+            "EventItem",
+            "Untradeable"
         ]
     },
     "inc-iron-plate": {
@@ -1822,7 +1852,9 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "IncompletePlate"
+            "IncompletePlate",
+            "EventItem",
+            "Untradeable"
         ]
     },
     "inc-flame-plate": {
@@ -1831,7 +1863,9 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "IncompletePlate"
+            "IncompletePlate",
+            "EventItem",
+            "Untradeable"
         ]
     },
     "inc-splash-plate": {
@@ -1840,7 +1874,9 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "IncompletePlate"
+            "IncompletePlate",
+            "EventItem",
+            "Untradeable"
         ]
     },
     "inc-meadow-plate": {
@@ -1849,7 +1885,9 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "IncompletePlate"
+            "IncompletePlate",
+            "EventItem",
+            "Untradeable"
         ]
     },
     "inc-zap-plate": {
@@ -1858,7 +1896,9 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "IncompletePlate"
+            "IncompletePlate",
+            "EventItem",
+            "Untradeable"
         ]
     },
     "inc-mind-plate": {
@@ -1867,7 +1907,9 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "IncompletePlate"
+            "IncompletePlate",
+            "EventItem",
+            "Untradeable"
         ]
     },
     "inc-icicle-plate": {
@@ -1876,7 +1918,9 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "IncompletePlate"
+            "IncompletePlate",
+            "EventItem",
+            "Untradeable"
         ]
     },
     "inc-draco-plate": {
@@ -1885,7 +1929,9 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "IncompletePlate"
+            "IncompletePlate",
+            "EventItem",
+            "Untradeable"
         ]
     },
     "inc-dread-plate": {
@@ -1894,7 +1940,9 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "IncompletePlate"
+            "IncompletePlate",
+            "EventItem",
+            "Untradeable"
         ]
     },
     "inc-pixie-plate": {
@@ -1903,7 +1951,9 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "IncompletePlate"
+            "IncompletePlate",
+            "EventItem",
+            "Untradeable"
         ]
     },
     "normal-shard": {
@@ -2101,35 +2151,50 @@
         "displayName": "Red Fragment",
         "lpCost": 0,
         "wildPointCost": 0,
-        "types": []
+        "types": [
+            "EventItem",
+            "Fragment"
+        ]
     },
     "green-fragment": {
         "name": "green-fragment",
         "displayName": "Green Fragment",
         "lpCost": 0,
         "wildPointCost": 0,
-        "types": []
+        "types": [
+            "EventItem",
+            "Fragment"
+        ]
     },
     "yellow-fragment": {
         "name": "yellow-fragment",
         "displayName": "Yellow Fragment",
         "lpCost": 0,
         "wildPointCost": 0,
-        "types": []
+        "types": [
+            "EventItem",
+            "Fragment"
+        ]
     },
     "blue-fragment": {
         "name": "blue-fragment",
         "displayName": "Blue Fragment",
         "lpCost": 0,
         "wildPointCost": 0,
-        "types": []
+        "types": [
+            "EventItem",
+            "Fragment"
+        ]
     },
     "antique": {
         "name": "antique",
         "displayName": "Antique",
         "lpCost": 0,
         "wildPointCost": 0,
-        "types": []
+        "types": [
+            "EventItem",
+            "Fragment"
+        ]
     },
     "oran-berry": {
         "name": "oran-berry",
@@ -2138,6 +2203,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "Consumable"
         ]
     },
@@ -2148,6 +2214,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "Consumable"
         ]
     },
@@ -2158,6 +2225,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "StatusCureBerry",
             "Consumable"
         ]
@@ -2169,6 +2237,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "StatusCureBerry",
             "Consumable"
         ]
@@ -2180,6 +2249,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "StatusCureBerry",
             "Consumable"
         ]
@@ -2191,6 +2261,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "StatusCureBerry",
             "Consumable"
         ]
@@ -2202,6 +2273,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "StatusCureBerry",
             "Consumable"
         ]
@@ -2213,6 +2285,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "StatusCureBerry",
             "Consumable"
         ]
@@ -2224,6 +2297,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "PinchBerry",
             "Consumable"
         ]
@@ -2235,6 +2309,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "PinchBerry",
             "Consumable"
         ]
@@ -2246,6 +2321,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "PinchBerry",
             "Consumable"
         ]
@@ -2257,6 +2333,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "PinchBerry",
             "Consumable"
         ]
@@ -2268,6 +2345,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "PinchBerry",
             "Consumable"
         ]
@@ -2279,6 +2357,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "TypeResistBerry",
             "Consumable"
         ]
@@ -2290,6 +2369,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "TypeResistBerry",
             "Consumable"
         ]
@@ -2301,6 +2381,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "TypeResistBerry",
             "Consumable"
         ]
@@ -2312,6 +2393,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "TypeResistBerry",
             "Consumable"
         ]
@@ -2323,6 +2405,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "TypeResistBerry",
             "Consumable"
         ]
@@ -2334,6 +2417,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "TypeResistBerry",
             "Consumable"
         ]
@@ -2345,6 +2429,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "TypeResistBerry",
             "Consumable"
         ]
@@ -2356,6 +2441,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "TypeResistBerry",
             "Consumable"
         ]
@@ -2367,6 +2453,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "TypeResistBerry",
             "Consumable"
         ]
@@ -2378,6 +2465,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "TypeResistBerry",
             "Consumable"
         ]
@@ -2389,6 +2477,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "TypeResistBerry",
             "Consumable"
         ]
@@ -2400,6 +2489,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "TypeResistBerry",
             "Consumable"
         ]
@@ -2411,6 +2501,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "TypeResistBerry",
             "Consumable"
         ]
@@ -2422,6 +2513,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "TypeResistBerry",
             "Consumable"
         ]
@@ -2433,6 +2525,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "TypeResistBerry",
             "Consumable"
         ]
@@ -2444,6 +2537,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "TypeResistBerry",
             "Consumable"
         ]
@@ -2455,6 +2549,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "TypeResistBerry",
             "Consumable"
         ]
@@ -2466,6 +2561,7 @@
         "wildPointCost": 0,
         "types": [
             "Berry",
+            "HeldItem",
             "TypeResistBerry",
             "Consumable"
         ]
@@ -2615,6 +2711,326 @@
         "types": [
             "PokeBall",
             "UltraTierBall"
+        ]
+    },
+    "bike": {
+        "name": "bike",
+        "displayName": "Bike",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "KeyItem",
+            "Untradeable"
+        ]
+    },
+    "mach-bike": {
+        "name": "mach-bike",
+        "displayName": "Mach Bike",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "KeyItem",
+            "Untradeable"
+        ]
+    },
+    "acro-bike": {
+        "name": "acro-bike",
+        "displayName": "Acro Bike",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "KeyItem",
+            "Untradeable"
+        ]
+    },
+    "old-rod": {
+        "name": "old-rod",
+        "displayName": "Old Rod",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "KeyItem",
+            "Untradeable"
+        ]
+    },
+    "good-rod": {
+        "name": "good-rod",
+        "displayName": "Good Rod",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "KeyItem",
+            "Untradeable"
+        ]
+    },
+    "bulbasaur-plushie": {
+        "name": "bulbasaur-plushie",
+        "displayName": "Bulbasaur Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "charmander-plushie": {
+        "name": "charmander-plushie",
+        "displayName": "Charmander Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "squirtle-plushie": {
+        "name": "squirtle-plushie",
+        "displayName": "Squirtle Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "chikorita-plushie": {
+        "name": "chikorita-plushie",
+        "displayName": "Chikorita Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "cyndaquil-plushie": {
+        "name": "cyndaquil-plushie",
+        "displayName": "Cyndaquil Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "totodile-plushie": {
+        "name": "totodile-plushie",
+        "displayName": "Totodile Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "treecko-plushie": {
+        "name": "treecko-plushie",
+        "displayName": "Treecko Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "torchic-plushie": {
+        "name": "torchic-plushie",
+        "displayName": "Torchic Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "mudkip-plushie": {
+        "name": "mudkip-plushie",
+        "displayName": "Mudkip Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "turtwig-plushie": {
+        "name": "turtwig-plushie",
+        "displayName": "Turtwig Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "chimchar-plushie": {
+        "name": "chimchar-plushie",
+        "displayName": "Chimchar Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "piplup-plushie": {
+        "name": "piplup-plushie",
+        "displayName": "Piplup Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "snivy-plushie": {
+        "name": "snivy-plushie",
+        "displayName": "Snivy Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "tepig-plushie": {
+        "name": "tepig-plushie",
+        "displayName": "Tepig Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "oshawott-plushie": {
+        "name": "oshawott-plushie",
+        "displayName": "Oshawott Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "chespin-plushie": {
+        "name": "chespin-plushie",
+        "displayName": "Chespin Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "fennekin-plushie": {
+        "name": "fennekin-plushie",
+        "displayName": "Fennekin Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "froakie-plushie": {
+        "name": "froakie-plushie",
+        "displayName": "Froakie Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "rowlet-plushie": {
+        "name": "rowlet-plushie",
+        "displayName": "Rowlet Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "litten-plushie": {
+        "name": "litten-plushie",
+        "displayName": "Litten Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "popplio-plushie": {
+        "name": "popplio-plushie",
+        "displayName": "Popplio Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "grookey-plushie": {
+        "name": "grookey-plushie",
+        "displayName": "Grookey Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "scorbunny-plushie": {
+        "name": "scorbunny-plushie",
+        "displayName": "Scorbunny Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "sobble-plushie": {
+        "name": "sobble-plushie",
+        "displayName": "Sobble Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "sprigatito-plushie": {
+        "name": "sprigatito-plushie",
+        "displayName": "Sprigatito Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "fuecoco-plushie": {
+        "name": "fuecoco-plushie",
+        "displayName": "Fuecoco Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
+        ]
+    },
+    "quaxly-plushie": {
+        "name": "quaxly-plushie",
+        "displayName": "Quaxly Plushie",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Plushie",
+            "Untradeable"
         ]
     }
 }
