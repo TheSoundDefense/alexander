@@ -12,11 +12,8 @@ from commands.battle_management import (battle_backend, respond_backend, cancel_
                                         report_results_backend, close_rated_signups_backend, leader_rated_input_backend,
                                         trainers4autocomplete, mybattles4autocomplete, reset_rated_signups_backend)
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
-<<<<<<< Updated upstream
 from commands.move import move_backend, movedestinations4autocomplete
-=======
 from commands.inventory import inventory_display
->>>>>>> Stashed changes
 from commands.wallet import wallet_display
 from data_private import (gm_userid, cogm_userids, gym_leader_userids, private_bot_token, leader_alerts_channel,
                           gm_alerts_channel, announcements_channel)
@@ -267,24 +264,22 @@ async def battle_card(ctx: SlashContext):
 async def wallet(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
     return_fields = wallet_display(userid=str(ctx.author_id))
-    await process_return_fields(ctx, return_fields)
+    await process_return_fields(ctx, return_fields  )
 
 # -------------------------------------------------------------------------------------------------------------------- #
+
 """inventory"""
+
 @dtd.subcommand(sub_cmd_name="inventory",
                 sub_cmd_description="Check your inventory.")
 @command_handler
-async def inventory(ctx: SlashContext):
+async def wallet(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
     return_fields = inventory_display(userid=str(ctx.author_id))
-    await process_return_fields(ctx, return_fields)
+    await process_return_fields(ctx, return_fields  )
+
 
 # -------------------------------------------------------------------------------------------------------------------- #
-
-<<<<<<< Updated upstream
-=======
-
->>>>>>> Stashed changes
 """actions"""
 
 

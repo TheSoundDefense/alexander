@@ -150,3 +150,42 @@ def format_list_with_and(items: list[str]) -> str:
 def clean_and_split(text: str) -> list[str]:
     clean_text = ''.join(char for char in text if char.isalnum() or char.isspace())
     return clean_text.split()
+
+def items_to_string(items: list[str]) -> str:
+    inventoryString = ""
+    if not items:
+        return inventoryString
+    else:
+        for currentItem in items:
+            if currentItem == items[-1]:
+                inventoryString += f"{currentItem.getInventoryString()}"
+            else:
+                inventoryString += f"{currentItem.getInventoryString()}, "
+    return f"{inventoryString}"
+
+def typed_items_to_string(items: list[str], item_type: str) -> str:
+    typedItemString = ' '
+    if not items:
+        return typedItemString
+    else:
+        for currentItem in items:
+            if item_type in currentItem.types:
+                if currentItem == items[-1]:
+                    typedItemString += f"{currentItem.getInventoryString()}"
+                else:
+                    typedItemString += f"{currentItem.getInventoryString()}, "
+    return f"{typedItemString}"
+
+def set_typed_items_to_string(items: list[str], itemType: set) -> str:
+    typedItemString = ' '
+    if not items:
+        return typedItemString
+    else:
+        for currentItem in items:
+            for setItems in itemType:
+                if setItems in currentItem.types:
+                    if currentItem == items[-1]:
+                        typedItemString += f"{currentItem.getInventoryString()}"
+                    else:
+                        typedItemString += f"{currentItem.getInventoryString()}, "
+    return f"{typedItemString}"
