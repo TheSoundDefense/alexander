@@ -10,6 +10,7 @@ class ItemType(StrEnum):
     EventItem = "Event Item"
     Evolution = "Evolution"
     Fossil = "Fossil"
+    Fragment = "Fragment"
     GreatTierBall = "Great Tier Ball"
     HeldItem = "Held Item"
     IncompletePlate = "Incomplete Plate"
