@@ -3060,5 +3060,2471 @@
             "Plushie",
             "Untradeable"
         ]
+    },
+    "pounce-tm": {
+        "name": "pounce-tm",
+        "displayName": "Pounce (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "struggle-bug-tm": {
+        "name": "struggle-bug-tm",
+        "displayName": "Struggle Bug (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "bug-bite-tm": {
+        "name": "bug-bite-tm",
+        "displayName": "Bug Bite (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "skitter-smack-tm": {
+        "name": "skitter-smack-tm",
+        "displayName": "Skitter Smack (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "u-turn-tm": {
+        "name": "u-turn-tm",
+        "displayName": "U-Turn (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "x-scissor-tm": {
+        "name": "x-scissor-tm",
+        "displayName": "X-Scissor (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "pin-missile-tm": {
+        "name": "pin-missile-tm",
+        "displayName": "Pin Missile (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "bug-buzz-tm": {
+        "name": "bug-buzz-tm",
+        "displayName": "Bug Buzz (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "pollen-puff-tm": {
+        "name": "pollen-puff-tm",
+        "displayName": "Pollen Puff (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "leech-life-tm": {
+        "name": "leech-life-tm",
+        "displayName": "Leech Life (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "lunge-tm": {
+        "name": "lunge-tm",
+        "displayName": "Lunge (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "megahorn-tm": {
+        "name": "megahorn-tm",
+        "displayName": "Megahorn (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "fake-tears-tm": {
+        "name": "fake-tears-tm",
+        "displayName": "Fake Tears (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "thief-tm": {
+        "name": "thief-tm",
+        "displayName": "Thief (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "snarl-tm": {
+        "name": "snarl-tm",
+        "displayName": "Snarl (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "brutal-swing-tm": {
+        "name": "brutal-swing-tm",
+        "displayName": "Brutal Swing (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "lash-out-tm": {
+        "name": "lash-out-tm",
+        "displayName": "Lash Out (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "fling-tm": {
+        "name": "fling-tm",
+        "displayName": "Fling (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "taunt-tm": {
+        "name": "taunt-tm",
+        "displayName": "Taunt (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "beat-up-tm": {
+        "name": "beat-up-tm",
+        "displayName": "Beat Up (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "assurance-tm": {
+        "name": "assurance-tm",
+        "displayName": "Assurance (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "crunch-tm": {
+        "name": "crunch-tm",
+        "displayName": "Crunch (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "throat-chop-tm": {
+        "name": "throat-chop-tm",
+        "displayName": "Throat Chop (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "dark-pulse-tm": {
+        "name": "dark-pulse-tm",
+        "displayName": "Dark Pulse (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "nasty-plot-tm": {
+        "name": "nasty-plot-tm",
+        "displayName": "Nasty Plot (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "foul-play-tm": {
+        "name": "foul-play-tm",
+        "displayName": "Foul Play (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "payback-tm": {
+        "name": "payback-tm",
+        "displayName": "Payback (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "darkest-lariat-tm": {
+        "name": "darkest-lariat-tm",
+        "displayName": "Darkest Lariat (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "knock-off-tm": {
+        "name": "knock-off-tm",
+        "displayName": "Knock Off (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "dragon-cheer-tm": {
+        "name": "dragon-cheer-tm",
+        "displayName": "Dragon Cheer (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "dragon-tail-tm": {
+        "name": "dragon-tail-tm",
+        "displayName": "Dragon Tail (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "twister--tm": {
+        "name": "twister--tm",
+        "displayName": "Twister  (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "breaking-swipe-tm": {
+        "name": "breaking-swipe-tm",
+        "displayName": "Breaking Swipe (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "dragon-dance-tm": {
+        "name": "dragon-dance-tm",
+        "displayName": "Dragon Dance (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "dragon-pulse-tm": {
+        "name": "dragon-pulse-tm",
+        "displayName": "Dragon Pulse (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "dragon-claw-tm": {
+        "name": "dragon-claw-tm",
+        "displayName": "Dragon Claw (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "scale-shot-tm": {
+        "name": "scale-shot-tm",
+        "displayName": "Scale Shot (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "draco-meteor-tm": {
+        "name": "draco-meteor-tm",
+        "displayName": "Draco Meteor (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "outrage-tm": {
+        "name": "outrage-tm",
+        "displayName": "Outrage (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "eerie-impulse-tm": {
+        "name": "eerie-impulse-tm",
+        "displayName": "Eerie Impulse (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "charge-tm": {
+        "name": "charge-tm",
+        "displayName": "Charge (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "electroweb-tm": {
+        "name": "electroweb-tm",
+        "displayName": "Electroweb (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "electric-terrain-tm": {
+        "name": "electric-terrain-tm",
+        "displayName": "Electric Terrain (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "thunder-fang-tm": {
+        "name": "thunder-fang-tm",
+        "displayName": "Thunder Fang (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "charge-beam-tm": {
+        "name": "charge-beam-tm",
+        "displayName": "Charge Beam (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "thunder-wave-tm": {
+        "name": "thunder-wave-tm",
+        "displayName": "Thunder Wave (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "thunder-punch-tm": {
+        "name": "thunder-punch-tm",
+        "displayName": "Thunder Punch (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "electro-ball-tm": {
+        "name": "electro-ball-tm",
+        "displayName": "Electro Ball (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "volt-switch-tm": {
+        "name": "volt-switch-tm",
+        "displayName": "Volt Switch (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "wild-charge-tm": {
+        "name": "wild-charge-tm",
+        "displayName": "Wild Charge (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "supercell-slam-tm": {
+        "name": "supercell-slam-tm",
+        "displayName": "Supercell Slam (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "thunderbolt-tm": {
+        "name": "thunderbolt-tm",
+        "displayName": "Thunderbolt (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "thunder-tm": {
+        "name": "thunder-tm",
+        "displayName": "Thunder (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "charm-tm": {
+        "name": "charm-tm",
+        "displayName": "Charm (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "disarming-voice-tm": {
+        "name": "disarming-voice-tm",
+        "displayName": "Disarming Voice (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "misty-terrain-tm": {
+        "name": "misty-terrain-tm",
+        "displayName": "Misty Terrain (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "draining-kiss-tm": {
+        "name": "draining-kiss-tm",
+        "displayName": "Draining Kiss (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "misty-explosion-tm": {
+        "name": "misty-explosion-tm",
+        "displayName": "Misty Explosion (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "alluring-voice-tm": {
+        "name": "alluring-voice-tm",
+        "displayName": "Alluring Voice (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "dazzling-gleam-tm": {
+        "name": "dazzling-gleam-tm",
+        "displayName": "Dazzling Gleam (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "play-rough-tm": {
+        "name": "play-rough-tm",
+        "displayName": "Play Rough (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "vacuum-wave-tm": {
+        "name": "vacuum-wave-tm",
+        "displayName": "Vacuum Wave (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "low-kick-tm": {
+        "name": "low-kick-tm",
+        "displayName": "Low Kick (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "low-sweep-tm": {
+        "name": "low-sweep-tm",
+        "displayName": "Low Sweep (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "upper-hand-tm": {
+        "name": "upper-hand-tm",
+        "displayName": "Upper Hand (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "brick-break-tm": {
+        "name": "brick-break-tm",
+        "displayName": "Brick Break (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "reversal-tm": {
+        "name": "reversal-tm",
+        "displayName": "Reversal (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "bulk-up-tm": {
+        "name": "bulk-up-tm",
+        "displayName": "Bulk Up (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "coaching-tm": {
+        "name": "coaching-tm",
+        "displayName": "Coaching (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "counter-tm": {
+        "name": "counter-tm",
+        "displayName": "Counter (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "revenge-tm": {
+        "name": "revenge-tm",
+        "displayName": "Revenge (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "aura-sphere-tm": {
+        "name": "aura-sphere-tm",
+        "displayName": "Aura Sphere (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "drain-punch-tm": {
+        "name": "drain-punch-tm",
+        "displayName": "Drain Punch (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "body-press-tm": {
+        "name": "body-press-tm",
+        "displayName": "Body Press (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "close-combat-tm": {
+        "name": "close-combat-tm",
+        "displayName": "Close Combat (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "focus-punch-tm": {
+        "name": "focus-punch-tm",
+        "displayName": "Focus Punch (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "focus-blast-tm": {
+        "name": "focus-blast-tm",
+        "displayName": "Focus Blast (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "superpower-tm": {
+        "name": "superpower-tm",
+        "displayName": "Superpower (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "fire-spin-tm": {
+        "name": "fire-spin-tm",
+        "displayName": "Fire Spin (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "sunny-day-tm": {
+        "name": "sunny-day-tm",
+        "displayName": "Sunny Day (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "flame-charge-tm": {
+        "name": "flame-charge-tm",
+        "displayName": "Flame Charge (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "fire-fang-tm": {
+        "name": "fire-fang-tm",
+        "displayName": "Fire Fang (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "will-o-wisp-tm": {
+        "name": "will-o-wisp-tm",
+        "displayName": "Will-O-Wisp (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "burning-jealousy-tm": {
+        "name": "burning-jealousy-tm",
+        "displayName": "Burning Jealousy (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "fire-punch-tm": {
+        "name": "fire-punch-tm",
+        "displayName": "Fire Punch (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "temper-flare-tm": {
+        "name": "temper-flare-tm",
+        "displayName": "Temper Flare (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "fire-pledge-tm": {
+        "name": "fire-pledge-tm",
+        "displayName": "Fire Pledge (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "heat-wave-tm": {
+        "name": "heat-wave-tm",
+        "displayName": "Heat Wave (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "flamethrower-tm": {
+        "name": "flamethrower-tm",
+        "displayName": "Flamethrower (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "heat-crash-tm": {
+        "name": "heat-crash-tm",
+        "displayName": "Heat Crash (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "mystical-fire-tm": {
+        "name": "mystical-fire-tm",
+        "displayName": "Mystical Fire (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "blaze-kick-tm": {
+        "name": "blaze-kick-tm",
+        "displayName": "Blaze Kick (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "overheat-tm": {
+        "name": "overheat-tm",
+        "displayName": "Overheat (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "flare-blitz-tm": {
+        "name": "flare-blitz-tm",
+        "displayName": "Flare Blitz (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "fire-blast-tm": {
+        "name": "fire-blast-tm",
+        "displayName": "Fire Blast (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "blast-burn-tm": {
+        "name": "blast-burn-tm",
+        "displayName": "Blast Burn (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "aerial-ace-tm": {
+        "name": "aerial-ace-tm",
+        "displayName": "Aerial Ace (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "air-cutter-tm": {
+        "name": "air-cutter-tm",
+        "displayName": "Air Cutter (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "fly-tm": {
+        "name": "fly-tm",
+        "displayName": "Fly (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "feather-dance-tm": {
+        "name": "feather-dance-tm",
+        "displayName": "Feather Dance (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "defog-tm": {
+        "name": "defog-tm",
+        "displayName": "Defog (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "bounce-tm": {
+        "name": "bounce-tm",
+        "displayName": "Bounce (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "air-slash-tm": {
+        "name": "air-slash-tm",
+        "displayName": "Air Slash (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "acrobatics-tm": {
+        "name": "acrobatics-tm",
+        "displayName": "Acrobatics (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "dual-wingbeat-tm": {
+        "name": "dual-wingbeat-tm",
+        "displayName": "Dual Wingbeat (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "brave-bird-tm": {
+        "name": "brave-bird-tm",
+        "displayName": "Brave Bird (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "hurricane-tm": {
+        "name": "hurricane-tm",
+        "displayName": "Hurricane (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "tailwind-tm": {
+        "name": "tailwind-tm",
+        "displayName": "Tailwind (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "night-shade-tm": {
+        "name": "night-shade-tm",
+        "displayName": "Night Shade (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "spite-tm": {
+        "name": "spite-tm",
+        "displayName": "Spite (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "shadow-sneak-tm": {
+        "name": "shadow-sneak-tm",
+        "displayName": "Shadow Sneak (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "confuse-ray-tm": {
+        "name": "confuse-ray-tm",
+        "displayName": "Confuse Ray (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "phantom-force-tm": {
+        "name": "phantom-force-tm",
+        "displayName": "Phantom Force (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "shadow-claw-tm": {
+        "name": "shadow-claw-tm",
+        "displayName": "Shadow Claw (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "curse-tm": {
+        "name": "curse-tm",
+        "displayName": "Curse (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "shadow-ball-tm": {
+        "name": "shadow-ball-tm",
+        "displayName": "Shadow Ball (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "hex-tm": {
+        "name": "hex-tm",
+        "displayName": "Hex (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "poltergeist-tm": {
+        "name": "poltergeist-tm",
+        "displayName": "Poltergeist (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "magical-leaf-tm": {
+        "name": "magical-leaf-tm",
+        "displayName": "Magical Leaf (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "grassy-terrain-tm": {
+        "name": "grassy-terrain-tm",
+        "displayName": "Grassy Terrain (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "trailblaze-tm": {
+        "name": "trailblaze-tm",
+        "displayName": "Trailblaze (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "grassy-glide-tm": {
+        "name": "grassy-glide-tm",
+        "displayName": "Grassy Glide (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "grass-knot-tm": {
+        "name": "grass-knot-tm",
+        "displayName": "Grass Knot (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "grass-pledge-tm": {
+        "name": "grass-pledge-tm",
+        "displayName": "Grass Pledge (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "seed-bomb-tm": {
+        "name": "seed-bomb-tm",
+        "displayName": "Seed Bomb (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "bullet-seed-tm": {
+        "name": "bullet-seed-tm",
+        "displayName": "Bullet Seed (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "energy-ball-tm": {
+        "name": "energy-ball-tm",
+        "displayName": "Energy Ball (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "petal-blizzard-tm": {
+        "name": "petal-blizzard-tm",
+        "displayName": "Petal Blizzard (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "giga-drain-tm": {
+        "name": "giga-drain-tm",
+        "displayName": "Giga Drain (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "leaf-blade-tm": {
+        "name": "leaf-blade-tm",
+        "displayName": "Leaf Blade (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "solar-beam-tm": {
+        "name": "solar-beam-tm",
+        "displayName": "Solar Beam (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "solar-blade-tm": {
+        "name": "solar-blade-tm",
+        "displayName": "Solar Blade (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "leaf-storm-tm": {
+        "name": "leaf-storm-tm",
+        "displayName": "Leaf Storm (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "frenzy-plant-tm": {
+        "name": "frenzy-plant-tm",
+        "displayName": "Frenzy Plant (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "power-whip-tm": {
+        "name": "power-whip-tm",
+        "displayName": "Power Whip (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "sand-tomb-tm": {
+        "name": "sand-tomb-tm",
+        "displayName": "Sand Tomb (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "mud-shot-tm": {
+        "name": "mud-shot-tm",
+        "displayName": "Mud Shot (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "bulldoze-tm": {
+        "name": "bulldoze-tm",
+        "displayName": "Bulldoze (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "dig-tm": {
+        "name": "dig-tm",
+        "displayName": "Dig (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "stomping-tantrum-tm": {
+        "name": "stomping-tantrum-tm",
+        "displayName": "Stomping Tantrum (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "drill-run-tm": {
+        "name": "drill-run-tm",
+        "displayName": "Drill Run (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "spikes-tm": {
+        "name": "spikes-tm",
+        "displayName": "Spikes (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "scorching-sands-tm": {
+        "name": "scorching-sands-tm",
+        "displayName": "Scorching Sands (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "high-horsepower-tm": {
+        "name": "high-horsepower-tm",
+        "displayName": "High Horsepower (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "earth-power-tm": {
+        "name": "earth-power-tm",
+        "displayName": "Earth Power (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "earthquake-tm": {
+        "name": "earthquake-tm",
+        "displayName": "Earthquake (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "snowscape-tm": {
+        "name": "snowscape-tm",
+        "displayName": "Snowscape (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "haze-tm": {
+        "name": "haze-tm",
+        "displayName": "Haze (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "icy-wind-tm": {
+        "name": "icy-wind-tm",
+        "displayName": "Icy Wind (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "ice-fang-tm": {
+        "name": "ice-fang-tm",
+        "displayName": "Ice Fang (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "ice-punch-tm": {
+        "name": "ice-punch-tm",
+        "displayName": "Ice Punch (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "icicle-spear-tm": {
+        "name": "icicle-spear-tm",
+        "displayName": "Icicle Spear (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "avalanche-tm": {
+        "name": "avalanche-tm",
+        "displayName": "Avalanche (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "ice-spinner-tm": {
+        "name": "ice-spinner-tm",
+        "displayName": "Ice Spinner (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "triple-axel-tm": {
+        "name": "triple-axel-tm",
+        "displayName": "Triple Axel (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "ice-beam-tm": {
+        "name": "ice-beam-tm",
+        "displayName": "Ice Beam (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "blizzard-tm": {
+        "name": "blizzard-tm",
+        "displayName": "Blizzard (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "false-swipe-tm": {
+        "name": "false-swipe-tm",
+        "displayName": "False Swipe (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "scary-face-tm": {
+        "name": "scary-face-tm",
+        "displayName": "Scary Face (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "endure-tm": {
+        "name": "endure-tm",
+        "displayName": "Endure (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "pay-day-tm": {
+        "name": "pay-day-tm",
+        "displayName": "Pay Day (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "swift-tm": {
+        "name": "swift-tm",
+        "displayName": "Swift (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "metronome-tm": {
+        "name": "metronome-tm",
+        "displayName": "Metronome (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "sleep-talk-tm": {
+        "name": "sleep-talk-tm",
+        "displayName": "Sleep Talk (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "roar-tm": {
+        "name": "roar-tm",
+        "displayName": "Roar (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "super-fang-tm": {
+        "name": "super-fang-tm",
+        "displayName": "Super Fang (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "psych-up-tm": {
+        "name": "psych-up-tm",
+        "displayName": "Psych Up (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "protect-tm": {
+        "name": "protect-tm",
+        "displayName": "Protect (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "screech-tm": {
+        "name": "screech-tm",
+        "displayName": "Screech (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "safeguard-tm": {
+        "name": "safeguard-tm",
+        "displayName": "Safeguard (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "snore-tm": {
+        "name": "snore-tm",
+        "displayName": "Snore (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "focus-energy-tm": {
+        "name": "focus-energy-tm",
+        "displayName": "Focus Energy (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "work-up-tm": {
+        "name": "work-up-tm",
+        "displayName": "Work Up (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "helping-hand-tm": {
+        "name": "helping-hand-tm",
+        "displayName": "Helping Hand (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "facade-tm": {
+        "name": "facade-tm",
+        "displayName": "Facade (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "take-down-tm": {
+        "name": "take-down-tm",
+        "displayName": "Take Down (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "uproar-tm": {
+        "name": "uproar-tm",
+        "displayName": "Uproar (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "endeavor-tm": {
+        "name": "endeavor-tm",
+        "displayName": "Endeavor (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "rapid-spin-tm": {
+        "name": "rapid-spin-tm",
+        "displayName": "Rapid Spin (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "pain-split-tm": {
+        "name": "pain-split-tm",
+        "displayName": "Pain Split (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "encore-tm": {
+        "name": "encore-tm",
+        "displayName": "Encore (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "mega-punch-tm": {
+        "name": "mega-punch-tm",
+        "displayName": "Mega Punch (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "attract-tm": {
+        "name": "attract-tm",
+        "displayName": "Attract (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "round-tm": {
+        "name": "round-tm",
+        "displayName": "Round (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "retaliate-tm": {
+        "name": "retaliate-tm",
+        "displayName": "Retaliate (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "tail-slap-tm": {
+        "name": "tail-slap-tm",
+        "displayName": "Tail Slap (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "body-slam-tm": {
+        "name": "body-slam-tm",
+        "displayName": "Body Slam (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "weather-ball-tm": {
+        "name": "weather-ball-tm",
+        "displayName": "Weather Ball (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "hyper-voice-tm": {
+        "name": "hyper-voice-tm",
+        "displayName": "Hyper Voice (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "swords-dance-tm": {
+        "name": "swords-dance-tm",
+        "displayName": "Swords Dance (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "substitute-tm": {
+        "name": "substitute-tm",
+        "displayName": "Substitute (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "tri-attack-tm": {
+        "name": "tri-attack-tm",
+        "displayName": "Tri Attack (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "double-edge-tm": {
+        "name": "double-edge-tm",
+        "displayName": "Double-Edge (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "giga-impact-tm": {
+        "name": "giga-impact-tm",
+        "displayName": "Giga Impact (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "hyper-beam-tm": {
+        "name": "hyper-beam-tm",
+        "displayName": "Hyper Beam (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "baton-pass-tm": {
+        "name": "baton-pass-tm",
+        "displayName": "Baton Pass (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "mega-kick-tm": {
+        "name": "mega-kick-tm",
+        "displayName": "Mega Kick (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "self-destruct-tm": {
+        "name": "self-destruct-tm",
+        "displayName": "Self-Destruct (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "poison-tail-tm": {
+        "name": "poison-tail-tm",
+        "displayName": "Poison Tail (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "acid-spray-tm": {
+        "name": "acid-spray-tm",
+        "displayName": "Acid Spray (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "venom-drench-tm": {
+        "name": "venom-drench-tm",
+        "displayName": "Venom Drench (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "venoshock-tm": {
+        "name": "venoshock-tm",
+        "displayName": "Venoshock (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "toxic-tm": {
+        "name": "toxic-tm",
+        "displayName": "Toxic (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "poison-jab-tm": {
+        "name": "poison-jab-tm",
+        "displayName": "Poison Jab (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "sludge-bomb-tm": {
+        "name": "sludge-bomb-tm",
+        "displayName": "Sludge Bomb (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "sludge-wave-tm": {
+        "name": "sludge-wave-tm",
+        "displayName": "Sludge Wave (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "toxic-spikes-tm": {
+        "name": "toxic-spikes-tm",
+        "displayName": "Toxic Spikes (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "gunk-shot-tm": {
+        "name": "gunk-shot-tm",
+        "displayName": "Gunk Shot (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "psybeam-tm": {
+        "name": "psybeam-tm",
+        "displayName": "Psybeam (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "gravity-tm": {
+        "name": "gravity-tm",
+        "displayName": "Gravity (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "skill-swap-tm": {
+        "name": "skill-swap-tm",
+        "displayName": "Skill Swap (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "psychic-terrain-tm": {
+        "name": "psychic-terrain-tm",
+        "displayName": "Psychic Terrain (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "trick-tm": {
+        "name": "trick-tm",
+        "displayName": "Trick (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "power-swap-tm": {
+        "name": "power-swap-tm",
+        "displayName": "Power Swap (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "guard-swap-tm": {
+        "name": "guard-swap-tm",
+        "displayName": "Guard Swap (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "speed-swap-tm": {
+        "name": "speed-swap-tm",
+        "displayName": "Speed Swap (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "stored-power-tm": {
+        "name": "stored-power-tm",
+        "displayName": "Stored Power (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "imprison-tm": {
+        "name": "imprison-tm",
+        "displayName": "Imprison (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "reflect-tm": {
+        "name": "reflect-tm",
+        "displayName": "Reflect (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "light-screen-tm": {
+        "name": "light-screen-tm",
+        "displayName": "Light Screen (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "amnesia-tm": {
+        "name": "amnesia-tm",
+        "displayName": "Amnesia (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "calm-mind-tm": {
+        "name": "calm-mind-tm",
+        "displayName": "Calm Mind (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "rest-tm": {
+        "name": "rest-tm",
+        "displayName": "Rest (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "agility-tm": {
+        "name": "agility-tm",
+        "displayName": "Agility (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "psycho-cut-tm": {
+        "name": "psycho-cut-tm",
+        "displayName": "Psycho Cut (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "wonder-room-tm": {
+        "name": "wonder-room-tm",
+        "displayName": "Wonder Room (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "cosmic-power-tm": {
+        "name": "cosmic-power-tm",
+        "displayName": "Cosmic Power (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "ally-switch-tm": {
+        "name": "ally-switch-tm",
+        "displayName": "Ally Switch (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "psychic-noise-tm": {
+        "name": "psychic-noise-tm",
+        "displayName": "Psychic Noise (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "zen-headbutt-tm": {
+        "name": "zen-headbutt-tm",
+        "displayName": "Zen Headbutt (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "psyshock-tm": {
+        "name": "psyshock-tm",
+        "displayName": "Psyshock (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "psychic-fangs-tm": {
+        "name": "psychic-fangs-tm",
+        "displayName": "Psychic Fangs (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "psychic-tm": {
+        "name": "psychic-tm",
+        "displayName": "Psychic (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "future-sight-tm": {
+        "name": "future-sight-tm",
+        "displayName": "Future Sight (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "magic-room-tm": {
+        "name": "magic-room-tm",
+        "displayName": "Magic Room (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "trick-room-tm": {
+        "name": "trick-room-tm",
+        "displayName": "Trick Room (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "expanding-force-tm": {
+        "name": "expanding-force-tm",
+        "displayName": "Expanding Force (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "smack-down-tm": {
+        "name": "smack-down-tm",
+        "displayName": "Smack Down (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "sandstorm-tm": {
+        "name": "sandstorm-tm",
+        "displayName": "Sandstorm (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "rock-tomb-tm": {
+        "name": "rock-tomb-tm",
+        "displayName": "Rock Tomb (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "rock-blast-tm": {
+        "name": "rock-blast-tm",
+        "displayName": "Rock Blast (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "power-gem-tm": {
+        "name": "power-gem-tm",
+        "displayName": "Power Gem (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "rock-slide-tm": {
+        "name": "rock-slide-tm",
+        "displayName": "Rock Slide (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "stealth-rock-tm": {
+        "name": "stealth-rock-tm",
+        "displayName": "Stealth Rock (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "stone-edge-tm": {
+        "name": "stone-edge-tm",
+        "displayName": "Stone Edge (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "meteor-beam-tm": {
+        "name": "meteor-beam-tm",
+        "displayName": "Meteor Beam (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "metal-claw-tm": {
+        "name": "metal-claw-tm",
+        "displayName": "Metal Claw (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "metal-sound-tm": {
+        "name": "metal-sound-tm",
+        "displayName": "Metal Sound (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "smart-strike-tm": {
+        "name": "smart-strike-tm",
+        "displayName": "Smart Strike (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "hard-press-tm": {
+        "name": "hard-press-tm",
+        "displayName": "Hard Press (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "steel-wing-tm": {
+        "name": "steel-wing-tm",
+        "displayName": "Steel Wing (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "flash-cannon-tm": {
+        "name": "flash-cannon-tm",
+        "displayName": "Flash Cannon (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "iron-head-tm": {
+        "name": "iron-head-tm",
+        "displayName": "Iron Head (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "iron-defense-tm": {
+        "name": "iron-defense-tm",
+        "displayName": "Iron Defense (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "heavy-slam-tm": {
+        "name": "heavy-slam-tm",
+        "displayName": "Heavy Slam (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "gyro-ball-tm": {
+        "name": "gyro-ball-tm",
+        "displayName": "Gyro Ball (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "iron-tail-tm": {
+        "name": "iron-tail-tm",
+        "displayName": "Iron Tail (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "steel-beam-tm": {
+        "name": "steel-beam-tm",
+        "displayName": "Steel Beam (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "water-pulse-tm": {
+        "name": "water-pulse-tm",
+        "displayName": "Water Pulse (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "whirlpool-tm": {
+        "name": "whirlpool-tm",
+        "displayName": "Whirlpool (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "rain-dance-tm": {
+        "name": "rain-dance-tm",
+        "displayName": "Rain Dance (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "chilling-water-tm": {
+        "name": "chilling-water-tm",
+        "displayName": "Chilling Water (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "dive-tm": {
+        "name": "dive-tm",
+        "displayName": "Dive (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "water-pledge-tm": {
+        "name": "water-pledge-tm",
+        "displayName": "Water Pledge (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "flip-turn-tm": {
+        "name": "flip-turn-tm",
+        "displayName": "Flip Turn (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "brine-tm": {
+        "name": "brine-tm",
+        "displayName": "Brine (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "razor-shell-tm": {
+        "name": "razor-shell-tm",
+        "displayName": "Razor Shell (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "waterfall-tm": {
+        "name": "waterfall-tm",
+        "displayName": "Waterfall (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "liquidation-tm": {
+        "name": "liquidation-tm",
+        "displayName": "Liquidation (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "surf-tm": {
+        "name": "surf-tm",
+        "displayName": "Surf (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "scald-tm": {
+        "name": "scald-tm",
+        "displayName": "Scald (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "hydro-cannon-tm": {
+        "name": "hydro-cannon-tm",
+        "displayName": "Hydro Cannon (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "hydro-pump-tm": {
+        "name": "hydro-pump-tm",
+        "displayName": "Hydro Pump (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
+    "muddy-water-tm": {
+        "name": "muddy-water-tm",
+        "displayName": "Muddy Water (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
     }
 }
