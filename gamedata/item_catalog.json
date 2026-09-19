@@ -1053,6 +1053,16 @@
             "BerryCrafting"
         ]
     },
+    "wet-balm": {
+        "name": "wet-balm",
+        "displayName": "Wet Balm",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Crafting",
+            "BerryCrafting"
+        ]
+    },
     "big-root": {
         "name": "big-root",
         "displayName": "Big Root",
@@ -1579,6 +1589,24 @@
     "sea-incense": {
         "name": "sea-incense",
         "displayName": "Sea Incense",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem"
+        ]
+    },
+    "rock-incense": {
+        "name": "rock-incense",
+        "displayName": "Rock Incense",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "HeldItem"
+        ]
+    },
+    "rose-incense": {
+        "name": "rose-incense",
+        "displayName": "Rose Incense",
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
