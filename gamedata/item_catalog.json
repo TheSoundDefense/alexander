@@ -5526,5 +5526,50 @@
         "types": [
             "TM"
         ]
+    },
+    "tier-1-tm": {
+        "name": "tier-1-tm",
+        "displayName": "Tier 1 TM",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TMCrafting"
+        ]
+    },
+    "tier-2-tm": {
+        "name": "tier-2-tm",
+        "displayName": "Tier 2 TM",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TMCrafting"
+        ]
+    },
+    "tier-3-tm": {
+        "name": "tier-3-tm",
+        "displayName": "Tier 3 TM",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TMCrafting"
+        ]
+    },
+    "tier-4-tm": {
+        "name": "tier-4-tm",
+        "displayName": "Tier 4 TM",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TMCrafting"
+        ]
+    },
+    "tier-5-tm": {
+        "name": "tier-5-tm",
+        "displayName": "Tier 5 TM",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TMCrafting"
+        ]
     }
 }
