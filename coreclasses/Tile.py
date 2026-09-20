@@ -19,6 +19,9 @@ class Tile:
         self.isOceanRoute = isOceanRoute
         self.terrain = terrain
         self.isHidden = isHidden
+
+    def __eq__(self, value: 'Tile'):
+        return self.getCoordsString() == value.getCoordsString()
         
     def getCoordsString(self) -> str:
         """Returns the coordinate string for the tile."""
@@ -89,6 +92,13 @@ class Tile:
             except ValueError:
                 continue
         return neighbors
+
+    def isNeighborOf(self, otherTile: 'Tile') -> bool:
+        neighbors = self.getAllNeighbors()
+        for neighbor in neighbors:
+            if neighbor == otherTile:
+                return True
+        return False
 
     @classmethod
     def fromCoords(cls, coords: str) -> 'Tile':

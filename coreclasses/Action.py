@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 from enum import auto, StrEnum
 from random import randint
 
+from coreclasses.Pokemon import SpeciesMap
 from coreclasses.Tile import Tile
 from enums.actions import ActionType
 from enums.battle import ResultReport
@@ -76,6 +77,8 @@ class PlayerAction(ABC):
             return DuelReceiveAction.fromJson(jsonObj)
         if actionType == ActionType.Move:
             return MoveAction.fromJson(jsonObj)
+        if actionType in (ActionType.Survey, ActionType.Fishing):
+            return SurveyAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -714,3 +717,89 @@ class MoveAction(PlayerAction):
                    rideBonusUsed=rideBonusUsed,
                    routeMovementUsed=routeMovementUsed,
                    locked=locked)
+
+# Survey
+
+class SurveyAction(PlayerAction):
+    def __init__(self,
+                 coords: str,
+                 surveyResults: list[str | None],
+                 wildPoints: int,
+                 turn: int,
+                 fishing: bool = False,
+                 freeAction: bool = False):
+        super().__init__(turn)
+        self.coords = coords
+        self.surveyResults = surveyResults
+        self.wildPoints = wildPoints
+        self.turn = turn
+        self.fishing = fishing
+        self.freeAction = freeAction
+        self.actionType = ActionType.Fishing if fishing else ActionType.Survey
+
+    @property
+    def actionCost(self) -> int:
+        return 0 if self.freeAction else 1
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return True
+
+    @property
+    def displayString(self) -> str:
+        results = []
+        for result in self.surveyResults:
+            if result:
+                results.append(SpeciesMap[result].displayName)
+        resultString = format_list_with_and(results) if results else "nothing"
+        actString = "Fished" if self.fishing else "Surveyed"
+        tileName = Tile.fromCoords(self.coords).getDisplayString()
+        return (f"{actString} in {tileName}, earning {self.wildPoints} "
+                f"Wild Points, and found {resultString}")
+
+    def lockAction(self):
+        pass
+
+    def updatePlayer(self, player):
+        player.level += 1
+        player.currency[Currency.WildsPoints] += self.wildPoints
+        player.exploreCount += 1
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["coords"] = self.coords
+        jsonObj["surveyResults"] = self.surveyResults.copy()
+        jsonObj["wildPoints"] = self.wildPoints
+        jsonObj["turn"] = self.turn
+        jsonObj["freeAction"] = self.freeAction
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionType = ActionType(jsonObj["actionType"])
+        coords = jsonObj["coords"]
+        surveyResults = jsonObj["surveyResults"]
+        wildPoints = jsonObj["wildPoints"]
+        turn = jsonObj["turn"]
+        fishing = True if actionType == ActionType.Fishing else False
+        freeAction = jsonObj["freeAction"]
+        return cls(coords=coords,
+                   surveyResults=surveyResults,
+                   wildPoints=wildPoints,
+                   turn=turn,
+                   fishing=fishing,
+                   freeAction=freeAction)
+
+# Search
+
+class SearchAction(PlayerAction):
+    pass

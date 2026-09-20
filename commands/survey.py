@@ -1,0 +1,241 @@
+from random import randint, random
+
+from interactions import Embed
+
+from coreclasses.Action import SearchAction, SurveyAction
+from coreclasses.GameState import GameState
+from coreclasses.Player import BasePlayer, CurrentPlayer
+from coreclasses.Pokemon import SpeciesMap
+from coreclasses.Tile import Tile
+from enums.messages import CardType, ReturnField
+from enums.world import Terrain
+from info.state_files import GAME_STATE_FILE
+from info.world import AltSurveyChances, EventFishingChances, FishingChances, SurveyChances
+from utils.action_guards import ActionGuard, execute_single_player_checks
+from utils.confirmation import createConfirmationMessage
+from utils.locks import GetStateLock
+from utils.message_utils import error_embed
+
+def survey_checks(userid: str):
+    ok, err = execute_single_player_checks(userid, [ActionGuard.ActionsRemaining])
+    if not ok:
+        return ok, err
+    return True, ''
+
+# Returns: fishingTile (Tile)
+def fishing_checks(userid: str, fishingCoords: str):
+    ok, err = execute_single_player_checks(userid, [ActionGuard.ActionsRemaining])
+    if not ok:
+        return ok, err
+
+    fishingTile = Tile.fromCoords(fishingCoords)
+    fishingBiome = fishingTile.terrain
+    if fishingBiome not in (Terrain.Ocean, Terrain.Coastal):
+        return False, ("You can't fish on dry land! Use the `survey` command "
+                       "to search for Pokemon on land."), None
+    if not GameState.load().getPokedexCount >= 40:
+        return False, ("You can't fish until you get access to a fishing rod! "
+                       "You and your compatriots will need to discover more Pokemon."), None
+    currentTile = CurrentPlayer.load(userid).currentTile
+    if not currentTile.isNeighborOf(fishingTile):
+        return False, ("You're too far away from that spot to fish in it! "
+                       "Try fishing somewhere a little closer."), None
+    return True, '', fishingTile
+
+# This function works with both surveys and fishing. It performs a single
+# roll and returns a Pokemon or None.
+def rollSurveyResult(terrain: Terrain, chances: list[dict], forceNew: bool = False) -> str | None:
+    finalChances = []
+    if forceNew:
+        # We need to guarantee the user finds a new species, if there is one.
+        gameState = GameState.load()
+        for option in chances:
+            if gameState.isNewPokemonDiscovery(option["pokemon"], terrain):
+                finalChances.append(option)
+        # If there's only one option, return it right away.
+        if len(finalChances) == 1:
+            return finalChances[0]["pokemon"]
+    # If there are no new species here, revert back to the original
+    # roll table.
+    if not finalChances:
+        finalChances = chances
+
+    totalChance = 0
+    for chance in finalChances:
+        totalChance += chance["chance"]
+
+    roll = random()
+
+    # EmptyDesert is the one terrain where nothing can be returned.
+    if terrain == Terrain.EmptyDesert and roll > finalChances[0]["chance"]:
+        return None
+
+    roll *= totalChance
+    runningChance = 0
+    chosenPokemon = None
+    for option in finalChances:
+        runningChance += option["chance"]
+        if roll < runningChance:
+            chosenPokemon = option["pokemon"]
+            break
+    # If we don't have a chosen Pokemon at this point, it was likely a
+    # precision-related error. Choose the last Pokemon.
+    if not chosenPokemon:
+        chosenPokemon = finalChances[-1]["pokemon"]
+
+    return chosenPokemon
+
+# This function works with both surveys and fishing. It obtains the full
+# survey result and returns all the data needed for an Action.
+def getSurveyResult(terrain: Terrain,
+                    chances: list[dict],
+                    userid: str,
+                    forceNew: bool = False):
+    # The number of rolls depends on the player's explorer rank.
+    surveyedPokemon = []
+    rolls = 1
+    currentPlayer = CurrentPlayer.load(userid)
+    explorerLevel = currentPlayer.explorerLevel
+    if explorerLevel >= 4:
+        rolls = 3
+    elif explorerLevel >= 2:
+        rolls = 2
+    for _ in range(rolls):
+        pokemon = rollSurveyResult(terrain=terrain,
+                                   chances=chances,
+                                   forceNew=forceNew)
+        surveyedPokemon.append(pokemon)
+        # Only the first roll can be guaranteed.
+        forceNew = False
+    wildPoints = randint(1, 6)
+
+    basePlayer = BasePlayer.load(userid)
+    if explorerLevel >= 2:
+        wildPoints += 1
+    if explorerLevel >= 3:
+        wildPoints += 1
+    if explorerLevel >= 5:
+        wildPoints += 3
+    if explorerLevel >= 6:
+        wildPoints += 1
+    freeAction = False
+    if explorerLevel >= 7:
+        freeAction = True
+        for action in basePlayer.queuedActions:
+            if isinstance(action, SurveyAction) or isinstance(action, SearchAction):
+                if action.freeAction:
+                    freeAction = False
+                    break
+
+    return (surveyedPokemon, wildPoints, freeAction)
+
+def survey_backend(userid: str):
+    ok, err = survey_checks(userid)
+    if not ok:
+        return error_embed(err)
+
+    surveyCoords = CurrentPlayer.load(userid).currentTile.getCoordsString()
+    normalizedCoords = surveyCoords.replace(",","__").replace("-","_")
+
+    confText = ("Survey actions cannot be undone. If you proceed, all of "
+                "your actions up to this point will be locked in.\n\n"
+                "Do you wish to proceed with this survey?")
+    confMessage = createConfirmationMessage("surveyconfirmation",
+                                            confText,
+                                            normalizedCoords)
+    return confMessage
+
+def survey_confirmed(userid: str, coords: str):
+    ok, err = survey_checks(userid)
+    if not ok:
+        return error_embed(err)
+
+    currentPlayer = CurrentPlayer.load(userid)
+    surveyTile = Tile.fromCoords(coords)
+    if surveyTile != currentPlayer.currentTile:
+        return error_embed("You seem to have moved since you initiated this "
+                           "survey action. The action has been cancelled.")
+
+    surveyChances = SurveyChances[surveyTile.terrain]
+    # The survey chances for Tangled Nest change after the bug catching
+    # competition.
+    if surveyTile.terrain == Terrain.TangledNest:
+        gameState = GameState.load()
+        if gameState.bugContestComplete:
+            surveyChances = AltSurveyChances[surveyTile.terrain]
+    # If the user is explorer rank 5 or higher, their first survey is
+    # guaranteed to return a new Pokemon if one exists in this biome.
+    basePlayer = BasePlayer.load(userid)
+    forceNew = False
+    if currentPlayer.explorerLevel >= 5:
+        forceNew = True
+        for action in basePlayer.queuedActions:
+            if isinstance(action, SurveyAction):
+                forceNew = False
+
+    surveyedPokemon, wildPoints, freeAction = getSurveyResult(surveyTile.terrain,
+                                                              surveyChances,
+                                                              userid,
+                                                              forceNew)
+
+    gameState = GameState.load()
+    action = SurveyAction(coords=surveyTile.getCoordsString(),
+                          surveyResults=surveyedPokemon,
+                          wildPoints=wildPoints,
+                          turn=gameState.turn,
+                          fishing=False,
+                          freeAction=freeAction)
+    basePlayer.queueAction(action)
+    basePlayer.save()
+
+    surveyResults = []
+    with GetStateLock(GAME_STATE_FILE):
+        gameState = GameState.load()
+        for pokemon in surveyedPokemon:
+            if not pokemon:
+                surveyResults.append("Nothing. It's hard finding Pokemon in an empty desert.")
+            else:
+                surveyResult = SpeciesMap[pokemon].displayName
+                if gameState.isNewPokemonDiscovery(pokemon, surveyTile.terrain):
+                    gameState.queueDiscoveredPokemon(pokemon, surveyTile.terrain)
+                    surveyResult += " (new discovery!)"
+                surveyResults.append(surveyResult)
+        gameState.save()
+    surveyResultString = "\n".join(surveyResults)
+    # A special message for those in the Empty Desert.
+    delibirdMessage = ""
+    if (surveyTile.terrain == Terrain.EmptyDesert and
+        any([s for s in surveyResults if "Nothing" not in s])):
+        delibirdMessage = " the only thing worse than finding nothing at all"
+    embedMessage = (f"While surveying on {surveyTile.getDisplayString()}, you found{delibirdMessage}:\n\n"
+                    f"{surveyResultString}\n\n"
+                    f"You gained 1 Trainer level and {wildPoints} Wild Points.")
+    successEmbed = Embed(title="You've scoured the land for new Pokemon!",
+                         description=embedMessage,
+                         color=CardType.Explorer)
+    return {
+        ReturnField.Embeds: [successEmbed]
+    }
+
+def fishing_backend(userid: str, coords: str):
+    ok, err, data = fishing_checks(userid, coords)
+    if not ok:
+        return error_embed(err)
+    fishingTile = data
+
+    fishingCoords = fishingTile.getCoordsString()
+    normalizedCoords = fishingCoords.replace(",","__").replace("-","_")
+
+    confText = ("Fishing actions cannot be undone. If you proceed, all of "
+                "your actions up to this point will be locked in.\n\n"
+                "Do you wish to proceed with fishing here?")
+    confMessage = createConfirmationMessage("fishingconfirmation",
+                                            confText,
+                                            normalizedCoords)
+    return confMessage
+
+def fishing_confirmed(userid: str, coords: str):
+    ok, err, data = fishing_checks(userid, coords)
+    if not ok:
+        return error_embed(err)
+    fishingTile = data

@@ -59,5 +59,6 @@ MovementCostMap = {
 }
 
 SurveyChances = {}
+AltSurveyChances = {}
 FishingChances = {}
 EventFishingChances = {}

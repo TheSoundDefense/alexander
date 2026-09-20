@@ -2,105 +2,105 @@
     "Ocean": [
         {
             "pokemon": "basculin-white-striped",
-            "fishingChance": 0.04
+            "chance": 0.04
         },
         {
             "pokemon": "basculin-blue-striped",
-            "fishingChance": 0.04
+            "chance": 0.04
         },
         {
             "pokemon": "basculin-red-striped",
-            "fishingChance": 0.04
+            "chance": 0.04
         },
         {
             "pokemon": "wishiwashi",
-            "fishingChance": 0.04
+            "chance": 0.04
         },
         {
             "pokemon": "feebas",
-            "fishingChance": 0.04
+            "chance": 0.04
         },
         {
             "pokemon": "qwilfish",
-            "fishingChance": 0.08
+            "chance": 0.08
         },
         {
             "pokemon": "qwilfish-hisui",
-            "fishingChance": 0.06
+            "chance": 0.06
         },
         {
             "pokemon": "arrokuda",
-            "fishingChance": 0.09
+            "chance": 0.09
         },
         {
             "pokemon": "bruxish",
-            "fishingChance": 0.09
+            "chance": 0.09
         },
         {
             "pokemon": "relicanth",
-            "fishingChance": 0.13
+            "chance": 0.13
         },
         {
             "pokemon": "carvanha",
-            "fishingChance": 0.13
+            "chance": 0.13
         },
         {
             "pokemon": "finneon",
-            "fishingChance": 0.09
+            "chance": 0.09
         },
         {
             "pokemon": "remoraid",
-            "fishingChance": 0.09
+            "chance": 0.09
         },
         {
             "pokemon": "goldeen",
-            "fishingChance": 0.04
+            "chance": 0.04
         }
     ],
     "Coastal": [
         {
             "pokemon": "horsea",
-            "fishingChance": 0.04
+            "chance": 0.04
         },
         {
             "pokemon": "corphish",
-            "fishingChance": 0.11
+            "chance": 0.11
         },
         {
             "pokemon": "shellder",
-            "fishingChance": 0.11
+            "chance": 0.11
         },
         {
             "pokemon": "bruxish",
-            "fishingChance": 0.11
+            "chance": 0.11
         },
         {
             "pokemon": "tynamo",
-            "fishingChance": 0.15
+            "chance": 0.15
         },
         {
             "pokemon": "barboach",
-            "fishingChance": 0.15
+            "chance": 0.15
         },
         {
             "pokemon": "basculin-red-striped",
-            "fishingChance": 0.065
+            "chance": 0.065
         },
         {
             "pokemon": "basculin-blue-striped",
-            "fishingChance": 0.065
+            "chance": 0.065
         },
         {
             "pokemon": "seel",
-            "fishingChance": 0.12
+            "chance": 0.12
         },
         {
             "pokemon": "luvdisc",
-            "fishingChance": 0.04
+            "chance": 0.04
         },
         {
             "pokemon": "pyukumuku",
-            "fishingChance": 0.04
+            "chance": 0.04
         }
     ]
 }

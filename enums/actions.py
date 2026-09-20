@@ -8,3 +8,6 @@ class ActionType(StrEnum):
     DuelReceive = "Receive Duel"
     PromotionDuel = "Promotion Duel"
     Move = "Move"
+    Survey = "Survey"
+    Fishing = "Fishing"
+    Search = "Search"
