@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from enum import auto, StrEnum
 from random import randint
+from uuid import uuid1
 
 from coreclasses.Pokemon import SpeciesMap
 from coreclasses.Tile import Tile
@@ -13,10 +14,14 @@ from utils.message_utils import format_list_with_and
 # Every player action class must inherit from this class.
 class PlayerAction(ABC):
     @abstractmethod
-    def __init__(self, turn):
-        # Every action must take in a turn parameter and assign it as a
-        # property in the __init__ method.
+    def __init__(self, turn, actionId=None):
+        # Every action must take in a turn parameter and an actionId
+        # parameter, and pass them to super().__init__().
         self.turn = turn
+        if actionId:
+            self.actionId = actionId
+        else:
+            self.actionId = str(uuid1())
 
     # This is 1 for non-profession actions that cost one of the 4 actions.
     @property
@@ -92,9 +97,10 @@ class NormalBattleAction(PlayerAction):
                  opponent_name: str,
                  turn: int,
                  battleId: str,
+                 actionId: str = None,
                  result: ResultReport = ResultReport.Unreported,
                  aceStanding_inc: int = None):
-        super().__init__(turn)
+        super().__init__(turn, actionId)
         self.opponent_id = opponent_id
         self.opponent_name = opponent_name
         self.battleId = battleId
@@ -154,6 +160,7 @@ class NormalBattleAction(PlayerAction):
     def toJson(self) -> dict:
         return {
             "actionType": self.actionType,
+            "actionId": self.actionId,
             "opponentID": self.opponent_id,
             "opponentName": self.opponent_name,
             "turn": self.turn,
@@ -164,6 +171,9 @@ class NormalBattleAction(PlayerAction):
 
     @classmethod
     def fromJson(cls, jsonObj: dict) -> NormalBattleAction:
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
         opponent_id = jsonObj["opponentID"]
         opponent_name = jsonObj["opponentName"]
         turn = jsonObj["turn"]
@@ -177,7 +187,8 @@ class NormalBattleAction(PlayerAction):
                    battleId=battleId,
                    result=result,
                    aceStanding_inc=aceStanding_inc,
-                   actionType=actionType)
+                   actionType=actionType,
+                   actionId=actionId)
 
 
 # Normal Multi Battle
@@ -190,9 +201,10 @@ class NormalMultiBattleAction(PlayerAction):
                  opponent2_name: str,
                  turn: int,
                  battleId: str,
+                 actionId: str = None,
                  result: ResultReport = ResultReport.Unreported,
                  aceStanding_inc: int = None):
-        super().__init__(turn)
+        super().__init__(turn, actionId)
         self.participants = participants
         self.opponent_name = opponent_name
         self.ally_name = ally_name
@@ -254,6 +266,7 @@ class NormalMultiBattleAction(PlayerAction):
     def toJson(self) -> dict:
         return {
             "actionType": self.actionType,
+            "actionId": self.actionId,
             "participants": self.participants,
             "opponentName": self.opponent_name,
             "allyName": self.ally_name,
@@ -266,6 +279,9 @@ class NormalMultiBattleAction(PlayerAction):
 
     @classmethod
     def fromJson(cls, jsonObj: dict) -> NormalMultiBattleAction:
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
         participants = jsonObj["participants"]
         opponent_name = jsonObj["opponentName"]
         ally_name = jsonObj["allyName"]
@@ -283,7 +299,8 @@ class NormalMultiBattleAction(PlayerAction):
                    battleId=battleId,
                    result=result,
                    aceStanding_inc=aceStanding_inc,
-                   actionType=actionType)
+                   actionType=actionType,
+                   actionId=actionId)
 
 
 # Rated Battle
@@ -292,6 +309,7 @@ class RatedBattleAction(PlayerAction):
     def __init__(self,
                  second_battle: bool,
                  turn: int,
+                 actionId: str = None,
                  battleId: str = '',
                  opponent_id: str = '',
                  opponent_name: str = '',
@@ -300,7 +318,7 @@ class RatedBattleAction(PlayerAction):
                  result: ResultReport = ResultReport.Unreported,
                  lossStanding_inc: int = None,
                  following_inc: int = None):
-        super().__init__(turn)
+        super().__init__(turn, actionId)
         self.opponent_id = opponent_id
         self.opponent_name = opponent_name
         self.player_mons_left = player_mons_left
@@ -390,6 +408,7 @@ class RatedBattleAction(PlayerAction):
     def toJson(self) -> dict:
         return {
             "actionType": self.actionType,
+            "actionId": self.actionId,
             "opponentID": self.opponent_id,
             "opponentName": self.opponent_name,
             "playerMonsLeft": self.player_mons_left,
@@ -404,6 +423,9 @@ class RatedBattleAction(PlayerAction):
 
     @classmethod
     def fromJson(cls, jsonObj: dict) -> RatedBattleAction:
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
         opponent_id = jsonObj["opponentID"]
         opponent_name = jsonObj["opponentName"]
         player_mons_left = jsonObj["playerMonsLeft"]
@@ -425,7 +447,8 @@ class RatedBattleAction(PlayerAction):
                    result=result,
                    lossStanding_inc=lossStanding_inc,
                    following_inc=following_inc,
-                   actionType=actionType)
+                   actionType=actionType,
+                   actionId=actionId)
 
 
 # Duel
@@ -436,9 +459,10 @@ class DuelAction(PlayerAction):
                  opponent_name: str,
                  turn: int,
                  battleId: str,
+                 actionId: str = None,
                  result: ResultReport = ResultReport.Unreported,
                  free: bool = False):
-        super().__init__(turn)
+        super().__init__(turn, actionId)
         self.opponent_id = opponent_id
         self.opponent_name = opponent_name
         self.battleId = battleId
@@ -515,6 +539,7 @@ class DuelAction(PlayerAction):
     def toJson(self) -> dict:
         return {
             "actionType": self.actionType,
+            "actionId": self.actionId,
             "opponentID": self.opponent_id,
             "opponentName": self.opponent_name,
             "turn": self.turn,
@@ -525,6 +550,9 @@ class DuelAction(PlayerAction):
 
     @classmethod
     def fromJson(cls, jsonObj: dict) -> DuelAction:
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
         opponent_id = jsonObj["opponentID"]
         opponent_name = jsonObj["opponentName"]
         turn = jsonObj["turn"]
@@ -538,7 +566,8 @@ class DuelAction(PlayerAction):
                    battleId=battleId,
                    result=result,
                    free=free,
-                   actionType=actionType)
+                   actionType=actionType,
+                   actionId=actionId)
 
 # Duel Receive
 
@@ -548,8 +577,9 @@ class DuelReceiveAction(PlayerAction):
                  opponent_name: str,
                  turn: int,
                  battleId: str,
+                 actionId: str = None,
                  result: ResultReport = ResultReport.Unreported):
-        super().__init__(turn)
+        super().__init__(turn, actionId)
         self.opponent_id = opponent_id
         self.opponent_name = opponent_name
         self.battleId = battleId
@@ -603,6 +633,7 @@ class DuelReceiveAction(PlayerAction):
     def toJson(self) -> dict:
         return {
             "actionType": self.actionType,
+            "actionId": self.actionId,
             "opponentID": self.opponent_id,
             "opponentName": self.opponent_name,
             "turn": self.turn,
@@ -612,6 +643,9 @@ class DuelReceiveAction(PlayerAction):
 
     @classmethod
     def fromJson(cls, jsonObj: dict) -> DuelReceiveAction:
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
         opponent_id = jsonObj["opponentID"]
         opponent_name = jsonObj["opponentName"]
         turn = jsonObj["turn"]
@@ -623,7 +657,8 @@ class DuelReceiveAction(PlayerAction):
                    turn=turn,
                    battleId=battleId,
                    result=result,
-                   actionType=actionType)
+                   actionType=actionType,
+                   actionId=actionId)
 
 # Move
 
@@ -631,11 +666,12 @@ class MoveAction(PlayerAction):
     def __init__(self,
                  destTile: Tile,
                  turn: int,
+                 actionId: str = None,
                  movementUsed: int = 0,
                  rideBonusUsed: bool = False,
                  routeMovementUsed: int = 0,
                  locked: bool = False):
-        super().__init__(turn)
+        super().__init__(turn, actionId)
         self.destTile = destTile
         self.movementUsed = movementUsed
         self.rideBonusUsed = rideBonusUsed
@@ -686,6 +722,7 @@ class MoveAction(PlayerAction):
     def toJson(self) -> dict:
         jsonObj = {}
         jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
         jsonObj["destTile"] = self.destTile.getCoordsString()
         jsonObj["turn"] = self.turn
         if self.movementUsed:
@@ -699,6 +736,9 @@ class MoveAction(PlayerAction):
 
     @classmethod
     def fromJson(cls, jsonObj: dict):
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
         destTile = Tile.fromCoords(jsonObj["destTile"])
         turn = jsonObj["turn"]
         movementUsed = 0
@@ -716,7 +756,8 @@ class MoveAction(PlayerAction):
                    movementUsed=movementUsed,
                    rideBonusUsed=rideBonusUsed,
                    routeMovementUsed=routeMovementUsed,
-                   locked=locked)
+                   locked=locked,
+                   actionId=actionId)
 
 # Survey
 
@@ -726,9 +767,10 @@ class SurveyAction(PlayerAction):
                  surveyResults: list[str | None],
                  wildPoints: int,
                  turn: int,
+                 actionId: str = None,
                  fishing: bool = False,
                  freeAction: bool = False):
-        super().__init__(turn)
+        super().__init__(turn, actionId)
         self.coords = coords
         self.surveyResults = surveyResults
         self.wildPoints = wildPoints
@@ -776,6 +818,7 @@ class SurveyAction(PlayerAction):
     def toJson(self) -> dict:
         jsonObj = {}
         jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
         jsonObj["coords"] = self.coords
         jsonObj["surveyResults"] = self.surveyResults.copy()
         jsonObj["wildPoints"] = self.wildPoints
@@ -785,6 +828,9 @@ class SurveyAction(PlayerAction):
 
     @classmethod
     def fromJson(cls, jsonObj: dict):
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
         actionType = ActionType(jsonObj["actionType"])
         coords = jsonObj["coords"]
         surveyResults = jsonObj["surveyResults"]
@@ -797,7 +843,8 @@ class SurveyAction(PlayerAction):
                    wildPoints=wildPoints,
                    turn=turn,
                    fishing=fishing,
-                   freeAction=freeAction)
+                   freeAction=freeAction,
+                   actionId=actionId)
 
 # Search
 
