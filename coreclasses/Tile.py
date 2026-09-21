@@ -94,7 +94,7 @@ class Tile:
         return neighbors
 
     def isNeighborOf(self, otherTile: 'Tile') -> bool:
-        neighbors = self.getAllNeighbors()
+        neighbors = [t for _, t in self.getAllNeighbors()]
         for neighbor in neighbors:
             if neighbor == otherTile:
                 return True

@@ -20,6 +20,11 @@ def survey_checks(userid: str):
     ok, err = execute_single_player_checks(userid, [ActionGuard.ActionsRemaining])
     if not ok:
         return ok, err
+
+    currentTile = CurrentPlayer.load(userid).currentTile
+    if currentTile.terrain in (Terrain.Coastal, Terrain.Ocean):
+        return False, ("You can't survey on water! You'll need to `fish` to "
+                       "explore the waters of Laurum.")
     return True, ''
 
 # Returns: fishingTile (Tile)
@@ -33,7 +38,7 @@ def fishing_checks(userid: str, fishingCoords: str):
     if fishingBiome not in (Terrain.Ocean, Terrain.Coastal):
         return False, ("You can't fish on dry land! Use the `survey` command "
                        "to search for Pokemon on land."), None
-    if not GameState.load().getPokedexCount >= 40:
+    if not GameState.load().getPokedexCount() >= 40:
         return False, ("You can't fish until you get access to a fishing rod! "
                        "You and your compatriots will need to discover more Pokemon."), None
     currentTile = CurrentPlayer.load(userid).currentTile
@@ -213,6 +218,7 @@ def survey_confirmed(userid: str, coords: str):
     successEmbed = Embed(title="You've scoured the land for new Pokemon!",
                          description=embedMessage,
                          color=CardType.Explorer)
+    successEmbed.set_thumbnail("https://static.wikia.nocookie.net/ultimatepopculture/images/3/37/RG_Pok%C3%A9dex.png")
     return {
         ReturnField.Embeds: [successEmbed]
     }
@@ -239,3 +245,71 @@ def fishing_confirmed(userid: str, coords: str):
     if not ok:
         return error_embed(err)
     fishingTile = data
+
+    currentPlayer = CurrentPlayer.load(userid)
+    surveyChances = FishingChances[fishingTile.terrain]
+    # If the user is explorer rank 5 or higher, their first survey is
+    # guaranteed to return a new Pokemon if one exists in this biome.
+    basePlayer = BasePlayer.load(userid)
+    forceNew = False
+    if currentPlayer.explorerLevel >= 5:
+        forceNew = True
+        for action in basePlayer.queuedActions:
+            if isinstance(action, SurveyAction):
+                forceNew = False
+
+    surveyedPokemon, wildPoints, freeAction = getSurveyResult(fishingTile.terrain,
+                                                              surveyChances,
+                                                              userid,
+                                                              forceNew)
+
+    gameState = GameState.load()
+    action = SurveyAction(coords=fishingTile.getCoordsString(),
+                          surveyResults=surveyedPokemon,
+                          wildPoints=wildPoints,
+                          turn=gameState.turn,
+                          fishing=True,
+                          freeAction=freeAction)
+    basePlayer.queueAction(action)
+    basePlayer.save()
+
+    surveyResults = []
+    with GetStateLock(GAME_STATE_FILE):
+        gameState = GameState.load()
+        for pokemon in surveyedPokemon:
+            surveyResult = SpeciesMap[pokemon].displayName
+            if gameState.isNewPokemonDiscovery(pokemon, fishingTile.terrain):
+                gameState.queueDiscoveredPokemon(pokemon, fishingTile.terrain)
+                surveyResult += " (new discovery!)"
+            surveyResults.append(surveyResult)
+        gameState.save()
+    surveyResultString = "\n".join(surveyResults)
+    embedMessage = (f"While fishing in {fishingTile.getDisplayString()}, you found:\n\n"
+                    f"{surveyResultString}\n\n"
+                    f"You gained 1 Trainer level and {wildPoints} Wild Points.")
+    successEmbed = Embed(title="You've scoured the sea for new Pokemon!",
+                         description=embedMessage,
+                         color=CardType.Explorer)
+    successEmbed.set_thumbnail("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmpW6KcO72yAsR5hI1aNqxFfwlVsS62U3rSGbuZQoc67MFx7QYPa2uq78&s=10")
+    return {
+        ReturnField.Embeds: [successEmbed]
+    }
+
+def fishingtiles4autocomplete(userid: str):
+    currentPlayer = CurrentPlayer.load(userid)
+    currentTile = currentPlayer.currentTile
+    neighbors = [t for _, t in currentTile.getAllNeighbors()]
+    candidatesTiles = [currentTile] + neighbors
+    options = []
+    for candidate in candidatesTiles:
+        if candidate.terrain not in (Terrain.Coastal, Terrain.Ocean):
+            continue
+        name = candidate.getDisplayString()
+        value = candidate.getCoordsString()
+        match_words = name.replace("(","").replace(")","").replace(","," ")
+        options.append({
+            "name": name,
+            "value": value,
+            "match_words": match_words
+        })
+    return options
