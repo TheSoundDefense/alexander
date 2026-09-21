@@ -3,12 +3,14 @@ from enum import auto, StrEnum
 from random import randint
 from uuid import uuid1
 
-from coreclasses.Pokemon import SpeciesMap
+from coreclasses.Pokemon import Pokemon, SpeciesMap
 from coreclasses.Tile import Tile
 from enums.actions import ActionType
 from enums.battle import ResultReport
+from enums.items import Badge, Plushie
 from enums.pokemon import PkmnRegStatus
 from enums.player import Currency
+from info.gyms import badge_info
 from utils.message_utils import format_list_with_and
 
 # Every player action class must inherit from this class.
@@ -84,6 +86,10 @@ class PlayerAction(ABC):
             return MoveAction.fromJson(jsonObj)
         if actionType in (ActionType.Survey, ActionType.Fishing):
             return SurveyAction.fromJson(jsonObj)
+        if actionType == ActionType.Challenge:
+            return ChallengeAction.fromJson(jsonObj)
+        if actionType == ActionType.completedChallenge:
+            return completedChallengeAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -749,6 +755,7 @@ class MoveAction(PlayerAction):
                    locked=locked,
                    actionId=actionId)
 
+
 # Survey
 
 class SurveyAction(PlayerAction):
@@ -836,7 +843,209 @@ class SurveyAction(PlayerAction):
                    freeAction=freeAction,
                    actionId=actionId)
 
+
 # Search
 
 class SearchAction(PlayerAction):
     pass
+
+
+# Challenge
+
+class ChallengeAction(PlayerAction):
+    def __init__(self,
+                 badge: Badge,
+                 result: ResultReport,
+                 turn: int,
+                 plushies: list[Plushie] = None,
+                 pokemon: str = None):
+        super().__init__(turn)
+        if plushies == None:
+            plushies = []
+        if pokemon == None:
+            pokemon = ''
+        self.badge = badge
+        self.result = result
+        self.plushies = plushies
+        self.pokemon = pokemon
+        self.actionType = ActionType.Challenge
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 1
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return True
+
+    @property
+    def displayString(self) -> str:
+        if self.result == ResultReport.Unreported:
+            return f"Challenged {badge_info[self.badge]['leader']} of the {badge_info[self.badge]['city']} Gym for their badge"
+        if self.result == ResultReport.Win:
+            message = f"Got the {self.badge.name} Badge from {badge_info[self.badge]['leader']}!"
+            if self.plushies:
+                if len(self.plushies) == 1:
+                    message += f" Got a {self.plushies[0].value} plushie!"
+                else:
+                    message += f" Got {format_list_with_and([str(p.value) for p in self.plushies])} plushies!"
+            if self.pokemon:
+                message += f" Got a {SpeciesMap[self.pokemon].displayName}!"
+            return message
+        if self.result == ResultReport.Loss:
+            return f"Lost your gym battle against {badge_info[self.badge]['leader']} of the {badge_info[self.badge]['city']} Gym"
+
+    def lockAction(self):
+        self.locked = True
+
+    def updatePlayer(self, player):
+        # Level up the trainer and their pokemon
+        player.level += 1
+        pkmnList = player.team[:]
+        for pkmn in pkmnList:
+            pkmn.level += 1
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["badge"] = self.badge.value
+        jsonObj["result"] = self.result.value
+        jsonObj["turn"] = self.turn
+        if self.plushies:
+            jsonObj["plushies"] = [p.value for p in self.plushies]
+        if self.pokemon:
+            jsonObj["pokemon"] = self.pokemon
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        badge = Badge(jsonObj["badge"])
+        result = ResultReport(jsonObj["result"])
+        turn = jsonObj["turn"]
+        plushies = []
+        if 'plushies' in jsonObj:
+            plushies = [Plushie(p) for p in jsonObj["plushies"]]
+        pokemon = ''
+        if 'pokemon' in jsonObj:
+            pokemon = jsonObj["pokemon"]
+        return cls(badge=badge,
+                   result=result,
+                   turn=turn,
+                   plushies=plushies,
+                   pokemon=pokemon)
+
+
+
+# completedChallenge
+
+class completedChallengeAction(PlayerAction):
+    def __init__(self,
+                 badge: Badge,
+                 result: ResultReport,
+                 turn: int,
+                 plushies: list[Plushie] = None,
+                 pokemon: str = None):
+        super().__init__(turn)
+        if plushies == None:
+            plushies = []
+        if pokemon == None:
+            pokemon = ''
+        self.badge = badge
+        self.result = result
+        self.plushies = plushies
+        self.pokemon = pokemon
+        self.actionType = ActionType.Challenge
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return True
+
+    @property
+    def isActionLocked(self) -> bool:
+        return True
+
+    @property
+    def displayString(self) -> str:
+        if self.result == ResultReport.Unreported:
+            return f"Challenged {badge_info[self.badge]['leader']} of the {badge_info[self.badge]['city']} Gym for their badge"
+        if self.result == ResultReport.Win:
+            message = f"Got the {self.badge.name} Badge from {badge_info[self.badge]['leader']}!"
+            if self.plushies:
+                if len(self.plushies) == 1:
+                    message += f" Got a {self.plushies[0].value} plushie!"
+                else:
+                    message += f" Got {format_list_with_and([str(p.value) for p in self.plushies])} plushies!"
+            if self.pokemon:
+                message += f" Got a {SpeciesMap[self.pokemon].displayName}!"
+            return message
+        if self.result == ResultReport.Loss:
+            return f"Lost your gym battle against {badge_info[self.badge]['leader']} of the {badge_info[self.badge]['city']} Gym"
+
+    def lockAction(self):
+        self.locked = True
+
+    def updatePlayer(self, player):
+        # Grant the gym's badge
+        if self.result == ResultReport.Win:
+            player.badges.append(self.badge)
+
+            # Grant any plushies awarded
+            if self.plushies:
+                for plushie in self.plushies:
+                    player.plushies.append(plushie)
+
+            # Grant any pokemon earned
+            if self.pokemon:
+                pkmn = Pokemon.createNewCatch(species=self.pokemon,
+                                              level=player.level,
+                                              trainerName=player.playerName,
+                                              registration=PkmnRegStatus.Battle)
+                if len(player.team) < 6:
+                    player.team.append(pkmn)
+                else:
+                    player.box.append(pkmn)
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["badge"] = self.badge.value
+        jsonObj["result"] = self.result.value
+        jsonObj["turn"] = self.turn
+        if self.plushies:
+            jsonObj["plushies"] = [p.value for p in self.plushies]
+        if self.pokemon:
+            jsonObj["pokemon"] = self.pokemon
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        badge = Badge(jsonObj["badge"])
+        result = ResultReport(jsonObj["result"])
+        turn = jsonObj["turn"]
+        plushies = []
+        if 'plushies' in jsonObj:
+            plushies = [Plushie(p) for p in jsonObj["plushies"]]
+        pokemon = ''
+        if 'pokemon' in jsonObj:
+            pokemon = jsonObj["pokemon"]
+        return cls(badge=badge,
+                   result=result,
+                   turn=turn,
+                   plushies=plushies,
+                   pokemon=pokemon)

@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from coreclasses.Item import Item, InsufficientItemException, NegativeNumberException
 from coreclasses.Pokemon import Pokemon
-from coreclasses.Action import PlayerAction, RatedBattleAction
+from coreclasses.Action import PlayerAction, RatedBattleAction, ChallengeAction
 from coreclasses.Battle import BattleResult
 from coreclasses.GameState import GameState
 from coreclasses.Tile import Tile
@@ -72,6 +72,7 @@ class BasePlayer:
                  stipend: bool = False,
                  packsToOpen: int = 0,
                  plushies: list[Plushie] = None,
+                 challenge: ChallengeAction = None
                  ):
         if currency is None:
             currency = {
@@ -133,6 +134,7 @@ class BasePlayer:
         self.stipend = stipend
         self.packsToOpen = packsToOpen
         self.plushies = plushies
+        self.challenge = challenge
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):
@@ -593,6 +595,8 @@ class BasePlayer:
             jsonObj["packsToOpen"] = self.packsToOpen
         if self.plushies:
             jsonObj["plushies"] = [p.value for p in self.plushies]
+        if self.challenge:
+            jsonObj["challenge"] = self.challenge.toJson()
         return jsonObj
     
     @classmethod
@@ -685,6 +689,9 @@ class BasePlayer:
         plushies = []
         if 'plushies' in jsonObj:
             plushies = [Plushie(p) for p in jsonObj["plushies"]]
+        challenge = None
+        if 'challenge' in jsonObj:
+            challenge = ChallengeAction.fromJson(jsonObj["challenge"])
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
@@ -716,7 +723,8 @@ class BasePlayer:
                    aceNewStarCount=aceNewStarCount,
                    stipend=stipend,
                    packsToOpen=packsToOpen,
-                   plushies=plushies)
+                   plushies=plushies,
+                   challenge=challenge)
 
 
 class CurrentPlayer(BasePlayer):
