@@ -31,7 +31,7 @@ def lock_player_backend(userid: str, lockingPlayer: bool) -> dict:
 
 
 def lock_file_backend(filename: str, lockingFile: bool) -> dict:
-    filepath = Path(filename)
+    filepath = Path("gamestate") / filename
     try:
         if lockingFile:
             StateCache.lock(filepath)
@@ -106,7 +106,7 @@ def lockedfiles4autocomplete() -> list[dict]:
     for file in lockedFiles:
         options.append({
             "name": file.name,
-            "value": str(file),
+            "value": str(file.name),
             "match_words": file.name.split("_")
         })
     return options

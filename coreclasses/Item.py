@@ -1,6 +1,8 @@
+from dataclasses import dataclass
 import json
 
 from enums.items import ItemType
+from enums.pokemon import EnergyType, MoveCategory
 
 class InsufficientItemException(Exception):
     pass
@@ -151,3 +153,41 @@ class ItemSpecs:
 
 ItemCatalog: dict[str, ItemSpecs] = {}
 ExplorerCatalog: dict[str, list[str]] = {}
+
+@dataclass
+class TMSpecs:
+    name: str
+    displayName: str
+    tmNumber: int
+    type: EnergyType
+    category: MoveCategory
+    power: int
+    accuracy: int
+    pp: int
+    tier: int
+    support: bool
+
+    @classmethod
+    def fromJson(cls, jsonObj) -> 'TMSpecs':
+        name = jsonObj["name"]
+        displayName = jsonObj["displayName"]
+        tmNumber = jsonObj["tmNumber"]
+        type = EnergyType(jsonObj["type"])
+        category = MoveCategory(jsonObj["category"])
+        power = jsonObj["power"]
+        accuracy = jsonObj["accuracy"]
+        pp = jsonObj["pp"]
+        tier = jsonObj["tier"]
+        support = jsonObj["support"]
+        return cls(name=name,
+                   displayName=displayName,
+                   tmNumber=tmNumber,
+                   type=type,
+                   category=category,
+                   power=power,
+                   accuracy=accuracy,
+                   pp=pp,
+                   tier=tier,
+                   support=support)
+
+TMCatalog = dict[str, TMSpecs]

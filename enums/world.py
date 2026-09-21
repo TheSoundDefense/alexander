@@ -29,6 +29,8 @@ class Direction(IntEnum):
         return self.value in [Direction.NW, Direction.SW]
 
 class Terrain(StrEnum):
+    AscendantPlane = "Ascendant Plane"
+    Boneyard = "Boneyard"
     City = "City"
     Coastal = "Coastal"
     CoastalCliffs = "Coastal Cliffs"
@@ -45,8 +47,11 @@ class Terrain(StrEnum):
     Foothills = "Foothills"
     ForestHills = "Forest Hills"
     GreenMountains = "Green Mountains"
+    HiddenRealm = "Hidden Realm"
+    HollowWorld = "Hollow World"
     LushHills = "Lush Hills"
     Marshlands = "Marshlands"
+    MirrorZone = "Mirror Zone"
     MistyGlade = "Misty Glade"
     Ocean = "Ocean"
     PineForest = "Pine Forest"
@@ -61,6 +66,7 @@ class Terrain(StrEnum):
     SteelixHive = "Steelix Hive"
     Swamp = "Swamp"
     TamedGrasslands = "Tamed Grasslands"
+    TangledNest = "Tangled Nest"
     TemperateRainforest = "Temperate Rainforest"
     Town = "Town"
     TropicalRainforest = "Tropical Rainforest"

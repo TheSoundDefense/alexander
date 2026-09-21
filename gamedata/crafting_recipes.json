@@ -1,0 +1,572 @@
+{
+    "poke-ball": {
+        "name": "poke-ball",
+        "ingredients": [
+            "apricorn"
+        ],
+        "lpCost": 400
+    },
+    "great-ball": {
+        "name": "great-ball",
+        "ingredients": [
+            "poke-ball"
+        ],
+        "lpCost": 500
+    },
+    "friend-ball": {
+        "name": "friend-ball",
+        "ingredients": [
+            "great-ball",
+            "tumblestone",
+            "pink-chunk"
+        ],
+        "lpCost": 0
+    },
+    "heavy-ball": {
+        "name": "heavy-ball",
+        "ingredients": [
+            "great-ball",
+            "tumblestone",
+            "iron-chunk"
+        ],
+        "lpCost": 0
+    },
+    "fast-ball": {
+        "name": "fast-ball",
+        "ingredients": [
+            "great-ball",
+            "tumblestone",
+            "light-chunk"
+        ],
+        "lpCost": 0
+    },
+    "repeat-ball": {
+        "name": "repeat-ball",
+        "ingredients": [
+            "great-ball",
+            "tumblestone",
+            "sky-chunk"
+        ],
+        "lpCost": 0
+    },
+    "nest-ball": {
+        "name": "nest-ball",
+        "ingredients": [
+            "great-ball",
+            "tumblestone",
+            "tiny-chunk"
+        ],
+        "lpCost": 0
+    },
+    "ultra-ball": {
+        "name": "ultra-ball",
+        "ingredients": [
+            "great-ball"
+        ],
+        "lpCost": 600
+    },
+    "luxury-ball": {
+        "name": "luxury-ball",
+        "ingredients": [
+            "ultra-ball",
+            "black-tumblestone",
+            "pink-chunk"
+        ],
+        "lpCost": 0
+    },
+    "timer-ball": {
+        "name": "timer-ball",
+        "ingredients": [
+            "ultra-ball",
+            "black-tumblestone",
+            "light-chunk"
+        ],
+        "lpCost": 0
+    },
+    "dusk-ball": {
+        "name": "dusk-ball",
+        "ingredients": [
+            "ultra-ball",
+            "black-tumblestone",
+            "heavy-chunk"
+        ],
+        "lpCost": 0
+    },
+    "net-ball": {
+        "name": "net-ball",
+        "ingredients": [
+            "ultra-ball",
+            "black-tumblestone",
+            "wet-chunk"
+        ],
+        "lpCost": 0
+    },
+    "dive-ball": {
+        "name": "dive-ball",
+        "ingredients": [
+            "ultra-ball",
+            "black-tumblestone"
+        ],
+        "lpCost": 0
+    },
+    "quick-ball": {
+        "name": "quick-ball",
+        "ingredients": [
+            "ultra-ball",
+            "black-tumblestone",
+            "iron-chunk"
+        ],
+        "lpCost": 0
+    },
+    "level-ball": {
+        "name": "level-ball",
+        "ingredients": [
+            "ultra-ball",
+            "black-tumblestone",
+            "tiny-chunk"
+        ],
+        "lpCost": 0
+    },
+    "cheri-berry": {
+        "name": "cheri-berry",
+        "ingredients": [
+            "oran-berry",
+            "strength-balm"
+        ],
+        "lpCost": 0
+    },
+    "chesto-berry": {
+        "name": "chesto-berry",
+        "ingredients": [
+            "oran-berry",
+            "adrenaline-balm"
+        ],
+        "lpCost": 0
+    },
+    "pecha-berry": {
+        "name": "pecha-berry",
+        "ingredients": [
+            "oran-berry",
+            "antidote-balm"
+        ],
+        "lpCost": 0
+    },
+    "rawst-berry": {
+        "name": "rawst-berry",
+        "ingredients": [
+            "oran-berry",
+            "soothing-balm"
+        ],
+        "lpCost": 0
+    },
+    "aspear-berry": {
+        "name": "aspear-berry",
+        "ingredients": [
+            "oran-berry",
+            "boiling-balm"
+        ],
+        "lpCost": 0
+    },
+    "persim-berry": {
+        "name": "persim-berry",
+        "ingredients": [
+            "oran-berry",
+            "clearing-balm"
+        ],
+        "lpCost": 0
+    },
+    "lum-berry": {
+        "name": "lum-berry",
+        "ingredients": [
+            "oran-berry",
+            "antidote-balm",
+            "soothing-balm",
+            "strength-balm"
+        ],
+        "lpCost": 0
+    },
+    "sitrus-berry": {
+        "name": "sitrus-berry",
+        "ingredients": [
+            "oran-berry",
+            "energy-powder",
+            "sweet-heart"
+        ],
+        "lpCost": 0
+    },
+    "figy-berry": {
+        "name": "figy-berry",
+        "ingredients": [
+            "oran-berry",
+            "energy-powder"
+        ],
+        "lpCost": 0
+    },
+    "wiki-berry": {
+        "name": "wiki-berry",
+        "ingredients": [
+            "oran-berry",
+            "energy-powder"
+        ],
+        "lpCost": 0
+    },
+    "mago-berry": {
+        "name": "mago-berry",
+        "ingredients": [
+            "oran-berry",
+            "energy-powder"
+        ],
+        "lpCost": 0
+    },
+    "aguav-berry": {
+        "name": "aguav-berry",
+        "ingredients": [
+            "oran-berry",
+            "energy-powder"
+        ],
+        "lpCost": 0
+    },
+    "iapapa-berry": {
+        "name": "iapapa-berry",
+        "ingredients": [
+            "oran-berry",
+            "energy-powder"
+        ],
+        "lpCost": 0
+    },
+    "occa-berry": {
+        "name": "occa-berry",
+        "ingredients": [
+            "oran-berry",
+            "weakening-powder",
+            "soothing-balm"
+        ],
+        "lpCost": 0
+    },
+    "passho-berry": {
+        "name": "passho-berry",
+        "ingredients": [
+            "oran-berry",
+            "weakening-powder",
+            "heating-balm"
+        ],
+        "lpCost": 0
+    },
+    "wacan-berry": {
+        "name": "wacan-berry",
+        "ingredients": [
+            "oran-berry",
+            "weakening-powder",
+            "grounding-balm"
+        ],
+        "lpCost": 0
+    },
+    "rindo-berry": {
+        "name": "rindo-berry",
+        "ingredients": [
+            "oran-berry",
+            "weakening-powder",
+            "burning-balm"
+        ],
+        "lpCost": 0
+    },
+    "yache-berry": {
+        "name": "yache-berry",
+        "ingredients": [
+            "oran-berry",
+            "weakening-powder",
+            "heating-balm"
+        ],
+        "lpCost": 0
+    },
+    "chople-berry": {
+        "name": "chople-berry",
+        "ingredients": [
+            "oran-berry",
+            "weakening-powder",
+            "adrenaline-balm"
+        ],
+        "lpCost": 0
+    },
+    "kebia-berry": {
+        "name": "kebia-berry",
+        "ingredients": [
+            "oran-berry",
+            "weakening-powder",
+            "antidote-balm"
+        ],
+        "lpCost": 0
+    },
+    "shuca-berry": {
+        "name": "shuca-berry",
+        "ingredients": [
+            "oran-berry",
+            "weakening-powder",
+            "wet-balm"
+        ],
+        "lpCost": 0
+    },
+    "coba-berry": {
+        "name": "coba-berry",
+        "ingredients": [
+            "oran-berry",
+            "weakening-powder",
+            "shocking-balm"
+        ],
+        "lpCost": 0
+    },
+    "payapa-berry": {
+        "name": "payapa-berry",
+        "ingredients": [
+            "oran-berry",
+            "weakening-powder",
+            "smothering-balm"
+        ],
+        "lpCost": 0
+    },
+    "tanga-berry": {
+        "name": "tanga-berry",
+        "ingredients": [
+            "oran-berry",
+            "weakening-powder",
+            "boiling-balm"
+        ],
+        "lpCost": 0
+    },
+    "charti-berry": {
+        "name": "charti-berry",
+        "ingredients": [
+            "oran-berry",
+            "weakening-powder",
+            "strength-balm"
+        ],
+        "lpCost": 0
+    },
+    "kasib-berry": {
+        "name": "kasib-berry",
+        "ingredients": [
+            "oran-berry",
+            "weakening-powder",
+            "ephemeral-balm"
+        ],
+        "lpCost": 0
+    },
+    "haban-berry": {
+        "name": "haban-berry",
+        "ingredients": [
+            "oran-berry",
+            "weakening-powder",
+            "freezing-balm"
+        ],
+        "lpCost": 0
+    },
+    "colbur-berry": {
+        "name": "colbur-berry",
+        "ingredients": [
+            "oran-berry",
+            "weakening-powder",
+            "strength-balm"
+        ],
+        "lpCost": 0
+    },
+    "babiri-berry": {
+        "name": "babiri-berry",
+        "ingredients": [
+            "oran-berry",
+            "weakening-powder",
+            "boiling-balm"
+        ],
+        "lpCost": 0
+    },
+    "chilan-berry": {
+        "name": "chilan-berry",
+        "ingredients": [
+            "oran-berry",
+            "weakening-powder",
+            "strength-balm"
+        ],
+        "lpCost": 0
+    },
+    "liechi-berry": {
+        "name": "liechi-berry",
+        "ingredients": [
+            "oran-berry",
+            "strengthening-powder",
+            "power-powder"
+        ],
+        "lpCost": 0
+    },
+    "ganlon-berry": {
+        "name": "ganlon-berry",
+        "ingredients": [
+            "oran-berry",
+            "strengthening-powder",
+            "bracing-powder"
+        ],
+        "lpCost": 0
+    },
+    "salac-berry": {
+        "name": "salac-berry",
+        "ingredients": [
+            "oran-berry",
+            "strengthening-powder",
+            "fleeting-powder"
+        ],
+        "lpCost": 0
+    },
+    "petaya-berry": {
+        "name": "petaya-berry",
+        "ingredients": [
+            "oran-berry",
+            "strengthening-powder",
+            "power-powder"
+        ],
+        "lpCost": 0
+    },
+    "apicot-berry": {
+        "name": "apicot-berry",
+        "ingredients": [
+            "oran-berry",
+            "strengthening-powder",
+            "bracing-powder"
+        ],
+        "lpCost": 0
+    },
+    "lansat-berry": {
+        "name": "lansat-berry",
+        "ingredients": [
+            "oran-berry",
+            "strengthening-powder",
+            "striking-powder"
+        ],
+        "lpCost": 0
+    },
+    "starf-berry": {
+        "name": "starf-berry",
+        "ingredients": [
+            "oran-berry",
+            "strengthening-powder",
+            "lucky-powder"
+        ],
+        "lpCost": 0
+    },
+    "enigma-berry": {
+        "name": "enigma-berry",
+        "ingredients": [
+            "oran-berry",
+            "energy-powder"
+        ],
+        "lpCost": 0
+    },
+    "micle-berry": {
+        "name": "micle-berry",
+        "ingredients": [
+            "oran-berry",
+            "striking-powder"
+        ],
+        "lpCost": 0
+    },
+    "custap-berry": {
+        "name": "custap-berry",
+        "ingredients": [
+            "oran-berry",
+            "lucky-powder",
+            "lucky-powder"
+        ],
+        "lpCost": 0
+    },
+    "jaboca-berry": {
+        "name": "jaboca-berry",
+        "ingredients": [
+            "oran-berry",
+            "bracing-powder",
+            "thorns"
+        ],
+        "lpCost": 0
+    },
+    "rowap-berry": {
+        "name": "rowap-berry",
+        "ingredients": [
+            "oran-berry",
+            "bracing-powder",
+            "thorns"
+        ],
+        "lpCost": 0
+    },
+    "roseli-berry": {
+        "name": "roseli-berry",
+        "ingredients": [
+            "oran-berry",
+            "weakening-powder",
+            "advanced-balm"
+        ],
+        "lpCost": 0
+    },
+    "kee-berry": {
+        "name": "kee-berry",
+        "ingredients": [
+            "oran-berry",
+            "bracing-powder",
+            "bracing-powder"
+        ],
+        "lpCost": 0
+    },
+    "maranga-berry": {
+        "name": "maranga-berry",
+        "ingredients": [
+            "oran-berry",
+            "bracing-powder",
+            "bracing-powder"
+        ],
+        "lpCost": 0
+    },
+    "tier-1-tm": {
+        "name": "tier-1-tm",
+        "ingredients": [
+            "t1-tm-disc",
+            "type-shard"
+        ],
+        "lpCost": 500
+    },
+    "tier-2-tm": {
+        "name": "tier-2-tm",
+        "ingredients": [
+            "t2-tm-disc",
+            "type-shard"
+        ],
+        "lpCost": 750
+    },
+    "tier-3-tm": {
+        "name": "tier-3-tm",
+        "ingredients": [
+            "t3-tm-disc",
+            "type-shard"
+        ],
+        "lpCost": 1000
+    },
+    "tier-4-tm": {
+        "name": "tier-4-tm",
+        "ingredients": [
+            "t4-tm-disc",
+            "type-shard"
+        ],
+        "lpCost": 1250
+    },
+    "tier-5-tm": {
+        "name": "tier-5-tm",
+        "ingredients": [
+            "t5-tm-disc",
+            "type-shard"
+        ],
+        "lpCost": 1500
+    },
+    "berry-juice": {
+        "name": "berry-juice",
+        "ingredients": [
+            "oran-berry",
+            "oran-berry",
+            "oran-berry"
+        ],
+        "lpCost": 0
+    }
+}

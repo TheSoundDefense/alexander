@@ -704,8 +704,7 @@
         "column": 24,
         "terrain": "Tropical Rainforest",
         "isRoute": false,
-        "isOceanRoute": false,
-        "hiddenLocation": "Tangled Nest"
+        "isOceanRoute": false
     },
     "25,2": {
         "row": 2,
@@ -1749,8 +1748,7 @@
         "column": 21,
         "terrain": "Green Mountains",
         "isRoute": false,
-        "isOceanRoute": false,
-        "hiddenLocation": "Mirror Zone"
+        "isOceanRoute": false
     },
     "22,6": {
         "row": 6,
@@ -1969,8 +1967,7 @@
         "column": 14,
         "terrain": "Sandstorm",
         "isRoute": false,
-        "isOceanRoute": false,
-        "hiddenLocation": "Ascended Plane"
+        "isOceanRoute": false
     },
     "15,7": {
         "row": 7,
@@ -2800,8 +2797,7 @@
         "terrain": "City",
         "isRoute": false,
         "isOceanRoute": false,
-        "name": "Halley Town",
-        "hiddenLocation": "Boneyard"
+        "name": "Halley Town"
     },
     "19,10": {
         "row": 10,
@@ -3103,8 +3099,7 @@
         "column": 23,
         "terrain": "Green Mountains",
         "isRoute": false,
-        "isOceanRoute": false,
-        "hiddenLocation": "Hidden Realm"
+        "isOceanRoute": false
     },
     "24,11": {
         "row": 11,
@@ -4179,8 +4174,7 @@
         "column": 24,
         "terrain": "Snowcaps",
         "isRoute": false,
-        "isOceanRoute": false,
-        "hiddenLocation": "Hollow World"
+        "isOceanRoute": false
     },
     "25,15": {
         "row": 15,
@@ -5870,5 +5864,59 @@
         "terrain": "Ocean",
         "isRoute": false,
         "isOceanRoute": false
+    },
+    "24,2-h": {
+        "name": "Tangled Nest",
+        "row": 2,
+        "column": 24,
+        "terrain": "Tangled Nest",
+        "isRoute": false,
+        "isOceanRoute": false,
+        "isHidden": true
+    },
+    "21,6-h": {
+        "name": "Mirror Zone",
+        "row": 6,
+        "column": 21,
+        "terrain": "Mirror Zone",
+        "isRoute": false,
+        "isOceanRoute": false,
+        "isHidden": true
+    },
+    "14,7-h": {
+        "name": "Ascendant Plane",
+        "row": 7,
+        "column": 14,
+        "terrain": "Ascendant Plane",
+        "isRoute": false,
+        "isOceanRoute": false,
+        "isHidden": true
+    },
+    "18,10-h": {
+        "name": "Boneyard",
+        "row": 10,
+        "column": 18,
+        "terrain": "Boneyard",
+        "isRoute": false,
+        "isOceanRoute": false,
+        "isHidden": true
+    },
+    "23,11-h": {
+        "name": "Hidden Realm",
+        "row": 11,
+        "column": 23,
+        "terrain": "Hidden Realm",
+        "isRoute": false,
+        "isOceanRoute": false,
+        "isHidden": true
+    },
+    "24,15-h": {
+        "name": "Hollow World",
+        "row": 15,
+        "column": 24,
+        "terrain": "Hollow World",
+        "isRoute": false,
+        "isOceanRoute": false,
+        "isHidden": true
     }
 }

@@ -13,6 +13,8 @@ from commands.battle_management import (battle_backend, respond_backend, cancel_
                                         trainers4autocomplete, mybattles4autocomplete, reset_rated_signups_backend)
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
 from commands.move import move_backend, movedestinations4autocomplete
+from commands.survey import fishing_backend, fishing_confirmed, fishingtiles4autocomplete, survey_backend, survey_confirmed
+from commands.undo import undo_backend, undo_confirmed
 from commands.wallet import wallet_display
 from data_private import (gm_userid, cogm_userids, gym_leader_userids, private_bot_token, leader_alerts_channel,
                           gm_alerts_channel, announcements_channel)
@@ -24,12 +26,12 @@ from info.state_files import ALL_STATE_FILES
 from info.world import Cities
 from utils.autocomplete import autocomplete_field, autocomplete_handler
 from utils.command import command_handler
-from utils.confirmation import confirmation_message_callback, createConfirmationMessage
+from utils.confirmation import confirmation_message_callback
 from utils.easy_button import easy_button_callback
 from utils.ez_modal import easy_modal_callback
 from utils.message_utils import send_message
 from utils.registry import PlayerRegistry
-from utils.startup import initialize_caches, startup_cleanup, loadPokedex, loadWorldMap, loadItemCatalog
+from utils.startup import initialize_caches, startup_cleanup, loadPokedex, loadWorldMap, loadItemCatalog, loadSurveyData
 
 
 bot = Client(intents=Intents.DEFAULT)
@@ -54,6 +56,10 @@ battle = SlashCommand(
 move = SlashCommand(
     name="dtdmove",
     description="Commands for movement.")
+
+explore = SlashCommand(
+    name="dtdexplore",
+    description="Commands for exploring.")
 
 base_admin_command = SlashCommand(
     name="dtdadmin",
@@ -589,6 +595,87 @@ async def travel_command(ctx: SlashContext, destination: int):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""survey"""
+
+
+@explore.subcommand(sub_cmd_name="survey",
+                    sub_cmd_description="Scout for new species in your current location.")
+@command_handler
+async def survey_command(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = survey_backend(userid=str(ctx.author_id))
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("surveyconfirmation")
+async def survey_callback(ctx: ComponentContext, normalizedCoords: str):
+    await ctx.defer(edit_origin=True)
+
+    coords = normalizedCoords.replace("__",",").replace("_","-")
+    return_fields = survey_confirmed(userid=str(ctx.author_id),
+                                     coords=coords)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""fishing"""
+
+
+@explore.subcommand(sub_cmd_name="fish",
+                    sub_cmd_description="Fish for new species in or around your current location.")
+@slash_option(name="tile", description="Which tile will you fish on?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def fishing_command(ctx: SlashContext, tile: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = fishing_backend(userid=str(ctx.author_id),
+                                    coords=tile)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("fishingconfirmation")
+async def fishing_callback(ctx: ComponentContext, normalizedCoords: str):
+    await ctx.defer(edit_origin=True)
+
+    coords = normalizedCoords.replace("__",",").replace("_","-")
+    return_fields = fishing_confirmed(userid=str(ctx.author_id),
+                                      coords=coords)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""undo"""
+
+
+@dtd.subcommand(sub_cmd_name="undo",
+                sub_cmd_description="Undo the last action you took.")
+@command_handler
+async def undo_command(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = undo_backend(userid=str(ctx.author_id))
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("undoconfirmation")
+async def undo_callback(ctx: ComponentContext, normalizedId: str):
+    await ctx.defer(edit_origin=True)
+
+    actionId = normalizedId.replace("_","-")
+    return_fields = undo_confirmed(userid=str(ctx.author_id),
+                                   actionId=actionId)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """lock_player"""
 
 
@@ -819,6 +906,15 @@ def autocomplete_my_unconfirmed_battles(ctx: AutocompleteContext):
 
     return party
 
+@autocomplete_field(fishing_command, "tile")
+@autocomplete_handler()
+def autocomplete_fishing_tiles(ctx: AutocompleteContext):
+    """Fetch a list of tiles to fish on."""
+
+    tiles = fishingtiles4autocomplete(str(ctx.author_id))
+
+    return tiles
+
 # -------------------------------------------------------------------------------------------------------------------- #
 
 
@@ -826,6 +922,7 @@ def autocomplete_my_unconfirmed_battles(ctx: AutocompleteContext):
 loadPokedex()
 loadWorldMap()
 loadItemCatalog()
+loadSurveyData()
 
 # Initialize the player caches.
 initialize_caches()

@@ -68,3 +68,8 @@ class PkmnRegStatus(StrEnum):
     Battle = "Battle"
     Utility = "Utility"
     Trade = "Trade"
+
+class MoveCategory:
+    Physical = "Physical"
+    Special = "Special"
+    Status = "Status"

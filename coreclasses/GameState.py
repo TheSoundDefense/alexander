@@ -1,14 +1,27 @@
-# Any global game state, shared by everyone, belongs here.
+# Any global game state, shared by everyone, belongs here. Do not add
+# any coreclasses imports here unless absolutely necessary.
+
+from enums.world import Terrain
 from info.state_files import GAME_STATE_FILE
 from utils.state_io import read_state_json, write_state_json
-
-class WrongPeriodException(Exception):
-    pass
 
 class GameState:
     # This class can only be instantiated from JSON.
     def __init__(self, jsonObj):
         self.turn: int = jsonObj["turn"]
+        self.pokedex = {}
+        if "pokedex" in jsonObj:
+            self.pokedex = {p: {Terrain(b) for b in bl} for p, bl in jsonObj["pokedex"].items()}
+        self.queuedPokedex = {}
+        if "queuedPokedex" in jsonObj:
+            self.queuedPokedex = {p: {Terrain(b) for b in bl} for p, bl in jsonObj["queuedPokedex"].items()}
+        self.bugContestComplete = False
+        if "bugContestComplete" in jsonObj:
+            self.bugContestComplete = jsonObj["bugContestComplete"]
+        # This maps coordinates to the Discord ID of the discoverer.
+        self.hiddenDiscoveries = {}
+        if "hiddenDiscoveries" in jsonObj:
+            self.hiddenDiscoveries = jsonObj["hiddenDiscoveries"]
 
     def getTurn(self) -> int:
         return self.turn
@@ -16,15 +29,61 @@ class GameState:
     def advanceTurn(self):
         """Move the turn to the next period."""
         self.turn += 1
+        # Add any queued discoveries to the public-facing data.
+        for pokemonName, biomes in self.queuedPokedex.items():
+            if pokemonName not in self.pokedex:
+                self.pokedex[pokemonName] = set()
+            for biome in biomes:
+                self.pokedex[pokemonName].add(biome)
+        self.queuedPokedex = {}
 
     # Only use this in case of emergency.
     def setTurn_BreakGlass(self, turn: int):
         """Manually set the turn. Only use in case of emergency."""
         self.turn = turn
 
+    def isHiddenBiomeDiscovered(self, hiddenCoords: str) -> bool:
+        return hiddenCoords in self.hiddenDiscoveries
+
+    def discoverHiddenBiome(self, hiddenCoords: str, userid: str):
+        if hiddenCoords in self.hiddenDiscoveries:
+            raise ValueError("This hidden area has already been discovered.")
+        self.hiddenDiscoveries[hiddenCoords] = userid
+
+    def getHiddenBiomeDiscoverer(self, hiddenCoords: str) -> str | None:
+        if hiddenCoords not in self.hiddenDiscoveries:
+            return None
+        return self.hiddenDiscoveries[hiddenCoords]
+
+    def queueDiscoveredPokemon(self, pokemonName: str, biome: Terrain):
+        if pokemonName not in self.queuedPokedex:
+            self.queuedPokedex[pokemonName] = set()
+        self.queuedPokedex[pokemonName].add(biome)
+
+    def isNewPokemonDiscovery(self, pokemonName: str, biome: Terrain) -> bool:
+        if pokemonName in self.pokedex:
+            if biome in self.pokedex[pokemonName]:
+                return False
+        if pokemonName in self.queuedPokedex:
+            if biome in self.queuedPokedex[pokemonName]:
+                return False
+        return True
+
+    def pokemonBiomes(self, pokemonName: str) -> list[Terrain] | None:
+        if pokemonName not in self.pokedex:
+            return None
+        return [b for b in self.pokedex[pokemonName]]
+
+    def getPokedexCount(self) -> int:
+        return len(self.pokedex)
+
     def toJson(self):
         jsonObj = {}
         jsonObj["turn"] = self.turn
+        jsonObj["pokedex"] = {p: [b.value for b in bl] for p, bl in self.pokedex.items()}
+        jsonObj["queuedPokedex"] = {p: [b.value for b in bl] for p, bl in self.queuedPokedex.items()}
+        jsonObj["bugContestComplete"] = self.bugContestComplete
+        jsonObj["hiddenDiscoveries"] = self.hiddenDiscoveries.copy()
         return jsonObj
     
     def save(self):

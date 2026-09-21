@@ -1,0 +1,222 @@
+{
+    "Ocean": [
+        {
+            "pokemon": "wishiwashi",
+            "chance": 0.013999999999999999
+        },
+        {
+            "pokemon": "arrokuda",
+            "chance": 0.013999999999999999
+        },
+        {
+            "pokemon": "qwilfish-hisui",
+            "chance": 0.011000000000000001
+        },
+        {
+            "pokemon": "qwilfish",
+            "chance": 0.012
+        },
+        {
+            "pokemon": "finneon",
+            "chance": 0.012
+        },
+        {
+            "pokemon": "feebas",
+            "chance": 0.012
+        },
+        {
+            "pokemon": "horsea",
+            "chance": 0.012
+        },
+        {
+            "pokemon": "luvdisc",
+            "chance": 0.012
+        },
+        {
+            "pokemon": "magikarp",
+            "chance": 0.02
+        },
+        {
+            "pokemon": "chinchou",
+            "chance": 0.017
+        },
+        {
+            "pokemon": "remoraid",
+            "chance": 0.017
+        },
+        {
+            "pokemon": "goldeen",
+            "chance": 0.017
+        },
+        {
+            "pokemon": "basculin-blue-striped",
+            "chance": 0.026000000000000002
+        },
+        {
+            "pokemon": "basculin-red-striped",
+            "chance": 0.026000000000000002
+        },
+        {
+            "pokemon": "basculin-white-striped",
+            "chance": 0.026000000000000002
+        },
+        {
+            "pokemon": "bruxish",
+            "chance": 0.026000000000000002
+        },
+        {
+            "pokemon": "carvanha",
+            "chance": 0.026000000000000002
+        },
+        {
+            "pokemon": "lanturn",
+            "chance": 0.026000000000000002
+        },
+        {
+            "pokemon": "relicanth",
+            "chance": 0.026000000000000002
+        },
+        {
+            "pokemon": "lumineon",
+            "chance": 0.026000000000000002
+        },
+        {
+            "pokemon": "seadra",
+            "chance": 0.032
+        },
+        {
+            "pokemon": "octillary",
+            "chance": 0.032
+        },
+        {
+            "pokemon": "alomomola",
+            "chance": 0.040999999999999995
+        },
+        {
+            "pokemon": "frillish",
+            "chance": 0.040999999999999995
+        },
+        {
+            "pokemon": "staryu",
+            "chance": 0.040999999999999995
+        },
+        {
+            "pokemon": "overqwil",
+            "chance": 0.048
+        },
+        {
+            "pokemon": "wishiwashi-school",
+            "chance": 0.047
+        },
+        {
+            "pokemon": "starmie",
+            "chance": 0.035
+        },
+        {
+            "pokemon": "eelektross",
+            "chance": 0.035
+        },
+        {
+            "pokemon": "sharpedo",
+            "chance": 0.035
+        },
+        {
+            "pokemon": "wailmer",
+            "chance": 0.035
+        },
+        {
+            "pokemon": "jellicent",
+            "chance": 0.025
+        },
+        {
+            "pokemon": "milotic",
+            "chance": 0.025
+        },
+        {
+            "pokemon": "lapras",
+            "chance": 0.025
+        },
+        {
+            "pokemon": "mantine",
+            "chance": 0.025
+        },
+        {
+            "pokemon": "gyarados",
+            "chance": 0.025
+        },
+        {
+            "pokemon": "wailord",
+            "chance": 0.025
+        },
+        {
+            "pokemon": "wailord",
+            "chance": 0.05
+        }
+    ],
+    "Coastal": [
+        {
+            "pokemon": "tynamo",
+            "chance": 0.02
+        },
+        {
+            "pokemon": "pyukumuku",
+            "chance": 0.02
+        },
+        {
+            "pokemon": "barboach",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "shellder",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "tympole",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "stunfisk",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "eelektrik",
+            "chance": 0.11
+        },
+        {
+            "pokemon": "whiscash",
+            "chance": 0.11
+        },
+        {
+            "pokemon": "barraskewda",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "seaking",
+            "chance": 0.11
+        },
+        {
+            "pokemon": "tentacool",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "tentacruel",
+            "chance": 0.05
+        },
+        {
+            "pokemon": "mantyke",
+            "chance": 0.05
+        },
+        {
+            "pokemon": "seel",
+            "chance": 0.05
+        },
+        {
+            "pokemon": "dewgong",
+            "chance": 0.03
+        },
+        {
+            "pokemon": "cloyster",
+            "chance": 0.03
+        }
+    ]
+}

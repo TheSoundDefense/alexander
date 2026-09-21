@@ -1,0 +1,106 @@
+{
+    "Ocean": [
+        {
+            "pokemon": "basculin-white-striped",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "basculin-blue-striped",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "basculin-red-striped",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "wishiwashi",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "feebas",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "qwilfish",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "qwilfish-hisui",
+            "chance": 0.06
+        },
+        {
+            "pokemon": "arrokuda",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "bruxish",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "relicanth",
+            "chance": 0.13
+        },
+        {
+            "pokemon": "carvanha",
+            "chance": 0.13
+        },
+        {
+            "pokemon": "finneon",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "remoraid",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "goldeen",
+            "chance": 0.04
+        }
+    ],
+    "Coastal": [
+        {
+            "pokemon": "horsea",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "corphish",
+            "chance": 0.11
+        },
+        {
+            "pokemon": "shellder",
+            "chance": 0.11
+        },
+        {
+            "pokemon": "bruxish",
+            "chance": 0.11
+        },
+        {
+            "pokemon": "tynamo",
+            "chance": 0.15
+        },
+        {
+            "pokemon": "barboach",
+            "chance": 0.15
+        },
+        {
+            "pokemon": "basculin-red-striped",
+            "chance": 0.065
+        },
+        {
+            "pokemon": "basculin-blue-striped",
+            "chance": 0.065
+        },
+        {
+            "pokemon": "seel",
+            "chance": 0.12
+        },
+        {
+            "pokemon": "luvdisc",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "pyukumuku",
+            "chance": 0.04
+        }
+    ]
+}

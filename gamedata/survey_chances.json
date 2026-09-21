@@ -1,0 +1,2062 @@
+{
+    "Coastal Cliffs": [
+        {
+            "pokemon": "jangmo-o",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "togepi",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "piplup",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "durant",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "yamask",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "noibat",
+            "chance": 0.19
+        },
+        {
+            "pokemon": "swablu",
+            "chance": 0.249
+        },
+        {
+            "pokemon": "igglybuff",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "exeggcute",
+            "chance": 0.111
+        },
+        {
+            "pokemon": "mawile",
+            "chance": 0.04
+        }
+    ],
+    "Coastal Desert": [
+        {
+            "pokemon": "totodile",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "rufflet",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "wooper",
+            "chance": 0.07
+        },
+        {
+            "pokemon": "chewtle",
+            "chance": 0.07
+        },
+        {
+            "pokemon": "sandygast",
+            "chance": 0.07
+        },
+        {
+            "pokemon": "corphish",
+            "chance": 0.07
+        },
+        {
+            "pokemon": "dwebble",
+            "chance": 0.132
+        },
+        {
+            "pokemon": "buizel",
+            "chance": 0.132
+        },
+        {
+            "pokemon": "surskit",
+            "chance": 0.132
+        },
+        {
+            "pokemon": "krabby",
+            "chance": 0.102
+        },
+        {
+            "pokemon": "psyduck",
+            "chance": 0.102
+        },
+        {
+            "pokemon": "luvdisc",
+            "chance": 0.04
+        }
+    ],
+    "Coral Reef": [
+        {
+            "pokemon": "alomomola",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "horsea",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "skrelp",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "tatsugiri",
+            "chance": 0.126
+        },
+        {
+            "pokemon": "staryu",
+            "chance": 0.126
+        },
+        {
+            "pokemon": "tynamo",
+            "chance": 0.168
+        },
+        {
+            "pokemon": "wingull",
+            "chance": 0.168
+        },
+        {
+            "pokemon": "pincurchin",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "clobbopus",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "clamperl",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "corsola",
+            "chance": 0.04
+        }
+    ],
+    "Deep Desert": [
+        {
+            "pokemon": "gible",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "trapinch",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "skorupi",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "duraludon",
+            "chance": 0.08800000000000001
+        },
+        {
+            "pokemon": "golett",
+            "chance": 0.08800000000000001
+        },
+        {
+            "pokemon": "baltoy",
+            "chance": 0.08800000000000001
+        },
+        {
+            "pokemon": "maractus",
+            "chance": 0.13
+        },
+        {
+            "pokemon": "lunatone",
+            "chance": 0.11800000000000001
+        },
+        {
+            "pokemon": "solrock",
+            "chance": 0.11800000000000001
+        },
+        {
+            "pokemon": "slugma",
+            "chance": 0.13
+        },
+        {
+            "pokemon": "numel",
+            "chance": 0.12
+        }
+    ],
+    "Desert Route": [
+        {
+            "pokemon": "rockruff",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "kangaskhan",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "cleffa",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "sinistea",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "grubbin",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "sigilyph",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "cubone",
+            "chance": 0.106
+        },
+        {
+            "pokemon": "bonsly",
+            "chance": 0.106
+        },
+        {
+            "pokemon": "zangoose",
+            "chance": 0.10800000000000001
+        },
+        {
+            "pokemon": "kricketot",
+            "chance": 0.12
+        },
+        {
+            "pokemon": "diglett",
+            "chance": 0.12
+        },
+        {
+            "pokemon": "chingling",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "doduo",
+            "chance": 0.04
+        }
+    ],
+    "Desiccated Mountains": [
+        {
+            "pokemon": "swinub",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "rhyhorn",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "skarmory",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "falinks",
+            "chance": 0.099
+        },
+        {
+            "pokemon": "litwick",
+            "chance": 0.10300000000000001
+        },
+        {
+            "pokemon": "machop",
+            "chance": 0.09699999999999999
+        },
+        {
+            "pokemon": "rolycoly",
+            "chance": 0.149
+        },
+        {
+            "pokemon": "turtonator",
+            "chance": 0.153
+        },
+        {
+            "pokemon": "farfetchd-galar",
+            "chance": 0.149
+        },
+        {
+            "pokemon": "shuppet",
+            "chance": 0.13
+        }
+    ],
+    "Empty Desert": [
+        {
+            "pokemon": "delibird",
+            "chance": 0.4
+        }
+    ],
+    "Foothills": [
+        {
+            "pokemon": "mimikyu",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "tyrogue",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "hatenna",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "gastly",
+            "chance": 0.126
+        },
+        {
+            "pokemon": "scraggy",
+            "chance": 0.126
+        },
+        {
+            "pokemon": "geodude-alola",
+            "chance": 0.168
+        },
+        {
+            "pokemon": "spritzee",
+            "chance": 0.168
+        },
+        {
+            "pokemon": "houndour",
+            "chance": 0.126
+        },
+        {
+            "pokemon": "geodude",
+            "chance": 0.126
+        },
+        {
+            "pokemon": "meowth-alola",
+            "chance": 0.04
+        }
+    ],
+    "Forest Hills": [
+        {
+            "pokemon": "deino",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "riolu",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "yanma",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "pinsir",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "murkrow",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "shinx",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "munna",
+            "chance": 0.11199999999999999
+        },
+        {
+            "pokemon": "sableye",
+            "chance": 0.11199999999999999
+        },
+        {
+            "pokemon": "dunsparce",
+            "chance": 0.11199999999999999
+        },
+        {
+            "pokemon": "purrloin",
+            "chance": 0.126
+        },
+        {
+            "pokemon": "pachirisu",
+            "chance": 0.126
+        },
+        {
+            "pokemon": "spinda",
+            "chance": 0.04
+        }
+    ],
+    "Green Mountains": [
+        {
+            "pokemon": "bagon",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "chikorita",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "drilbur",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "meinfoo",
+            "chance": 0.122
+        },
+        {
+            "pokemon": "petilil",
+            "chance": 0.122
+        },
+        {
+            "pokemon": "nidoran-blue",
+            "chance": 0.076
+        },
+        {
+            "pokemon": "nidoran-purple",
+            "chance": 0.076
+        },
+        {
+            "pokemon": "teddiursa",
+            "chance": 0.13
+        },
+        {
+            "pokemon": "eevee",
+            "chance": 0.13
+        },
+        {
+            "pokemon": "milcery",
+            "chance": 0.11199999999999999
+        },
+        {
+            "pokemon": "hoppip",
+            "chance": 0.11199999999999999
+        }
+    ],
+    "Lush Hills": [
+        {
+            "pokemon": "cottonee",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "turtwig",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "impidimp",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "happiny",
+            "chance": 0.08800000000000001
+        },
+        {
+            "pokemon": "aipom",
+            "chance": 0.08800000000000001
+        },
+        {
+            "pokemon": "oranguru",
+            "chance": 0.08800000000000001
+        },
+        {
+            "pokemon": "gossifleur",
+            "chance": 0.098
+        },
+        {
+            "pokemon": "whismur",
+            "chance": 0.098
+        },
+        {
+            "pokemon": "seedot",
+            "chance": 0.098
+        },
+        {
+            "pokemon": "girafarig",
+            "chance": 0.098
+        },
+        {
+            "pokemon": "cherubi",
+            "chance": 0.11199999999999999
+        },
+        {
+            "pokemon": "bidoof",
+            "chance": 0.11199999999999999
+        }
+    ],
+    "Marshlands": [
+        {
+            "pokemon": "solosis",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "shellos",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "dewpider",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "tympole",
+            "chance": 0.126
+        },
+        {
+            "pokemon": "budew",
+            "chance": 0.126
+        },
+        {
+            "pokemon": "barboach",
+            "chance": 0.168
+        },
+        {
+            "pokemon": "lotad",
+            "chance": 0.168
+        },
+        {
+            "pokemon": "stunfisk",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "ducklett",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "poliwag",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "luvdisc",
+            "chance": 0.04
+        }
+    ],
+    "Dried Forest": [
+        {
+            "pokemon": "rookidee",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "grookey",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "comfey",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "swirlix",
+            "chance": 0.126
+        },
+        {
+            "pokemon": "budew",
+            "chance": 0.126
+        },
+        {
+            "pokemon": "cutiefly",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "chatot",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "mimejr",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "taillow",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "burmy",
+            "chance": 0.126
+        },
+        {
+            "pokemon": "lickitung",
+            "chance": 0.126
+        },
+        {
+            "pokemon": "weedle",
+            "chance": 0.04
+        }
+    ],
+    "Desiccated Forest": [
+        {
+            "pokemon": "darumaka",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "abra",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "chimchar",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "koffing",
+            "chance": 0.126
+        },
+        {
+            "pokemon": "phanpy",
+            "chance": 0.126
+        },
+        {
+            "pokemon": "gothita",
+            "chance": 0.168
+        },
+        {
+            "pokemon": "stunky",
+            "chance": 0.168
+        },
+        {
+            "pokemon": "spoink",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "natu",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "voltorb-hisui",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "ledyba",
+            "chance": 0.04
+        }
+    ],
+    "Pine Forest": [
+        {
+            "pokemon": "vullaby",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "treecko",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "joltik",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "pineco",
+            "chance": 0.062
+        },
+        {
+            "pokemon": "zorua",
+            "chance": 0.059000000000000004
+        },
+        {
+            "pokemon": "timburr",
+            "chance": 0.069
+        },
+        {
+            "pokemon": "absol",
+            "chance": 0.06
+        },
+        {
+            "pokemon": "oricorio",
+            "chance": 0.13
+        },
+        {
+            "pokemon": "carnivine",
+            "chance": 0.13
+        },
+        {
+            "pokemon": "slakoth",
+            "chance": 0.13
+        },
+        {
+            "pokemon": "poochyena",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "mankey",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "pidgey",
+            "chance": 0.04
+        }
+    ],
+    "Rainforest": [
+        {
+            "pokemon": "dratini",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "oshawott",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "sobble",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "bronzor",
+            "chance": 0.12
+        },
+        {
+            "pokemon": "cramorant",
+            "chance": 0.13
+        },
+        {
+            "pokemon": "lotad",
+            "chance": 0.11
+        },
+        {
+            "pokemon": "surskit",
+            "chance": 0.11
+        },
+        {
+            "pokemon": "drampa",
+            "chance": 0.13
+        },
+        {
+            "pokemon": "drowzee",
+            "chance": 0.12
+        },
+        {
+            "pokemon": "shelmet",
+            "chance": 0.12
+        },
+        {
+            "pokemon": "castform",
+            "chance": 0.04
+        }
+    ],
+    "Dense Rainforest": [
+        {
+            "pokemon": "dreepy",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "druddigon",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "tangela",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "sawk",
+            "chance": 0.12
+        },
+        {
+            "pokemon": "throh",
+            "chance": 0.16
+        },
+        {
+            "pokemon": "seviper",
+            "chance": 0.15
+        },
+        {
+            "pokemon": "zangoose",
+            "chance": 0.15
+        },
+        {
+            "pokemon": "smoochum",
+            "chance": 0.11
+        },
+        {
+            "pokemon": "poliwag",
+            "chance": 0.11
+        },
+        {
+            "pokemon": "castform",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "paras",
+            "chance": 0.04
+        }
+    ],
+    "Rocky Shores": [
+        {
+            "pokemon": "slowpoke-galar",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "slowpoke",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "popplio",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "indeedee",
+            "chance": 0.08900000000000001
+        },
+        {
+            "pokemon": "shellder",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "elgyem",
+            "chance": 0.122
+        },
+        {
+            "pokemon": "lapras",
+            "chance": 0.12
+        },
+        {
+            "pokemon": "corsola-galar",
+            "chance": 0.12
+        },
+        {
+            "pokemon": "stunfisk-galar",
+            "chance": 0.11
+        },
+        {
+            "pokemon": "exeggcute",
+            "chance": 0.11
+        },
+        {
+            "pokemon": "poliwag",
+            "chance": 0.08900000000000001
+        },
+        {
+            "pokemon": "pyukumuku",
+            "chance": 0.04
+        }
+    ],
+    "Sand Dunes": [
+        {
+            "pokemon": "sandile",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "scorbunny",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "mudbray",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "hippopotas",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "sizzlipede",
+            "chance": 0.14
+        },
+        {
+            "pokemon": "duskull",
+            "chance": 0.14
+        },
+        {
+            "pokemon": "cacnea",
+            "chance": 0.14
+        },
+        {
+            "pokemon": "diglett-alola",
+            "chance": 0.14
+        },
+        {
+            "pokemon": "sandshrew",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "spearow",
+            "chance": 0.1
+        }
+    ],
+    "Sandstorm": [
+        {
+            "pokemon": "larvitar",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "beldum",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "silicobra",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "roggenrola",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "drifloon",
+            "chance": 0.231
+        },
+        {
+            "pokemon": "nosepass",
+            "chance": 0.22899999999999998
+        },
+        {
+            "pokemon": "onix",
+            "chance": 0.13
+        },
+        {
+            "pokemon": "hoppip",
+            "chance": 0.13
+        }
+    ],
+    "Sacred Site": [
+        {
+            "pokemon": "minior",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "larvitar",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "beldum",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "stonjourner",
+            "chance": 0.11199999999999999
+        },
+        {
+            "pokemon": "silicobra",
+            "chance": 0.111
+        },
+        {
+            "pokemon": "drifloon",
+            "chance": 0.192
+        },
+        {
+            "pokemon": "nosepass",
+            "chance": 0.205
+        },
+        {
+            "pokemon": "onix",
+            "chance": 0.129
+        },
+        {
+            "pokemon": "hoppip",
+            "chance": 0.131
+        }
+    ],
+    "Snowcaps": [
+        {
+            "pokemon": "zorua-hisui",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "cyndaquil",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "sneasel",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "vulpix-alola",
+            "chance": 0.114
+        },
+        {
+            "pokemon": "snom",
+            "chance": 0.114
+        },
+        {
+            "pokemon": "cryoganal",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "vanillite",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "spiritomb",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "makuhita",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "bergmite",
+            "chance": 0.126
+        },
+        {
+            "pokemon": "ponyta-galar",
+            "chance": 0.126
+        },
+        {
+            "pokemon": "snover",
+            "chance": 0.04
+        }
+    ],
+    "Steelix Hive": [
+        {
+            "pokemon": "ferroseed",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "tepig",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "joltik",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "zubat",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "salandit",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "yamask-galar",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "magby",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "heatmor",
+            "chance": 0.10300000000000001
+        },
+        {
+            "pokemon": "torkoal",
+            "chance": 0.10300000000000001
+        },
+        {
+            "pokemon": "noibat",
+            "chance": 0.10300000000000001
+        },
+        {
+            "pokemon": "vulpix",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "meowth-galar",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "caterpie",
+            "chance": 0.081
+        },
+        {
+            "pokemon": "woobat",
+            "chance": 0.04
+        }
+    ],
+    "Swamp": [
+        {
+            "pokemon": "goomy",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "mudkip",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "venipede",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "wimpod",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "qwilfish-hisui",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "qwilfish",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "seviper",
+            "chance": 0.145
+        },
+        {
+            "pokemon": "misdreavus",
+            "chance": 0.145
+        },
+        {
+            "pokemon": "gulpin",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "spinarak",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "ekans",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "wurmple",
+            "chance": 0.04
+        }
+    ],
+    "Docile Grasslands": [
+        {
+            "pokemon": "munchlax",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "charmander",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "torchic",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "stantler",
+            "chance": 0.07
+        },
+        {
+            "pokemon": "bounsweet",
+            "chance": 0.07
+        },
+        {
+            "pokemon": "lillipup",
+            "chance": 0.07
+        },
+        {
+            "pokemon": "wooloo",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "bellsprout",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "togedemaru",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "deerling",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "zigzagoon-galar",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "mareep",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "yamper",
+            "chance": 0.07
+        },
+        {
+            "pokemon": "buneary",
+            "chance": 0.07
+        },
+        {
+            "pokemon": "sewaddle",
+            "chance": 0.04
+        }
+    ],
+    "Tamed Grasslands": [
+        {
+            "pokemon": "tauros",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "minccino",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "snubbull",
+            "chance": 0.065
+        },
+        {
+            "pokemon": "audino",
+            "chance": 0.065
+        },
+        {
+            "pokemon": "combee",
+            "chance": 0.065
+        },
+        {
+            "pokemon": "skwovet",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "yungoos",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "wooloo",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "kecleon",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "mareep",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "zigzagoon",
+            "chance": 0.065
+        },
+        {
+            "pokemon": "patrat",
+            "chance": 0.065
+        },
+        {
+            "pokemon": "ponyta-galar",
+            "chance": 0.065
+        },
+        {
+            "pokemon": "ditto",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "farfetchd",
+            "chance": 0.04
+        }
+    ],
+    "Temperate Rainforest": [
+        {
+            "pokemon": "axew",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "starly",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "rowlet",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "karrablast",
+            "chance": 0.07
+        },
+        {
+            "pokemon": "combee",
+            "chance": 0.07
+        },
+        {
+            "pokemon": "blipbug",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "volbeat",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "illumise",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "hoothoot",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "pichu",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "nincada",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "shuckle",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "venonat",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "morelull",
+            "chance": 0.04
+        }
+    ],
+    "Town": [
+        {
+            "pokemon": "rotom",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "ralts",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "magnemite",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "grimer",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "toxel",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "pawniard",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "morpeko",
+            "chance": 0.122
+        },
+        {
+            "pokemon": "klink",
+            "chance": 0.11199999999999999
+        },
+        {
+            "pokemon": "trubbish",
+            "chance": 0.11599999999999999
+        },
+        {
+            "pokemon": "glameow",
+            "chance": 0.07
+        },
+        {
+            "pokemon": "minun",
+            "chance": 0.07
+        },
+        {
+            "pokemon": "plusle",
+            "chance": 0.07
+        },
+        {
+            "pokemon": "meowth",
+            "chance": 0.04
+        }
+    ],
+    "Tropical Rainforest": [
+        {
+            "pokemon": "azurill",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "bulbasaur",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "foongus",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "croagunk",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "passimian",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "applin",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "tropius",
+            "chance": 0.17
+        },
+        {
+            "pokemon": "fomantis",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "pikipek",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "panpour",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "pansage",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "pansear",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "emolga",
+            "chance": 0.04
+        }
+    ],
+    "Tundra": [
+        {
+            "pokemon": "darumaka-galar",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "eiscue",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "cubchoo",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "aron",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "meditite",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "gligar",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "sandshrew-alola",
+            "chance": 0.12
+        },
+        {
+            "pokemon": "spheal",
+            "chance": 0.12
+        },
+        {
+            "pokemon": "snorunt",
+            "chance": 0.12
+        },
+        {
+            "pokemon": "crabrawler",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "bergmite",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "seel",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "snover",
+            "chance": 0.04
+        }
+    ],
+    "Polar Tundra": [
+        {
+            "pokemon": "darumaka-galar",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "sneasel",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "cubchoo",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "vulpix-alola",
+            "chance": 0.115
+        },
+        {
+            "pokemon": "snom",
+            "chance": 0.115
+        },
+        {
+            "pokemon": "sandshrew-alola",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "spheal",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "snorunt",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "vanillite",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "bergmite",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "crabrawler",
+            "chance": 0.084
+        },
+        {
+            "pokemon": "smoochum",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "snover",
+            "chance": 0.04
+        }
+    ],
+    "Whirlpool": [
+        {
+            "pokemon": "mareanie",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "magikarp",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "squirtle",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "frillish",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "tentacool",
+            "chance": 0.11
+        },
+        {
+            "pokemon": "dhelmise",
+            "chance": 0.15
+        },
+        {
+            "pokemon": "mantyke",
+            "chance": 0.14
+        },
+        {
+            "pokemon": "chinchou",
+            "chance": 0.14
+        },
+        {
+            "pokemon": "wailmer",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "basculin-blue-striped",
+            "chance": 0.07
+        },
+        {
+            "pokemon": "basculin-red-striped",
+            "chance": 0.07
+        }
+    ],
+    "Wild Grasslands": [
+        {
+            "pokemon": "growlithe-hisui",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "snivy",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "litten",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "oddish",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "elekid",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "shroomish",
+            "chance": 0.085
+        },
+        {
+            "pokemon": "cufant",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "bouffalant",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "electrike",
+            "chance": 0.11
+        },
+        {
+            "pokemon": "miltank",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "blitzle",
+            "chance": 0.095
+        },
+        {
+            "pokemon": "ponyta",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "sunkern",
+            "chance": 0.04
+        }
+    ],
+    "Misty Glade": [
+        {
+            "pokemon": "mimikyu",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "scorbunny",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "cleffa",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "rufflet",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "swirlix",
+            "chance": 0.114
+        },
+        {
+            "pokemon": "salandit",
+            "chance": 0.114
+        },
+        {
+            "pokemon": "taillow",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "wooloo",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "illumise",
+            "chance": 0.052000000000000005
+        },
+        {
+            "pokemon": "volbeat",
+            "chance": 0.052000000000000005
+        },
+        {
+            "pokemon": "spearow",
+            "chance": 0.114
+        },
+        {
+            "pokemon": "igglybuff",
+            "chance": 0.114
+        },
+        {
+            "pokemon": "morelull",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "rattata-alola",
+            "chance": 0.04
+        }
+    ],
+    "City": [
+        {
+            "pokemon": "porygon",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "growlithe",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "grimer-alola",
+            "chance": 0.11
+        },
+        {
+            "pokemon": "stufful",
+            "chance": 0.11
+        },
+        {
+            "pokemon": "nickit",
+            "chance": 0.15
+        },
+        {
+            "pokemon": "komala",
+            "chance": 0.15
+        },
+        {
+            "pokemon": "pidove",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "sentret",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "skitty",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "rattata-alola",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "rattata",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "voltorb",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "delibird",
+            "chance": 0.04
+        }
+    ],
+    "Hollow World": [
+        {
+            "pokemon": "zygarde-10%",
+            "chance": 0.01
+        },
+        {
+            "pokemon": "aerodactyl",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "brute-bonnet",
+            "chance": 0.01
+        },
+        {
+            "pokemon": "sandy-shocks",
+            "chance": 0.01
+        },
+        {
+            "pokemon": "slither-wing",
+            "chance": 0.01
+        },
+        {
+            "pokemon": "lileep",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "anorith",
+            "chance": 0.15
+        },
+        {
+            "pokemon": "omanyte",
+            "chance": 0.095
+        },
+        {
+            "pokemon": "kabuto",
+            "chance": 0.11699999999999999
+        },
+        {
+            "pokemon": "relicanth",
+            "chance": 0.113
+        },
+        {
+            "pokemon": "tirtouga",
+            "chance": 0.115
+        },
+        {
+            "pokemon": "archen",
+            "chance": 0.11
+        },
+        {
+            "pokemon": "craniados",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "trubbish",
+            "chance": 0.1
+        }
+    ],
+    "Hidden Realm": [
+        {
+            "pokemon": "growlithe-hisui",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "basculin-white-striped",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "goomy",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "zorua-hisui",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "rufflet",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "qwilfish-hisui",
+            "chance": 0.12
+        },
+        {
+            "pokemon": "stantler",
+            "chance": 0.13
+        },
+        {
+            "pokemon": "gastly",
+            "chance": 0.1
+        },
+        {
+            "pokemon": "misdreavus",
+            "chance": 0.15
+        },
+        {
+            "pokemon": "spiritomb",
+            "chance": 0.105
+        },
+        {
+            "pokemon": "duskull",
+            "chance": 0.095
+        },
+        {
+            "pokemon": "voltorb-hisui",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "nincada",
+            "chance": 0.06
+        }
+    ],
+    "Tangled Nest": [
+        {
+            "pokemon": "ferroseed",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "cottonee",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "dewpider",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "joltik",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "aron",
+            "chance": 0.15
+        },
+        {
+            "pokemon": "pineco",
+            "chance": 0.14300000000000002
+        },
+        {
+            "pokemon": "dwebble",
+            "chance": 0.165
+        },
+        {
+            "pokemon": "bellsprout",
+            "chance": 0.185
+        },
+        {
+            "pokemon": "burmy",
+            "chance": 0.11699999999999999
+        },
+        {
+            "pokemon": "spinarak",
+            "chance": 0.12
+        }
+    ],
+    "Tangled Nest B": [
+        {
+            "pokemon": "ferroseed",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "cottonee",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "dewpider",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "joltik",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "heracross",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "nymble",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "aron",
+            "chance": 0.08
+        },
+        {
+            "pokemon": "pineco",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "dwebble",
+            "chance": 0.16
+        },
+        {
+            "pokemon": "bellsprout",
+            "chance": 0.17
+        },
+        {
+            "pokemon": "burmy",
+            "chance": 0.12
+        },
+        {
+            "pokemon": "spinarak",
+            "chance": 0.13
+        }
+    ],
+    "Ascendant Plane": [
+        {
+            "pokemon": "minior",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "rookidee",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "magikarp",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "rowlet",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "starly",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "bronzor",
+            "chance": 0.12
+        },
+        {
+            "pokemon": "tropius",
+            "chance": 0.12
+        },
+        {
+            "pokemon": "lunatone",
+            "chance": 0.125
+        },
+        {
+            "pokemon": "solrock",
+            "chance": 0.125
+        },
+        {
+            "pokemon": "wingull",
+            "chance": 0.12
+        },
+        {
+            "pokemon": "hoppip",
+            "chance": 0.15
+        },
+        {
+            "pokemon": "doduo",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "castform",
+            "chance": 0.04
+        }
+    ],
+    "Boneyard": [
+        {
+            "pokemon": "rotom",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "azurill",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "tangela",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "foongus",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "mudkip",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "wimpod",
+            "chance": 0.135
+        },
+        {
+            "pokemon": "yamask",
+            "chance": 0.121
+        },
+        {
+            "pokemon": "yamask-galar",
+            "chance": 0.11599999999999999
+        },
+        {
+            "pokemon": "deerling",
+            "chance": 0.124
+        },
+        {
+            "pokemon": "sableye",
+            "chance": 0.12300000000000001
+        },
+        {
+            "pokemon": "spinarak",
+            "chance": 0.091
+        },
+        {
+            "pokemon": "cherubi",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "ditto",
+            "chance": 0.04
+        }
+    ],
+    "Mirror Zone": [
+        {
+            "pokemon": "nihilego",
+            "chance": 0.01
+        },
+        {
+            "pokemon": "minior",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "solosis",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "beldum",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "cleffa",
+            "chance": 0.04
+        },
+        {
+            "pokemon": "staryu",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "toxel",
+            "chance": 0.09
+        },
+        {
+            "pokemon": "elgyem",
+            "chance": 0.109
+        },
+        {
+            "pokemon": "blipbug",
+            "chance": 0.106
+        },
+        {
+            "pokemon": "lunatone",
+            "chance": 0.11699999999999999
+        },
+        {
+            "pokemon": "solrock",
+            "chance": 0.113
+        },
+        {
+            "pokemon": "stunky",
+            "chance": 0.105
+        },
+        {
+            "pokemon": "venonat",
+            "chance": 0.11
+        }
+    ]
+}

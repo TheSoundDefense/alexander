@@ -1,4 +1,4 @@
-from threading import Lock
+from threading import Lock, RLock
 
 fileLockDict: dict[str, Lock] = {}
 
@@ -14,9 +14,9 @@ def GetCacheLock(lockid: str) -> Lock:
         cacheLockDict[lockid] = Lock()
     return cacheLockDict[lockid]
 
-stateLockDict: dict[str, Lock] = {}
+stateLockDict: dict[str, RLock] = {}
 
-def GetStateLock(lockid: str) -> Lock:
+def GetStateLock(lockid: str) -> RLock:
     if lockid not in stateLockDict:
-        stateLockDict[lockid] = Lock()
+        stateLockDict[lockid] = RLock()
     return stateLockDict[lockid]
