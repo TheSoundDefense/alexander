@@ -14,6 +14,7 @@ from commands.battle_management import (battle_backend, respond_backend, cancel_
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
 from commands.move import move_backend, movedestinations4autocomplete
 from commands.survey import fishing_backend, fishing_confirmed, fishingtiles4autocomplete, survey_backend, survey_confirmed
+from commands.undo import undo_backend, undo_confirmed
 from commands.wallet import wallet_display
 from data_private import (gm_userid, cogm_userids, gym_leader_userids, private_bot_token, leader_alerts_channel,
                           gm_alerts_channel, announcements_channel)
@@ -644,6 +645,32 @@ async def fishing_callback(ctx: ComponentContext, normalizedCoords: str):
     coords = normalizedCoords.replace("__",",").replace("_","-")
     return_fields = fishing_confirmed(userid=str(ctx.author_id),
                                       coords=coords)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""undo"""
+
+
+@dtd.subcommand(sub_cmd_name="undo",
+                sub_cmd_description="Undo the last action you took.")
+@command_handler
+async def undo_command(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = undo_backend(userid=str(ctx.author_id))
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("undoconfirmation")
+async def undo_callback(ctx: ComponentContext, normalizedId: str):
+    await ctx.defer(edit_origin=True)
+
+    actionId = normalizedId.replace("_","-")
+    return_fields = undo_confirmed(userid=str(ctx.author_id),
+                                   actionId=actionId)
 
     await process_return_fields(ctx, return_fields)
 

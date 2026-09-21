@@ -699,11 +699,11 @@ class MoveAction(PlayerAction):
     def displayString(self) -> str:
         usedMovement = []
         if self.movementUsed:
-            usedMovement += f"{self.movementUsed} standard movement"
+            usedMovement.append(f"{self.movementUsed} standard movement")
         if self.rideBonusUsed:
-            usedMovement += "Ride Pokemon bonus"
+            usedMovement.append("Ride Pokemon bonus")
         if self.routeMovementUsed:
-            usedMovement += f"{self.routeMovementUsed} route movement"
+            usedMovement.append(f"{self.routeMovementUsed} route movement")
         usedMovementString = format_list_with_and(usedMovement)
         return f"Moved to {self.destTile.getDisplayString()} (cost {usedMovementString})"
 
