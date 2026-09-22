@@ -3,6 +3,7 @@ from interactions import Embed
 from coreclasses.Action import ChallengeAction, completedChallengeAction
 from coreclasses.GameState import GameState
 from coreclasses.Player import BasePlayer, CurrentPlayer
+from coreclasses.Pokemon import SpeciesMap
 from data_private import leader_userids_dict, leader_discordNames_dict
 from enums.actions import ActionType
 from enums.battle import ResultReport
@@ -155,10 +156,40 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
                                  color=CardType.Trainer)
     challenger_message = PlayerMessage(playerEmbeds=[challenger_embed])
 
+    # If this is the player's 3rd badge, they get to pick a pokemon from among their specialties
+
+
     return_fields = {ReturnField.Embeds: leader_embed,
                      ReturnField.OtherPlayerMessages: challenger_message}
 
     return return_fields
+
+
+def badge3pokemon_confirmed(userid: str, pokemon: str):
+    player = BasePlayer.load(userid)
+
+    # Find the relevant challenge action
+    action = [a for a in player.queuedActions if a.actionType == ActionType.completedChallenge][0]
+
+    # Add the pokemon to the action
+    action.pokemon = pokemon
+    player.save()
+
+    # Replace the buttons with a confirmation message
+    pkmnName = SpeciesMap[pokemon].displayName
+    boxedMsg = ''
+    if len(player.team) >= 6:
+        boxedMsg = f"\n\nYour team is full, so {pkmnName} was sent to your box."
+    embedMessage = (f"Congratulations! You got a level {player.level} {pkmnName} from "
+                    f"{badge_info[action.badge]['leader']}. Take good care of {pkmnName}!"
+                    f"{boxedMsg}")
+    successEmbed = Embed(title="You've scoured the land for new Pokemon!",
+                         description=embedMessage,
+                         color=CardType.Explorer)
+    successEmbed.set_thumbnail(SpeciesMap[action.pokemon].defaultSprite)
+    return {
+        ReturnField.Embeds: [successEmbed]
+    }
 
 
 def gymchallengers4autocomplete() -> list[dict]:
