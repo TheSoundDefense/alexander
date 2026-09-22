@@ -857,9 +857,10 @@ class ChallengeAction(PlayerAction):
                  badge: Badge,
                  result: ResultReport,
                  turn: int,
+                 actionId: str = None,
                  plushies: list[Plushie] = None,
                  pokemon: str = None):
-        super().__init__(turn)
+        super().__init__(turn, actionId)
         if plushies == None:
             plushies = []
         if pokemon == None:
@@ -916,6 +917,7 @@ class ChallengeAction(PlayerAction):
     def toJson(self) -> dict:
         jsonObj = {}
         jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
         jsonObj["badge"] = self.badge.value
         jsonObj["result"] = self.result.value
         jsonObj["turn"] = self.turn
@@ -927,6 +929,9 @@ class ChallengeAction(PlayerAction):
 
     @classmethod
     def fromJson(cls, jsonObj: dict):
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
         badge = Badge(jsonObj["badge"])
         result = ResultReport(jsonObj["result"])
         turn = jsonObj["turn"]
@@ -936,7 +941,8 @@ class ChallengeAction(PlayerAction):
         pokemon = ''
         if 'pokemon' in jsonObj:
             pokemon = jsonObj["pokemon"]
-        return cls(badge=badge,
+        return cls(actionId=actionId,
+                   badge=badge,
                    result=result,
                    turn=turn,
                    plushies=plushies,
@@ -951,9 +957,10 @@ class completedChallengeAction(PlayerAction):
                  badge: Badge,
                  result: ResultReport,
                  turn: int,
+                 actionId: str = None,
                  plushies: list[Plushie] = None,
                  pokemon: str = None):
-        super().__init__(turn)
+        super().__init__(turn, actionId)
         if plushies == None:
             plushies = []
         if pokemon == None:
@@ -1024,6 +1031,7 @@ class completedChallengeAction(PlayerAction):
     def toJson(self) -> dict:
         jsonObj = {}
         jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
         jsonObj["badge"] = self.badge.value
         jsonObj["result"] = self.result.value
         jsonObj["turn"] = self.turn
@@ -1035,6 +1043,9 @@ class completedChallengeAction(PlayerAction):
 
     @classmethod
     def fromJson(cls, jsonObj: dict):
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
         badge = Badge(jsonObj["badge"])
         result = ResultReport(jsonObj["result"])
         turn = jsonObj["turn"]
@@ -1044,7 +1055,8 @@ class completedChallengeAction(PlayerAction):
         pokemon = ''
         if 'pokemon' in jsonObj:
             pokemon = jsonObj["pokemon"]
-        return cls(badge=badge,
+        return cls(actionId=actionId,
+                   badge=badge,
                    result=result,
                    turn=turn,
                    plushies=plushies,
