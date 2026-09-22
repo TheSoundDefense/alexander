@@ -158,6 +158,9 @@ class NormalBattleAction(PlayerAction):
                         if isinstance(action, NormalBattleAction) or isinstance(action, NormalMultiBattleAction)]) < 2:
                     player.aceStanding += self.aceStanding_inc
 
+            # Adjust the player's total win/loss record
+            player.winloss[self.result] += 1
+
     def toJson(self) -> dict:
         return {
             "actionType": self.actionType,
@@ -181,14 +184,12 @@ class NormalBattleAction(PlayerAction):
         battleId = jsonObj["battleId"]
         result = jsonObj["result"]
         aceStanding_inc = jsonObj["aceStandingInc"]
-        actionType = jsonObj["actionType"]
         return cls(opponent_id=opponent_id,
                    opponent_name=opponent_name,
                    turn=turn,
                    battleId=battleId,
                    result=result,
                    aceStanding_inc=aceStanding_inc,
-                   actionType=actionType,
                    actionId=actionId)
 
 
@@ -259,6 +260,9 @@ class NormalMultiBattleAction(PlayerAction):
                         if isinstance(action, NormalBattleAction) or isinstance(action, NormalMultiBattleAction)]) < 2:
                     player.aceStanding += self.aceStanding_inc
 
+            # Adjust the player's total win/loss record
+            player.winloss[self.result] += 1
+
     def toJson(self) -> dict:
         return {
             "actionType": self.actionType,
@@ -286,7 +290,6 @@ class NormalMultiBattleAction(PlayerAction):
         battleId = jsonObj["battleId"]
         result = jsonObj["result"]
         aceStanding_inc = jsonObj["aceStandingInc"]
-        actionType = jsonObj["actionType"]
         return cls(participants=participants,
                    opponent_name=opponent_name,
                    ally_name=ally_name,
@@ -295,7 +298,6 @@ class NormalMultiBattleAction(PlayerAction):
                    battleId=battleId,
                    result=result,
                    aceStanding_inc=aceStanding_inc,
-                   actionType=actionType,
                    actionId=actionId)
 
 
@@ -401,6 +403,9 @@ class RatedBattleAction(PlayerAction):
                 if pokemon.registration == PkmnRegStatus.Battle:
                     pokemon.battles += 1
 
+            # Adjust the player's total win/loss record
+            player.winloss[self.result] += 1
+
     def toJson(self) -> dict:
         return {
             "actionType": self.actionType,
@@ -432,7 +437,6 @@ class RatedBattleAction(PlayerAction):
         result = jsonObj["result"]
         lossStanding_inc = jsonObj["lossStanding_inc"]
         following_inc = jsonObj["following_inc"]
-        actionType = jsonObj["actionType"]
         return cls(opponent_id=opponent_id,
                    opponent_name=opponent_name,
                    player_mons_left=player_mons_left,
@@ -443,7 +447,6 @@ class RatedBattleAction(PlayerAction):
                    result=result,
                    lossStanding_inc=lossStanding_inc,
                    following_inc=following_inc,
-                   actionType=actionType,
                    actionId=actionId)
 
 
@@ -532,6 +535,9 @@ class DuelAction(PlayerAction):
                 if pokemon.registration == PkmnRegStatus.Battle:
                     pokemon.battles += 1
 
+            # Adjust the player's total win/loss record
+            player.winloss[self.result] += 1
+
     def toJson(self) -> dict:
         return {
             "actionType": self.actionType,
@@ -564,6 +570,7 @@ class DuelAction(PlayerAction):
                    free=free,
                    actionType=actionType,
                    actionId=actionId)
+
 
 # Duel Receive
 
@@ -625,6 +632,9 @@ class DuelReceiveAction(PlayerAction):
             for pokemon in player.team:
                 if pokemon.registration == PkmnRegStatus.Battle:
                     pokemon.battles += 1
+
+            # Adjust the player's total win/loss record
+            player.winloss[self.result] += 1
 
     def toJson(self) -> dict:
         return {
