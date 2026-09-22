@@ -40,7 +40,7 @@ def challenge_backend(userid):
 
     # Figure out what tile the user is on
     tile = currentPlayer.currentTile
-    if tile in Cities.keys():
+    if tile.getCoordsString() in Cities.keys():
         badge = [badge for badge in badge_info if badge_info[badge]['city'] == Cities[tile]][0]
     else:
         return error_embed("Challenge? Challenge what gym?\n"
