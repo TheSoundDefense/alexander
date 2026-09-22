@@ -9,7 +9,7 @@ from enums.actions import ActionType
 from enums.battle import ResultReport
 from enums.items import Badge, Plushie
 from enums.messages import CardType
-from info.gyms import badge_info, plushie_dict
+from info.gyms import badge_info, plushie_dict, badge_level_caps, badge_usable_pokemon, badge_lv3_reward_pkmn
 from info.world import Cities
 from utils.message_utils import error_embed, ReturnField, ordinal, PlayerMessage, clean_and_split, format_list_with_and
 from utils.registry import PlayerRegistry
@@ -52,8 +52,6 @@ def challenge_backend(userid):
     if badge in Player.badges and Player.gymTrainerLevel < 8:
         return error_embed("You already have this gym's badge! What are you challenging them again for?")
 
-    # TODO: reflect the level cap in the challenger and gym leader messages
-
     # Create a ChallengeAction and add it to the player's queue
     Action = ChallengeAction(badge=badge,
                              result=ResultReport.Unreported,
@@ -62,23 +60,30 @@ def challenge_backend(userid):
     Player.save()
 
     # Create an embed to send back to the user
+    challenge_level = len(currentPlayer.badges) + 1
     resembed = Embed(title="The die is cast!",
                      description=f"{badge_info[badge]['leader']} has been notified of your challenge. Make sure to "
                                  f"come to the gym 30 minutes before your appointed battle.\n\nGood luck, challenger."
                                  f"\n\n"
-                                 f"(Please DM or ping {leader_discordNames_dict[badge_info[badge]['leader']]} "
+                                 f"Your level cap is: {badge_level_caps[challenge_level] + Player.gymHandicap[badge]}. "
+                                 f"Please limit your pokemon to this level.\n"
+                                 f"You are allowed to bring {badge_usable_pokemon[challenge_level]} "
+                                 f"pokemon to this battle.\n"
+                                 f"Please DM or ping {leader_discordNames_dict[badge_info[badge]['leader']]} "
                                  f"to schedule your battle if you haven't already.",
                      color=CardType.Trainer)
 
     leader_id = leader_userids_dict[badge_info[badge_info[badge['leader']]]]
     trainer_string = f"{Player.playerName} ({Player.discordName})"
-    badge_count_string = ordinal[len(currentPlayer.badges) + 1]
+    badge_count_string = ordinal[challenge_level]
 
     # Make an embed to send to the Gym leader who's been challenged
     leader_embed = Embed(title="Badge challenge alert",
-                         description=f"Heads up, <@{leader_id}>, a new challenger approaches!\n"
+                         description=f"Heads up <@{leader_id}>, a new challenger approaches!\n"
                                      f"{trainer_string} wants to take you on for their "
-                                     f"{badge_count_string} badge on Turn {gamestate.turn}!",
+                                     f"{badge_count_string} badge on Turn {gamestate.turn}!\n\n"
+                                     f"Player level cap: {badge_level_caps[challenge_level] + Player.gymHandicap[badge]}\n"
+                                     f"Format: {badge_usable_pokemon[challenge_level]} on {badge_usable_pokemon[challenge_level]}",
                          color=CardType.Battle)
     leader_message = PlayerMessage(playerEmbeds=[leader_embed])
 
@@ -124,10 +129,24 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
         plushieString = "\nYou have given them no plushies."
         if plushies:
             plushieString = f"\nYou have given them a commemorative {format_list_with_and([p.name for p in plushies])}."
+        prizesString = ''
+        if len(player.badges) == 2:
+            prizesString = (f"\n\nYou just gave {player.playerName} their third badge! It's traditional that you should "
+                            f"now award them a partner pokemon of their choice -- within reason, of course.\n"
+                            f"The trainer may choose a pokemon within their specialties from the `Badge 3` section in "
+                            f"the `Reward Pokemon` tab of the Pokepedia. Please use the `/dtdadmin award_pokemon` "
+                            f"command to give them the pokemon they specify. If the pokemon they want isn't showing "
+                            f"up as an option, they may need to lock in a new type specialization first. If they ask "
+                            f"for a pokemon location instead, please use the `/dtdadmin share_pkmn_location` "
+                            f"command instead.")
+            if player.labAssistantLevel == player.aceTrainerLevel == player.explorerLevel == player.teamBreakLevel == 1:
+                prizesString = (f"\n\nOh my, they also get *another* reward for making it to level 2 "
+                                f"in a profession for the first time! Don't worry, though -- "
+                                f"this doesn't go through you at all.")
         leader_embed = Embed(title="Result recorded",
                              description=f"You have awarded the {badge.name} to {player.playerName}. "
                                          f"Today, they join the proud ranks of those your gym has approved."
-                                         f"{plushieString}",
+                                         f"{plushieString}{prizesString}",
                              color=CardType.Trainer)
         if badge_info[badge]['badge_url']:
             leader_embed.set_thumbnail(badge_info[badge]['badge_url'])
@@ -137,16 +156,33 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
                              color=CardType.Trainer)
 
     # Make an embed for the challenger
+    leaderName = badge_info[badge]['leader']
     if success:
         plushieString = ''
         if plushies:
             plushieString = (f"You got a commemorative {format_list_with_and([p.name for p in plushies])} "
                              f"for your exceptional win.")
+        prizesString = ''
+        if len(player.badges) == 2:
+            prizesString = (f"\n\nYou just got your third badge! In accordance with Laurumite tradition, "
+                            f"{leaderName} will give you a new partner pokemon -- within reason. "
+                            f"You may choose a pokemon within your specialties from the `Badge 3` section in "
+                            f"the `Reward Pokemon` tab of the Pokepedia, then ask {leaderName} to grant "
+                            f"you that pokemon. If the pokemon is from a 2nd type specialization, make sure "
+                            f"that specialization is locked in or else {leaderName} won't be able to give you "
+                            f"that pokemon.\n"
+                            f"If none of the pokemon on offer interest you, you may instead ask the gym leader for "
+                            f"the location of any pokemon and they will tell you what tile it can be found on.")
+            if player.labAssistantLevel == player.aceTrainerLevel == player.explorerLevel == player.teamBreakLevel == 1:
+                prizesString = (f"\n\nOh my, and you also get *another* reward for making it to level 2 "
+                                f"in a profession for the first time! You can pick any pokemon from the "
+                                f"`Profession 2` section in the `Reward Pokemon` tab of the Pokepedia, then use "
+                                f"the `/dtd prize_pokemon` action to lock in your choice.")
         challenger_embed = Embed(title=f"{badge_info[badge]['name']} get!",
-                                 description=f"Congratulations! By beating {badge_info[badge]['leader']} in a gym "
+                                 description=f"Congratulations! By beating {leaderName} in a gym "
                                              f"challenge, you've obtained your {ordinal[len(player.badges) +1]} badge: "
                                              f"the {badge.name}!\n\n"
-                                             f"{plushieString}",
+                                             f"{plushieString}{prizesString}",
                                  color=CardType.Trainer)
     else:
         challenger_embed = Embed(title="Defeat...",
@@ -156,40 +192,10 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
                                  color=CardType.Trainer)
     challenger_message = PlayerMessage(playerEmbeds=[challenger_embed])
 
-    # If this is the player's 3rd badge, they get to pick a pokemon from among their specialties
-
-
     return_fields = {ReturnField.Embeds: leader_embed,
                      ReturnField.OtherPlayerMessages: challenger_message}
 
     return return_fields
-
-
-def badge3pokemon_confirmed(userid: str, pokemon: str):
-    player = BasePlayer.load(userid)
-
-    # Find the relevant challenge action
-    action = [a for a in player.queuedActions if a.actionType == ActionType.completedChallenge][0]
-
-    # Add the pokemon to the action
-    action.pokemon = pokemon
-    player.save()
-
-    # Replace the buttons with a confirmation message
-    pkmnName = SpeciesMap[pokemon].displayName
-    boxedMsg = ''
-    if len(player.team) >= 6:
-        boxedMsg = f"\n\nYour team is full, so {pkmnName} was sent to your box."
-    embedMessage = (f"Congratulations! You got a level {player.level} {pkmnName} from "
-                    f"{badge_info[action.badge]['leader']}. Take good care of {pkmnName}!"
-                    f"{boxedMsg}")
-    successEmbed = Embed(title="You've scoured the land for new Pokemon!",
-                         description=embedMessage,
-                         color=CardType.Explorer)
-    successEmbed.set_thumbnail(SpeciesMap[action.pokemon].defaultSprite)
-    return {
-        ReturnField.Embeds: [successEmbed]
-    }
 
 
 def gymchallengers4autocomplete() -> list[dict]:
