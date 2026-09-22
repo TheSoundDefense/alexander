@@ -179,7 +179,8 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
         challenger_embed = Embed(title=f"{badge_info[badge]['name']} get!",
                                  description=f"Congratulations! By beating {leaderName} in a gym "
                                              f"challenge, you've obtained your {ordinal[len(player.badges) +1]} badge: "
-                                             f"the {badge.name}!\n\n"
+                                             f"the {badge.name}!\n"
+                                             f"Plus got a heart scale, too!\n\n"
                                              f"{plushieString}{prizesString}",
                                  color=CardType.Trainer)
     else:

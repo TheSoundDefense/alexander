@@ -3,6 +3,7 @@ from enum import auto, StrEnum
 from random import randint
 from uuid import uuid1
 
+from coreclasses.Item import Item
 from coreclasses.Pokemon import Pokemon, SpeciesMap
 from coreclasses.Tile import Tile
 from enums.actions import ActionType
@@ -1052,6 +1053,9 @@ class completedChallengeAction(PlayerAction):
 
             # Reset the player's handicap for this gym
             player.gymHandicap[self.badge] = 0
+
+            # Give the player a heart scale
+            player.addItem(Item(name='heart-scale', quantity=1))
 
         # Add to studyable battles
         if self.turn in player.studyableTrainers:
