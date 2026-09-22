@@ -11,6 +11,7 @@ from enums.items import Badge, Plushie
 from enums.messages import CardType
 from info.gyms import badge_info, plushie_dict, badge_level_caps, badge_usable_pokemon, badge_lv3_reward_pkmn
 from info.world import Cities
+from utils.action_guards import execute_single_player_checks, ActionGuard
 from utils.message_utils import error_embed, ReturnField, ordinal, PlayerMessage, clean_and_split, format_list_with_and
 from utils.registry import PlayerRegistry
 
@@ -20,19 +21,16 @@ def challenge_backend(userid):
     currentPlayer = CurrentPlayer.load(userid)
     gamestate = GameState.load()
 
-    # # Run basic checks  # TODO: apply actionguards when they're more filled out
-    # checks: list[ActionGuard] = [
-    #     ActionGuard.GameStart,
-    #     ActionGuard.Turn,
-    #     ActionGuard.ActionCount,
-    #     ActionGuard.WildEncounter,
-    #     ActionGuard.RoughedUp,
-    #     ActionGuard.GameEnd
-    # ]
-    # ok, err = execute_single_player_checks(TrainerFile, checks)
+    # ok, err = execute_single_player_checks(userid, [ActionGuard.ProfessionActionsRemaining])
     # if not ok:
-    #     errembed = Embed(title="Error", description=err, color=CardType.Battle)
-    #     return errembed, '', '', ''
+    #     return error_embed(err)
+    #
+    # # Gyms can't be challenged on the first or final turns
+    # if gamestate.turn == 1:
+    #     return error_embed("The gyms aren't open yet! Gym leaders will start taking challenges on turn 2.")
+    # if gamestate.turn == 20:
+    #     return error_embed("The registration desk has closed for the end of the season. We apologize for the "
+    #                        "inconvenience.")
 
     # Make sure the user hasn't already signed up for a challenge this turn
     if any([a for a in Player.queuedActions if isinstance(a, ChallengeAction)]):
