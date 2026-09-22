@@ -161,6 +161,13 @@ class NormalBattleAction(PlayerAction):
             # Adjust the player's total win/loss record
             player.winloss[self.result] += 1
 
+            # Add to studyable battles
+            if self.turn in player.studyableTrainers:
+                if self.opponent_name not in player.studyableTrainers[self.turn]:
+                    player.studyableTrainers[self.turn].append(self.opponent_name)
+            else:
+                player.studyableTrainers[self.turn] = [self.opponent_name]
+
     def toJson(self) -> dict:
         return {
             "actionType": self.actionType,
@@ -262,6 +269,15 @@ class NormalMultiBattleAction(PlayerAction):
 
             # Adjust the player's total win/loss record
             player.winloss[self.result] += 1
+
+            # Add to studyable battles
+            if self.turn in player.studyableTrainers:
+                if self.opponent_name not in player.studyableTrainers[self.turn]:
+                    player.studyableTrainers[self.turn] += (self.opponent_name)
+                if self.opponent2_name not in player.studyableTrainers[self.turn]:
+                    player.studyableTrainers[self.turn] += (self.opponent2_name)
+            else:
+                player.studyableTrainers[self.turn] = [self.opponent_name, self.opponent2_name]
 
     def toJson(self) -> dict:
         return {
@@ -406,6 +422,13 @@ class RatedBattleAction(PlayerAction):
             # Adjust the player's total win/loss record
             player.winloss[self.result] += 1
 
+            # Add to studyable battles
+            if self.turn in player.studyableTrainers:
+                if self.opponent_name not in player.studyableTrainers[self.turn]:
+                    player.studyableTrainers[self.turn].append(self.opponent_name)
+            else:
+                player.studyableTrainers[self.turn] = [self.opponent_name]
+
     def toJson(self) -> dict:
         return {
             "actionType": self.actionType,
@@ -538,6 +561,13 @@ class DuelAction(PlayerAction):
             # Adjust the player's total win/loss record
             player.winloss[self.result] += 1
 
+            # Add to studyable battles
+            if self.turn in player.studyableTrainers:
+                if self.opponent_name not in player.studyableTrainers[self.turn]:
+                    player.studyableTrainers[self.turn].append(self.opponent_name)
+            else:
+                player.studyableTrainers[self.turn] = [self.opponent_name]
+
     def toJson(self) -> dict:
         return {
             "actionType": self.actionType,
@@ -635,6 +665,13 @@ class DuelReceiveAction(PlayerAction):
 
             # Adjust the player's total win/loss record
             player.winloss[self.result] += 1
+
+            # Add to studyable battles
+            if self.turn in player.studyableTrainers:
+                if self.opponent_name not in player.studyableTrainers[self.turn]:
+                    player.studyableTrainers[self.turn].append(self.opponent_name)
+            else:
+                player.studyableTrainers[self.turn] = [self.opponent_name]
 
     def toJson(self) -> dict:
         return {
@@ -1015,6 +1052,13 @@ class completedChallengeAction(PlayerAction):
 
             # Reset the player's handicap for this gym
             player.gymHandicap[self.badge] = 0
+
+        # Add to studyable battles
+        if self.turn in player.studyableTrainers:
+            if badge_info[self.badge]['leader'] not in player.studyableTrainers[self.turn]:
+                player.studyableTrainers[self.turn + 1].append(badge_info[self.badge]['leader'])
+        else:
+            player.studyableTrainers[self.turn + 1] = [badge_info[self.badge]['leader']]
 
     def toJson(self) -> dict:
         jsonObj = {}
