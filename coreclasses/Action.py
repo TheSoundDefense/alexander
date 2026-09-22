@@ -858,17 +858,13 @@ class ChallengeAction(PlayerAction):
                  result: ResultReport,
                  turn: int,
                  actionId: str = None,
-                 plushies: list[Plushie] = None,
-                 pokemon: str = None):
+                 plushies: list[Plushie] = None):
         super().__init__(turn, actionId)
         if plushies == None:
             plushies = []
-        if pokemon == None:
-            pokemon = ''
         self.badge = badge
         self.result = result
         self.plushies = plushies
-        self.pokemon = pokemon
         self.actionType = ActionType.Challenge
 
     @property
@@ -898,8 +894,6 @@ class ChallengeAction(PlayerAction):
                     message += f" Got a {self.plushies[0].value} plushie!"
                 else:
                     message += f" Got {format_list_with_and([str(p.value) for p in self.plushies])} plushies!"
-            if self.pokemon:
-                message += f" Got a {SpeciesMap[self.pokemon].displayName}!"
             return message
         if self.result == ResultReport.Loss:
             return f"Lost your gym battle against {badge_info[self.badge]['leader']} of the {badge_info[self.badge]['city']} Gym"
@@ -923,8 +917,6 @@ class ChallengeAction(PlayerAction):
         jsonObj["turn"] = self.turn
         if self.plushies:
             jsonObj["plushies"] = [p.value for p in self.plushies]
-        if self.pokemon:
-            jsonObj["pokemon"] = self.pokemon
         return jsonObj
 
     @classmethod
@@ -938,15 +930,11 @@ class ChallengeAction(PlayerAction):
         plushies = []
         if 'plushies' in jsonObj:
             plushies = [Plushie(p) for p in jsonObj["plushies"]]
-        pokemon = ''
-        if 'pokemon' in jsonObj:
-            pokemon = jsonObj["pokemon"]
         return cls(actionId=actionId,
                    badge=badge,
                    result=result,
                    turn=turn,
-                   plushies=plushies,
-                   pokemon=pokemon)
+                   plushies=plushies)
 
 
 
@@ -958,17 +946,13 @@ class completedChallengeAction(PlayerAction):
                  result: ResultReport,
                  turn: int,
                  actionId: str = None,
-                 plushies: list[Plushie] = None,
-                 pokemon: str = None):
+                 plushies: list[Plushie] = None):
         super().__init__(turn, actionId)
         if plushies == None:
             plushies = []
-        if pokemon == None:
-            pokemon = ''
         self.badge = badge
         self.result = result
         self.plushies = plushies
-        self.pokemon = pokemon
         self.actionType = ActionType.Challenge
 
     @property
@@ -998,8 +982,6 @@ class completedChallengeAction(PlayerAction):
                     message += f" Got a {self.plushies[0].value} plushie!"
                 else:
                     message += f" Got {format_list_with_and([str(p.value) for p in self.plushies])} plushies!"
-            if self.pokemon:
-                message += f" Got a {SpeciesMap[self.pokemon].displayName}!"
             return message
         if self.result == ResultReport.Loss:
             return f"Lost your gym battle against {badge_info[self.badge]['leader']} of the {badge_info[self.badge]['city']} Gym"
@@ -1017,17 +999,6 @@ class completedChallengeAction(PlayerAction):
                 for plushie in self.plushies:
                     player.plushies.append(plushie)
 
-            # Grant any pokemon earned
-            if self.pokemon:
-                pkmn = Pokemon.createNewCatch(species=self.pokemon,
-                                              level=player.level,
-                                              trainerName=player.playerName,
-                                              registration=PkmnRegStatus.Battle)
-                if len(player.team) < 6:
-                    player.team.append(pkmn)
-                else:
-                    player.box.append(pkmn)
-
     def toJson(self) -> dict:
         jsonObj = {}
         jsonObj["actionType"] = self.actionType
@@ -1037,8 +1008,6 @@ class completedChallengeAction(PlayerAction):
         jsonObj["turn"] = self.turn
         if self.plushies:
             jsonObj["plushies"] = [p.value for p in self.plushies]
-        if self.pokemon:
-            jsonObj["pokemon"] = self.pokemon
         return jsonObj
 
     @classmethod
@@ -1052,12 +1021,8 @@ class completedChallengeAction(PlayerAction):
         plushies = []
         if 'plushies' in jsonObj:
             plushies = [Plushie(p) for p in jsonObj["plushies"]]
-        pokemon = ''
-        if 'pokemon' in jsonObj:
-            pokemon = jsonObj["pokemon"]
         return cls(actionId=actionId,
                    badge=badge,
                    result=result,
                    turn=turn,
-                   plushies=plushies,
-                   pokemon=pokemon)
+                   plushies=plushies)
