@@ -194,3 +194,26 @@ profession_lv2_reward_pkmn = {
     EnergyType.Dark: ['houndour', 'poochyena', 'purrloin'],
     EnergyType.Fairy: ['swirlix', 'milcery', 'mime-jr']
 }
+
+
+badge_level_caps = {
+    1: 14,
+    2: 21,
+    3: 27,
+    4: 33,
+    5: 39,
+    6: 45,
+    7: 52,
+    8: 59
+}
+
+badge_usable_pokemon = {
+    1: 2,
+    2: 2,
+    3: 3,
+    4: 3,
+    5: 4,
+    6: 5,
+    7: 6,
+    8: 6
+}

@@ -908,6 +908,10 @@ class ChallengeAction(PlayerAction):
         for pkmn in pkmnList:
             pkmn.level += 1
 
+        # Give the player an extra two-level handicap for next time they challenge this gym
+        # (will get reset in the appropriate ChallengeCompleteAction if it turns out they won)
+        player.gymHandicap[self.badge] += 2
+
     def toJson(self) -> dict:
         jsonObj = {}
         jsonObj["actionType"] = self.actionType
@@ -999,6 +1003,9 @@ class completedChallengeAction(PlayerAction):
                 for plushie in self.plushies:
                     player.plushies.append(plushie)
 
+            # Reset the player's handicap for this gym
+            player.gymHandicap[self.badge] = 0
+
     def toJson(self) -> dict:
         jsonObj = {}
         jsonObj["actionType"] = self.actionType
@@ -1026,3 +1033,16 @@ class completedChallengeAction(PlayerAction):
                    result=result,
                    turn=turn,
                    plushies=plushies)
+
+
+
+        # Grant the pokemon that was earned as a prize
+        if self.pokemon:
+            pkmn = Pokemon.createNewCatch(species=self.pokemon,
+                                          level=player.level,
+                                          trainerName=player.playerName,
+                                          registration=PkmnRegStatus.Battle)
+            if len(player.team) < 6:
+                player.team.append(pkmn)
+            else:
+                player.box.append(pkmn)

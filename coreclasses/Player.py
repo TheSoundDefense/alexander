@@ -72,7 +72,8 @@ class BasePlayer:
                  stipend: bool = False,
                  packsToOpen: int = 0,
                  plushies: list[Plushie] = None,
-                 challenge: ChallengeAction = None
+                 challenge: ChallengeAction = None,
+                 gymHandicap: dict[Badge, int] = None
                  ):
         if currency is None:
             currency = {
@@ -101,7 +102,9 @@ class BasePlayer:
         if duelHistory is None:
             duelHistory = []
         if plushies == None:
-            self.plushies = []
+            plushies = []
+        if gymHandicap == None:
+            gymHandicap = []
         self.discordId = discordId
         self.discordName = discordName
         self.playerName = playerName
@@ -135,6 +138,7 @@ class BasePlayer:
         self.packsToOpen = packsToOpen
         self.plushies = plushies
         self.challenge = challenge
+        self.gymHandicap = gymHandicap
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):
@@ -597,6 +601,8 @@ class BasePlayer:
             jsonObj["plushies"] = [p.value for p in self.plushies]
         if self.challenge:
             jsonObj["challenge"] = self.challenge.toJson()
+        if self.gymHandicap:
+            jsonObj["gymHandicap"] = {k.value: v for k, v in self.gymHandicap.items()}
         return jsonObj
     
     @classmethod
@@ -692,6 +698,9 @@ class BasePlayer:
         challenge = None
         if 'challenge' in jsonObj:
             challenge = ChallengeAction.fromJson(jsonObj["challenge"])
+        gymHandicap = None
+        if 'gymHandicap' in jsonObj:
+            gymHandicap = {Badge(k): v for k, v in jsonObj["gymHandicap"].items()}
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
@@ -724,7 +733,8 @@ class BasePlayer:
                    stipend=stipend,
                    packsToOpen=packsToOpen,
                    plushies=plushies,
-                   challenge=challenge)
+                   challenge=challenge,
+                   gymHandicap=gymHandicap)
 
 
 class CurrentPlayer(BasePlayer):
