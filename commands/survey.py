@@ -17,7 +17,11 @@ from utils.locks import GetStateLock
 from utils.message_utils import error_embed
 
 def survey_checks(userid: str):
-    ok, err = execute_single_player_checks(userid, [ActionGuard.ActionsRemaining])
+    checks = [
+        ActionGuard.ActionsRemaining,
+        ActionGuard.MidAction,
+    ]
+    ok, err = execute_single_player_checks(userid, checks)
     if not ok:
         return ok, err
 
@@ -29,7 +33,11 @@ def survey_checks(userid: str):
 
 # Returns: fishingTile (Tile)
 def fishing_checks(userid: str, fishingCoords: str):
-    ok, err = execute_single_player_checks(userid, [ActionGuard.ActionsRemaining])
+    checks = [
+        ActionGuard.ActionsRemaining,
+        ActionGuard.MidAction,
+    ]
+    ok, err = execute_single_player_checks(userid, checks)
     if not ok:
         return ok, err
 

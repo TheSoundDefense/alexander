@@ -62,3 +62,5 @@ SurveyChances = {}
 AltSurveyChances = {}
 FishingChances = {}
 EventFishingChances = {}
+
+SearchTable = {}

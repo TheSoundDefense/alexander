@@ -47,6 +47,7 @@ class BasePlayer:
                  currentTile: Tile,
                  types: list[EnergyType],
                  level: int = 5,
+                 pokemonLevel: int = 5,
                  movement: int = 6,
                  routeMovement: int = 2,
                  rideBonusUsed: bool = False,
@@ -105,6 +106,7 @@ class BasePlayer:
         self.currentTile = currentTile
         self.types = types
         self.level = level
+        self.pokemonLevel = pokemonLevel
         self.currency = currency
         self.movement = movement
         self.routeMovement = routeMovement
@@ -556,6 +558,7 @@ class BasePlayer:
         jsonObj["currentTile"] = self.currentTile.getCoordsString()
         jsonObj["types"] = [t.value for t in self.types]
         jsonObj["level"] = self.level
+        jsonObj["pokemonLevel"] = self.pokemonLevel
         jsonObj["movement"] = self.movement
         jsonObj["routeMovement"] = self.routeMovement
         jsonObj["rideBonusUsed"] = self.rideBonusUsed
@@ -638,6 +641,9 @@ class BasePlayer:
         currentTile = Tile.fromCoords(jsonObj["currentTile"])
         types = [EnergyType(t) for t in jsonObj["types"]]
         level = jsonObj["level"]
+        pokemonLevel = 5
+        if "pokemonLevel" in jsonObj:
+            pokemonLevel = jsonObj["pokemonLevel"]
         movement = jsonObj["movement"]
         routeMovement = jsonObj["routeMovement"]
         rideBonusUsed = jsonObj["rideBonusUsed"]
@@ -683,6 +689,7 @@ class BasePlayer:
                    currentTile=currentTile,
                    types=types,
                    level=level,
+                   pokemonLevel=pokemonLevel,
                    currency=currency,
                    movement=movement,
                    routeMovement=routeMovement,
