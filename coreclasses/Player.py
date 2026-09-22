@@ -140,14 +140,30 @@ class BasePlayer:
         
     @property
     def baseActions(self) -> int:
-        return 3
+        return 2
+
+    @property
+    def baseProfessionActions(self) -> int:
+        return 2
     
     @property
     def actionsRemaining(self) -> int:
         actionsLeft = self.baseActions
+        professionActionsLeft = self.baseProfessionActions
         for action in self.queuedActions:
             actionsLeft -= action.actionCost
-        return actionsLeft
+            if professionActionsLeft > 0:
+                professionActionsLeft -= action.professionActionCost
+            else:
+                actionsLeft -= action.professionActionCost
+        return actionsLeft + professionActionsLeft
+
+    @property
+    def professionActionsRemaining(self) -> int:
+        professionActionsLeft = self.baseProfessionActions
+        for action in self.queuedActions:
+            professionActionsLeft -= action.professionActionCost
+        return professionActionsLeft
 
     @property
     def baseMovement(self) -> int:

@@ -1,0 +1,634 @@
+{
+    "bug": {
+        "occa-berry": {
+            "item": "occa-berry",
+            "purchaseCost": 6
+        },
+        "passho-berry": {
+            "item": "passho-berry",
+            "purchaseCost": 6
+        },
+        "wacan-berry": {
+            "item": "wacan-berry",
+            "purchaseCost": 6
+        },
+        "rindo-berry": {
+            "item": "rindo-berry",
+            "purchaseCost": 6
+        },
+        "yache-berry": {
+            "item": "yache-berry",
+            "purchaseCost": 6
+        },
+        "chople-berry": {
+            "item": "chople-berry",
+            "purchaseCost": 6
+        },
+        "kebia-berry": {
+            "item": "kebia-berry",
+            "purchaseCost": 6
+        },
+        "shuca-berry": {
+            "item": "shuca-berry",
+            "purchaseCost": 6
+        },
+        "coba-berry": {
+            "item": "coba-berry",
+            "purchaseCost": 6
+        },
+        "payapa-berry": {
+            "item": "payapa-berry",
+            "purchaseCost": 6
+        },
+        "tanga-berry": {
+            "item": "tanga-berry",
+            "purchaseCost": 6
+        },
+        "charti-berry": {
+            "item": "charti-berry",
+            "purchaseCost": 6
+        },
+        "kasib-berry": {
+            "item": "kasib-berry",
+            "purchaseCost": 6
+        },
+        "haban-berry": {
+            "item": "haban-berry",
+            "purchaseCost": 6
+        },
+        "colbur-berry": {
+            "item": "colbur-berry",
+            "purchaseCost": 6
+        },
+        "babiri-berry": {
+            "item": "babiri-berry",
+            "purchaseCost": 6
+        },
+        "chilan-berry": {
+            "item": "chilan-berry",
+            "purchaseCost": 6
+        },
+        "roseli-berry": {
+            "item": "roseli-berry",
+            "purchaseCost": 6
+        },
+        "poke-ball": {
+            "item": "poke-ball",
+            "purchaseCost": 2
+        },
+        "spell-tag": {
+            "item": "spell-tag",
+            "purchaseCost": 8
+        },
+        "charcoal": {
+            "item": "charcoal",
+            "purchaseCost": 8
+        },
+        "miracle-seed": {
+            "item": "miracle-seed",
+            "purchaseCost": 8
+        },
+        "sharp-beak": {
+            "item": "sharp-beak",
+            "purchaseCost": 8
+        },
+        "silk-scarf": {
+            "item": "silk-scarf",
+            "purchaseCost": 8
+        },
+        "silver-powder": {
+            "item": "silver-powder",
+            "purchaseCost": 8
+        },
+        "great-ball": {
+            "item": "great-ball",
+            "purchaseCost": 7
+        },
+        "berry-juice": {
+            "item": "berry-juice",
+            "purchaseCost": 3
+        },
+        "oran-berry": {
+            "item": "oran-berry",
+            "purchaseCost": 1
+        },
+        "figy-berry": {
+            "item": "figy-berry",
+            "purchaseCost": 5
+        },
+        "wiki-berry": {
+            "item": "wiki-berry",
+            "purchaseCost": 5
+        },
+        "mago-berry": {
+            "item": "mago-berry",
+            "purchaseCost": 5
+        },
+        "aguav-berry": {
+            "item": "aguav-berry",
+            "purchaseCost": 5
+        },
+        "tapapa-berry": {
+            "item": "tapapa-berry",
+            "purchaseCost": 5
+        },
+        "cheri-berry": {
+            "item": "cheri-berry",
+            "purchaseCost": 2
+        },
+        "chesto-berry": {
+            "item": "chesto-berry",
+            "purchaseCost": 2
+        },
+        "pecha-berry": {
+            "item": "pecha-berry",
+            "purchaseCost": 2
+        },
+        "rawst-berry": {
+            "item": "rawst-berry",
+            "purchaseCost": 2
+        },
+        "aspear-berry": {
+            "item": "aspear-berry",
+            "purchaseCost": 2
+        },
+        "lum-berry": {
+            "item": "lum-berry",
+            "purchaseCost": 4
+        },
+        "friend-ball": {
+            "item": "friend-ball",
+            "purchaseCost": 10
+        },
+        "heavy-ball": {
+            "item": "heavy-ball",
+            "purchaseCost": 10
+        },
+        "fast-ball": {
+            "item": "fast-ball",
+            "purchaseCost": 10
+        },
+        "repeat-ball": {
+            "item": "repeat-ball",
+            "purchaseCost": 10
+        },
+        "nest-ball": {
+            "item": "nest-ball",
+            "purchaseCost": 10
+        },
+        "black-sludge": {
+            "item": "black-sludge",
+            "purchaseCost": 25,
+            "maximum": 1
+        },
+        "heavy-duty-boots": {
+            "item": "heavy-duty-boots",
+            "purchaseCost": 25,
+            "maximum": 1
+        }
+    },
+    "fishing": {
+        "mystic-water": {
+            "item": "mystic-water",
+            "purchaseCost": 6
+        },
+        "never-melt-ice": {
+            "item": "never-melt-ice",
+            "purchaseCost": 6
+        },
+        "poison-barb": {
+            "item": "poison-barb",
+            "purchaseCost": 6
+        },
+        "fairy-feather": {
+            "item": "fairy-feather",
+            "purchaseCost": 6
+        },
+        "twisted-spoon": {
+            "item": "twisted-spoon",
+            "purchaseCost": 6
+        },
+        "black-glasses": {
+            "item": "black-glasses",
+            "purchaseCost": 6
+        },
+        "big-root": {
+            "item": "big-root",
+            "purchaseCost": 4
+        },
+        "binding-band": {
+            "item": "binding-band",
+            "purchaseCost": 4
+        },
+        "float-stone": {
+            "item": "float-stone",
+            "purchaseCost": 4
+        },
+        "shed-shell": {
+            "item": "shed-shell",
+            "purchaseCost": 4
+        },
+        "utility-umbrella": {
+            "item": "utility-umbrella",
+            "purchaseCost": 4
+        },
+        "zoom-lens": {
+            "item": "zoom-lens",
+            "purchaseCost": 4
+        },
+        "heavy-duty-boots": {
+            "item": "heavy-duty-boots",
+            "purchaseCost": 14,
+            "maximum": 1
+        },
+        "terrain-extender": {
+            "item": "terrain-extender",
+            "purchaseCost": 16,
+            "maximum": 1
+        },
+        "clear-amulet": {
+            "item": "clear-amulet",
+            "purchaseCost": 14,
+            "maximum": 1
+        },
+        "heart-scale": {
+            "item": "heart-scale",
+            "purchaseCost": 1
+        }
+    },
+    "fossil": {
+        "damp-rock": {
+            "item": "damp-rock",
+            "purchaseCost": 20,
+            "sellValue": 15
+        },
+        "heat-rock": {
+            "item": "heat-rock",
+            "purchaseCost": 20,
+            "sellValue": 15
+        },
+        "icy-rock": {
+            "item": "icy-rock",
+            "purchaseCost": 20,
+            "sellValue": 15
+        },
+        "smooth-rock": {
+            "item": "smooth-rock",
+            "purchaseCost": 20,
+            "sellValue": 15
+        },
+        "fire-stone": {
+            "item": "fire-stone",
+            "purchaseCost": 8,
+            "sellValue": 8
+        },
+        "water-stone": {
+            "item": "water-stone",
+            "purchaseCost": 8,
+            "sellValue": 8
+        },
+        "thunder-stone": {
+            "item": "thunder-stone",
+            "purchaseCost": 8,
+            "sellValue": 8
+        },
+        "leaf-stone": {
+            "item": "leaf-stone",
+            "purchaseCost": 8,
+            "sellValue": 8
+        },
+        "moon-stone": {
+            "item": "moon-stone",
+            "purchaseCost": 8,
+            "sellValue": 8
+        },
+        "sun-stone": {
+            "item": "sun-stone",
+            "purchaseCost": 8,
+            "sellValue": 8
+        },
+        "shiny-stone": {
+            "item": "shiny-stone",
+            "purchaseCost": 8,
+            "sellValue": 8
+        },
+        "dusk-stone": {
+            "item": "dusk-stone",
+            "purchaseCost": 8,
+            "sellValue": 8
+        },
+        "dawn-stone": {
+            "item": "dawn-stone",
+            "purchaseCost": 8,
+            "sellValue": 8
+        },
+        "ice-stone": {
+            "item": "ice-stone",
+            "purchaseCost": 8,
+            "sellValue": 8
+        },
+        "rocky-helmet": {
+            "item": "rocky-helmet",
+            "purchaseCost": 25,
+            "maximum": 1
+        },
+        "safety-goggles": {
+            "item": "safety-goggles",
+            "purchaseCost": 25,
+            "maximum": 1
+        },
+        "incomplete-blank-plate": {
+            "item": "incomplete-blank-plate",
+            "purchaseCost": 6,
+            "sellValue": 3,
+            "restoreCost": 9
+        },
+        "incomplete-fist-plate": {
+            "item": "incomplete-fist-plate",
+            "purchaseCost": 6,
+            "sellValue": 3,
+            "restoreCost": 9
+        },
+        "incomplete-sky-plate": {
+            "item": "incomplete-sky-plate",
+            "purchaseCost": 6,
+            "sellValue": 3,
+            "restoreCost": 9
+        },
+        "incomplete-toxic-plate": {
+            "item": "incomplete-toxic-plate",
+            "purchaseCost": 6,
+            "sellValue": 3,
+            "restoreCost": 9
+        },
+        "incomplete-earth-plate": {
+            "item": "incomplete-earth-plate",
+            "purchaseCost": 6,
+            "sellValue": 3,
+            "restoreCost": 9
+        },
+        "incomplete-stone-plate": {
+            "item": "incomplete-stone-plate",
+            "purchaseCost": 6,
+            "sellValue": 3,
+            "restoreCost": 9
+        },
+        "incomplete-insect-plate": {
+            "item": "incomplete-insect-plate",
+            "purchaseCost": 6,
+            "sellValue": 3,
+            "restoreCost": 9
+        },
+        "incomplete-spooky-plate": {
+            "item": "incomplete-spooky-plate",
+            "purchaseCost": 6,
+            "sellValue": 3,
+            "restoreCost": 9
+        },
+        "incomplete-iron-plate": {
+            "item": "incomplete-iron-plate",
+            "purchaseCost": 6,
+            "sellValue": 3,
+            "restoreCost": 9
+        },
+        "incomplete-flame-plate": {
+            "item": "incomplete-flame-plate",
+            "purchaseCost": 6,
+            "sellValue": 3,
+            "restoreCost": 9
+        },
+        "incomplete-splash-plate": {
+            "item": "incomplete-splash-plate",
+            "purchaseCost": 6,
+            "sellValue": 3,
+            "restoreCost": 9
+        },
+        "incomplete-meadow-plate": {
+            "item": "incomplete-meadow-plate",
+            "purchaseCost": 6,
+            "sellValue": 3,
+            "restoreCost": 9
+        },
+        "incomplete-zap-plate": {
+            "item": "incomplete-zap-plate",
+            "purchaseCost": 6,
+            "sellValue": 3,
+            "restoreCost": 9
+        },
+        "incomplete-mind-plate": {
+            "item": "incomplete-mind-plate",
+            "purchaseCost": 6,
+            "sellValue": 3,
+            "restoreCost": 9
+        },
+        "incomplete-icicle-plate": {
+            "item": "incomplete-icicle-plate",
+            "purchaseCost": 6,
+            "sellValue": 3,
+            "restoreCost": 9
+        },
+        "incomplete-draco-plate": {
+            "item": "incomplete-draco-plate",
+            "purchaseCost": 6,
+            "sellValue": 3,
+            "restoreCost": 9
+        },
+        "incomplete-dread-plate": {
+            "item": "incomplete-dread-plate",
+            "purchaseCost": 6,
+            "sellValue": 3,
+            "restoreCost": 9
+        },
+        "incomplete-pixie-plate": {
+            "item": "incomplete-pixie-plate",
+            "purchaseCost": 6,
+            "sellValue": 3,
+            "restoreCost": 9
+        },
+        "red-fragment": {
+            "item": "red-fragment",
+            "sellValue": 1
+        },
+        "green-fragment": {
+            "item": "green-fragment",
+            "sellValue": 1
+        },
+        "yellow-fragment": {
+            "item": "yellow-fragment",
+            "sellValue": 1
+        },
+        "blue-fragment": {
+            "item": "blue-fragment",
+            "sellValue": 1
+        },
+        "antique": {
+            "item": "antique",
+            "sellValue": 10
+        },
+        "normal-shard": {
+            "item": "normal-shard",
+            "purchaseCost": 3
+        },
+        "fighting-shard": {
+            "item": "fighting-shard",
+            "purchaseCost": 3
+        },
+        "flying-shard": {
+            "item": "flying-shard",
+            "purchaseCost": 3
+        },
+        "poison-shard": {
+            "item": "poison-shard",
+            "purchaseCost": 3
+        },
+        "ground-shard": {
+            "item": "ground-shard",
+            "purchaseCost": 3
+        },
+        "rock-shard": {
+            "item": "rock-shard",
+            "purchaseCost": 3
+        },
+        "bug-shard": {
+            "item": "bug-shard",
+            "purchaseCost": 3
+        },
+        "ghost-shard": {
+            "item": "ghost-shard",
+            "purchaseCost": 3
+        },
+        "steel-shard": {
+            "item": "steel-shard",
+            "purchaseCost": 3
+        },
+        "fire-shard": {
+            "item": "fire-shard",
+            "purchaseCost": 3
+        },
+        "water-shard": {
+            "item": "water-shard",
+            "purchaseCost": 3
+        },
+        "grass-shard": {
+            "item": "grass-shard",
+            "purchaseCost": 3
+        },
+        "electric-shard": {
+            "item": "electric-shard",
+            "purchaseCost": 3
+        },
+        "psychic-shard": {
+            "item": "psychic-shard",
+            "purchaseCost": 3
+        },
+        "ice-shard": {
+            "item": "ice-shard",
+            "purchaseCost": 3
+        },
+        "dragon-shard": {
+            "item": "dragon-shard",
+            "purchaseCost": 3
+        },
+        "dark-shard": {
+            "item": "dark-shard",
+            "purchaseCost": 3
+        },
+        "fairy-shard": {
+            "item": "fairy-shard",
+            "purchaseCost": 3
+        },
+        "support-shard": {
+            "item": "support-shard",
+            "purchaseCost": 3
+        },
+        "black-belt": {
+            "item": "black-belt",
+            "purchaseCost": 11
+        },
+        "hard-stone": {
+            "item": "hard-stone",
+            "purchaseCost": 11
+        },
+        "dragon-fang": {
+            "item": "dragon-fang",
+            "purchaseCost": 11
+        },
+        "metal-coat": {
+            "item": "metal-coat",
+            "purchaseCost": 11
+        },
+        "soft-sand": {
+            "item": "soft-sand",
+            "purchaseCost": 11
+        },
+        "magnet": {
+            "item": "magnet",
+            "purchaseCost": 11
+        },
+        "helix-fossil": {
+            "item": "helix-fossil",
+            "purchaseCost": 21,
+            "sellValue": 21
+        },
+        "dome-fossil": {
+            "item": "dome-fossil",
+            "purchaseCost": 21,
+            "sellValue": 21
+        },
+        "old-amber": {
+            "item": "old-amber",
+            "purchaseCost": 21,
+            "sellValue": 21
+        },
+        "root-fossil": {
+            "item": "root-fossil",
+            "purchaseCost": 21,
+            "sellValue": 21
+        },
+        "claw-fossil": {
+            "item": "claw-fossil",
+            "purchaseCost": 21,
+            "sellValue": 21
+        },
+        "skull-fossil": {
+            "item": "skull-fossil",
+            "purchaseCost": 21,
+            "sellValue": 21
+        },
+        "armor-fossil": {
+            "item": "armor-fossil",
+            "purchaseCost": 21,
+            "sellValue": 21
+        },
+        "cover-fossil": {
+            "item": "cover-fossil",
+            "purchaseCost": 21,
+            "sellValue": 21
+        },
+        "plume-fossil": {
+            "item": "plume-fossil",
+            "purchaseCost": 21,
+            "sellValue": 21
+        },
+        "fossilized-bird": {
+            "item": "fossilized-bird",
+            "purchaseCost": 21,
+            "sellValue": 21
+        },
+        "fossilized-fish": {
+            "item": "fossilized-fish",
+            "purchaseCost": 21,
+            "sellValue": 21
+        },
+        "fossilized-drake": {
+            "item": "fossilized-drake",
+            "purchaseCost": 21,
+            "sellValue": 21
+        },
+        "fossilized-dino": {
+            "item": "fossilized-dino",
+            "purchaseCost": 21,
+            "sellValue": 21
+        }
+    }
+}

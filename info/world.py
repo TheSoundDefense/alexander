@@ -57,3 +57,8 @@ MovementCostMap = {
     Terrain.Whirlpool: 4,
     Terrain.WildGrasslands: 1,
 }
+
+SurveyChances = {}
+AltSurveyChances = {}
+FishingChances = {}
+EventFishingChances = {}

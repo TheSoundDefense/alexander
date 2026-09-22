@@ -1,0 +1,1817 @@
+{
+    "Empty Desert": [],
+    "Coastal Cliffs": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.05
+        },
+        {
+            "item": "sky-chunk",
+            "findRate": 0.085
+        },
+        {
+            "item": "clearing-balm",
+            "findRate": 0.085
+        },
+        {
+            "item": "adrenaline-balm",
+            "findRate": 0.085
+        },
+        {
+            "item": "advanced-balm",
+            "findRate": 0.085
+        },
+        {
+            "item": "water-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "ice-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "fleeting-powder",
+            "findRate": 0.05
+        },
+        {
+            "item": "weakening-powder",
+            "findRate": 0.05
+        }
+    ],
+    "Coastal Desert": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.05
+        },
+        {
+            "item": "shiny-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "dawn-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "light-chunk",
+            "findRate": 0.12
+        },
+        {
+            "item": "heating-balm",
+            "findRate": 0.12
+        },
+        {
+            "item": "smothering-balm",
+            "findRate": 0.12
+        },
+        {
+            "item": "striking-powder",
+            "findRate": 0.06
+        }
+    ],
+    "Coral Reef": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.05
+        },
+        {
+            "item": "water-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "moon-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "wet-chunk",
+            "findRate": 0.085
+        },
+        {
+            "item": "wet-balm",
+            "findRate": 0.085
+        },
+        {
+            "item": "freezing-balm",
+            "findRate": 0.08
+        },
+        {
+            "item": "sweet-heart",
+            "findRate": 0.05
+        },
+        {
+            "item": "deep-sea-scale",
+            "findRate": 0.07
+        },
+        {
+            "item": "deep-sea-tooth",
+            "findRate": 0.07
+        }
+    ],
+    "Deep Desert": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "sun-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "dusk-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "boiling-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "heating-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "weakening-powder",
+            "findRate": 0.07
+        },
+        {
+            "item": "rock-incense",
+            "findRate": 0.07
+        }
+    ],
+    "Desert Route": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.06
+        },
+        {
+            "item": "fire-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "leaf-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "strength-balm",
+            "findRate": 0.1
+        },
+        {
+            "item": "heating-balm",
+            "findRate": 0.1
+        },
+        {
+            "item": "ephemeral-balm",
+            "findRate": 0.1
+        },
+        {
+            "item": "bracing-powder",
+            "findRate": 0.06
+        },
+        {
+            "item": "thick-club",
+            "findRate": 0.07
+        }
+    ],
+    "Desiccated Mountains": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.05
+        },
+        {
+            "item": "dusk-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "dawn-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "iron-chunk",
+            "findRate": 0.075
+        },
+        {
+            "item": "strength-balm",
+            "findRate": 0.075
+        },
+        {
+            "item": "grounding-balm",
+            "findRate": 0.075
+        },
+        {
+            "item": "shocking-balm",
+            "findRate": 0.07
+        },
+        {
+            "item": "ephemeral-balm",
+            "findRate": 0.075
+        },
+        {
+            "item": "leek",
+            "findRate": 0.07
+        }
+    ],
+    "Foothills": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "thunder-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "moon-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "pink-chunk",
+            "findRate": 0.1
+        },
+        {
+            "item": "strength-balm",
+            "findRate": 0.1
+        },
+        {
+            "item": "boiling-balm",
+            "findRate": 0.1
+        },
+        {
+            "item": "striking-powder",
+            "findRate": 0.1
+        }
+    ],
+    "Forest hills": [
+        {
+            "item": "apricorn",
+            "findRate": 0.16
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.16
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.16
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.08
+        },
+        {
+            "item": "leaf-stone",
+            "findRate": 0.05
+        },
+        {
+            "item": "sun-stone",
+            "findRate": 0.05
+        },
+        {
+            "item": "light-chunk",
+            "findRate": 0.13
+        },
+        {
+            "item": "fleeting-powder",
+            "findRate": 0.07
+        },
+        {
+            "item": "energy-powder",
+            "findRate": 0.07
+        },
+        {
+            "item": "iron-ball",
+            "findRate": 0.07
+        }
+    ],
+    "Green Mountains": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.06
+        },
+        {
+            "item": "leaf-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "thunder-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "clearing-balm",
+            "findRate": 0.14
+        },
+        {
+            "item": "smothering-balm",
+            "findRate": 0.14
+        },
+        {
+            "item": "sweet-heart",
+            "findRate": 0.06
+        },
+        {
+            "item": "rose-incense",
+            "findRate": 0.07
+        }
+    ],
+    "Lush Hills": [
+        {
+            "item": "apricorn",
+            "findRate": 0.16
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.16
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.16
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "shiny-stone",
+            "findRate": 0.05
+        },
+        {
+            "item": "sun-stone",
+            "findRate": 0.05
+        },
+        {
+            "item": "soothing-balm",
+            "findRate": 0.14
+        },
+        {
+            "item": "smothering-balm",
+            "findRate": 0.14
+        },
+        {
+            "item": "sweet-heart",
+            "findRate": 0.07
+        }
+    ],
+    "Marshlands": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "water-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "fire-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "tiny-chunk",
+            "findRate": 0.1
+        },
+        {
+            "item": "wet-chunk",
+            "findRate": 0.1
+        },
+        {
+            "item": "antidote-balm",
+            "findRate": 0.1
+        },
+        {
+            "item": "grounding-balm",
+            "findRate": 0.1
+        }
+    ],
+    "Dried Forest": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "thunder-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "moon-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "pink-chunk",
+            "findRate": 0.13
+        },
+        {
+            "item": "smothering-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "thorns",
+            "findRate": 0.07
+        },
+        {
+            "item": "odd-incense",
+            "findRate": 0.07
+        }
+    ],
+    "Desiccated Forest": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.06
+        },
+        {
+            "item": "leaf-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "fire-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "antidote-balm",
+            "findRate": 0.14
+        },
+        {
+            "item": "heating-balm",
+            "findRate": 0.14
+        },
+        {
+            "item": "thorns",
+            "findRate": 0.06
+        },
+        {
+            "item": "mental-herb",
+            "findRate": 0.07
+        }
+    ],
+    "Pine forest": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.06
+        },
+        {
+            "item": "leaf-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "sun-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "clearing-balm",
+            "findRate": 0.14
+        },
+        {
+            "item": "smothering-balm",
+            "findRate": 0.14
+        },
+        {
+            "item": "thorns",
+            "findRate": 0.06
+        },
+        {
+            "item": "grip-claw",
+            "findRate": 0.07
+        }
+    ],
+    "Rainforest": [
+        {
+            "item": "apricorn",
+            "findRate": 0.17
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.17
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.17
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "dusk-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "dawn-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "sky-chunk",
+            "findRate": 0.12
+        },
+        {
+            "item": "wet-chunk",
+            "findRate": 0.12
+        },
+        {
+            "item": "soothing-balm",
+            "findRate": 0.12
+        }
+    ],
+    "Dense Rainforest": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "water-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "ice-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "wet-chunk",
+            "findRate": 0.11
+        },
+        {
+            "item": "adrenaline-balm",
+            "findRate": 0.11
+        },
+        {
+            "item": "shocking-balm",
+            "findRate": 0.11
+        },
+        {
+            "item": "ability-shield",
+            "findRate": 0.07
+        }
+    ],
+    "Rocky Shores": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "sun-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "moon-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "adrenaline-balm",
+            "findRate": 0.14
+        },
+        {
+            "item": "grounding-balm",
+            "findRate": 0.14
+        },
+        {
+            "item": "energy-powder",
+            "findRate": 0.05
+        },
+        {
+            "item": "wave-incense",
+            "findRate": 0.07
+        }
+    ],
+    "Safari Park": [
+        {
+            "item": "apricorn",
+            "findRate": 0.18
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.18
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.18
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "shiny-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "sun-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "light-chunk",
+            "findRate": 0.13
+        },
+        {
+            "item": "strength-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "energy-powder",
+            "findRate": 0.07
+        }
+    ],
+    "Sand Dunes": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.05
+        },
+        {
+            "item": "dusk-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "dawn-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "iron-chunk",
+            "findRate": 0.13
+        },
+        {
+            "item": "boiling-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "grounding-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "power-powder",
+            "findRate": 0.05
+        }
+    ],
+    "Sandstorm": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "fire-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "shiny-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "adrenaline-balm",
+            "findRate": 0.12
+        },
+        {
+            "item": "boiling-balm",
+            "findRate": 0.12
+        },
+        {
+            "item": "grounding-balm",
+            "findRate": 0.12
+        },
+        {
+            "item": "fleeting-powder",
+            "findRate": 0.06
+        }
+    ],
+    "Sacred Site": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "thunder-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "moon-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "heating-balm",
+            "findRate": 0.12
+        },
+        {
+            "item": "grounding-balm",
+            "findRate": 0.12
+        },
+        {
+            "item": "ephemeral-balm",
+            "findRate": 0.12
+        },
+        {
+            "item": "striking-powder",
+            "findRate": 0.06
+        }
+    ],
+    "Snowcaps": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "ice-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "ice-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "sky-chunk",
+            "findRate": 0.09
+        },
+        {
+            "item": "soothing-balm",
+            "findRate": 0.09
+        },
+        {
+            "item": "burning-balm",
+            "findRate": 0.09
+        },
+        {
+            "item": "freezing-balm",
+            "findRate": 0.09
+        },
+        {
+            "item": "weakening-powder",
+            "findRate": 0.06
+        }
+    ],
+    "Steelix Hive": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "fire-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "water-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "iron-chunk",
+            "findRate": 0.12
+        },
+        {
+            "item": "tiny-chunk",
+            "findRate": 0.12
+        },
+        {
+            "item": "wet-balm",
+            "findRate": 0.12
+        },
+        {
+            "item": "striking-powder",
+            "findRate": 0.06
+        }
+    ],
+    "Swamp": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.08
+        },
+        {
+            "item": "water-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "thunder-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "antidote-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "grounding-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "power-powder",
+            "findRate": 0.06
+        },
+        {
+            "item": "sticky-barb",
+            "findRate": 0.07
+        }
+    ],
+    "Docile Grasslands": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.08
+        },
+        {
+            "item": "leaf-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "shiny-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "light-chunk",
+            "findRate": 0.13
+        },
+        {
+            "item": "strength-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "striking-powder",
+            "findRate": 0.06
+        },
+        {
+            "item": "shell-bell",
+            "findRate": 0.07
+        }
+    ],
+    "Tamed Grasslands": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.08
+        },
+        {
+            "item": "fire-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "shiny-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "tiny-chunk",
+            "findRate": 0.13
+        },
+        {
+            "item": "burning-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "power-powder",
+            "findRate": 0.06
+        },
+        {
+            "item": "leek",
+            "findRate": 0.07
+        }
+    ],
+    "Temperate Rainforest": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.05
+        },
+        {
+            "item": "dusk-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "dawn-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "pink-chunk",
+            "findRate": 0.13
+        },
+        {
+            "item": "tiny-chunk",
+            "findRate": 0.13
+        },
+        {
+            "item": "shocking-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "thorns",
+            "findRate": 0.05
+        }
+    ],
+    "Town": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "thunder-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "shiny-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "iron-chunk",
+            "findRate": 0.09
+        },
+        {
+            "item": "strength-balm",
+            "findRate": 0.09
+        },
+        {
+            "item": "antidote-balm",
+            "findRate": 0.09
+        },
+        {
+            "item": "shocking-balm",
+            "findRate": 0.09
+        },
+        {
+            "item": "advanced-balm",
+            "findRate": 0.06
+        }
+    ],
+    "Tropical Rainforest": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.05
+        },
+        {
+            "item": "water-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "thunder-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "antidote-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "clearing-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "burning-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "power-powder",
+            "findRate": 0.05
+        }
+    ],
+    "Tundra": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "ice-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "ice-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "soothing-balm",
+            "findRate": 0.1
+        },
+        {
+            "item": "clearing-balm",
+            "findRate": 0.1
+        },
+        {
+            "item": "burning-balm",
+            "findRate": 0.1
+        },
+        {
+            "item": "freezing-balm",
+            "findRate": 0.1
+        }
+    ],
+    "Polar Tundra": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "ice-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "ice-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "soothing-balm",
+            "findRate": 0.1
+        },
+        {
+            "item": "clearing-balm",
+            "findRate": 0.1
+        },
+        {
+            "item": "burning-balm",
+            "findRate": 0.1
+        },
+        {
+            "item": "freezing-balm",
+            "findRate": 0.1
+        }
+    ],
+    "Whirlpool": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.06
+        },
+        {
+            "item": "water-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "water-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "wet-chunk",
+            "findRate": 0.12
+        },
+        {
+            "item": "wet-balm",
+            "findRate": 0.12
+        },
+        {
+            "item": "bracing-powder",
+            "findRate": 0.05
+        },
+        {
+            "item": "deep-sea-scale",
+            "findRate": 0.07
+        },
+        {
+            "item": "deep-sea-tooth",
+            "findRate": 0.07
+        }
+    ],
+    "Wild Grasslands": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.08
+        },
+        {
+            "item": "moon-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "fire-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "boiling-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "smothering-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "bracing-powder",
+            "findRate": 0.06
+        },
+        {
+            "item": "lagging-tail",
+            "findRate": 0.07
+        }
+    ],
+    "Misty Glade": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.05
+        },
+        {
+            "item": "shiny-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "moon-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "pink-chunk",
+            "findRate": 0.15
+        },
+        {
+            "item": "sweet-heart",
+            "findRate": 0.06
+        },
+        {
+            "item": "thorns",
+            "findRate": 0.08
+        },
+        {
+            "item": "ephemeral-balm",
+            "findRate": 0.15
+        }
+    ],
+    "City": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.05
+        },
+        {
+            "item": "dusk-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "dawn-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "light-chunk",
+            "findRate": 0.13
+        },
+        {
+            "item": "iron-chunk",
+            "findRate": 0.13
+        },
+        {
+            "item": "shocking-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "advanced-balm",
+            "findRate": 0.05
+        }
+    ],
+    "Ocean": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "water-stone",
+            "findRate": 0.035
+        },
+        {
+            "item": "moon-stone",
+            "findRate": 0.035
+        },
+        {
+            "item": "wet-chunk",
+            "findRate": 0.09
+        },
+        {
+            "item": "clearing-balm",
+            "findRate": 0.09
+        },
+        {
+            "item": "wet-balm",
+            "findRate": 0.09
+        },
+        {
+            "item": "deep-sea-scale",
+            "findRate": 0.07
+        },
+        {
+            "item": "deep-sea-tooth",
+            "findRate": 0.07
+        }
+    ],
+    "Coastal": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "water-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "sun-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "wet-chunk",
+            "findRate": 0.11
+        },
+        {
+            "item": "soothing-balm",
+            "findRate": 0.11
+        },
+        {
+            "item": "wet-balm",
+            "findRate": 0.11
+        },
+        {
+            "item": "sea-incense",
+            "findRate": 0.07
+        }
+    ],
+    "Hollow World": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "ice-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "leaf-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "sky-chunk",
+            "findRate": 0.14
+        },
+        {
+            "item": "grounding-balm",
+            "findRate": 0.14
+        },
+        {
+            "item": "ephemeral-balm",
+            "findRate": 0.14
+        }
+    ],
+    "Hidden Realm": [
+        {
+            "item": "apricorn",
+            "findRate": 0.16
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.16
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.16
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "dawn-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "fire-stone",
+            "findRate": 0.03
+        },
+        {
+            "item": "strength-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "grounding-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "ephemeral-balm",
+            "findRate": 0.13
+        }
+    ],
+    "Tangled Nest": [
+        {
+            "item": "apricorn",
+            "findRate": 0.18
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.18
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.18
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.08
+        },
+        {
+            "item": "thunder-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "leaf-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "tiny-chunk",
+            "findRate": 0.15
+        },
+        {
+            "item": "shocking-balm",
+            "findRate": 0.15
+        }
+    ],
+    "Ascendant Plane": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.08
+        },
+        {
+            "item": "dusk-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "dawn-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "sky-chunk",
+            "findRate": 0.13
+        },
+        {
+            "item": "adrenaline-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "clearing-balm",
+            "findRate": 0.13
+        }
+    ],
+    "Boneyard": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.08
+        },
+        {
+            "item": "moon-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "dusk-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "strength-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "grounding-balm",
+            "findRate": 0.13
+        },
+        {
+            "item": "ephemeral-balm",
+            "findRate": 0.13
+        }
+    ],
+    "Mirror Zone": [
+        {
+            "item": "apricorn",
+            "findRate": 0.15
+        },
+        {
+            "item": "tumblestone",
+            "findRate": 0.15
+        },
+        {
+            "item": "oran-berry",
+            "findRate": 0.15
+        },
+        {
+            "item": "black-tumblestone",
+            "findRate": 0.07
+        },
+        {
+            "item": "moon-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "shiny-stone",
+            "findRate": 0.04
+        },
+        {
+            "item": "light-chunk",
+            "findRate": 0.1
+        },
+        {
+            "item": "adrenaline-balm",
+            "findRate": 0.1
+        },
+        {
+            "item": "clearing-balm",
+            "findRate": 0.1
+        },
+        {
+            "item": "ephemeral-balm",
+            "findRate": 0.1
+        }
+    ]
+}

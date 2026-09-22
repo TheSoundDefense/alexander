@@ -22,6 +22,7 @@ class ItemType(StrEnum):
     PokeBall = "Poke Ball"
     PokeBallCrafting = "Poke Ball Crafting"
     StatusCureBerry = "Status Cure Berry"
+    TM = "TM"
     TMCrafting = "TM Crafting"
     TypeResistBerry = "Type Resist Berry"
     TypeShard = "Type Shard"

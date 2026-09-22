@@ -8,7 +8,9 @@ from coreclasses.Item import ItemCatalog, ItemSpecs
 from coreclasses.Player import BasePlayer, BasePlayerCache, CurrentPlayerCache
 from coreclasses.Pokemon import Species, SpeciesMap
 from coreclasses.Tile import Tile, WorldMap
+from enums.world import Terrain
 from info.state_files import ALL_STATE_FILES
+from info.world import AltSurveyChances, EventFishingChances, FishingChances, SurveyChances
 from utils.locks import GetFileLock
 from utils.registry import PlayerRegistry
 from utils.state_io import read_state_json, StateCache
@@ -61,3 +63,35 @@ def loadItemCatalog():
 
     for itemName, itemData in itemCatalog.items():
         ItemCatalog[itemName] = ItemSpecs.fromJson(itemData)
+
+def loadSurveyData():
+    surveyChancesFile = Path("gamedata") / "survey_chances.json"
+    with GetFileLock(str(surveyChancesFile)):
+        with open(surveyChancesFile, "r") as f:
+            surveyChances = json.load(f)
+
+    for biomeStr, chances in surveyChances.items():
+        if biomeStr == "Tangled Nest B":
+            biome = Terrain.TangledNest
+            AltSurveyChances[biome] = chances
+            continue
+        biome = Terrain(biomeStr)
+        SurveyChances[biome] = chances
+
+    fishingChancesFile = Path("gamedata") / "fishing_chances.json"
+    with GetFileLock(str(fishingChancesFile)):
+        with open(fishingChancesFile, "r") as f:
+            fishingChances = json.load(f)
+
+    for biomeStr, chances in fishingChances.items():
+        biome = Terrain(biomeStr)
+        FishingChances[biome] = chances
+
+    eventFishingChancesFile = Path("gamedata") / "event_fishing_chances.json"
+    with GetFileLock(str(eventFishingChancesFile)):
+        with open(eventFishingChancesFile, "r") as f:
+            eventFishingChances = json.load(f)
+
+    for biomeStr, chances in eventFishingChances.items():
+        biome = Terrain(biomeStr)
+        EventFishingChances[biome] = chances
