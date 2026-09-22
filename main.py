@@ -34,7 +34,7 @@ from utils.easy_button import easy_button_callback
 from utils.ez_modal import easy_modal_callback
 from utils.message_utils import send_message
 from utils.registry import PlayerRegistry
-from utils.startup import initialize_caches, startup_cleanup, loadPokedex, loadWorldMap, loadItemCatalog, loadSurveyData
+from utils.startup import initialize_caches, startup_cleanup, loadWorldData
 
 
 bot = Client(intents=Intents.DEFAULT)
@@ -999,13 +999,10 @@ def autocomplete_fishing_tiles(ctx: AutocompleteContext):
 # -------------------------------------------------------------------------------------------------------------------- #
 
 
-# Load anything we need from /gamedata
-loadPokedex()
-loadWorldMap()
-loadItemCatalog()
-loadSurveyData()
+# Load anything we need from /gamedata.
+loadWorldData()
 
-# Initialize the player caches.
+# Initialize the player and state caches.
 initialize_caches()
 
 # Any special cleanup.

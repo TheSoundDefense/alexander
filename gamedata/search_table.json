@@ -322,7 +322,7 @@
             "findRate": 0.1
         }
     ],
-    "Forest hills": [
+    "Forest Hills": [
         {
             "item": "apricorn",
             "findRate": 0.16
@@ -570,7 +570,7 @@
             "findRate": 0.07
         }
     ],
-    "Pine forest": [
+    "Pine Forest": [
         {
             "item": "apricorn",
             "findRate": 0.15
