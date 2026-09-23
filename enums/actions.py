@@ -9,5 +9,7 @@ class ActionType(StrEnum):
     PromotionDuel = "Promotion Duel"
     Move = "Move"
     Survey = "Survey"
+    Challenge = "Challenge"
+    completedChallenge = "Challenge (complete!)"
     Fishing = "Fishing"
     Search = "Search"
