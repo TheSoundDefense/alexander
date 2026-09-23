@@ -133,6 +133,16 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
 
     player.save()
 
+    # Determine whether the player got to level 2 in a profession for the first time
+    professionPrize = False
+    if success:
+        currentPlayer = CurrentPlayer.load(userid)
+        if len(player.badges) == 0 and (currentPlayer.labAssistantLevel <= 1
+                                        and currentPlayer.aceTrainerLevel <=1
+                                        and currentPlayer.explorerLevel <= 1
+                                        and currentPlayer.teamBreakLevel <= 1):
+            professionPrize = True
+
     # Make an embed for the leader
     if success:
         plushieString = "\nYou have given them no plushies."
@@ -148,10 +158,10 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
                             f"up as an option, they may need to lock in a new type specialization first. If they ask "
                             f"for a pokemon location instead, please use the `/dtdadmin share_pkmn_location` "
                             f"command instead.")
-            if player.labAssistantLevel == player.aceTrainerLevel == player.explorerLevel == player.teamBreakLevel == 1:
-                prizesString = (f"\n\nOh my, they also get *another* reward for making it to level 2 "
-                                f"in a profession for the first time! Don't worry, though -- "
-                                f"this doesn't go through you at all.")
+        if professionPrize:
+            prizesString += (f"\n\nOh my, they *also* get a reward for making it to level 2 "
+                             f"in a profession for the first time! Don't worry, though -- "
+                             f"this doesn't go through you at all.")
         leader_embed = Embed(title="Result recorded",
                              description=f"You have awarded the {badge.value} to {player.playerName}. "
                                          f"Today, they join the proud ranks of those your gym has approved."
@@ -180,11 +190,11 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
                             f"that pokemon.\n"
                             f"If none of the pokemon on offer interest you, you may instead ask the gym leader for "
                             f"the location of any pokemon and they will tell you what tile it can be found on.")
-            if player.labAssistantLevel == player.aceTrainerLevel == player.explorerLevel == player.teamBreakLevel == 1:
-                prizesString = (f"\n\nOh my, and you also get *another* reward for making it to level 2 "
-                                f"in a profession for the first time! You can pick any pokemon from the "
-                                f"`Profession 2` section in the `Reward Pokemon` tab of the Pokepedia, then use "
-                                f"the `/dtd prize_pokemon` action to lock in your choice.")
+        if professionPrize:
+            prizesString += (f"\n\nOh my, and you also get *another* reward for making it to level 2 "
+                             f"in a profession for the first time! You can pick any pokemon from the "
+                             f"`Profession 2` section in the `Reward Pokemon` tab of the Pokepedia, then use "
+                             f"the `/dtd prize_pokemon` action to lock in your choice.")
         challenger_embed = Embed(title=f"{badge.value} get!",
                                  description=f"Congratulations! By beating {leaderName} in a gym "
                                              f"challenge, you've obtained your {ordinal[len(player.badges) +1]} badge: "
