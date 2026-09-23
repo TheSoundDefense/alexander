@@ -933,18 +933,7 @@ class ChallengeAction(PlayerAction):
 
     @property
     def displayString(self) -> str:
-        if self.result == ResultReport.Unreported:
-            return f"Challenged {badge_info[self.badge]['leader']} of the {badge_info[self.badge]['city']} Gym for their badge"
-        if self.result == ResultReport.Win:
-            message = f"Got the {self.badge.name} Badge from {badge_info[self.badge]['leader']}!"
-            if self.plushies:
-                if len(self.plushies) == 1:
-                    message += f" Got a {self.plushies[0].value} plushie!"
-                else:
-                    message += f" Got {format_list_with_and([str(p.value) for p in self.plushies])} plushies!"
-            return message
-        if self.result == ResultReport.Loss:
-            return f"Lost your gym battle against {badge_info[self.badge]['leader']} of the {badge_info[self.badge]['city']} Gym"
+        return f"Challenged {badge_info[self.badge]['leader']} of the {badge_info[self.badge]['city']} Gym for their badge"
 
     def lockAction(self):
         self.locked = True
@@ -955,13 +944,6 @@ class ChallengeAction(PlayerAction):
         pkmnList = player.team[:]
         for pkmn in pkmnList:
             pkmn.level += 1
-
-        # Give the player an extra two-level handicap for next time they challenge this gym
-        # (will get reset in the appropriate ChallengeCompleteAction if it turns out they won)
-        if self.badge not in player.gymHandicap:
-            player.gymHandicap[self.badge] = 2
-        else:
-            player.gymHandicap[self.badge] += 2
 
     def toJson(self) -> dict:
         jsonObj = {}
@@ -1028,8 +1010,6 @@ class completedChallengeAction(PlayerAction):
 
     @property
     def displayString(self) -> str:
-        if self.result == ResultReport.Unreported:
-            return f"Challenged {badge_info[self.badge]['leader']} of the {badge_info[self.badge]['city']} Gym for their badge"
         if self.result == ResultReport.Win:
             message = f"Got the {self.badge.name} Badge from {badge_info[self.badge]['leader']}!"
             if self.plushies:
@@ -1054,11 +1034,19 @@ class completedChallengeAction(PlayerAction):
                 for plushie in self.plushies:
                     player.plushies.append(plushie)
 
-            # Reset the player's handicap for this gym
-            player.gymHandicap[self.badge] = 0
-
             # Give the player a heart scale
             player.addItem(Item(name='heart-scale', quantity=1))
+
+            # Reset the player's handicap for this gym
+            if self.badge in player.gymHandicap:
+                player.gymHandicap[self.badge] = 0
+
+        # Give out a handicap if they lost
+        if self.result == ResultReport.Loss:
+            if self.badge in player.gymHandicap:
+                player.gymHandicap[self.badge] += 2
+            else:
+                player.gymHandicap[self.badge] = 2
 
         # Add to studyable battles
         if self.turn in player.studyableTrainers:
