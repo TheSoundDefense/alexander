@@ -3,6 +3,7 @@ from enum import auto, StrEnum
 from random import randint
 from uuid import uuid1
 
+from coreclasses.Item import Item, ItemCatalog
 from coreclasses.Pokemon import SpeciesMap
 from coreclasses.Tile import Tile
 from enums.actions import ActionType
@@ -84,6 +85,8 @@ class PlayerAction(ABC):
             return MoveAction.fromJson(jsonObj)
         if actionType in (ActionType.Survey, ActionType.Fishing):
             return SurveyAction.fromJson(jsonObj)
+        if actionType == ActionType.Search:
+            return SearchAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -849,4 +852,87 @@ class SurveyAction(PlayerAction):
 # Search
 
 class SearchAction(PlayerAction):
-    pass
+    @abstractmethod
+    def __init__(self,
+                 coords: str,
+                 foundItems: list[str],
+                 typeShard: str,
+                 wildPoints: int,
+                 turn: int,
+                 resolved: bool,
+                 freeAction: bool = False,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.coords = coords
+        self.foundItems = foundItems
+        self.typeShard = typeShard
+        self.wildPoints = wildPoints
+        self.resolved = resolved
+        self.freeAction = freeAction
+
+    @property
+    def actionCost(self) -> int:
+        return 0 if self.freeAction else 1
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return True
+
+    @property
+    def displayString(self) -> str:
+        results = []
+        for item in self.foundItems:
+            if item:
+                results.append(ItemCatalog[item].displayName)
+        results.append(ItemCatalog[self.typeShard].displayName)
+        results.append("an Oran Berry")
+        resultString = format_list_with_and(results) if results else "nothing"
+        tileName = Tile.fromCoords(self.coords).getDisplayString()
+        return (f"Search in {tileName}, earning {self.wildPoints} "
+                f"Wild Points, and found {resultString}")
+
+    def lockAction(self):
+        pass
+
+    def updatePlayer(self, player):
+        for itemName in self.foundItems:
+            item = Item(itemName, 1)
+            player.addItem(item)
+        player.addItem(Item(self.typeShard, 1))
+        player.addItem(Item("oran-berry", 1))
+        player.currency[Currency.WildsPoints] += self.wildPoints
+        player.pokemonLevel += 1
+        player.exploreCount += 1
+
+    @abstractmethod
+    def toJson(self) -> dict:
+        pass
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionType = ActionType(jsonObj["actionType"])
+        if actionType == ActionType.NormalBattle:
+            return NormalBattleAction.fromJson(jsonObj)
+        if actionType == ActionType.NormalMultiBattle:
+            return NormalMultiBattleAction.fromJson(jsonObj)
+        if actionType == ActionType.RatedBattle:
+            return RatedBattleAction.fromJson(jsonObj)
+        if actionType == ActionType.Duel:
+            return DuelAction.fromJson(jsonObj)
+        if actionType == ActionType.DuelReceive:
+            return DuelReceiveAction.fromJson(jsonObj)
+        if actionType == ActionType.Move:
+            return MoveAction.fromJson(jsonObj)
+        if actionType in (ActionType.Survey, ActionType.Fishing):
+            return SurveyAction.fromJson(jsonObj)
+        if actionType == ActionType.Search:
+            return SearchAction.fromJson(jsonObj)
+        return NotImplemented
