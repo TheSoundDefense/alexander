@@ -93,6 +93,8 @@ class PlayerAction(ABC):
             return ChallengeAction.fromJson(jsonObj)
         if actionType == ActionType.CompletedChallenge:
             return CompletedChallengeAction.fromJson(jsonObj)
+        if actionType == ActionType.RewardPokemon:
+            return RewardPokemonAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -1055,7 +1057,6 @@ class ChallengeAction(PlayerAction):
                    plushies=plushies)
 
 
-
 # CompletedChallenge
 
 class CompletedChallengeAction(PlayerAction):
@@ -1124,10 +1125,13 @@ class CompletedChallengeAction(PlayerAction):
 
         # Give out a handicap if they lost
         if self.result == ResultReport.Loss:
+            handicap = 2
+            if player.gymTrainerLevel >= 4:
+                handicap += len(player.badges)//3
             if self.badge in player.gymHandicap:
-                player.gymHandicap[self.badge] += 2
+                player.gymHandicap[self.badge] += handicap
             else:
-                player.gymHandicap[self.badge] = 2
+                player.gymHandicap[self.badge] = handicap
 
         # Add to studyable battles
         if self.turn in player.studyableTrainers:
