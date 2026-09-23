@@ -8,6 +8,9 @@ EMBED_LIMIT = 10
 class DiscordMessageException(Exception):
     pass
 
+ordinal = {1: 'first', 2: 'second', 3: 'third', 4: 'fourth',
+           5: 'fifth', 6: 'sixth', 7: 'seventh', 8: 'eighth', 9: 'ninth'}
+
 class PlayerMessage:
     def __init__(self,
                  *,

@@ -8,7 +8,7 @@ from utils.state_io import read_state_json, write_state_json
 class GameState:
     # This class can only be instantiated from JSON.
     def __init__(self, jsonObj):
-        self.turn: int = jsonObj["turn"]
+        self.turn: int = jsonObj["turn"] if 'turn' in jsonObj else 1
         self.pokedex = {}
         if "pokedex" in jsonObj:
             self.pokedex = {p: {Terrain(b) for b in bl} for p, bl in jsonObj["pokedex"].items()}

@@ -3,19 +3,20 @@ import json
 import os
 from pathlib import Path
 from coreclasses.Item import Item, InsufficientItemException, NegativeNumberException
-from coreclasses.Pokemon import Pokemon
-from coreclasses.Action import PlayerAction, RatedBattleAction
-from coreclasses.Battle import BattleResult
+from coreclasses.Pokemon import Pokemon, SpeciesMap
+from coreclasses.Action import PlayerAction, RatedBattleAction, ChallengeAction, CompletedChallengeAction
+from coreclasses.Battle import BattleResult, ResultReport
 from coreclasses.GameState import GameState
 from coreclasses.Tile import Tile
+from enums.actions import ActionType
+from enums.items import Badge, Plushie
 from enums.player import Start, Profession, BreakPromotionReq, Currency
 from enums.pokemon import EnergyType
-from enums.battle import ResultReport
+from info.professions import *
 from utils.cache import LockableCache
 from utils.locks import GetFileLock, GetStateLock
 from utils.message_utils import CardType
 from utils.state_io import read_state_json
-from info.professions import *
 
 
 ##########
@@ -38,6 +39,10 @@ class MovementException(Exception):
     pass
 
 
+class MultipleSaveException(Exception):
+    pass
+
+
 class BasePlayer:
     def __init__(self,
                  discordId: str,
@@ -47,6 +52,7 @@ class BasePlayer:
                  currentTile: Tile,
                  types: list[EnergyType],
                  level: int = 5,
+                 pokemonLevel: int = 5,
                  movement: int = 6,
                  routeMovement: int = 2,
                  rideBonusUsed: bool = False,
@@ -60,7 +66,7 @@ class BasePlayer:
                  basicTasksCompleted: list[str] = None,
                  intermediateTasksCompleted: list[str] = None,
                  advancedTasksCompleted: list[str] = None,
-                 badges: list[str] = None,
+                 badges: list[Badge] = None,
                  ratedBattleHistory: list[BattleResult] = None,
                  duelHistory: list[BattleResult] = None,
                  breakPromotion: BreakPromotionReq = None,
@@ -70,7 +76,14 @@ class BasePlayer:
                  aceHotshotWins: int = 0,
                  aceNewStarCount: int = 0,
                  stipend: bool = False,
-                 packsToOpen: int = 0
+                 packsToOpen: int = 0,
+                 plushies: list[Plushie] = None,
+                 challenge: ChallengeAction = None,
+                 gymHandicap: dict[Badge, int] = None,
+                 winloss: dict[ResultReport, int] = None,
+                 studyableTrainers: dict[int, list[str]] = None,
+                 recentlyStudied: dict[int, str] = None,
+                 consumedItems: dict[int, list[str]] = None
                  ):
         if currency is None:
             currency = {
@@ -98,6 +111,18 @@ class BasePlayer:
             ratedBattleHistory = []
         if duelHistory is None:
             duelHistory = []
+        if plushies == None:
+            plushies = []
+        if gymHandicap == None:
+            gymHandicap = {}
+        if winloss == None:
+            winloss = {ResultReport.Win: 0, ResultReport.Loss: 0}
+        if studyableTrainers == None:
+            studyableTrainers = {}
+        if recentlyStudied == None:
+            recentlyStudied = {}
+        if consumedItems == None:
+            consumedItems = {}
         self.discordId = discordId
         self.discordName = discordName
         self.playerName = playerName
@@ -105,6 +130,7 @@ class BasePlayer:
         self.currentTile = currentTile
         self.types = types
         self.level = level
+        self.pokemonLevel = pokemonLevel
         self.currency = currency
         self.movement = movement
         self.routeMovement = routeMovement
@@ -129,6 +155,13 @@ class BasePlayer:
         self.aceNewStarCount = aceNewStarCount
         self.stipend = stipend
         self.packsToOpen = packsToOpen
+        self.plushies = plushies
+        self.challenge = challenge
+        self.gymHandicap = gymHandicap
+        self.winloss = winloss
+        self.studyableTrainers = studyableTrainers
+        self.recentlyStudied = recentlyStudied
+        self.consumedItems = consumedItems
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):
@@ -140,6 +173,8 @@ class BasePlayer:
         
     @property
     def baseActions(self) -> int:
+        if GameState.load().getPokedexCount() >= 360:
+            return 3
         return 2
 
     @property
@@ -167,11 +202,32 @@ class BasePlayer:
 
     @property
     def baseMovement(self) -> int:
-        return 6
+        movement = 6
+        if GameState.load().getPokedexCount() >= 40:
+            movement += 1
+        if self.getItem('bike'):
+            movement += 1
+        elif self.getItem('mach-bike'):
+            movement += 2
+        return movement
 
     @property
     def baseRouteMovement(self) -> int:
-        return 2
+        movement = 2
+        if self.getItem('bike'):
+            movement += 1
+        elif self.getItem('acro-bike'):
+            movement += 1
+        elif self.getItem('mach-bike'):
+            movement += 3
+        return movement
+
+    @property
+    def baseFreeTaxiRides(self) -> int:
+        rides = 2
+        if GameState.load().getPokedexCount() >= 320:
+            rides += 1
+        return rides
 
     @property
     def rideBonusAvailable(self) -> bool:
@@ -321,6 +377,14 @@ class BasePlayer:
         """Add a PlayerAction to the player's action queue."""
         self.queuedActions.append(action)
 
+    def addPokemonLevel(self):
+        """Increase the player's pokemon Level and the levels of all their pokemon at the same time"""
+        self.pokemonLevel += 1
+        for pkmn in self.team:
+            for move in SpeciesMap[pkmn.species].getNewMoves(pkmn.level, pkmn.level + 1):
+                pkmn.learnMove(move)
+            pkmn.level += 1
+
     def getPokemon(self, pokemonId: str) -> Pokemon:
         for pkmn in (self.team + self.box + self.pendingFromBox):
             if pkmn.id == pokemonId:
@@ -404,7 +468,7 @@ class BasePlayer:
 
         # Create string for Gym Trainer info
         gymLevel = self.gymTrainerLevel
-        gymTrainer_string = f"Rank {gymLevel} - {gymTitle[gymLevel]}\n" + '\n'.join(self.badges)
+        gymTrainer_string = f"Rank {gymLevel} - {gymTitle[gymLevel]}\n" + '\n'.join([b.name for b in self.badges])
 
         # Create string for Ace Trainer info
         aceLevel = self.aceTrainerLevel
@@ -503,9 +567,71 @@ class BasePlayer:
             with open(filePath, "w", encoding="utf-8") as f:
                 json.dump(selfCopy.toJson(), f, indent=4)
 
-    # Return the player state after all end-of-turn updates are applied.
+    # Return the player state after all turn end updates are applied.
     def getTurnEndPlayer(self) -> 'BasePlayer':
-        pass
+        gamestate = GameState.load()
+        # Create a deep copy of the player
+        updatedPlayer = BasePlayer.fromJson(self.toJson())
+        # Back up base player
+        self.writeBackupToFile()
+
+        # Clear challenges from last turn. Unresolved gym challenges automatically become losses
+        if updatedPlayer.challenge:
+            if updatedPlayer.challenge.result == ResultReport.Unreported:
+                updatedPlayer.challenge.result = ResultReport.Loss
+                newAction = CompletedChallengeAction(badge=updatedPlayer.challenge.badge,
+                                                     result=ResultReport.Loss,
+                                                     turn=updatedPlayer.challenge.turn)
+                updatedPlayer.queuedActions.append(newAction)
+            updatedPlayer.challenge = None
+
+        # Challenge actions made this turn move to the challenge attribute
+        challengeActions = [a for a in updatedPlayer.queuedActions if a.actionType == ActionType.Challenge]
+        if challengeActions:
+            updatedPlayer.challenge = challengeActions[0]
+
+        # Push through action queue:
+        for action in self.queuedActions:
+            action.updatePlayer(updatedPlayer)
+        # Add queued actions to action history
+        updatedPlayer.appendActionQueueToHistory()
+        # Empty the queued actions
+        updatedPlayer.queuedActions = []
+
+        # Turn-end level:
+        if gamestate.turn % 2 == 1:
+            updatedPlayer.level += 1
+        else:
+            updatedPlayer.addPokemonLevel()
+
+        # Whirlpool teleport
+        if gamestate.turn == 5 and updatedPlayer.currentTile.getCoordsString() == '13,7':
+            updatedPlayer.currentTile = Tile.fromCoords('6,9')
+        if gamestate.turn == 6 and updatedPlayer.currentTile.getCoordsString() == '6,9':
+            updatedPlayer.currentTile = Tile.fromCoords('13,7')
+
+        # Update 4-turn battle history and study history
+        if gamestate.turn - 4 in updatedPlayer.studyableTrainers.keys():
+            del updatedPlayer.studyableTrainers[gamestate.turn - 4]
+        if gamestate.turn - 4 in updatedPlayer.recentlyStudied.keys():
+            del updatedPlayer.recentlyStudied[gamestate.turn - 4]
+
+        # Update 2-turn consumable item history
+        if gamestate.turn - 2 in updatedPlayer.consumedItems.keys():
+            del updatedPlayer.consumedItems[gamestate.turn - 2]
+
+        # Add turns to Pokemon on the team
+        pkmnList = updatedPlayer.team[:]  # TODO: add utility pokemon if they're not part of the team
+        for pkmn in pkmnList:
+            pkmn.turnsInParty += 1
+
+        # Add pending Pokemon from the box to the team
+        for pkmn in updatedPlayer.pendingFromBox:
+            updatedPlayer.team.append(pkmn)
+        updatedPlayer.pendingFromBox = []
+
+        # Finally, return this player.
+        return updatedPlayer
 
     def writeBackupToFile(self):
         """Writes the Player object to a backup file, labeled with the current
@@ -516,7 +642,7 @@ class BasePlayer:
         exception. The current player should never be written to file.
         """
         gamestate = GameState.load()
-        filePath = Path("players") / self.discordId / f"{self.discordId}_turn{gamestate.turn}_{gamestate.period.name}_end.json"
+        filePath = Path("players") / self.discordId / f"{self.discordId}_turn{gamestate.turn}_end.json"
         with GetFileLock(filePath):
             if not os.path.isdir(Path("players")):
                 os.mkdir(Path("players"))
@@ -541,11 +667,27 @@ class BasePlayer:
             if os.path.isfile(filePath):
                 with open(filePath, "r", encoding="utf-8") as f:
                     actionHistory = json.load(f)
-            # Append the player's action queue to their action history.
-            actionHistory += [a.toJson() for a in self.queuedActions]
+            # Append the player's action queue to their action history. But first make sure it's not already there
+            jsonedActions = [a.toJson() for a in self.queuedActions]
+            if set(jsonedActions).issubset(actionHistory):
+                raise MultipleSaveException(f"{self.playerName} ({self.discordName} | {self.discordId})'s "
+                                            f"queued actions were already in their action history file.")
+            actionHistory += jsonedActions
             # Write it back out to file.
             with open(filePath, "w", encoding="utf-8") as f:
                 json.dump(actionHistory, f, indent=4)
+
+    def readActionHistory(self) -> list[PlayerAction]:
+        filePath = Path("players") / self.discordId / f"{self.discordId}_actionhistory.json"
+        with GetFileLock(filePath):
+            if not os.path.isdir(Path("players")):
+                os.mkdir(Path("players"))
+            if not os.path.isdir(Path("players") / self.discordId):
+                os.mkdir(Path("players") / self.discordId)
+            if os.path.isfile(filePath):
+                with open(filePath, "r", encoding="utf-8") as f:
+                    actionHistory = json.load(f)
+                    return actionHistory
 
     def toJson(self) -> dict:
         jsonObj = {}
@@ -556,6 +698,7 @@ class BasePlayer:
         jsonObj["currentTile"] = self.currentTile.getCoordsString()
         jsonObj["types"] = [t.value for t in self.types]
         jsonObj["level"] = self.level
+        jsonObj["pokemonLevel"] = self.pokemonLevel
         jsonObj["movement"] = self.movement
         jsonObj["routeMovement"] = self.routeMovement
         jsonObj["rideBonusUsed"] = self.rideBonusUsed
@@ -570,7 +713,7 @@ class BasePlayer:
         jsonObj["basicTasksCompleted"] = self.basicTasksCompleted
         jsonObj["intermediateTasksCompleted"] = self.intermediateTasksCompleted
         jsonObj["advancedTasksCompleted"] = self.advancedTasksCompleted
-        jsonObj["badges"] = self.badges
+        jsonObj["badges"] = [b.value for b in self.badges]
         jsonObj["ratedBattleHistory"] = [battle.toJson() for battle in self.ratedBattleHistory]
         jsonObj["duelHistory"] = [duel.toJson() for duel in self.duelHistory]
         jsonObj["breakPromotion"] = None if not self.breakPromotion else self.breakPromotion.value
@@ -587,6 +730,19 @@ class BasePlayer:
             jsonObj["stipend"] = self.stipend
         if self.packsToOpen:
             jsonObj["packsToOpen"] = self.packsToOpen
+        if self.plushies:
+            jsonObj["plushies"] = [p.value for p in self.plushies]
+        if self.challenge:
+            jsonObj["challenge"] = self.challenge.toJson()
+        if self.gymHandicap:
+            jsonObj["gymHandicap"] = {k.value: v for k, v in self.gymHandicap.items()}
+        jsonObj["winloss"] = {k.name: v for k, v in self.winloss.items()}
+        if self.studyableTrainers:
+            jsonObj["studyableTrainers"] = self.studyableTrainers.copy()
+        if self.recentlyStudied:
+            jsonObj["recentlyStudied"] = self.recentlyStudied.copy()
+        if self.consumedItems:
+            jsonObj["consumedItems"] = self.consumedItems.copy()
         return jsonObj
     
     @classmethod
@@ -638,6 +794,9 @@ class BasePlayer:
         currentTile = Tile.fromCoords(jsonObj["currentTile"])
         types = [EnergyType(t) for t in jsonObj["types"]]
         level = jsonObj["level"]
+        pokemonLevel = 5
+        if "pokemonLevel" in jsonObj:
+            pokemonLevel = jsonObj["pokemonLevel"]
         movement = jsonObj["movement"]
         routeMovement = jsonObj["routeMovement"]
         rideBonusUsed = jsonObj["rideBonusUsed"]
@@ -653,7 +812,7 @@ class BasePlayer:
         basicTasksCompleted = jsonObj["basicTasksCompleted"]
         intermediateTasksCompleted = jsonObj["intermediateTasksCompleted"]
         advancedTasksCompleted = jsonObj["advancedTasksCompleted"]
-        badges = jsonObj["badges"]
+        badges = [Badge(b) for b in jsonObj["badges"]]
         ratedBattleHistory = [BattleResult.fromJson(battle) for battle in jsonObj["ratedBattleHistory"]]
         duelHistory = [BattleResult.fromJson(duel) for duel in jsonObj["duelHistory"]]
         breakPromotion = None if not jsonObj["breakPromotion"] else BreakPromotionReq(jsonObj["breakPromotion"])
@@ -676,6 +835,27 @@ class BasePlayer:
         packsToOpen = 0
         if 'packsToOpen' in jsonObj:
             packsToOpen = jsonObj["packsToOpen"]
+        plushies = []
+        if 'plushies' in jsonObj:
+            plushies = [Plushie(p) for p in jsonObj["plushies"]]
+        challenge = None
+        if 'challenge' in jsonObj:
+            challenge = ChallengeAction.fromJson(jsonObj["challenge"])
+        gymHandicap = None
+        if 'gymHandicap' in jsonObj:
+            gymHandicap = {Badge(k): v for k, v in jsonObj["gymHandicap"].items()}
+        winloss = {}
+        if "winloss" in jsonObj:
+            winloss = {ResultReport[k]: v for k, v in jsonObj["winloss"].items()}
+        studyableTrainers = None
+        if 'studyableTrainers' in jsonObj:
+            studyableTrainers = {int(k): v for k, v in jsonObj["studyableTrainers"].items()}
+        recentlyStudied = None
+        if 'recentlyStudied' in jsonObj:
+            recentlyStudied = {int(k): v for k, v in jsonObj["recentlyStudied"].items()}
+        consumedItems = None
+        if 'consumedItems' in jsonObj:
+            consumedItems = {int(k): v for k, v in jsonObj["consumedItems"].items()}
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
@@ -683,6 +863,7 @@ class BasePlayer:
                    currentTile=currentTile,
                    types=types,
                    level=level,
+                   pokemonLevel=pokemonLevel,
                    currency=currency,
                    movement=movement,
                    routeMovement=routeMovement,
@@ -706,7 +887,14 @@ class BasePlayer:
                    aceHotshotWins=aceHotshotWins,
                    aceNewStarCount=aceNewStarCount,
                    stipend=stipend,
-                   packsToOpen=packsToOpen)
+                   packsToOpen=packsToOpen,
+                   plushies=plushies,
+                   challenge=challenge,
+                   gymHandicap=gymHandicap,
+                   winloss=winloss,
+                   studyableTrainers=studyableTrainers,
+                   recentlyStudied=recentlyStudied,
+                   consumedItems=consumedItems)
 
 
 class CurrentPlayer(BasePlayer):

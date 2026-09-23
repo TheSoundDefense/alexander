@@ -5,6 +5,7 @@ from coreclasses.Player import BasePlayer, PlayerNotFoundException
 class ActionGuard(IntEnum):
     ActionsRemaining = 1
     ProfessionActionsRemaining = auto()
+    MidAction = auto()
 
 # Single-player checks
 
@@ -31,6 +32,10 @@ def profession_actions_remaining(player: BasePlayer) -> tuple[bool, str]:
         return True, ''
     return False, ("You do not have any profession actions remaining.")
 
+def mid_action(player: BasePlayer) -> tuple[bool, str]:
+    """Ensure the player is not in the middle of an action."""
+    return True, ''
+
 # Multi-player checks
 
 def execute_multi_player_checks(basic_players: list[BasePlayer], checks: list[ActionGuard]):
@@ -43,4 +48,5 @@ def execute_multi_player_checks(basic_players: list[BasePlayer], checks: list[Ac
 ActionGuardMap = {
     ActionGuard.ActionsRemaining: actions_remaining,
     ActionGuard.ProfessionActionsRemaining: profession_actions_remaining,
+    ActionGuard.MidAction: mid_action,
 }

@@ -11,15 +11,20 @@ from commands.user_updates import (nickname_backend, sprite_override_backend, my
 from commands.battle_management import (battle_backend, respond_backend, cancel_backend, cancel_rated_backend,
                                         report_results_backend, close_rated_signups_backend, leader_rated_input_backend,
                                         trainers4autocomplete, mybattles4autocomplete, reset_rated_signups_backend)
+from commands.challenge import (challenge_backend, complete_gym_challenge_backend, gymchallengers4autocomplete,
+                                plushies4autocomplete)
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
 from commands.move import move_backend, movedestinations4autocomplete
 from commands.inventory import inventory_display
+from commands.search import search_backend, search_confirmed, search_remove_item
 from commands.survey import fishing_backend, fishing_confirmed, fishingtiles4autocomplete, survey_backend, survey_confirmed
+from commands.turnend import endturn_backend
 from commands.undo import undo_backend, undo_confirmed
 from commands.wallet import wallet_display
-from data_private import (gm_userid, cogm_userids, gym_leader_userids, private_bot_token, leader_alerts_channel,
+from data_private import (gm_userid, cogm_userids, private_bot_token, leader_alerts_channel, leader_userids_dict,
                           gm_alerts_channel, announcements_channel)
 from enums.battle import BattleType
+from enums.items import Badge, Plushie
 from enums.messages import CardType, ReturnField
 from enums.player import Start
 from enums.pokemon import EnergyType
@@ -32,7 +37,7 @@ from utils.easy_button import easy_button_callback
 from utils.ez_modal import easy_modal_callback
 from utils.message_utils import send_message
 from utils.registry import PlayerRegistry
-from utils.startup import initialize_caches, startup_cleanup, loadPokedex, loadWorldMap, loadItemCatalog, loadSurveyData
+from utils.startup import initialize_caches, startup_cleanup, loadWorldData
 
 
 bot = Client(intents=Intents.DEFAULT)
@@ -80,7 +85,7 @@ def is_gym_leader():
     """This command may only be ran by an admin or Gym Leader."""
 
     async def check(ctx: BaseContext) -> bool:
-        return (ctx.author_id in gym_leader_userids or
+        return (ctx.author_id in leader_userids_dict or
                 ctx.author_id in cogm_userids or
                 ctx.author_id == gm_userid)
 
@@ -591,6 +596,62 @@ async def leader_ratedBattle_input(ctx: SlashContext, player_won: str, player_mo
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""challenge"""
+
+
+@battle.subcommand(sub_cmd_name="challenge",
+                     sub_cmd_description="Take on a gym leader in a battle for a badge.")
+@command_handler
+async def challenge(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = challenge_backend(userid=str(ctx.author_id))
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""complete_gym_challenge"""
+
+
+@base_admin_command.subcommand(sub_cmd_name="complete_gym_challenge",
+                               sub_cmd_description="Award a badge if the player beat you -- or don't if you won ;)")
+@slash_option(name="badge", description="Which badge were they challenging for?",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name=b.name, value=b.value) for b in Badge])
+@slash_option(name="trainer", description="Which trainer issued this challenge?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="success", description="Will you award them a badge?",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name="Yes, they succeeded", value="True"),
+              SlashCommandChoice(name="No, I beat them ;)", value="False")])
+@slash_option(name="plushie1", description="Did they earn a plushie? Give them their prize! :)",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="plushie2", description="Did they earn a plushie? Give them their prize! :)",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="plushie3", description="Did they earn a plushie? Give them their prize! :)",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@check(is_gym_leader())
+@command_handler
+async def complete_gym_challenge(ctx: SlashContext, trainer: str, badge: str, success: str,
+                                 plushie1: str = None, plushie2: str = None, plushie3: str = None):
+    await ctx.defer(ephemeral=True)
+
+    if success == 'True':
+        success = True
+    else:
+        success = False
+    return_fields = complete_gym_challenge_backend(badge=Badge(badge),
+                                                   userid=trainer,
+                                                   success=success,
+                                                   plushie1=Plushie(plushie1) if plushie1 else None,
+                                                   plushie2=Plushie(plushie2) if plushie2 else None,
+                                                   plushie3=Plushie(plushie3) if plushie3 else None)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """travel"""
 
 
@@ -635,6 +696,45 @@ async def survey_callback(ctx: ComponentContext, normalizedCoords: str):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""search"""
+
+
+@explore.subcommand(sub_cmd_name="search",
+                    sub_cmd_description="Look for useful items in your current location.")
+@command_handler
+async def search_command(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = search_backend(userid=str(ctx.author_id))
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("searchconfirmation")
+async def search_callback(ctx: ComponentContext, normalizedCoords: str):
+    await ctx.defer(edit_origin=True)
+
+    coords = normalizedCoords.replace("__",",").replace("_","-")
+    return_fields = search_confirmed(userid=str(ctx.author_id),
+                                     coords=coords)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_button_callback("searchitemselect")
+async def search_remove_item_callback(ctx: ComponentContext, normalizedItem: str, normalizedActionId: str):
+    await ctx.defer(edit_origin=True)
+
+    removedItem = normalizedItem.replace("_","-")
+    actionId = normalizedActionId.replace("_","-")
+    return_fields = search_remove_item(userid=str(ctx.author_id),
+                                       removedItem=removedItem,
+                                       actionId=actionId)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """fishing"""
 
 
@@ -659,6 +759,22 @@ async def fishing_callback(ctx: ComponentContext, normalizedCoords: str):
     coords = normalizedCoords.replace("__",",").replace("_","-")
     return_fields = fishing_confirmed(userid=str(ctx.author_id),
                                       coords=coords)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""endturn"""
+
+
+@base_admin_command.subcommand(sub_cmd_name="endturn",
+                   sub_cmd_description="Move to the next turn")
+@command_handler
+@check(is_admin())
+async def endturn(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = endturn_backend()
 
     await process_return_fields(ctx, return_fields)
 
@@ -880,6 +996,25 @@ def autocomplete_party(ctx: AutocompleteContext):
 
     return party
 
+@autocomplete_field(complete_gym_challenge, "plushie1")
+@autocomplete_field(complete_gym_challenge, "plushie2")
+@autocomplete_field(complete_gym_challenge, "plushie3")
+@autocomplete_handler()
+def autocomplete_gym_plushies(ctx: AutocompleteContext):
+    """Fetch a list of all plushies given by the gym specified in argument 0"""
+
+    if len(ctx.args) < 1 or ctx.args[0] not in [b.value for b in Badge]:
+        return [{
+            "name": "You must select which badge you're giving out first. "
+                    "Please delete the command and try again.",
+            "value": "",
+            "match_words": []
+        }]
+
+    options = plushies4autocomplete(badge=ctx.args[0])
+
+    return options
+
 @autocomplete_handler()
 def autocomplete_currentparty(ctx: AutocompleteContext):
     """Fetch a list of all pokemon in the player's current party"""
@@ -897,9 +1032,9 @@ def autocomplete_currentparty(ctx: AutocompleteContext):
 def autocomplete_trainers(ctx: AutocompleteContext):
     """Fetch a list of all trainers playing Destined to Defend"""
 
-    party = trainers4autocomplete()
+    options = trainers4autocomplete()
 
-    return party
+    return options
 
 @autocomplete_field(cancel, "battle")
 @autocomplete_field(report_result, "battle")
@@ -907,18 +1042,27 @@ def autocomplete_trainers(ctx: AutocompleteContext):
 def autocomplete_my_battles(ctx: AutocompleteContext):
     """Fetch a list of all battles in active_battles that the user is involved in"""
 
-    party = mybattles4autocomplete(str(ctx.author.id), only_unconfirmed=False)
+    options = mybattles4autocomplete(str(ctx.author.id), only_unconfirmed=False)
 
-    return party
+    return options
 
 @autocomplete_field(respond, "challenge")
 @autocomplete_handler()
 def autocomplete_my_unconfirmed_battles(ctx: AutocompleteContext):
     """Fetch a list of only the battles that the user has yet to RSVP for"""
 
-    party = mybattles4autocomplete(str(ctx.author.id), only_unconfirmed=True)
+    options = mybattles4autocomplete(str(ctx.author.id), only_unconfirmed=True)
 
-    return party
+    return options
+
+@autocomplete_field(complete_gym_challenge, "trainer")
+@autocomplete_handler()
+def autocomplete_gym_challengers(ctx: AutocompleteContext):
+    """Fetch a list of all the trainers who have pending challenges and which gym they're challenging"""
+
+    options = gymchallengers4autocomplete()
+
+    return options
 
 @autocomplete_field(fishing_command, "tile")
 @autocomplete_handler()
@@ -932,13 +1076,10 @@ def autocomplete_fishing_tiles(ctx: AutocompleteContext):
 # -------------------------------------------------------------------------------------------------------------------- #
 
 
-# Load anything we need from /gamedata
-loadPokedex()
-loadWorldMap()
-loadItemCatalog()
-loadSurveyData()
+# Load anything we need from /gamedata.
+loadWorldData()
 
-# Initialize the player caches.
+# Initialize the player and state caches.
 initialize_caches()
 
 # Any special cleanup.

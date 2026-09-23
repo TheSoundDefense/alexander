@@ -10,7 +10,7 @@ from coreclasses.Pokemon import Species, SpeciesMap
 from coreclasses.Tile import Tile, WorldMap
 from enums.world import Terrain
 from info.state_files import ALL_STATE_FILES
-from info.world import AltSurveyChances, EventFishingChances, FishingChances, SurveyChances
+from info.world import AltSurveyChances, EventFishingChances, FishingChances, SearchTable, SurveyChances
 from utils.locks import GetFileLock
 from utils.registry import PlayerRegistry
 from utils.state_io import read_state_json, StateCache
@@ -36,6 +36,13 @@ def initialize_caches():
     # Create all the state file paths.
     paths = [Path("gamestate") / filename for filename in ALL_STATE_FILES]
     StateCache.initializeKeys(paths)
+
+def loadWorldData():
+    loadPokedex()
+    loadWorldMap()
+    loadItemCatalog()
+    loadSurveyData()
+    loadSearchTable()
 
 def loadPokedex():
     pokedexFile = Path("gamedata") / "pokedex.json"
@@ -95,3 +102,13 @@ def loadSurveyData():
     for biomeStr, chances in eventFishingChances.items():
         biome = Terrain(biomeStr)
         EventFishingChances[biome] = chances
+
+def loadSearchTable():
+    searchTableFile = Path("gamedata") / "search_table.json"
+    with GetFileLock(str(searchTableFile)):
+        with open(searchTableFile, "r") as f:
+            searchTable = json.load(f)
+
+    for biomeStr, chances in searchTable.items():
+        biome = Terrain(biomeStr)
+        SearchTable[biome] = chances
