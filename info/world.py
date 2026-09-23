@@ -58,8 +58,6 @@ MovementCostMap = {
     Terrain.WildGrasslands: 1,
 }
 
-dexCompletionGoals = {40: 0, 80: 1, 120: 2, 160: 3, 200: 4, 240: 5, 280: 6, 320: 7, 360: 8}
-
 hiddenBiomeOnly = {'zygarde-10': "Hollow World",
                    'brute-bonnet': "Hollow World",
                    'sandy-shocks': "Hollow World",

@@ -1,6 +1,9 @@
 from enums.pokemon import EnergyType
 
 
+dexCompletionGoals = {40: 0, 80: 1, 120: 2, 160: 3, 200: 4, 240: 5, 280: 6, 320: 7, 360: 8}
+
+
 badge3_reward_pkmn = {
     EnergyType.Normal: ['kecleon', 'oranguru', 'audino'],
     EnergyType.Fighting: ['mankey', 'shroomish', 'mienfoo'],
