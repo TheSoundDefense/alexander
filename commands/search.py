@@ -152,10 +152,10 @@ def search_confirmed(userid: str, coords: str):
                                                                     searchChances,
                                                                     userid)
 
-    # If there are only two items found, we can consider the action
+    # If there are two or fewer items found, we can consider the action
     # resolved. Otherwise, it is unresolved, and the player needs to be
     # prompted to discard an item.
-    resolved = len(foundItems) == 2
+    resolved = len(foundItems) <= 2
     basePlayer = BasePlayer.load(userid)
     action = SearchAction(coords=coords,
                           foundItems=foundItems,
@@ -178,18 +178,28 @@ def search_create_buttons(foundItems: list[str], actionId: str):
     # Create a row of buttons representing an item that should be dropped.
     buttons = []
     normalizedActionId = actionId.replace("-","_")
+    # Deduplicate items (and note which are duplicates).
+    itemCount = {}
     for item in foundItems:
+        if item not in itemCount:
+            itemCount[item] = 1
+        else:
+            itemCount[item] += 1
+    for item in itemCount:
         itemName = ItemCatalog[item].displayName
+        if itemCount[item] > 1:
+            itemName += (" (1)")
+        normalizedItem = item.replace("-","_")
         itemButton = build_easy_button("searchitemselect",
                                        itemName,
-                                       item,
+                                       normalizedItem,
                                        normalizedActionId)
         buttons.append(itemButton)
 
     itemString = "\n".join([ItemCatalog[i].displayName for i in foundItems])
     message = ("You found the following items in your search:\n"
                f"{itemString}\n\n"
-               "You must discard one item. Which one will you discard?")
+               "You must discard one item. Which will you discard?")
     return {
         ReturnField.Message: message,
         ReturnField.Components: buttons
@@ -243,7 +253,7 @@ def search_finalize(searchTile: Tile,
         else:
             searchResults.append(ItemCatalog[item].displayName)
     searchResults.append(ItemCatalog[typeShard].displayName)
-    searchResults.append("An Oran Berry")
+    searchResults.append("Oran Berry")
     searchResultString = "\n".join(searchResults)
     embedMessage = (f"While searching on {searchTile.getDisplayString()}, you found:\n\n"
                     f"{searchResultString}\n\n"

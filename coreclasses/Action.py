@@ -897,7 +897,6 @@ class SurveyAction(PlayerAction):
 # Search
 
 class SearchAction(PlayerAction):
-    @abstractmethod
     def __init__(self,
                  coords: str,
                  foundItems: list[str],
