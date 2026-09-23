@@ -3,56 +3,56 @@ from enums.pokemon import EnergyType
 
 badge_info = {
     Badge.Morgan: {
-        'name': "Rumble Badge",
+        'name': Badge.Morgan.value,
         'leader': "Morgan",
         'city': "Halley Town",
         'types': [EnergyType.Ghost, EnergyType.Ice],
         'minorType': EnergyType.Steel},
 
     Badge.Daphne: {
-        'name': "Plant Badge",
+        'name': Badge.Daphne.value,
         'leader': "Daphne",
         'city': "Split Peaks",
         'types': [EnergyType.Grass, EnergyType.Flying],
         'minorType': EnergyType.Normal},
 
     Badge.Frederick: {
-        'name': "Fairy Badge",
+        'name': Badge.Frederick.value,
         'leader': "Frederick",
         'city': "Whiterock",
         'types': [EnergyType.Bug, EnergyType.Flying],
         'minorType': EnergyType.Poison},
 
     Badge.Antonio: {
-        'name': "Psychic Badge",
+        'name': Badge.Antonio.value,
         'leader': "Antonio",
         'city': "Torne",
         'types': [EnergyType.Dragon, EnergyType.Ground],
         'minorType': EnergyType.Fire},
 
     Badge.Ivan: {
-        'name': "Iceberg Badge",
+        'name': Badge.Ivan.value,
         'leader': "Ivan",
         'city': "Breenth",
         'types': [EnergyType.Rock, EnergyType.Electric],
         'minorType': EnergyType.Steel},
 
     Badge.Eloise: {
-        'name': "Blaze Badge",
+        'name': Badge.Eloise.value,
         'leader': "Eloise",
         'city': "Emerald City",
         'types': [EnergyType.Ghost, EnergyType.Psychic],
         'minorType': EnergyType.Fire},
 
     Badge.Callum: {
-        'name': "Detox Badge",
+        'name': Badge.Callum.value,
         'leader': "Callum",
         'city': "Azur City",
         'types': [EnergyType.Dark, EnergyType.Fighting],
         'minorType': EnergyType.Poison},
 
     Badge.Florence: {
-        'name': "Hunt Badge",
+        'name': Badge.Florence.value,
         'leader': "Florence",
         'city': "Lysen",
         'types': [EnergyType.Water, EnergyType.Fairy],

@@ -30,15 +30,15 @@ class ItemType(StrEnum):
     Untradeable = "Untradeable"
     WeatherStone = "Weather Stone"
 
-class Badge(StrEnum):  # TODO: input ACTUAL DtD badges
-    Morgan = "Rumble Badge"
-    Daphne = "Plant Badge"
-    Frederick = "Fairy Badge"
-    Antonio = "Psychic Badge"
-    Ivan = "Iceberg Badge"
-    Eloise = "Blaze Badge"
-    Callum = "Detox Badge"
-    Florence = "Hunt Badge"
+class Badge(StrEnum):
+    Morgan = "Deserted Badge"
+    Daphne = "Bridge Badge"
+    Frederick = "Cliff Badge"
+    Antonio = "Crucible Badge"
+    Ivan = "Beach Badge"
+    Eloise = "Resolution Badge"
+    Callum = "Street Badge"
+    Florence = "Ripple Badge"
 
 class Plushie(StrEnum):
     Bulbasaur = "Bulbasaur Plushie"
