@@ -25,7 +25,7 @@ def endturn_backend():
     # Check whether any pokedex completion rewards have been achieved
     rewards = []
     for goal in dexCompletionGoals:
-        if gamestate.turnEndDexCount < goal <= dexProgress:
+        if gamestate.getPokedexCount() < goal <= dexProgress:
             rewards.append(dexCompletionGoals[goal])
 
     # Store the end-player-in-progress for easier reference.
@@ -71,8 +71,6 @@ def endturn_backend():
 
     # Update the gamestate turn
     gamestate.advanceTurn()
-    # Record the pokedex completion status at the start of next turn
-    gamestate.turnEndDexCount = dexProgress
     gamestate.save()
 
 

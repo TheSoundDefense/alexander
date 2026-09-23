@@ -46,7 +46,7 @@ def fishing_checks(userid: str, fishingCoords: str):
     if fishingBiome not in (Terrain.Ocean, Terrain.Coastal):
         return False, ("You can't fish on dry land! Use the `survey` command "
                        "to search for Pokemon on land."), None
-    if not GameState.load().turnEndDexCount >= 40:
+    if not GameState.load().getPokedexCount() >= 40:
         return False, ("You can't fish until you get access to a fishing rod! "
                        "You and your compatriots will need to discover more Pokemon."), None
     currentTile = CurrentPlayer.load(userid).currentTile

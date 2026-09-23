@@ -9,9 +9,6 @@ class GameState:
     # This class can only be instantiated from JSON.
     def __init__(self, jsonObj):
         self.turn: int = jsonObj["turn"] if 'turn' in jsonObj else 1
-        self.turnEndDexCount: int = 0
-        if "turnEndDexCount" in jsonObj:
-            self.turnEndDexCount = jsonObj["turnEndDexCount"]
         self.pokedex = {}
         if "pokedex" in jsonObj:
             self.pokedex = {p: {Terrain(b) for b in bl} for p, bl in jsonObj["pokedex"].items()}
@@ -87,7 +84,6 @@ class GameState:
         jsonObj["queuedPokedex"] = {p: [b.value for b in bl] for p, bl in self.queuedPokedex.items()}
         jsonObj["bugContestComplete"] = self.bugContestComplete
         jsonObj["hiddenDiscoveries"] = self.hiddenDiscoveries.copy()
-        jsonObj["turnEndDexCount"] = self.turnEndDexCount
         return jsonObj
     
     def save(self):

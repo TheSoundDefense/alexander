@@ -173,7 +173,7 @@ class BasePlayer:
         
     @property
     def baseActions(self) -> int:
-        if GameState.load().turnEndDexCount >= 360:
+        if GameState.load().getPokedexCount() >= 360:
             return 3
         return 2
 
@@ -203,7 +203,7 @@ class BasePlayer:
     @property
     def baseMovement(self) -> int:
         movement = 6
-        if GameState.load().turnEndDexCount >= 40:
+        if GameState.load().getPokedexCount() >= 40:
             movement += 1
         if self.getItem('bike'):
             movement += 1
@@ -225,7 +225,7 @@ class BasePlayer:
     @property
     def baseFreeTaxiRides(self) -> int:
         rides = 2
-        if GameState.load().turnEndDexCount >= 320:
+        if GameState.load().getPokedexCount() >= 320:
             rides += 1
         return rides
 
