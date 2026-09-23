@@ -1,6 +1,6 @@
 from interactions import Embed
 
-from coreclasses.Action import ChallengeAction, completedChallengeAction
+from coreclasses.Action import ChallengeAction, CompletedChallengeAction
 from coreclasses.GameState import GameState
 from coreclasses.Player import BasePlayer, CurrentPlayer
 from coreclasses.Pokemon import SpeciesMap
@@ -21,16 +21,16 @@ def challenge_backend(userid):
     currentPlayer = CurrentPlayer.load(userid)
     gamestate = GameState.load()
 
-    # ok, err = execute_single_player_checks(userid, [ActionGuard.ProfessionActionsRemaining])
-    # if not ok:
-    #     return error_embed(err)
-    #
-    # # Gyms can't be challenged on the first or final turns
-    # if gamestate.turn == 1:
-    #     return error_embed("The gyms aren't open yet! Gym leaders will start taking challenges on turn 2.")
-    # if gamestate.turn == 20:
-    #     return error_embed("The registration desk has closed for the end of the season. We apologize for the "
-    #                        "inconvenience.")
+    ok, err = execute_single_player_checks(userid, [ActionGuard.ProfessionActionsRemaining])
+    if not ok:
+        return error_embed(err)
+    
+    # Gyms can't be challenged on the first or final turns
+    if gamestate.turn == 1:
+        return error_embed("The gyms aren't open yet! Gym leaders will start taking challenges on turn 2.")
+    if gamestate.turn == 20:
+        return error_embed("The registration desk has closed for the end of the season. We apologize for the "
+                           "inconvenience.")
 
     # Make sure the user hasn't already signed up for a challenge this turn
     if any([a for a in Player.queuedActions if isinstance(a, ChallengeAction)]):
@@ -118,14 +118,14 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
     else:
         challenge.result = ResultReport.Loss
 
-    # Award Plushies. Create a completedChallengeAction and put it into the player's action queue.
-    # Allow for resubmissions of this command to edit the completedChallengeAction
+    # Award Plushies. Create a CompletedChallengeAction and put it into the player's action queue.
+    # Allow for resubmissions of this command to edit the CompletedChallengeAction
     plushies = [p for p in [plushie1, plushie2, plushie3] if p]
-    newAction = completedChallengeAction(badge=badge,
+    newAction = CompletedChallengeAction(badge=badge,
                                          result=challenge.result,
                                          turn=challenge.turn + 1,
                                          plushies=plushies)
-    alreadyCompletedActions = [a for a in player.queuedActions if a.actionType == ActionType.completedChallenge]
+    alreadyCompletedActions = [a for a in player.queuedActions if a.actionType == ActionType.CompletedChallenge]
     if alreadyCompletedActions:
         alreadyCompletedActions[0] = newAction
     else:

@@ -91,8 +91,8 @@ class PlayerAction(ABC):
             return SearchAction.fromJson(jsonObj)
         if actionType == ActionType.Challenge:
             return ChallengeAction.fromJson(jsonObj)
-        if actionType == ActionType.completedChallenge:
-            return completedChallengeAction.fromJson(jsonObj)
+        if actionType == ActionType.CompletedChallenge:
+            return CompletedChallengeAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -1024,9 +1024,7 @@ class ChallengeAction(PlayerAction):
     def updatePlayer(self, player):
         # Level up the trainer and their pokemon
         player.level += 1
-        pkmnList = player.team[:]
-        for pkmn in pkmnList:
-            pkmn.level += 1
+        player.addPokemonLevel()
 
     def toJson(self) -> dict:
         jsonObj = {}
@@ -1058,9 +1056,9 @@ class ChallengeAction(PlayerAction):
 
 
 
-# completedChallenge
+# CompletedChallenge
 
-class completedChallengeAction(PlayerAction):
+class CompletedChallengeAction(PlayerAction):
     def __init__(self,
                  badge: Badge,
                  result: ResultReport,
@@ -1073,7 +1071,7 @@ class completedChallengeAction(PlayerAction):
         self.badge = badge
         self.result = result
         self.plushies = plushies
-        self.actionType = ActionType.completedChallenge
+        self.actionType = ActionType.CompletedChallenge
 
     @property
     def actionCost(self) -> int:
@@ -1165,16 +1163,3 @@ class completedChallengeAction(PlayerAction):
                    result=result,
                    turn=turn,
                    plushies=plushies)
-
-
-
-        # Grant the pokemon that was earned as a prize
-        if self.pokemon:
-            pkmn = Pokemon.createNewCatch(species=self.pokemon,
-                                          level=player.level,
-                                          trainerName=player.playerName,
-                                          registration=PkmnRegStatus.Battle)
-            if len(player.team) < 6:
-                player.team.append(pkmn)
-            else:
-                player.box.append(pkmn)

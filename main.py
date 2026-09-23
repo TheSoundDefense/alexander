@@ -83,7 +83,7 @@ def is_gym_leader():
     """This command may only be ran by an admin or Gym Leader."""
 
     async def check(ctx: BaseContext) -> bool:
-        return (ctx.author_id in leader_userids_dict.keys() or
+        return (ctx.author_id in leader_userids_dict or
                 ctx.author_id in cogm_userids or
                 ctx.author_id == gm_userid)
 
@@ -616,7 +616,7 @@ async def challenge(ctx: SlashContext):
               opt_type=OptionType.STRING, required=False, autocomplete=True)
 @slash_option(name="plushie3", description="Did they earn a plushie? Give them their prize! :)",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
-# @check(is_gym_leader())  # TODO: commented out for testing
+@check(is_gym_leader())
 @command_handler
 async def complete_gym_challenge(ctx: SlashContext, trainer: str, badge: str, success: str,
                                  plushie1: str = None, plushie2: str = None, plushie3: str = None):
@@ -940,6 +940,8 @@ def autocomplete_party(ctx: AutocompleteContext):
 
     party = party4autocomplete(str(ctx.author.id))
 
+    return party
+
 @autocomplete_field(complete_gym_challenge, "plushie1")
 @autocomplete_field(complete_gym_challenge, "plushie2")
 @autocomplete_field(complete_gym_challenge, "plushie3")
@@ -1007,8 +1009,6 @@ def autocomplete_gym_challengers(ctx: AutocompleteContext):
     options = gymchallengers4autocomplete()
 
     return options
-
-    return party
 
 @autocomplete_field(fishing_command, "tile")
 @autocomplete_handler()

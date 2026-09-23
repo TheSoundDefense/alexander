@@ -10,6 +10,6 @@ class ActionType(StrEnum):
     Move = "Move"
     Survey = "Survey"
     Challenge = "Challenge"
-    completedChallenge = "Challenge (complete!)"
+    CompletedChallenge = "Challenge (complete!)"
     Fishing = "Fishing"
     Search = "Search"

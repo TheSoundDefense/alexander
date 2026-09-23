@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from coreclasses.Item import Item, InsufficientItemException, NegativeNumberException
 from coreclasses.Pokemon import Pokemon, SpeciesMap
-from coreclasses.Action import PlayerAction, RatedBattleAction, ChallengeAction, completedChallengeAction
+from coreclasses.Action import PlayerAction, RatedBattleAction, ChallengeAction, CompletedChallengeAction
 from coreclasses.Battle import BattleResult, ResultReport
 from coreclasses.GameState import GameState
 from coreclasses.Tile import Tile
@@ -579,7 +579,7 @@ class BasePlayer:
         if updatedPlayer.challenge:
             if updatedPlayer.challenge.result == ResultReport.Unreported:
                 updatedPlayer.challenge.result = ResultReport.Loss
-                newAction = completedChallengeAction(badge=updatedPlayer.challenge.badge,
+                newAction = CompletedChallengeAction(badge=updatedPlayer.challenge.badge,
                                                      result=ResultReport.Loss,
                                                      turn=updatedPlayer.challenge.turn)
                 updatedPlayer.queuedActions.append(newAction)
@@ -669,7 +669,7 @@ class BasePlayer:
                     actionHistory = json.load(f)
             # Append the player's action queue to their action history. But first make sure it's not already there
             jsonedActions = [a.toJson() for a in self.queuedActions]
-            if jsonedActions in actionHistory:
+            if set(jsonedActions).issubset(actionHistory):
                 raise MultipleSaveException(f"{self.playerName} ({self.discordName} | {self.discordId})'s "
                                             f"queued actions were already in their action history file.")
             actionHistory += jsonedActions
@@ -738,11 +738,11 @@ class BasePlayer:
             jsonObj["gymHandicap"] = {k.value: v for k, v in self.gymHandicap.items()}
         jsonObj["winloss"] = {k.name: v for k, v in self.winloss.items()}
         if self.studyableTrainers:
-            jsonObj["studyableTrainers"] = self.studyableTrainers
+            jsonObj["studyableTrainers"] = self.studyableTrainers.copy()
         if self.recentlyStudied:
-            jsonObj["recentlyStudied"] = self.recentlyStudied
+            jsonObj["recentlyStudied"] = self.recentlyStudied.copy()
         if self.consumedItems:
-            jsonObj["consumedItems"] = self.consumedItems
+            jsonObj["consumedItems"] = self.consumedItems.copy()
         return jsonObj
     
     @classmethod
