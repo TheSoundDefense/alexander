@@ -4,12 +4,14 @@ from random import randint
 from uuid import uuid1
 
 from coreclasses.Item import Item, ItemCatalog
-from coreclasses.Pokemon import SpeciesMap
+from coreclasses.Pokemon import Pokemon, SpeciesMap
 from coreclasses.Tile import Tile
 from enums.actions import ActionType
 from enums.battle import ResultReport
+from enums.items import Badge, Plushie
 from enums.pokemon import PkmnRegStatus
 from enums.player import Currency
+from info.gyms import badge_info
 from utils.message_utils import format_list_with_and
 
 # Every player action class must inherit from this class.
@@ -87,6 +89,10 @@ class PlayerAction(ABC):
             return SurveyAction.fromJson(jsonObj)
         if actionType == ActionType.Search:
             return SearchAction.fromJson(jsonObj)
+        if actionType == ActionType.Challenge:
+            return ChallengeAction.fromJson(jsonObj)
+        if actionType == ActionType.completedChallenge:
+            return completedChallengeAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -155,10 +161,15 @@ class NormalBattleAction(PlayerAction):
                         if isinstance(action, NormalBattleAction) or isinstance(action, NormalMultiBattleAction)]) < 2:
                     player.aceStanding += self.aceStanding_inc
 
-            # Increase the battle count of all battle pokemon in the player's party
-            for pokemon in player.team:
-                if pokemon.registration == PkmnRegStatus.Battle:
-                    pokemon.battles += 1
+            # Adjust the player's total win/loss record
+            player.winloss[self.result] += 1
+
+            # Add to studyable battles
+            if self.turn in player.studyableTrainers:
+                if self.opponent_name not in player.studyableTrainers[self.turn]:
+                    player.studyableTrainers[self.turn].append(self.opponent_name)
+            else:
+                player.studyableTrainers[self.turn] = [self.opponent_name]
 
     def toJson(self) -> dict:
         return {
@@ -183,14 +194,12 @@ class NormalBattleAction(PlayerAction):
         battleId = jsonObj["battleId"]
         result = jsonObj["result"]
         aceStanding_inc = jsonObj["aceStandingInc"]
-        actionType = jsonObj["actionType"]
         return cls(opponent_id=opponent_id,
                    opponent_name=opponent_name,
                    turn=turn,
                    battleId=battleId,
                    result=result,
                    aceStanding_inc=aceStanding_inc,
-                   actionType=actionType,
                    actionId=actionId)
 
 
@@ -261,10 +270,17 @@ class NormalMultiBattleAction(PlayerAction):
                         if isinstance(action, NormalBattleAction) or isinstance(action, NormalMultiBattleAction)]) < 2:
                     player.aceStanding += self.aceStanding_inc
 
-            # Increase the battle count of all battle pokemon in the player's party
-            for pokemon in player.team:
-                if pokemon.registration == PkmnRegStatus.Battle:
-                    pokemon.battles += 1
+            # Adjust the player's total win/loss record
+            player.winloss[self.result] += 1
+
+            # Add to studyable battles
+            if self.turn in player.studyableTrainers:
+                if self.opponent_name not in player.studyableTrainers[self.turn]:
+                    player.studyableTrainers[self.turn] += (self.opponent_name)
+                if self.opponent2_name not in player.studyableTrainers[self.turn]:
+                    player.studyableTrainers[self.turn] += (self.opponent2_name)
+            else:
+                player.studyableTrainers[self.turn] = [self.opponent_name, self.opponent2_name]
 
     def toJson(self) -> dict:
         return {
@@ -293,7 +309,6 @@ class NormalMultiBattleAction(PlayerAction):
         battleId = jsonObj["battleId"]
         result = jsonObj["result"]
         aceStanding_inc = jsonObj["aceStandingInc"]
-        actionType = jsonObj["actionType"]
         return cls(participants=participants,
                    opponent_name=opponent_name,
                    ally_name=ally_name,
@@ -302,7 +317,6 @@ class NormalMultiBattleAction(PlayerAction):
                    battleId=battleId,
                    result=result,
                    aceStanding_inc=aceStanding_inc,
-                   actionType=actionType,
                    actionId=actionId)
 
 
@@ -408,6 +422,16 @@ class RatedBattleAction(PlayerAction):
                 if pokemon.registration == PkmnRegStatus.Battle:
                     pokemon.battles += 1
 
+            # Adjust the player's total win/loss record
+            player.winloss[self.result] += 1
+
+            # Add to studyable battles
+            if self.turn in player.studyableTrainers:
+                if self.opponent_name not in player.studyableTrainers[self.turn]:
+                    player.studyableTrainers[self.turn].append(self.opponent_name)
+            else:
+                player.studyableTrainers[self.turn] = [self.opponent_name]
+
     def toJson(self) -> dict:
         return {
             "actionType": self.actionType,
@@ -439,7 +463,6 @@ class RatedBattleAction(PlayerAction):
         result = jsonObj["result"]
         lossStanding_inc = jsonObj["lossStanding_inc"]
         following_inc = jsonObj["following_inc"]
-        actionType = jsonObj["actionType"]
         return cls(opponent_id=opponent_id,
                    opponent_name=opponent_name,
                    player_mons_left=player_mons_left,
@@ -450,7 +473,6 @@ class RatedBattleAction(PlayerAction):
                    result=result,
                    lossStanding_inc=lossStanding_inc,
                    following_inc=following_inc,
-                   actionType=actionType,
                    actionId=actionId)
 
 
@@ -539,6 +561,16 @@ class DuelAction(PlayerAction):
                 if pokemon.registration == PkmnRegStatus.Battle:
                     pokemon.battles += 1
 
+            # Adjust the player's total win/loss record
+            player.winloss[self.result] += 1
+
+            # Add to studyable battles
+            if self.turn in player.studyableTrainers:
+                if self.opponent_name not in player.studyableTrainers[self.turn]:
+                    player.studyableTrainers[self.turn].append(self.opponent_name)
+            else:
+                player.studyableTrainers[self.turn] = [self.opponent_name]
+
     def toJson(self) -> dict:
         return {
             "actionType": self.actionType,
@@ -571,6 +603,7 @@ class DuelAction(PlayerAction):
                    free=free,
                    actionType=actionType,
                    actionId=actionId)
+
 
 # Duel Receive
 
@@ -632,6 +665,16 @@ class DuelReceiveAction(PlayerAction):
             for pokemon in player.team:
                 if pokemon.registration == PkmnRegStatus.Battle:
                     pokemon.battles += 1
+
+            # Adjust the player's total win/loss record
+            player.winloss[self.result] += 1
+
+            # Add to studyable battles
+            if self.turn in player.studyableTrainers:
+                if self.opponent_name not in player.studyableTrainers[self.turn]:
+                    player.studyableTrainers[self.turn].append(self.opponent_name)
+            else:
+                player.studyableTrainers[self.turn] = [self.opponent_name]
 
     def toJson(self) -> dict:
         return {
@@ -762,6 +805,7 @@ class MoveAction(PlayerAction):
                    locked=locked,
                    actionId=actionId)
 
+
 # Survey
 
 class SurveyAction(PlayerAction):
@@ -848,6 +892,7 @@ class SurveyAction(PlayerAction):
                    fishing=fishing,
                    freeAction=freeAction,
                    actionId=actionId)
+
 
 # Search
 
@@ -936,3 +981,200 @@ class SearchAction(PlayerAction):
         if actionType == ActionType.Search:
             return SearchAction.fromJson(jsonObj)
         return NotImplemented
+# Challenge
+
+class ChallengeAction(PlayerAction):
+    def __init__(self,
+                 badge: Badge,
+                 result: ResultReport,
+                 turn: int,
+                 actionId: str = None,
+                 plushies: list[Plushie] = None):
+        super().__init__(turn, actionId)
+        if plushies == None:
+            plushies = []
+        self.badge = badge
+        self.result = result
+        self.plushies = plushies
+        self.actionType = ActionType.Challenge
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 1
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return True
+
+    @property
+    def displayString(self) -> str:
+        return f"Challenged {badge_info[self.badge]['leader']} of the {badge_info[self.badge]['city']} Gym for their badge"
+
+    def lockAction(self):
+        self.locked = True
+
+    def updatePlayer(self, player):
+        # Level up the trainer and their pokemon
+        player.level += 1
+        pkmnList = player.team[:]
+        for pkmn in pkmnList:
+            pkmn.level += 1
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["badge"] = self.badge.value
+        jsonObj["result"] = self.result.value
+        jsonObj["turn"] = self.turn
+        if self.plushies:
+            jsonObj["plushies"] = [p.value for p in self.plushies]
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
+        badge = Badge(jsonObj["badge"])
+        result = ResultReport(jsonObj["result"])
+        turn = jsonObj["turn"]
+        plushies = []
+        if 'plushies' in jsonObj:
+            plushies = [Plushie(p) for p in jsonObj["plushies"]]
+        return cls(actionId=actionId,
+                   badge=badge,
+                   result=result,
+                   turn=turn,
+                   plushies=plushies)
+
+
+
+# completedChallenge
+
+class completedChallengeAction(PlayerAction):
+    def __init__(self,
+                 badge: Badge,
+                 result: ResultReport,
+                 turn: int,
+                 actionId: str = None,
+                 plushies: list[Plushie] = None):
+        super().__init__(turn, actionId)
+        if plushies == None:
+            plushies = []
+        self.badge = badge
+        self.result = result
+        self.plushies = plushies
+        self.actionType = ActionType.completedChallenge
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return True
+
+    @property
+    def isActionLocked(self) -> bool:
+        return True
+
+    @property
+    def displayString(self) -> str:
+        if self.result == ResultReport.Win:
+            message = f"Got the {self.badge.name} Badge from {badge_info[self.badge]['leader']}!"
+            if self.plushies:
+                if len(self.plushies) == 1:
+                    message += f" Got a {self.plushies[0].value} plushie!"
+                else:
+                    message += f" Got {format_list_with_and([str(p.value) for p in self.plushies])} plushies!"
+            return message
+        if self.result == ResultReport.Loss:
+            return f"Lost your gym battle against {badge_info[self.badge]['leader']} of the {badge_info[self.badge]['city']} Gym"
+
+    def lockAction(self):
+        self.locked = True
+
+    def updatePlayer(self, player):
+        # Grant the gym's badge
+        if self.result == ResultReport.Win:
+            player.badges.append(self.badge)
+
+            # Grant any plushies awarded
+            if self.plushies:
+                for plushie in self.plushies:
+                    player.plushies.append(plushie)
+
+            # Give the player a heart scale
+            player.addItem(Item(name='heart-scale', quantity=1))
+
+            # Reset the player's handicap for this gym
+            if self.badge in player.gymHandicap:
+                player.gymHandicap[self.badge] = 0
+
+        # Give out a handicap if they lost
+        if self.result == ResultReport.Loss:
+            if self.badge in player.gymHandicap:
+                player.gymHandicap[self.badge] += 2
+            else:
+                player.gymHandicap[self.badge] = 2
+
+        # Add to studyable battles
+        if self.turn in player.studyableTrainers:
+            if badge_info[self.badge]['leader'] not in player.studyableTrainers[self.turn]:
+                player.studyableTrainers[self.turn + 1].append(badge_info[self.badge]['leader'])
+        else:
+            player.studyableTrainers[self.turn + 1] = [badge_info[self.badge]['leader']]
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["badge"] = self.badge.value
+        jsonObj["result"] = self.result.value
+        jsonObj["turn"] = self.turn
+        if self.plushies:
+            jsonObj["plushies"] = [p.value for p in self.plushies]
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
+        badge = Badge(jsonObj["badge"])
+        result = ResultReport(jsonObj["result"])
+        turn = jsonObj["turn"]
+        plushies = []
+        if 'plushies' in jsonObj:
+            plushies = [Plushie(p) for p in jsonObj["plushies"]]
+        return cls(actionId=actionId,
+                   badge=badge,
+                   result=result,
+                   turn=turn,
+                   plushies=plushies)
+
+
+
+        # Grant the pokemon that was earned as a prize
+        if self.pokemon:
+            pkmn = Pokemon.createNewCatch(species=self.pokemon,
+                                          level=player.level,
+                                          trainerName=player.playerName,
+                                          registration=PkmnRegStatus.Battle)
+            if len(player.team) < 6:
+                player.team.append(pkmn)
+            else:
+                player.box.append(pkmn)

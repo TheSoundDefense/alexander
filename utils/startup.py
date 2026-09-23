@@ -112,4 +112,3 @@ def loadSearchTable():
     for biomeStr, chances in searchTable.items():
         biome = Terrain(biomeStr)
         SearchTable[biome] = chances
-    print(SearchTable)
