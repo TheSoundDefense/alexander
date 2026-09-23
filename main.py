@@ -16,6 +16,7 @@ from commands.challenge import (challenge_backend, complete_gym_challenge_backen
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
 from commands.move import move_backend, movedestinations4autocomplete
 from commands.survey import fishing_backend, fishing_confirmed, fishingtiles4autocomplete, survey_backend, survey_confirmed
+from commands.turnend import endturn_backend
 from commands.undo import undo_backend, undo_confirmed
 from commands.wallet import wallet_display
 from data_private import (gm_userid, cogm_userids, private_bot_token, leader_alerts_channel, leader_userids_dict,
@@ -606,19 +607,25 @@ async def challenge(ctx: SlashContext):
 @slash_option(name="trainer", description="Which trainer issued this challenge?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @slash_option(name="success", description="Will you award them a badge?",
-              opt_type=OptionType.BOOLEAN, required=True)
-@slash_option(name="plushie1", description="Did they earn a plushie? Give them their prize :)",
-              opt_type=OptionType.STRING, required=True, autocomplete=True)
-@slash_option(name="plushie2", description="Did they earn a plushie? Give them their prize :)",
-              opt_type=OptionType.STRING, required=True, autocomplete=True)
-@slash_option(name="plushie3", description="Did they earn a plushie? Give them their prize :)",
-              opt_type=OptionType.STRING, required=True, autocomplete=True)
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name="Yes, they succeeded", value="True"),
+              SlashCommandChoice(name="No, I beat them ;)", value="False")])
+@slash_option(name="plushie1", description="Did they earn a plushie? Give them their prize! :)",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="plushie2", description="Did they earn a plushie? Give them their prize! :)",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="plushie3", description="Did they earn a plushie? Give them their prize! :)",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
 # @check(is_gym_leader())  # TODO: commented out for testing
 @command_handler
-async def complete_gym_challenge(ctx: SlashContext, trainer: str, badge: str, success: bool,
+async def complete_gym_challenge(ctx: SlashContext, trainer: str, badge: str, success: str,
                                  plushie1: str = None, plushie2: str = None, plushie3: str = None):
     await ctx.defer(ephemeral=True)
 
+    if success == 'True':
+        success = True
+    else:
+        success = False
     return_fields = complete_gym_challenge_backend(badge=Badge(badge),
                                                    userid=trainer,
                                                    success=success,
@@ -698,6 +705,22 @@ async def fishing_callback(ctx: ComponentContext, normalizedCoords: str):
     coords = normalizedCoords.replace("__",",").replace("_","-")
     return_fields = fishing_confirmed(userid=str(ctx.author_id),
                                       coords=coords)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""endturn"""
+
+
+@base_admin_command.subcommand(sub_cmd_name="endturn",
+                   sub_cmd_description="Move to the next turn")
+@command_handler
+@check(is_admin())
+async def endturn(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = endturn_backend()
 
     await process_return_fields(ctx, return_fields)
 
