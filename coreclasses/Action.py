@@ -914,6 +914,7 @@ class SearchAction(PlayerAction):
         self.wildPoints = wildPoints
         self.resolved = resolved
         self.freeAction = freeAction
+        self.actionType = ActionType.Search
 
     @property
     def actionCost(self) -> int:
@@ -941,46 +942,56 @@ class SearchAction(PlayerAction):
         results.append("an Oran Berry")
         resultString = format_list_with_and(results) if results else "nothing"
         tileName = Tile.fromCoords(self.coords).getDisplayString()
+        resolvedString = "" if self.resolved else " (and needs to discard one)"
         return (f"Search in {tileName}, earning {self.wildPoints} "
-                f"Wild Points, and found {resultString}")
+                f"Wild Points, and found {resultString}{resolvedString}")
 
     def lockAction(self):
         pass
 
     def updatePlayer(self, player):
-        for itemName in self.foundItems:
-            item = Item(itemName, 1)
-            player.addItem(item)
-        player.addItem(Item(self.typeShard, 1))
-        player.addItem(Item("oran-berry", 1))
-        player.currency[Currency.WildsPoints] += self.wildPoints
-        player.pokemonLevel += 1
-        player.exploreCount += 1
+        if self.resolved:
+            for itemName in self.foundItems:
+                item = Item(itemName, 1)
+                player.addItem(item)
+            player.addItem(Item(self.typeShard, 1))
+            player.addItem(Item("oran-berry", 1))
+            player.currency[Currency.WildsPoints] += self.wildPoints
+            player.pokemonLevel += 1
+            player.exploreCount += 1
 
-    @abstractmethod
     def toJson(self) -> dict:
-        pass
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["coords"] = self.coords
+        jsonObj["foundItems"] = self.foundItems.copy()
+        jsonObj["typeShard"] = self.typeShard
+        jsonObj["wildPoints"] = self.wildPoints
+        jsonObj["turn"] = self.turn
+        jsonObj["resolved"] = self.resolved
+        jsonObj["freeAction"] = self.freeAction
+        return jsonObj
 
     @classmethod
     def fromJson(cls, jsonObj: dict):
-        actionType = ActionType(jsonObj["actionType"])
-        if actionType == ActionType.NormalBattle:
-            return NormalBattleAction.fromJson(jsonObj)
-        if actionType == ActionType.NormalMultiBattle:
-            return NormalMultiBattleAction.fromJson(jsonObj)
-        if actionType == ActionType.RatedBattle:
-            return RatedBattleAction.fromJson(jsonObj)
-        if actionType == ActionType.Duel:
-            return DuelAction.fromJson(jsonObj)
-        if actionType == ActionType.DuelReceive:
-            return DuelReceiveAction.fromJson(jsonObj)
-        if actionType == ActionType.Move:
-            return MoveAction.fromJson(jsonObj)
-        if actionType in (ActionType.Survey, ActionType.Fishing):
-            return SurveyAction.fromJson(jsonObj)
-        if actionType == ActionType.Search:
-            return SearchAction.fromJson(jsonObj)
-        return NotImplemented
+        actionId = jsonObj["actionId"]
+        coords = jsonObj["coords"]
+        foundItems = jsonObj["foundItems"]
+        typeShard = jsonObj["typeShard"]
+        wildPoints = jsonObj["wildPoints"]
+        turn = jsonObj["turn"]
+        resolved = jsonObj["resolved"]
+        freeAction = jsonObj["freeAction"]
+        return cls(actionId=actionId,
+                   coords=coords,
+                   foundItems=foundItems,
+                   typeShard=typeShard,
+                   wildPoints=wildPoints,
+                   turn=turn,
+                   resolved=resolved,
+                   freeAction=freeAction)
+
 # Challenge
 
 class ChallengeAction(PlayerAction):
