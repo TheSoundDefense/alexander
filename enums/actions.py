@@ -13,3 +13,4 @@ class ActionType(StrEnum):
     CompletedChallenge = "Challenge (complete!)"
     Fishing = "Fishing"
     Search = "Search"
+    RewardPokemon = "Reward Pokemon"

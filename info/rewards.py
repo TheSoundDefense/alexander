@@ -1,6 +1,7 @@
 from enums.pokemon import EnergyType
 
-badge_lv3_reward_pkmn = {
+
+badge3_reward_pkmn = {
     EnergyType.Normal: ['kecleon', 'oranguru', 'audino'],
     EnergyType.Fighting: ['mankey', 'shroomish', 'mienfoo'],
     EnergyType.Flying: ['mantyke', 'oricorio', 'chatot'],

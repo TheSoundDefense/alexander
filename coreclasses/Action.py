@@ -1167,3 +1167,83 @@ class CompletedChallengeAction(PlayerAction):
                    result=result,
                    turn=turn,
                    plushies=plushies)
+
+
+# RewardPokemon
+
+class RewardPokemonAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 professionPrize: bool,
+                 actionId: str = None,
+                 pokemon: str = ''):
+        super().__init__(turn, actionId)
+        self.professionPrize = professionPrize
+        self.pokemon = pokemon
+        self.actionType = ActionType.RewardPokemon
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return True
+
+    @property
+    def isActionLocked(self) -> bool:
+        if not self.pokemon:
+            return True
+        return False
+
+    @property
+    def displayString(self) -> str:
+        if self.pokemon:
+            return f"Got {SpeciesMap[self.pokemon].displayName} as a prize!"
+        else:
+            return f"Cashed in a prize"
+
+    def lockAction(self):
+        self.locked = True
+
+    def updatePlayer(self, player):
+        # Grant the pokemon that was earned as a prize
+        if self.pokemon:
+            pkmn = Pokemon.createNewCatch(species=self.pokemon,
+                                          level=player.pokemonLevel,
+                                          trainerName=player.playerName,
+                                          registration=PkmnRegStatus.Battle)
+            if len([True for pkmn in player.team if pkmn.registration == PkmnRegStatus.Battle]) < 6:
+                player.team.append(pkmn)
+            else:
+                player.box.append(pkmn)
+
+        # If this is a reward for getting to profession level 2, mark the reward as having been received
+        if self.professionPrize:
+            player.profPrizeReceived = True
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["pokemon"] = self.pokemon
+        jsonObj["professionPrize"] = self.professionPrize
+        jsonObj["turn"] = self.turn
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
+        pokemon = jsonObj["pokemon"]
+        professionPrize = jsonObj["professionPrize"]
+        turn = jsonObj["turn"]
+        return cls(actionId=actionId,
+                   pokemon=pokemon,
+                   professionPrize=professionPrize,
+                   turn=turn)
