@@ -844,7 +844,9 @@ class BasePlayer:
         gymHandicap = None
         if 'gymHandicap' in jsonObj:
             gymHandicap = {Badge(k): v for k, v in jsonObj["gymHandicap"].items()}
-        winloss = {ResultReport[k]: v for k, v in jsonObj["winloss"].items()}
+        winloss = {}
+        if "winloss" in jsonObj:
+            winloss = {ResultReport[k]: v for k, v in jsonObj["winloss"].items()}
         studyableTrainers = None
         if 'studyableTrainers' in jsonObj:
             studyableTrainers = {int(k): v for k, v in jsonObj["studyableTrainers"].items()}

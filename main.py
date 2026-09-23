@@ -15,6 +15,7 @@ from commands.challenge import (challenge_backend, complete_gym_challenge_backen
                                 plushies4autocomplete)
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
 from commands.move import move_backend, movedestinations4autocomplete
+from commands.search import search_backend, search_confirmed, search_remove_item
 from commands.survey import fishing_backend, fishing_confirmed, fishingtiles4autocomplete, survey_backend, survey_confirmed
 from commands.turnend import endturn_backend
 from commands.undo import undo_backend, undo_confirmed
@@ -676,6 +677,45 @@ async def survey_callback(ctx: ComponentContext, normalizedCoords: str):
     coords = normalizedCoords.replace("__",",").replace("_","-")
     return_fields = survey_confirmed(userid=str(ctx.author_id),
                                      coords=coords)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""search"""
+
+
+@explore.subcommand(sub_cmd_name="search",
+                    sub_cmd_description="Look for useful items in your current location.")
+@command_handler
+async def search_command(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = search_backend(userid=str(ctx.author_id))
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("searchconfirmation")
+async def search_callback(ctx: ComponentContext, normalizedCoords: str):
+    await ctx.defer(edit_origin=True)
+
+    coords = normalizedCoords.replace("__",",").replace("_","-")
+    return_fields = search_confirmed(userid=str(ctx.author_id),
+                                     coords=coords)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_button_callback("searchitemselect")
+async def search_remove_item_callback(ctx: ComponentContext, normalizedItem: str, normalizedActionId: str):
+    await ctx.defer(edit_origin=True)
+
+    removedItem = normalizedItem.replace("_","-")
+    actionId = normalizedActionId.replace("_","-")
+    return_fields = search_remove_item(userid=str(ctx.author_id),
+                                       removedItem=removedItem,
+                                       actionId=actionId)
 
     await process_return_fields(ctx, return_fields)
 

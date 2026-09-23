@@ -26,9 +26,9 @@ from utils.command import general_exception_handler
 # see fit.
 #
 # Decorate it with @easy_button_callback like so, specifying the name
-# of the button and the arguments:
+# of the button:
 #
-# @easy_button_callback("my_button", "playerName", "location", "dayOfWeek")
+# @easy_button_callback("my_button")
 # async def callbackFn(ctx, playerName, location, dayOfWeek):
 #   async ctx.defer(edit_origin=True)
 #   message = f"{playerName} is in {location} on {dayOfWeek}."
@@ -58,10 +58,9 @@ def build_easy_button(name: str, label: str, *args: str) -> Button:
         custom_id=buttonId
     )
 
-def easy_button_callback(buttonName: str, *args: str):
+def easy_button_callback(buttonName: str):
     def easy_button_decorator(callbackFn):
-        matchStr = DELIMETER.join([r"(\w+)" for _ in args])
-        buttonRegex = re.compile(fr"^{buttonName}_{matchStr}$")
+        buttonRegex = re.compile(fr"^{buttonName}_(\w+)$")
 
         @component_callback(buttonRegex)
         @general_exception_handler
@@ -71,9 +70,8 @@ def easy_button_callback(buttonName: str, *args: str):
             if not match:
                 await ctx.send("Invalid selection.",components=[])
                 return
-            matches = []
-            for i in range(1, len(args)+1):
-                matches.append(match.group(i))
+            matchString = match.group(1)
+            matches = matchString.split(DELIMETER)
             
             await callbackFn(ctx, *matches)
         return wrapper
