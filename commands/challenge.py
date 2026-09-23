@@ -41,14 +41,19 @@ def challenge_backend(userid):
     # Figure out what tile the user is on
     tile = currentPlayer.currentTile
     if tile.getCoordsString() in Cities.keys():
-        badge = [badge for badge in badge_info if badge_info[badge]['city'] == Cities[tile]][0]
+        badge = [badge for badge in badge_info if badge_info[badge]['city'] == Cities[tile.getCoordsString()]][0]
     else:
         return error_embed("Challenge? Challenge what gym?\n"
                            "There's no gym around here, not for miles. Head to a city and try again.")
 
     # Make sure this isn't a gym the user has already beaten (unless they have 8 badges in which case they can rematch)
-    if badge in Player.badges and Player.gymTrainerLevel < 8:
+    if badge in currentPlayer.badges and Player.gymTrainerLevel < 8:
         return error_embed("You already have this gym's badge! What are you challenging them again for?")
+
+    # Warn the player off if they have a pending challenge against this gym leader
+    if Player.challenge and badge == Player.challenge.badge and Player.challenge.result == ResultReport.Unreported:
+        return error_embed("You haven't lost yet! Don't register for your next badge until your current challenge "
+                           "to this gym is over.")
 
     # Create a ChallengeAction and add it to the player's queue
     Action = ChallengeAction(badge=badge,
@@ -58,20 +63,23 @@ def challenge_backend(userid):
     Player.save()
 
     # Create an embed to send back to the user
+    handicap = 0
+    if badge in Player.gymHandicap:
+        handicap = Player.gymHandicap[badge]
     challenge_level = len(currentPlayer.badges) + 1
     resembed = Embed(title="The die is cast!",
                      description=f"{badge_info[badge]['leader']} has been notified of your challenge. Make sure to "
                                  f"come to the gym 30 minutes before your appointed battle.\n\nGood luck, challenger."
                                  f"\n\n"
-                                 f"Your level cap is: {badge_level_caps[challenge_level] + Player.gymHandicap[badge]}. "
-                                 f"Please limit your pokemon to this level.\n"
+                                 f"Your level cap is: {badge_level_caps[challenge_level] + handicap}. "
+                                 f"Please limit your pokemon to this level if they are above it.\n"
                                  f"You are allowed to bring {badge_usable_pokemon[challenge_level]} "
                                  f"pokemon to this battle.\n"
                                  f"Please DM or ping {leader_discordNames_dict[badge_info[badge]['leader']]} "
                                  f"to schedule your battle if you haven't already.",
                      color=CardType.Trainer)
 
-    leader_id = leader_userids_dict[badge_info[badge_info[badge['leader']]]]
+    leader_id = leader_userids_dict[badge_info[badge]['leader']]
     trainer_string = f"{Player.playerName} ({Player.discordName})"
     badge_count_string = ordinal[challenge_level]
 
@@ -80,13 +88,13 @@ def challenge_backend(userid):
                          description=f"Heads up <@{leader_id}>, a new challenger approaches!\n"
                                      f"{trainer_string} wants to take you on for their "
                                      f"{badge_count_string} badge on Turn {gamestate.turn}!\n\n"
-                                     f"Player level cap: {badge_level_caps[challenge_level] + Player.gymHandicap[badge]}\n"
+                                     f"Player level cap: {badge_level_caps[challenge_level] + handicap}\n"
                                      f"Format: {badge_usable_pokemon[challenge_level]} on {badge_usable_pokemon[challenge_level]}",
                          color=CardType.Battle)
     leader_message = PlayerMessage(playerEmbeds=[leader_embed])
 
     return_fields = {ReturnField.Embeds: resembed,
-                     ReturnField.LeaderMessages: leader_message}
+                     ReturnField.LeaderMessages: [leader_message]}
 
     return return_fields
 
@@ -99,7 +107,10 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
     challenge = player.challenge
     if not challenge:
         return error_embed(f"Challenge not found:\n"
-                           f"That trainer didn't challenge for the {badge.name} last turn.")
+                           f"That trainer didn't challenge for the {badge.value} last turn.")
+    if badge != challenge.badge:
+        return error_embed(f"{player.playerName} didn't challenge {badge_info[badge]['leader']}, "
+                           f"they challenged {badge_info[challenge.badge]['leader']}!")
 
     # Flip the action's result depending on how the trainer did
     if success:
@@ -112,7 +123,7 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
     plushies = [p for p in [plushie1, plushie2, plushie3] if p]
     newAction = completedChallengeAction(badge=badge,
                                          result=challenge.result,
-                                         turn=challenge.turn,
+                                         turn=challenge.turn + 1,
                                          plushies=plushies)
     alreadyCompletedActions = [a for a in player.queuedActions if a.actionType == ActionType.completedChallenge]
     if alreadyCompletedActions:
@@ -126,7 +137,7 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
     if success:
         plushieString = "\nYou have given them no plushies."
         if plushies:
-            plushieString = f"\nYou have given them a commemorative {format_list_with_and([p.name for p in plushies])}."
+            plushieString = f"\nYou also gave them a commemorative {format_list_with_and([p.value for p in plushies])}."
         prizesString = ''
         if len(player.badges) == 2:
             prizesString = (f"\n\nYou just gave {player.playerName} their third badge! It's traditional that you should "
@@ -142,15 +153,13 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
                                 f"in a profession for the first time! Don't worry, though -- "
                                 f"this doesn't go through you at all.")
         leader_embed = Embed(title="Result recorded",
-                             description=f"You have awarded the {badge.name} to {player.playerName}. "
+                             description=f"You have awarded the {badge.value} to {player.playerName}. "
                                          f"Today, they join the proud ranks of those your gym has approved."
                                          f"{plushieString}{prizesString}",
                              color=CardType.Trainer)
-        if badge_info[badge]['badge_url']:
-            leader_embed.set_thumbnail(badge_info[badge]['badge_url'])
     else:
         leader_embed = Embed(title="Result recorded",
-                             description=f"{player.playerName} did not earn the {badge.name} this day.",
+                             description=f"{player.playerName} did not earn the {badge.value} this day.",
                              color=CardType.Trainer)
 
     # Make an embed for the challenger
@@ -158,7 +167,7 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
     if success:
         plushieString = ''
         if plushies:
-            plushieString = (f"You got a commemorative {format_list_with_and([p.name for p in plushies])} "
+            plushieString = (f"You got a commemorative {format_list_with_and([p.value for p in plushies])} "
                              f"for your exceptional win.")
         prizesString = ''
         if len(player.badges) == 2:
@@ -176,11 +185,11 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
                                 f"in a profession for the first time! You can pick any pokemon from the "
                                 f"`Profession 2` section in the `Reward Pokemon` tab of the Pokepedia, then use "
                                 f"the `/dtd prize_pokemon` action to lock in your choice.")
-        challenger_embed = Embed(title=f"{badge_info[badge]['name']} get!",
+        challenger_embed = Embed(title=f"{badge.value} get!",
                                  description=f"Congratulations! By beating {leaderName} in a gym "
                                              f"challenge, you've obtained your {ordinal[len(player.badges) +1]} badge: "
-                                             f"the {badge.name}!\n"
-                                             f"Plus got a heart scale, too!\n\n"
+                                             f"the {badge.value}!\n"
+                                             f"Plus you got a heart scale, too!\n\n"
                                              f"{plushieString}{prizesString}",
                                  color=CardType.Trainer)
     else:
@@ -189,10 +198,10 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
                                              f"trainers. There's no shame in losing to them. Go to the pokemon center "
                                              f"and heal up -- it's training time.",
                                  color=CardType.Trainer)
-    challenger_message = PlayerMessage(playerEmbeds=[challenger_embed])
+    challenger_message = PlayerMessage(playerId=player.discordId, playerEmbeds=[challenger_embed])
 
     return_fields = {ReturnField.Embeds: leader_embed,
-                     ReturnField.OtherPlayerMessages: challenger_message}
+                     ReturnField.OtherPlayerMessages: [challenger_message]}
 
     return return_fields
 
@@ -200,22 +209,26 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
 def gymchallengers4autocomplete() -> list[dict]:
     registry = PlayerRegistry.load()
     options = []
-    for userid, _ in registry.registryDict:
+    processedOptions = []
+    for userid, _ in registry:
         player = BasePlayer.load(userid)
-        openChallenges = [a for a in player.queuedActions
-                         if isinstance(a, ChallengeAction)
-                         and a.result == ResultReport.Unreported]
-        if openChallenges:
-            openChallenge = openChallenges[0]
-            badgeText = openChallenge.badge.name
+        if player.challenge:
+            badgeText = player.challenge.badge.value
             name = f"{player.playerName} ({player.discordName}) - {badgeText}"
             value = player.discordId
-            options.append({
-                "name": name,
-                "value": value,
-                "match_words": [value] + clean_and_split(name)
-            })
-    return options
+            if player.challenge.result == ResultReport.Unreported:
+                options.append({
+                    "name": name,
+                    "value": value,
+                    "match_words": [value] + clean_and_split(name)
+                })
+            else:  # Putting completed challenges at the bottom of the list
+                processedOptions.append({
+                    "name": name + " [processed]",
+                    "value": value,
+                    "match_words": [value] + clean_and_split(name)
+                })
+    return options + processedOptions
 
 def plushies4autocomplete(badge: Badge) -> list[dict]:
     plushies = plushie_dict[badge]

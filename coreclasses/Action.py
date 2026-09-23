@@ -958,7 +958,10 @@ class ChallengeAction(PlayerAction):
 
         # Give the player an extra two-level handicap for next time they challenge this gym
         # (will get reset in the appropriate ChallengeCompleteAction if it turns out they won)
-        player.gymHandicap[self.badge] += 2
+        if self.badge not in player.gymHandicap:
+            player.gymHandicap[self.badge] = 2
+        else:
+            player.gymHandicap[self.badge] += 2
 
     def toJson(self) -> dict:
         jsonObj = {}
@@ -1005,7 +1008,7 @@ class completedChallengeAction(PlayerAction):
         self.badge = badge
         self.result = result
         self.plushies = plushies
-        self.actionType = ActionType.Challenge
+        self.actionType = ActionType.completedChallenge
 
     @property
     def actionCost(self) -> int:
