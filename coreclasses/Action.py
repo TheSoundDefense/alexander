@@ -93,6 +93,8 @@ class PlayerAction(ABC):
             return ChallengeAction.fromJson(jsonObj)
         if actionType == ActionType.CompletedChallenge:
             return CompletedChallengeAction.fromJson(jsonObj)
+        if actionType == ActionType.RewardPokemon:
+            return RewardPokemonAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -1078,7 +1080,6 @@ class ChallengeAction(PlayerAction):
                    plushies=plushies)
 
 
-
 # CompletedChallenge
 
 class CompletedChallengeAction(PlayerAction):
@@ -1147,10 +1148,13 @@ class CompletedChallengeAction(PlayerAction):
 
         # Give out a handicap if they lost
         if self.result == ResultReport.Loss:
+            handicap = 2
+            if player.gymTrainerLevel >= 4:
+                handicap += len(player.badges)//3
             if self.badge in player.gymHandicap:
-                player.gymHandicap[self.badge] += 2
+                player.gymHandicap[self.badge] += handicap
             else:
-                player.gymHandicap[self.badge] = 2
+                player.gymHandicap[self.badge] = handicap
 
         # Add to studyable battles
         if self.turn in player.studyableTrainers:
@@ -1186,3 +1190,79 @@ class CompletedChallengeAction(PlayerAction):
                    result=result,
                    turn=turn,
                    plushies=plushies)
+
+
+# RewardPokemon
+
+class RewardPokemonAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 professionPrize: bool,
+                 actionId: str = None,
+                 pokemon: Pokemon | None = None):
+        super().__init__(turn, actionId)
+        self.professionPrize = professionPrize
+        self.pokemon = pokemon
+        self.actionType = ActionType.RewardPokemon
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return True
+
+    @property
+    def isActionLocked(self) -> bool:
+        if not self.pokemon:
+            return True
+        return False
+
+    @property
+    def displayString(self) -> str:
+        if self.pokemon:
+            return f"Got {self.pokemon.displayName} as a prize!"
+        else:
+            return f"Cashed in a prize"
+
+    def lockAction(self):
+        self.locked = True
+
+    def updatePlayer(self, player):
+        # Grant the pokemon that was earned as a prize
+        if self.pokemon:
+            if len([True for pkmn in player.team if pkmn.registration == PkmnRegStatus.Battle]) < 6:
+                player.team.append(self.pokemon)
+            else:
+                player.box.append(self.pokemon)
+
+        # If this is a reward for getting to profession level 2, mark the reward as having been received
+        if self.professionPrize:
+            player.profPrizeReceived = True
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["pokemon"] = self.pokemon
+        jsonObj["professionPrize"] = self.professionPrize
+        jsonObj["turn"] = self.turn
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
+        pokemon = jsonObj["pokemon"]
+        professionPrize = jsonObj["professionPrize"]
+        turn = jsonObj["turn"]
+        return cls(actionId=actionId,
+                   pokemon=pokemon,
+                   professionPrize=professionPrize,
+                   turn=turn)

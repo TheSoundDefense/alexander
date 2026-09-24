@@ -3,13 +3,12 @@ from interactions import Embed
 from coreclasses.Action import ChallengeAction, CompletedChallengeAction
 from coreclasses.GameState import GameState
 from coreclasses.Player import BasePlayer, CurrentPlayer
-from coreclasses.Pokemon import SpeciesMap
 from data_private import leader_userids_dict, leader_discordNames_dict
 from enums.actions import ActionType
 from enums.battle import ResultReport
 from enums.items import Badge, Plushie
 from enums.messages import CardType
-from info.gyms import badge_info, plushie_dict, badge_level_caps, badge_usable_pokemon, badge_lv3_reward_pkmn
+from info.gyms import badge_info, plushie_dict, badge_level_caps, badge_usable_pokemon
 from info.world import Cities
 from utils.action_guards import execute_single_player_checks, ActionGuard
 from utils.message_utils import error_embed, ReturnField, ordinal, PlayerMessage, clean_and_split, format_list_with_and
@@ -239,6 +238,7 @@ def gymchallengers4autocomplete() -> list[dict]:
                     "match_words": [value] + clean_and_split(name)
                 })
     return options + processedOptions
+
 
 def plushies4autocomplete(badge: Badge) -> list[dict]:
     plushies = plushie_dict[badge]

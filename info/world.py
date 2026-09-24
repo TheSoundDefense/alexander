@@ -58,7 +58,21 @@ MovementCostMap = {
     Terrain.WildGrasslands: 1,
 }
 
-dexCompletionGoals = {40: 0, 80: 1, 120: 2, 160: 3, 200: 4, 240: 5, 280: 6, 320: 7, 360: 8}
+hiddenBiomeOnly = {'zygarde-10': "Hollow World",
+                   'brute-bonnet': "Hollow World",
+                   'sandy-shocks': "Hollow World",
+                   'slither-wing': "Hollow World",
+                   'nihilego': "Mirror Zone",
+                   'aerodactyl': "Hollow World",
+                   'lileep': "Hollow World",
+                   'anorith': "Hollow World",
+                   'omanyte': "Hollow World",
+                   'kabuto': "Hollow World",
+                   'tirtouga': "Hollow World",
+                   'archen': "Hollow World",
+                   'cranidos': "Hollow World",
+                   'heracross': "Tangled Nest... late in the season",
+                   'nymble': "Tangled Nest... late in the season"}
 
 SurveyChances = {}
 AltSurveyChances = {}
