@@ -23,7 +23,7 @@ from commands.turnend import endturn_backend
 from commands.undo import undo_backend, undo_confirmed
 from commands.wallet import wallet_display
 from data_private import (gm_userid, cogm_userids, private_bot_token, leader_alerts_channel, leader_userids_dict,
-                          gm_alerts_channel, announcements_channel)
+                          gm_alerts_channel, announcements_channel, players_role)
 from enums.battle import BattleType
 from enums.items import Badge, Plushie
 from enums.messages import CardType, ReturnField
@@ -224,6 +224,9 @@ async def reg_confirm_callback(ctx: ComponentContext):
     await ctx.defer(edit_origin=True)
     return_fields = finalize_registration(user_id=str(ctx.author_id),
                                           user_name=f"{ctx.user.global_name} - {ctx.user.username}")
+    # Assign the Players role to this user in Discord.
+    member = ctx.member
+    await member.add_role(players_role)
     await process_return_fields(ctx, return_fields)
 
 

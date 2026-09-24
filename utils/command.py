@@ -12,7 +12,7 @@ from utils.cache import lock_handler
 from utils.message_utils import send_message
 
 def sanitize_exception(exception_lines: list[str]) -> str:
-    sanitizeRegex = re.compile('^\s*File "[^"]+[\\\/](\w+\.py)", line')
+    sanitizeRegex = re.compile(r'^\s*File "[^"]+[\\\/](\w+\.py)", line')
     sanitizedLines = ['```']
     for line in exception_lines:
         match = sanitizeRegex.match(line)

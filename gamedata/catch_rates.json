@@ -1,2166 +1,609 @@
 {
-    "Coastal Cliffs": [
-        {
-            "pokemon": "jangmo-o",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "togepi",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "piplup",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "durant",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "yamask",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "noibat",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "swablu",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "igglybuff",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "exeggcute",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "mawile",
-            "catchRate": "2"
-        }
-    ],
-    "Coastal Desert": [
-        {
-            "pokemon": "totodile",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "rufflet",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "wooper",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "chewtle",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "sandygast",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "corphish",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "dwebble",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "buizel",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "surskit",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "krabby",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "psyduck",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "luvdisc",
-            "catchRate": "1"
-        }
-    ],
-    "Coral Reef": [
-        {
-            "pokemon": "alomomola",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "horsea",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "skrelp",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "tatsugiri",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "staryu",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "tynamo",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "wingull",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "pincurchin",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "clobbopus",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "clamperl",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "corsola",
-            "catchRate": "1"
-        }
-    ],
-    "Deep Desert": [
-        {
-            "pokemon": "gible",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "trapinch",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "skorupi",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "duraludon",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "golett",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "baltoy",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "maractus",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "lunatone",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "solrock",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "slugma",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "numel",
-            "catchRate": "2"
-        }
-    ],
-    "Desert Route": [
-        {
-            "pokemon": "rockruff",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "kangaskhan",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "cleffa",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "sinistea",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "grubbin",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "sigilyph",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "cubone",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "bonsly",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "zangoose",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "kricketot",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "diglett",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "chingling",
-            "catchRate": "1"
-        },
-        {
-            "pokemon": "doduo",
-            "catchRate": "1"
-        }
-    ],
-    "Desiccated Mountains": [
-        {
-            "pokemon": "swinub",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "rhyhorn",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "skarmory",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "falinks",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "litwick",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "machop",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "rolycoly",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "turtonator",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "farfetchd-galar",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "shuppet",
-            "catchRate": "2"
-        }
-    ],
-    "Empty Desert": [
-        {
-            "pokemon": "delibird",
-            "catchRate": "1"
-        }
-    ],
-    "Foothills": [
-        {
-            "pokemon": "mimikyu",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "tyrogue",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "hatenna",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "gastly",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "scraggy",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "geodude-alola",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "spritzee",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "houndour",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "geodude",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "meowth-alola",
-            "catchRate": "1"
-        }
-    ],
-    "Forest Hills": [
-        {
-            "pokemon": "deino",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "riolu",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "yanma",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "pinsir",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "murkrow",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "shinx",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "munna",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "sableye",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "dunsparce",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "purrloin",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "pachirisu",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "spinda",
-            "catchRate": "1"
-        }
-    ],
-    "Green Mountains": [
-        {
-            "pokemon": "bagon",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "chikorita",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "drilbur",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "meinfoo",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "petilil",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "nidoran-blue",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "nidoran-purple",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "teddiursa",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "eevee",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "milcery",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "hoppip",
-            "catchRate": "2"
-        }
-    ],
-    "Lush Hills": [
-        {
-            "pokemon": "cottonee",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "turtwig",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "impidimp",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "happiny",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "aipom",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "oranguru",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "gossifleur",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "whismur",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "seedot",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "girafarig",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "cherubi",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "bidoof",
-            "catchRate": "2"
-        }
-    ],
-    "Marshlands": [
-        {
-            "pokemon": "solosis",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "shellos",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "dewpider",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "tympole",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "budew",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "barboach",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "lotad",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "stunfisk",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "ducklett",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "poliwag",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "luvdisc",
-            "catchRate": "1"
-        }
-    ],
-    "Dried Forest": [
-        {
-            "pokemon": "rookidee",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "grookey",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "comfey",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "swirlix",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "budew",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "cutiefly",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "chatot",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "mimejr",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "taillow",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "burmy",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "lickitung",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "weedle",
-            "catchRate": "1"
-        }
-    ],
-    "Desiccated Forest": [
-        {
-            "pokemon": "darumaka",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "abra",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "chimchar",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "koffing",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "phanpy",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "gothita",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "stunky",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "spoink",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "natu",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "voltorb-hisui",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "ledyba",
-            "catchRate": "1"
-        }
-    ],
-    "Pine Forest": [
-        {
-            "pokemon": "vullaby",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "treecko",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "joltik",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "pineco",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "zorua",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "timburr",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "absol",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "oricorio",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "carnivine",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "slakoth",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "poochyena",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "mankey",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "pidgey",
-            "catchRate": "1"
-        }
-    ],
-    "Rainforest": [
-        {
-            "pokemon": "dratini",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "oshawott",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "sobble",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "bronzor",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "cramorant",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "lotad",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "surskit",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "drampa",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "drowzee",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "shelmet",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "castform",
-            "catchRate": "1"
-        }
-    ],
-    "Dense Rainforest": [
-        {
-            "pokemon": "dreepy",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "druddigon",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "tangela",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "sawk",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "throh",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "seviper",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "zangoose",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "smoochum",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "poliwag",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "castform",
-            "catchRate": "1"
-        },
-        {
-            "pokemon": "paras",
-            "catchRate": "1"
-        }
-    ],
-    "Rocky Shores": [
-        {
-            "pokemon": "slowpoke-galar",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "slowpoke",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "popplio",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "indeedee",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "shellder",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "elgyem",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "lapras",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "corsola-galar",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "stunfisk-galar",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "exeggcute",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "poliwag",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "pyukumuku",
-            "catchRate": "1"
-        }
-    ],
-    "Sand Dunes": [
-        {
-            "pokemon": "sandile",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "scorbunny",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "mudbray",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "hippopotas",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "sizzlipede",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "duskull",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "cacnea",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "diglett-alola",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "sandshrew",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "spearow",
-            "catchRate": "2"
-        }
-    ],
-    "Sandstorm": [
-        {
-            "pokemon": "larvitar",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "beldum",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "silicobra",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "roggenrola",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "drifloon",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "nosepass",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "onix",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "hoppip",
-            "catchRate": "2"
-        }
-    ],
-    "Sacred Site": [
-        {
-            "pokemon": "minior",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "larvitar",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "beldum",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "stonjourner",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "silicobra",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "drifloon",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "nosepass",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "onix",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "hoppip",
-            "catchRate": "2"
-        }
-    ],
-    "Snowcaps": [
-        {
-            "pokemon": "zorua-hisui",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "cyndaquil",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "sneasel",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "vulpix-alola",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "snom",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "cryoganal",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "vanillite",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "spiritomb",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "makuhita",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "bergmite",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "ponyta-galar",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "snover",
-            "catchRate": "1"
-        }
-    ],
-    "Steelix Hive": [
-        {
-            "pokemon": "ferroseed",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "tepig",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "joltik",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "zubat",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "salandit",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "yamask-galar",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "magby",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "heatmor",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "torkoal",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "noibat",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "vulpix",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "meowth-galar",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "caterpie",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "woobat",
-            "catchRate": "1"
-        }
-    ],
-    "Swamp": [
-        {
-            "pokemon": "goomy",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "mudkip",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "venipede",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "wimpod",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "qwilfish-hisui",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "qwilfish",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "seviper",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "misdreavus",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "gulpin",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "spinarak",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "ekans",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "wurmple",
-            "catchRate": "1"
-        }
-    ],
-    "Docile Grasslands": [
-        {
-            "pokemon": "munchlax",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "charmander",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "torchic",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "stantler",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "bounsweet",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "lillipup",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "wooloo",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "bellsprout",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "togedemaru",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "deerling",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "zigzagoon-galar",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "mareep",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "yamper",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "buneary",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "sewaddle",
-            "catchRate": "1"
-        }
-    ],
-    "Tamed Grasslands": [
-        {
-            "pokemon": "tauros",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "minccino",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "snubbull",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "audino",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "combee",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "skwovet",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "yungoos",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "wooloo",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "kecleon",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "mareep",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "zigzagoon",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "patrat",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "ponyta-galar",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "ditto",
-            "catchRate": "1"
-        },
-        {
-            "pokemon": "farfetchd",
-            "catchRate": "1"
-        }
-    ],
-    "Temperate Rainforest": [
-        {
-            "pokemon": "axew",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "starly",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "rowlet",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "karrablast",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "combee",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "blipbug",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "volbeat",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "illumise",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "hoothoot",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "pichu",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "nincada",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "shuckle",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "venonat",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "morelull",
-            "catchRate": "1"
-        }
-    ],
-    "Town": [
-        {
-            "pokemon": "rotom",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "ralts",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "magnemite",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "grimer",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "toxel",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "pawniard",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "morpeko",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "klink",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "trubbish",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "glameow",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "minun",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "plusle",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "meowth",
-            "catchRate": "1"
-        }
-    ],
-    "Tropical Rainforest": [
-        {
-            "pokemon": "azurill",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "bulbasaur",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "foongus",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "croagunk",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "passimian",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "applin",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "tropius",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "fomantis",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "pikipek",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "panpour",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "pansage",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "pansear",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "emolga",
-            "catchRate": "1"
-        }
-    ],
-    "Tundra": [
-        {
-            "pokemon": "darumaka-galar",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "eiscue",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "cubchoo",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "aron",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "meditite",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "gligar",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "sandshrew-alola",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "spheal",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "snorunt",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "crabrawler",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "bergmite",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "seel",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "snover",
-            "catchRate": "1"
-        }
-    ],
-    "Polar Tundra": [
-        {
-            "pokemon": "darumaka-galar",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "sneasel",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "cubchoo",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "vulpix-alola",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "snom",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "sandshrew-alola",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "spheal",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "snorunt",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "vanillite",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "bergmite",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "crabrawler",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "smoochum",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "snover",
-            "catchRate": "1"
-        }
-    ],
-    "Whirlpool": [
-        {
-            "pokemon": "mareanie",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "magikarp",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "squirtle",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "frillish",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "tentacool",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "dhelmise",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "mantyke",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "chinchou",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "wailmer",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "basculin-blue-striped",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "basculin-red-striped",
-            "catchRate": "2"
-        }
-    ],
-    "Wild Grasslands": [
-        {
-            "pokemon": "growlithe-hisui",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "snivy",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "litten",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "oddish",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "elekid",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "shroomish",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "cufant",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "bouffalant",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "electrike",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "miltank",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "blitzle",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "ponyta",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "sunkern",
-            "catchRate": "1"
-        }
-    ],
-    "Misty Glade": [
-        {
-            "pokemon": "mimikyu",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "scorbunny",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "cleffa",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "rufflet",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "swirlix",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "salandit",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "taillow",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "wooloo",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "illumise",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "volbeat",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "spearow",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "igglybuff",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "morelull",
-            "catchRate": "1"
-        },
-        {
-            "pokemon": "rattata-alola",
-            "catchRate": "1"
-        }
-    ],
-    "City": [
-        {
-            "pokemon": "porygon",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "growlithe",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "grimer-alola",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "stufful",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "nickit",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "komala",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "pidove",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "sentret",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "skitty",
-            "catchRate": "1"
-        },
-        {
-            "pokemon": "rattata-alola",
-            "catchRate": "1"
-        },
-        {
-            "pokemon": "rattata",
-            "catchRate": "1"
-        },
-        {
-            "pokemon": "voltorb",
-            "catchRate": "1"
-        },
-        {
-            "pokemon": "delibird",
-            "catchRate": "1"
-        }
-    ],
-    "Ocean": [
-        {
-            "pokemon": "basculin-white-striped",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "basculin-blue-striped",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "basculin-red-striped",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "wishiwashi",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "feebas",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "qwilfish",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "qwilfish-hisui",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "arrokuda",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "bruxish",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "relicanth",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "carvanha",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "finneon",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "remoraid",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "goldeen",
-            "catchRate": "1"
-        }
-    ],
-    "Coastal": [
-        {
-            "pokemon": "horsea",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "corphish",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "shellder",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "bruxish",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "tynamo",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "barboach",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "basculin-red-striped",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "basculin-blue-striped",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "seel",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "luvdisc",
-            "catchRate": "1"
-        },
-        {
-            "pokemon": "pyukumuku",
-            "catchRate": "1"
-        }
-    ],
-    "Hollow World": [
-        {
-            "pokemon": "zygarde-10%",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "aerodactyl",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "brute-bonnet",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "sandy-shocks",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "slither-wing",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "lileep",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "anorith",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "omanyte",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "kabuto",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "relicanth",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "tirtouga",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "archen",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "craniados",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "trubbish",
-            "catchRate": "2"
-        }
-    ],
-    "Hidden Realm": [
-        {
-            "pokemon": "growlithe-hisui",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "basculin-white-striped",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "goomy",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "zorua-hisui",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "rufflet",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "qwilfish-hisui",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "stantler",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "gastly",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "misdreavus",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "spiritomb",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "duskull",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "voltorb-hisui",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "nincada",
-            "catchRate": "2"
-        }
-    ],
-    "Tangled Nest": [
-        {
-            "pokemon": "ferroseed",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "cottonee",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "dewpider",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "joltik",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "aron",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "pineco",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "dwebble",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "bellsprout",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "burmy",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "spinarak",
-            "catchRate": "2"
-        }
-    ],
-    "Tangled Nest B": [
-        {
-            "pokemon": "ferroseed",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "cottonee",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "dewpider",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "joltik",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "heracross",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "nymble",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "aron",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "pineco",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "dwebble",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "bellsprout",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "burmy",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "spinarak",
-            "catchRate": "2"
-        }
-    ],
-    "Ascendant Plane": [
-        {
-            "pokemon": "minior",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "rookidee",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "magikarp",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "rowlet",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "starly",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "bronzor",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "tropius",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "lunatone",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "solrock",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "wingull",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "hoppip",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "doduo",
-            "catchRate": "1"
-        },
-        {
-            "pokemon": "castform",
-            "catchRate": "1"
-        }
-    ],
-    "Boneyard": [
-        {
-            "pokemon": "rotom",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "azurill",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "tangela",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "foongus",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "mudkip",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "wimpod",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "yamask",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "yamask-galar",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "deerling",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "sableye",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "spinarak",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "cherubi",
-            "catchRate": "2"
-        },
-        {
-            "pokemon": "ditto",
-            "catchRate": "1"
-        }
-    ],
-    "Mirror Zone": [
-        {
-            "pokemon": "nihilego",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "minior",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "solosis",
-            "catchRate": "6"
-        },
-        {
-            "pokemon": "beldum",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "cleffa",
-            "catchRate": "5"
-        },
-        {
-            "pokemon": "staryu",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "toxel",
-            "catchRate": "4"
-        },
-        {
-            "pokemon": "elgyem",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "blipbug",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "lunatone",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "solrock",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "stunky",
-            "catchRate": "3"
-        },
-        {
-            "pokemon": "venonat",
-            "catchRate": "2"
-        }
-    ]
+    "Coastal Cliffs": {
+        "jangmo-o": "6",
+        "togepi": "5",
+        "piplup": "5",
+        "durant": "4",
+        "yamask": "4",
+        "noibat": "3",
+        "swablu": "3",
+        "igglybuff": "2",
+        "exeggcute": "2",
+        "mawile": "2"
+    },
+    "Coastal Desert": {
+        "totodile": "5",
+        "rufflet": "5",
+        "wooper": "4",
+        "chewtle": "4",
+        "sandygast": "4",
+        "corphish": "4",
+        "dwebble": "3",
+        "buizel": "3",
+        "surskit": "3",
+        "krabby": "2",
+        "psyduck": "2",
+        "luvdisc": "1"
+    },
+    "Coral Reef": {
+        "alomomola": "6",
+        "horsea": "5",
+        "skrelp": "5",
+        "tatsugiri": "4",
+        "staryu": "4",
+        "tynamo": "3",
+        "wingull": "3",
+        "pincurchin": "2",
+        "clobbopus": "2",
+        "clamperl": "2",
+        "corsola": "1"
+    },
+    "Deep Desert": {
+        "gible": "6",
+        "trapinch": "5",
+        "skorupi": "5",
+        "duraludon": "4",
+        "golett": "4",
+        "baltoy": "4",
+        "maractus": "3",
+        "lunatone": "3",
+        "solrock": "3",
+        "slugma": "3",
+        "numel": "2"
+    },
+    "Desert Route": {
+        "rockruff": "6",
+        "kangaskhan": "5",
+        "cleffa": "5",
+        "sinistea": "4",
+        "grubbin": "4",
+        "sigilyph": "4",
+        "cubone": "3",
+        "bonsly": "3",
+        "zangoose": "3",
+        "kricketot": "2",
+        "diglett": "2",
+        "chingling": "1",
+        "doduo": "1"
+    },
+    "Desiccated Mountains": {
+        "swinub": "6",
+        "rhyhorn": "5",
+        "skarmory": "5",
+        "falinks": "4",
+        "litwick": "4",
+        "machop": "4",
+        "rolycoly": "3",
+        "turtonator": "3",
+        "farfetchd-galar": "3",
+        "shuppet": "2"
+    },
+    "Empty Desert": {
+        "delibird": "1"
+    },
+    "Foothills": {
+        "mimikyu": "6",
+        "tyrogue": "5",
+        "hatenna": "5",
+        "gastly": "4",
+        "scraggy": "4",
+        "geodude-alola": "3",
+        "spritzee": "3",
+        "houndour": "2",
+        "geodude": "2",
+        "meowth-alola": "1"
+    },
+    "Forest Hills": {
+        "deino": "6",
+        "riolu": "5",
+        "yanma": "5",
+        "pinsir": "4",
+        "murkrow": "4",
+        "shinx": "4",
+        "munna": "3",
+        "sableye": "3",
+        "dunsparce": "3",
+        "purrloin": "2",
+        "pachirisu": "2",
+        "spinda": "1"
+    },
+    "Green Mountains": {
+        "bagon": "6",
+        "chikorita": "5",
+        "drilbur": "5",
+        "meinfoo": "4",
+        "petilil": "4",
+        "nidoran-blue": "3",
+        "nidoran-purple": "3",
+        "teddiursa": "3",
+        "eevee": "3",
+        "milcery": "2",
+        "hoppip": "2"
+    },
+    "Lush Hills": {
+        "cottonee": "6",
+        "turtwig": "5",
+        "impidimp": "5",
+        "happiny": "4",
+        "aipom": "4",
+        "oranguru": "4",
+        "gossifleur": "3",
+        "whismur": "3",
+        "seedot": "3",
+        "girafarig": "3",
+        "cherubi": "2",
+        "bidoof": "2"
+    },
+    "Marshlands": {
+        "solosis": "6",
+        "shellos": "5",
+        "dewpider": "5",
+        "tympole": "4",
+        "budew": "4",
+        "barboach": "3",
+        "lotad": "3",
+        "stunfisk": "2",
+        "ducklett": "2",
+        "poliwag": "2",
+        "luvdisc": "1"
+    },
+    "Dried Forest": {
+        "rookidee": "6",
+        "grookey": "5",
+        "comfey": "5",
+        "swirlix": "4",
+        "budew": "4",
+        "cutiefly": "3",
+        "chatot": "3",
+        "mimejr": "3",
+        "taillow": "3",
+        "burmy": "2",
+        "lickitung": "2",
+        "weedle": "1"
+    },
+    "Desiccated Forest": {
+        "darumaka": "6",
+        "abra": "5",
+        "chimchar": "5",
+        "koffing": "4",
+        "phanpy": "4",
+        "gothita": "3",
+        "stunky": "3",
+        "spoink": "2",
+        "natu": "2",
+        "voltorb-hisui": "2",
+        "ledyba": "1"
+    },
+    "Pine Forest": {
+        "vullaby": "6",
+        "treecko": "5",
+        "joltik": "5",
+        "pineco": "4",
+        "zorua": "4",
+        "timburr": "4",
+        "absol": "4",
+        "oricorio": "3",
+        "carnivine": "3",
+        "slakoth": "3",
+        "poochyena": "2",
+        "mankey": "2",
+        "pidgey": "1"
+    },
+    "Rainforest": {
+        "dratini": "6",
+        "oshawott": "5",
+        "sobble": "5",
+        "bronzor": "4",
+        "cramorant": "3",
+        "lotad": "3",
+        "surskit": "3",
+        "drampa": "3",
+        "drowzee": "2",
+        "shelmet": "2",
+        "castform": "1"
+    },
+    "Dense Rainforest": {
+        "dreepy": "6",
+        "druddigon": "5",
+        "tangela": "5",
+        "sawk": "4",
+        "throh": "3",
+        "seviper": "3",
+        "zangoose": "3",
+        "smoochum": "2",
+        "poliwag": "2",
+        "castform": "1",
+        "paras": "1"
+    },
+    "Rocky Shores": {
+        "slowpoke-galar": "6",
+        "slowpoke": "5",
+        "popplio": "5",
+        "indeedee": "4",
+        "shellder": "4",
+        "elgyem": "3",
+        "lapras": "3",
+        "corsola-galar": "3",
+        "stunfisk-galar": "2",
+        "exeggcute": "2",
+        "poliwag": "2",
+        "pyukumuku": "1"
+    },
+    "Sand Dunes": {
+        "sandile": "5",
+        "scorbunny": "5",
+        "mudbray": "4",
+        "hippopotas": "4",
+        "sizzlipede": "3",
+        "duskull": "3",
+        "cacnea": "3",
+        "diglett-alola": "3",
+        "sandshrew": "2",
+        "spearow": "2"
+    },
+    "Sandstorm": {
+        "larvitar": "5",
+        "beldum": "5",
+        "silicobra": "4",
+        "roggenrola": "4",
+        "drifloon": "3",
+        "nosepass": "3",
+        "onix": "2",
+        "hoppip": "2"
+    },
+    "Sacred Site": {
+        "minior": "6",
+        "larvitar": "5",
+        "beldum": "5",
+        "stonjourner": "4",
+        "silicobra": "4",
+        "drifloon": "3",
+        "nosepass": "3",
+        "onix": "2",
+        "hoppip": "2"
+    },
+    "Snowcaps": {
+        "zorua-hisui": "6",
+        "cyndaquil": "5",
+        "sneasel": "5",
+        "vulpix-alola": "4",
+        "snom": "4",
+        "cryoganal": "3",
+        "vanillite": "3",
+        "spiritomb": "3",
+        "makuhita": "3",
+        "bergmite": "2",
+        "ponyta-galar": "2",
+        "snover": "1"
+    },
+    "Steelix Hive": {
+        "ferroseed": "6",
+        "tepig": "5",
+        "joltik": "5",
+        "zubat": "4",
+        "salandit": "4",
+        "yamask-galar": "4",
+        "magby": "4",
+        "heatmor": "3",
+        "torkoal": "3",
+        "noibat": "3",
+        "vulpix": "2",
+        "meowth-galar": "2",
+        "caterpie": "2",
+        "woobat": "1"
+    },
+    "Swamp": {
+        "goomy": "6",
+        "mudkip": "5",
+        "venipede": "5",
+        "wimpod": "4",
+        "qwilfish-hisui": "4",
+        "qwilfish": "4",
+        "seviper": "3",
+        "misdreavus": "3",
+        "gulpin": "2",
+        "spinarak": "2",
+        "ekans": "2",
+        "wurmple": "1"
+    },
+    "Docile Grasslands": {
+        "munchlax": "6",
+        "charmander": "5",
+        "torchic": "5",
+        "stantler": "4",
+        "bounsweet": "4",
+        "lillipup": "4",
+        "wooloo": "3",
+        "bellsprout": "3",
+        "togedemaru": "3",
+        "deerling": "3",
+        "zigzagoon-galar": "3",
+        "mareep": "3",
+        "yamper": "2",
+        "buneary": "2",
+        "sewaddle": "1"
+    },
+    "Tamed Grasslands": {
+        "tauros": "5",
+        "minccino": "5",
+        "snubbull": "4",
+        "audino": "4",
+        "combee": "4",
+        "skwovet": "3",
+        "yungoos": "3",
+        "wooloo": "3",
+        "kecleon": "3",
+        "mareep": "3",
+        "zigzagoon": "2",
+        "patrat": "2",
+        "ponyta-galar": "2",
+        "ditto": "1",
+        "farfetchd": "1"
+    },
+    "Temperate Rainforest": {
+        "axew": "6",
+        "starly": "5",
+        "rowlet": "5",
+        "karrablast": "4",
+        "combee": "4",
+        "blipbug": "3",
+        "volbeat": "3",
+        "illumise": "3",
+        "hoothoot": "3",
+        "pichu": "3",
+        "nincada": "2",
+        "shuckle": "2",
+        "venonat": "2",
+        "morelull": "1"
+    },
+    "Town": {
+        "rotom": "6",
+        "ralts": "5",
+        "magnemite": "4",
+        "grimer": "4",
+        "toxel": "4",
+        "pawniard": "4",
+        "morpeko": "3",
+        "klink": "3",
+        "trubbish": "3",
+        "glameow": "2",
+        "minun": "2",
+        "plusle": "2",
+        "meowth": "1"
+    },
+    "Tropical Rainforest": {
+        "azurill": "6",
+        "bulbasaur": "5",
+        "foongus": "5",
+        "croagunk": "4",
+        "passimian": "4",
+        "applin": "4",
+        "tropius": "3",
+        "fomantis": "2",
+        "pikipek": "2",
+        "panpour": "2",
+        "pansage": "2",
+        "pansear": "2",
+        "emolga": "1"
+    },
+    "Tundra": {
+        "darumaka-galar": "6",
+        "eiscue": "5",
+        "cubchoo": "5",
+        "aron": "4",
+        "meditite": "4",
+        "gligar": "4",
+        "sandshrew-alola": "3",
+        "spheal": "3",
+        "snorunt": "3",
+        "crabrawler": "2",
+        "bergmite": "2",
+        "seel": "2",
+        "snover": "1"
+    },
+    "Polar Tundra": {
+        "darumaka-galar": "6",
+        "sneasel": "5",
+        "cubchoo": "5",
+        "vulpix-alola": "4",
+        "snom": "4",
+        "sandshrew-alola": "3",
+        "spheal": "3",
+        "snorunt": "3",
+        "vanillite": "3",
+        "bergmite": "2",
+        "crabrawler": "2",
+        "smoochum": "2",
+        "snover": "1"
+    },
+    "Whirlpool": {
+        "mareanie": "6",
+        "magikarp": "5",
+        "squirtle": "5",
+        "frillish": "4",
+        "tentacool": "4",
+        "dhelmise": "3",
+        "mantyke": "3",
+        "chinchou": "3",
+        "wailmer": "2",
+        "basculin-blue-striped": "2",
+        "basculin-red-striped": "2"
+    },
+    "Wild Grasslands": {
+        "growlithe-hisui": "6",
+        "snivy": "5",
+        "litten": "5",
+        "oddish": "4",
+        "elekid": "4",
+        "shroomish": "4",
+        "cufant": "3",
+        "bouffalant": "3",
+        "electrike": "3",
+        "miltank": "3",
+        "blitzle": "2",
+        "ponyta": "2",
+        "sunkern": "1"
+    },
+    "Misty Glade": {
+        "mimikyu": "6",
+        "scorbunny": "5",
+        "cleffa": "5",
+        "rufflet": "5",
+        "swirlix": "4",
+        "salandit": "4",
+        "taillow": "3",
+        "wooloo": "3",
+        "illumise": "3",
+        "volbeat": "3",
+        "spearow": "2",
+        "igglybuff": "2",
+        "morelull": "1",
+        "rattata-alola": "1"
+    },
+    "City": {
+        "porygon": "6",
+        "growlithe": "5",
+        "grimer-alola": "4",
+        "stufful": "4",
+        "nickit": "3",
+        "komala": "3",
+        "pidove": "2",
+        "sentret": "2",
+        "skitty": "1",
+        "rattata-alola": "1",
+        "rattata": "1",
+        "voltorb": "1",
+        "delibird": "1"
+    },
+    "Ocean": {
+        "basculin-white-striped": "6",
+        "basculin-blue-striped": "2",
+        "basculin-red-striped": "2",
+        "wishiwashi": "5",
+        "feebas": "5",
+        "qwilfish": "3",
+        "qwilfish-hisui": "4",
+        "arrokuda": "4",
+        "bruxish": "4",
+        "relicanth": "3",
+        "carvanha": "3",
+        "finneon": "2",
+        "remoraid": "2",
+        "goldeen": "1"
+    },
+    "Coastal": {
+        "horsea": "5",
+        "corphish": "4",
+        "shellder": "4",
+        "bruxish": "4",
+        "tynamo": "3",
+        "barboach": "3",
+        "basculin-red-striped": "2",
+        "basculin-blue-striped": "2",
+        "seel": "2",
+        "luvdisc": "1",
+        "pyukumuku": "1"
+    },
+    "Hollow World": {
+        "zygarde-10%": "6",
+        "aerodactyl": "6",
+        "brute-bonnet": "6",
+        "sandy-shocks": "6",
+        "slither-wing": "6",
+        "lileep": "5",
+        "anorith": "4",
+        "omanyte": "3",
+        "kabuto": "3",
+        "relicanth": "3",
+        "tirtouga": "3",
+        "archen": "3",
+        "craniados": "3",
+        "trubbish": "2"
+    },
+    "Hidden Realm": {
+        "growlithe-hisui": "6",
+        "basculin-white-striped": "6",
+        "goomy": "6",
+        "zorua-hisui": "6",
+        "rufflet": "5",
+        "qwilfish-hisui": "4",
+        "stantler": "4",
+        "gastly": "4",
+        "misdreavus": "3",
+        "spiritomb": "3",
+        "duskull": "3",
+        "voltorb-hisui": "2",
+        "nincada": "2"
+    },
+    "Tangled Nest": {
+        "ferroseed": "6",
+        "cottonee": "6",
+        "dewpider": "5",
+        "joltik": "5",
+        "aron": "4",
+        "pineco": "4",
+        "dwebble": "3",
+        "bellsprout": "3",
+        "burmy": "2",
+        "spinarak": "2"
+    },
+    "Tangled Nest B": {
+        "ferroseed": "6",
+        "cottonee": "6",
+        "dewpider": "5",
+        "joltik": "5",
+        "heracross": "5",
+        "nymble": "4",
+        "aron": "4",
+        "pineco": "4",
+        "dwebble": "3",
+        "bellsprout": "3",
+        "burmy": "2",
+        "spinarak": "2"
+    },
+    "Ascendant Plane": {
+        "minior": "6",
+        "rookidee": "6",
+        "magikarp": "5",
+        "rowlet": "5",
+        "starly": "5",
+        "bronzor": "4",
+        "tropius": "3",
+        "lunatone": "3",
+        "solrock": "3",
+        "wingull": "3",
+        "hoppip": "2",
+        "doduo": "1",
+        "castform": "1"
+    },
+    "Boneyard": {
+        "rotom": "6",
+        "azurill": "6",
+        "tangela": "5",
+        "foongus": "5",
+        "mudkip": "5",
+        "wimpod": "4",
+        "yamask": "4",
+        "yamask-galar": "4",
+        "deerling": "3",
+        "sableye": "3",
+        "spinarak": "2",
+        "cherubi": "2",
+        "ditto": "1"
+    },
+    "Mirror Zone": {
+        "nihilego": "6",
+        "minior": "6",
+        "solosis": "6",
+        "beldum": "5",
+        "cleffa": "5",
+        "staryu": "4",
+        "toxel": "4",
+        "elgyem": "3",
+        "blipbug": "3",
+        "lunatone": "3",
+        "solrock": "3",
+        "stunky": "3",
+        "venonat": "2"
+    }
 }

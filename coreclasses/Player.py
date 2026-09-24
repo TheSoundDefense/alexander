@@ -12,6 +12,7 @@ from enums.actions import ActionType
 from enums.items import Badge, Plushie
 from enums.player import Start, Profession, BreakPromotionReq, Currency
 from enums.pokemon import EnergyType
+from enums.world import Terrain
 from info.professions import *
 from utils.cache import LockableCache
 from utils.locks import GetFileLock, GetStateLock
@@ -63,6 +64,7 @@ class BasePlayer:
                  portrait_url: str = "",
                  queuedActions: list[PlayerAction] = None,
                  inventory: list[Item] = None,
+                 catches: dict[str, dict[Terrain, int]] = None,
                  basicTasksCompleted: list[str] = None,
                  intermediateTasksCompleted: list[str] = None,
                  advancedTasksCompleted: list[str] = None,
@@ -141,6 +143,7 @@ class BasePlayer:
         self.portrait_url = portrait_url
         self.queuedActions = queuedActions if queuedActions else []
         self.inventory = inventory if inventory else []
+        self.catches = catches if catches else {}
         self.basicTasksCompleted = basicTasksCompleted
         self.intermediateTasksCompleted = intermediateTasksCompleted
         self.advancedTasksCompleted = advancedTasksCompleted
@@ -723,6 +726,7 @@ class BasePlayer:
             jsonObj["portraitURL"] = self.portrait_url
         jsonObj["queuedActions"] = [a.toJson() for a in self.queuedActions]
         jsonObj["inventory"] = [i.toJson() for i in self.inventory]
+        jsonObj["catches"] = {p: {t.value: n for t, n in c.items()} for p, c in self.catches.items()}
         jsonObj["basicTasksCompleted"] = self.basicTasksCompleted
         jsonObj["intermediateTasksCompleted"] = self.intermediateTasksCompleted
         jsonObj["advancedTasksCompleted"] = self.advancedTasksCompleted
@@ -822,6 +826,7 @@ class BasePlayer:
             portrait_url = jsonObj["portraitURL"]
         queuedActions = [PlayerAction.fromJson(a) for a in jsonObj["queuedActions"]]
         inventory = [Item.fromJson(i) for i in jsonObj["inventory"]]
+        catches = {p: {Terrain(t): n for t, n in c.items()} for p, c in jsonObj["catches"].items()}
         basicTasksCompleted = jsonObj["basicTasksCompleted"]
         intermediateTasksCompleted = jsonObj["intermediateTasksCompleted"]
         advancedTasksCompleted = jsonObj["advancedTasksCompleted"]
@@ -887,6 +892,7 @@ class BasePlayer:
                    portrait_url=portrait_url,
                    queuedActions=queuedActions,
                    inventory=inventory,
+                   catches=catches,
                    basicTasksCompleted=basicTasksCompleted,
                    intermediateTasksCompleted=intermediateTasksCompleted,
                    advancedTasksCompleted=advancedTasksCompleted,

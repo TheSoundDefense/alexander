@@ -72,7 +72,7 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
         if oldAction[0].wantsInfo == True:
             return error_embed("You already gave them the information they asked for...\n\n"
                                "Knowledge can't be undone.")
-        oldAction[0].pokemon = pokemon if not wantsInfo else ''
+        oldAction[0].pokemon = pokemonObj if not wantsInfo else ''
     else:
         newAction = RewardPokemonAction(turn=gamestate.turn,
                                         pokemon=pokemonObj,
