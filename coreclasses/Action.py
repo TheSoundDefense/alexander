@@ -907,7 +907,7 @@ class SearchAction(PlayerAction):
                  turn: int,
                  resolved: bool,
                  freeAction: bool = False,
-                 hiddenBiome: str = "",
+                 hiddenCoords: str = "",
                  actionId: str = None):
         super().__init__(turn, actionId)
         self.coords = coords
@@ -916,7 +916,7 @@ class SearchAction(PlayerAction):
         self.wildPoints = wildPoints
         self.resolved = resolved
         self.freeAction = freeAction
-        self.hiddenBiome = hiddenBiome
+        self.hiddenCoords = hiddenCoords
         self.actionType = ActionType.Search
 
     @property
@@ -937,9 +937,9 @@ class SearchAction(PlayerAction):
 
     @property
     def displayString(self) -> str:
-        if self.hiddenBiome:
+        if self.hiddenCoords:
             tileName = Tile.fromCoords(self.coords).getDisplayString()
-            biomeName = Tile.fromCoords(self.hiddenBiome).getDisplayString()
+            biomeName = Tile.fromCoords(self.hiddenCoords).getDisplayString()
             return f"Discovered {biomeName} while searching on {tileName}"
 
         results = []
@@ -979,8 +979,8 @@ class SearchAction(PlayerAction):
         jsonObj["turn"] = self.turn
         jsonObj["resolved"] = self.resolved
         jsonObj["freeAction"] = self.freeAction
-        if self.hiddenBiome:
-            jsonObj["hiddenBiome"] = self.hiddenBiome
+        if self.hiddenCoords:
+            jsonObj["hiddenCoords"] = self.hiddenCoords
         return jsonObj
 
     @classmethod
@@ -993,9 +993,9 @@ class SearchAction(PlayerAction):
         turn = jsonObj["turn"]
         resolved = jsonObj["resolved"]
         freeAction = jsonObj["freeAction"]
-        hiddenBiome = ""
-        if "hiddenBiome" in jsonObj:
-            hiddenBiome = jsonObj["hiddenBiome"]
+        hiddenCoords = ""
+        if "hiddenCoords" in jsonObj:
+            hiddenCoords = jsonObj["hiddenCoords"]
         return cls(actionId=actionId,
                    coords=coords,
                    foundItems=foundItems,
@@ -1004,7 +1004,7 @@ class SearchAction(PlayerAction):
                    turn=turn,
                    resolved=resolved,
                    freeAction=freeAction,
-                   hiddenBiome=hiddenBiome)
+                   hiddenCoords=hiddenCoords)
 
 # Challenge
 

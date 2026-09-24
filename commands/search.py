@@ -6,13 +6,15 @@ from coreclasses.Action import SearchAction, SurveyAction
 from coreclasses.GameState import GameState
 from coreclasses.Item import ItemCatalog
 from coreclasses.Player import BasePlayer, CurrentPlayer
-from coreclasses.Tile import Tile
+from coreclasses.Tile import Tile, WorldMap
 from enums.messages import CardType, ReturnField
 from enums.world import Terrain
+from info.state_files import GAME_STATE_FILE
 from info.world import SearchTable
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.confirmation import createConfirmationMessage
 from utils.easy_button import build_easy_button
+from utils.locks import GetStateLock
 from utils.message_utils import error_embed
 
 class MissingSearchException(Exception):
@@ -152,6 +154,17 @@ def search_confirmed(userid: str, coords: str):
                                                                     searchChances,
                                                                     userid)
 
+    # If the player is standing on an undiscovered hidden biome, flip a
+    # coin to see if they find it.
+    hiddenCoords = f"{searchTile.getCoordsString()}-h"
+    if hiddenCoords in WorldMap:
+        gameState = GameState.load()
+        if not gameState.isHiddenBiomeDiscovered(hiddenCoords):
+            roll = random()
+            if roll < 0.5:
+                # The player failed the roll, so unset the hiddenCoords.
+                hiddenCoords = ""
+
     # If there are two or fewer items found, we can consider the action
     # resolved. Otherwise, it is unresolved, and the player needs to be
     # prompted to discard an item.
@@ -163,14 +176,20 @@ def search_confirmed(userid: str, coords: str):
                           wildPoints=wildPoints,
                           turn=GameState.load().turn,
                           resolved=resolved,
-                          freeAction=freeAction)
+                          freeAction=freeAction,
+                          hiddenCoords=hiddenCoords)
     basePlayer.queueAction(action)
     basePlayer.save()
 
     # If there are only two items found, we can move right to assigning
     # them. Otherwise, we need to prompt the player to discard an item.
     if resolved:
-        return search_finalize(searchTile, foundItems, typeShard, wildPoints)
+        return search_finalize(userid=userid,
+                               searchTile=searchTile,
+                               foundItems=foundItems,
+                               typeShard=typeShard,
+                               wildPoints=wildPoints,
+                               hiddenCoords=hiddenCoords)
     else:
         return search_create_buttons(foundItems, action.actionId)
 
@@ -220,6 +239,7 @@ def search_remove_item(userid: str,
     foundItems = searchAction.foundItems
     typeShard = searchAction.typeShard
     wildPoints = searchAction.wildPoints
+    hiddenCoords = searchAction.hiddenCoords
 
     # Remove the removedItem from the foundItems, exactly once.
     finalFoundItems = []
@@ -237,15 +257,27 @@ def search_remove_item(userid: str,
 
     # Send out the final message.
     searchTile = Tile.fromCoords(searchCoords)
-    return search_finalize(searchTile=searchTile,
+    return search_finalize(userid=userid,
+                           searchTile=searchTile,
                            foundItems=finalFoundItems,
                            typeShard=typeShard,
-                           wildPoints=wildPoints)
+                           wildPoints=wildPoints,
+                           hiddenCoords=hiddenCoords)
 
-def search_finalize(searchTile: Tile,
+def search_finalize(userid: str,
+                    searchTile: Tile,
                     foundItems: list[str],
                     typeShard: str,
-                    wildPoints: int):
+                    wildPoints: int,
+                    hiddenCoords: str):
+    # First off, if there are hidden coordinates listed here, mark
+    # in the GameState that a hidden biome was discovered.
+    if hiddenCoords:
+        with GetStateLock(GAME_STATE_FILE):
+            gameState = GameState.load()
+            gameState.discoverHiddenBiome(hiddenCoords=hiddenCoords,
+                                          userid=userid)
+            gameState.save()
     searchResults = []
     for item in foundItems:
         if not item:
@@ -258,6 +290,12 @@ def search_finalize(searchTile: Tile,
     embedMessage = (f"While searching on {searchTile.getDisplayString()}, you found:\n\n"
                     f"{searchResultString}\n\n"
                     f"You gained 1 Trainer level and {wildPoints} Wild Points.")
+    if hiddenCoords:
+        hiddenTile = Tile.fromCoords(hiddenCoords).name
+        hiddenMessage = ("\n\nAs you explored your surroundings, you found "
+                         f"a secret area: the **{hiddenTile}**! As the discoverer "
+                         "of this area, you may enter and exit it at no cost.")
+        embedMessage += hiddenMessage
     successEmbed = Embed(title="Let's see what we dug up!",
                          description=embedMessage,
                          color=CardType.Explorer)
