@@ -40,6 +40,16 @@ class Tile:
     def entryCost(self) -> int:
         return MovementCostMap[self.terrain]
 
+    def getCounterpart(self) -> Tile | None:
+        """If this tile has a hidden/non-hidden counterpart, return it."""
+        if self.isHidden:
+            counterCoords = self.getCoordsString().replace("-h","")
+            return Tile.fromCoords(counterCoords)
+        hiddenCoords = f"{self.getCoordsString()}-h"
+        if hiddenCoords in WorldMap:
+            return Tile.fromCoords(hiddenCoords)
+        return None
+
     def getCoordsInDirection(self, direction: Direction) -> str:
         # Return the coordinates of the tile in that direction.
         if not WorldMap:

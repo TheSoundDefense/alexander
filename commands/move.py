@@ -22,6 +22,13 @@ def getMovementCost(player: CurrentPlayer, destTile: Tile) -> tuple[int, bool]:
         if discoverer == player.discordId:
             return (0, False)
 
+    # If the current tile is a hidden tile, and this player discovered
+    # it, the movement cost is zero.
+    if currentTile.isHidden:
+        discoverer = GameState.load().getHiddenBiomeDiscoverer(currentTile.getCoordsString())
+        if discoverer == player.discordId:
+            return (0, False)
+
     useRoute = False
     if player.routeMovement > 0:
         if isRoute or (isOceanRoute and player.surf):
@@ -36,15 +43,20 @@ def move_backend(userid: str, directionInt: int):
         return error_embed(err)
 
     currentPlayer = CurrentPlayer.load(userid)
+    currentTile = currentPlayer.currentTile
     # If directionInt is 100 or greater, we're moving to a hidden tile.
     isHidden = directionInt >= 100
     if isHidden:
         directionInt -= 100
-    direction = Direction(directionInt)
-    currentTile = currentPlayer.currentTile
-    destTile = (currentTile.getHiddenNeighbor(direction)
-                if isHidden
-                else currentTile.getNeighbor(direction))
+    if directionInt == 25:
+        # The player is not moving in any direction and is moving to a
+        # counterpart tile.
+        destTile = currentTile.getCounterpart()
+    else:
+        direction = Direction(directionInt)
+        destTile = (currentTile.getHiddenNeighbor(direction)
+                    if isHidden
+                    else currentTile.getNeighbor(direction))
     movementCost, useRoute = getMovementCost(currentPlayer, destTile)
 
     if not useRoute and currentPlayer.totalMovement < movementCost:
@@ -114,8 +126,27 @@ def move_backend(userid: str, directionInt: int):
 
 def movedestinations4autocomplete(userid: str):
     currentPlayer = CurrentPlayer.load(userid)
-    neighbors = currentPlayer.currentTile.getAllNeighbors()
+    currentTile = currentPlayer.currentTile
+    neighbors = currentTile.getAllNeighbors()
     options = []
+    # If the player is standing on (or in) a hidden biome, let them
+    # move to the counterpart tile.
+    counterpart = currentTile.getCounterpart()
+    if counterpart:
+        movementCost, useRoute = getMovementCost(currentPlayer, counterpart)
+        routeStr = "route " if useRoute else ""
+        costString = f"{movementCost} {routeStr}movement"
+        name = f"{counterpart.getDisplayString()} ({costString})"
+        # Some arbitrary value.
+        value = 25
+        if counterpart.isHidden:
+            # We'll add 100, arbitrarily chosen.
+            value += 100
+        options.append({
+            "name": name,
+            "value": value,
+            "match_words": name.split(" ")
+        })
     for direction, neighbor in neighbors:
         movementCost, useRoute = getMovementCost(currentPlayer, neighbor)
         routeStr = "route " if useRoute else ""
