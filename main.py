@@ -574,7 +574,7 @@ async def reset_rated_signups(ctx: SlashContext):
 
 
 @base_admin_command.subcommand(sub_cmd_name="leader_ratedbattle_input",
-                               sub_cmd_description="Input the result of a rated battle")
+                               sub_cmd_description="Input the result of a rated battle you participated in")
 @slash_option(name="player_won", description="Did the player win?",
               opt_type=OptionType.STRING, required=True,
               choices=[SlashCommandChoice(name="Yes, the player won :)", value="True"),

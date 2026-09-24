@@ -92,7 +92,7 @@ def register_backend(user_id: str,
     if second_starter:
         second_starter = SpeciesMap[second_starter]
 
-    # Make sure the starter is matches the trainer's type
+    # Make sure the starter matches the trainer's type
     if start == Start.Rookie and not StarterType.Rookie in starter.starterTypes:
         return error_embed(f"You signed up as a rookie, but {starter.displayName} is not a valid starter for rookies.")
     if start == Start.Inexperienced and not StarterType.Inexperienced in starter.starterTypes:
