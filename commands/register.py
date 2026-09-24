@@ -6,7 +6,7 @@ from coreclasses.Player import BasePlayer
 from coreclasses.Pokemon import Species, SpeciesMap, Pokemon
 from coreclasses.Tile import Tile
 from enums.messages import CardType, ReturnField
-from enums.player import Start, Profession
+from enums.player import Start, Currency
 from enums.pokemon import EnergyType, StarterType, PkmnRegStatus
 from info.world import Cities
 from utils.registry import PlayerRegistry, RegistryEntry
@@ -242,6 +242,12 @@ def finalize_registration(user_id: str, user_name: str):
                             types=specializations,
                             start=start,
                             currentTile=Tile.fromCoords(start_coords))
+
+    # Manage the player's starting LP
+    if start == Start.Inexperienced:
+        new_player.currency[Currency.LeaguePoints] = 0
+    else:
+        new_player.currency[Currency.LeaguePoints] = 500
 
     # Give the player their starter(s)
     starterObj = Pokemon.createNewCatch(species=starter.name,
