@@ -74,6 +74,13 @@ class GameState:
             return None
         return [b for b in self.pokedex[pokemonName]]
 
+    def getPokemonInBiome(self, biome: Terrain) -> list[str]:
+        pokemonList = []
+        for pokemon, biomeList in self.pokedex.items():
+            if biome in biomeList:
+                pokemonList.append(pokemon)
+        return pokemonList
+
     def getPokedexCount(self) -> int:
         return len(self.pokedex)
 
