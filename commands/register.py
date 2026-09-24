@@ -296,17 +296,17 @@ def starters4autocomplete() -> list[dict]:
     options = []
     for pokemon in SpeciesMap:
         pokemonSpecies = SpeciesMap[pokemon]
-        starter_types = pokemonSpecies.starterTypes
+        starter_types = [t.replace("-"," ").title() for t in pokemonSpecies.starterTypes]
         if not starter_types:
             continue
-        if StarterType.Rookie in starter_types:
+        if StarterType.Rookie in pokemonSpecies.starterTypes:
             starterTypes_str = ''
         else:
-            starterTypes_str =f" ({' | '.join(pokemonSpecies.starterTypes)})"
+            starterTypes_str =f" ({' | '.join(starter_types)})"
         pokemonName = pokemonSpecies.displayName
         option = {
             "name": pokemonName + starterTypes_str,
             "value": pokemon,
-            "match_words": pokemonSpecies.starterTypes + clean_and_split(pokemonName)}
+            "match_words": starter_types + clean_and_split(pokemonName)}
         options.append(option)
     return options
