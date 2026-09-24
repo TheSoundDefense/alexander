@@ -153,3 +153,46 @@ def format_list_with_and(items: list[str]) -> str:
 def clean_and_split(text: str) -> list[str]:
     clean_text = ''.join(char for char in text if char.isalnum() or char.isspace())
     return clean_text.split()
+
+def all_items_to_string(items: list[str]) -> str:
+    inventoryItemList = []
+    inventoryString = ""
+    if not items:
+        return inventoryString
+    else:
+        for currentItem in items:
+                inventoryItemList.append(currentItem.getInventoryString())
+                break
+    if (inventoryItemList):        
+        inventoryString = ", ".join(inventoryItemList)
+    return f"{inventoryString}"
+
+def single_typed_items_to_string(items: list[str], itemType: str) -> str:
+    typedItemList = []
+    typedItemString = ' '
+    if not items:
+        return typedItemString
+    else:
+        for currentItem in items:
+            if itemType in currentItem.types:
+                typedItemList.append(currentItem.getInventoryString())
+                break
+    if (typedItemList):
+        typedItemString = ", ".join(typedItemList)
+    return f"{typedItemString}"
+
+def set_typed_items_to_string(items: list[str], itemType: set, notItemType: set = set()) -> str: # Receives the player's inventory, a set of desired items and undesired items to display
+    typedItemList = []
+    typedItemString = ' '
+    if not items: # If the list is empty
+        return typedItemString
+    else:
+        for currentItem in items: # for every currentItem in the items list
+            currentItemSet = set((currentItem.types))
+            if currentItemSet.isdisjoint(notItemType) == True: # if these two sets have nothing in common
+                if currentItemSet.isdisjoint(itemType) == False: # if these two sets have something in common
+                    typedItemList.append(currentItem.getInventoryString())
+            
+    if (typedItemList):
+        typedItemString = ", ".join(typedItemList) # Concatenate everything in the list in that format
+    return f"{typedItemString}"

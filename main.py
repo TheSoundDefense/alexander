@@ -15,6 +15,7 @@ from commands.challenge import (challenge_backend, complete_gym_challenge_backen
                                 plushies4autocomplete)
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
 from commands.move import move_backend, movedestinations4autocomplete
+from commands.inventory import inventory_display
 from commands.search import search_backend, search_confirmed, search_remove_item
 from commands.survey import fishing_backend, fishing_confirmed, fishingtiles4autocomplete, survey_backend, survey_confirmed
 from commands.turnend import endturn_backend
@@ -275,6 +276,19 @@ async def wallet(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
     return_fields = wallet_display(userid=str(ctx.author_id))
     await process_return_fields(ctx, return_fields  )
+
+# -------------------------------------------------------------------------------------------------------------------- #
+
+"""inventory"""
+
+@dtd.subcommand(sub_cmd_name="inventory",
+                sub_cmd_description="Check your inventory.")
+@command_handler
+async def wallet(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+    return_fields = inventory_display(userid=str(ctx.author_id))
+    await process_return_fields(ctx, return_fields  )
+
 
 # -------------------------------------------------------------------------------------------------------------------- #
 """actions"""
