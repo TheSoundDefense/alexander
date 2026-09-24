@@ -408,6 +408,15 @@ class BasePlayer:
         if item.quantity <= 0:
             raise NegativeNumberException("Tried to add a number 0 or less")
 
+        if item.name == 'trading-card':
+            for ownedItem in self.inventory:
+                if ownedItem.card == item.card:
+                    ownedItem.quantity += item.quantity
+                    ownedItem.untradeableQuantity += item.untradeableQuantity
+                    return
+            self.inventory.append(item)
+            return
+
         for ownedItem in self.inventory:
             if ownedItem.name == item.name:
                 ownedItem.quantity += item.quantity

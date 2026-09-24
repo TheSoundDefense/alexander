@@ -70,6 +70,21 @@ def inventory_display(userid):
     return returnField    
 
 
+def mycards_backend(userid) -> dict:
+    currentPlayer = CurrentPlayer.load(userid)
+    cards = [item for item in currentPlayer.inventory if item.name == 'trading-card']
+    cardStrings = [f"{card.quantity} {card.cardName} {card.code}" for card in cards]
+    cardEmbed = Embed(
+        title="Your Cards:",
+        description='\n'.join(cardStrings),
+        color=CardType.Trainer)
+    cardEmbed.set_thumbnail("https://thumb.wikimedia.org/wikipedia/en/thumb/3/36/"
+                            "Pokemon_Trading_Card_Game_cardback.png/250px-Pokemon_Trading_Card_Game_cardback.png?"
+                            "utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail")
+
+    return_fields = {ReturnField.Embeds: cardEmbed}
+    return return_fields
+
 
     
 
