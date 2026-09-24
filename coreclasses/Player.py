@@ -318,6 +318,8 @@ class BasePlayer:
             level = 8
         else:
             level = badges
+        if level > 4 and GameState.load().turn < 10:
+            level = 4
         return level
 
     @property
@@ -335,6 +337,8 @@ class BasePlayer:
                 if aceWins2Level[tier] < level:
                     level = aceWins2Level[tier]
                 break
+        if level > 4 and GameState.load().turn < 10:
+            level = 4
         return level
 
     @property
