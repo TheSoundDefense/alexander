@@ -18,7 +18,7 @@ def open_pack_backend(userid: str, draft_code: str):
     if draft_code.startswith('// PokemonCard.io Draft List'):  # for if exported as "Text"
         cards = draft_code.split('\n')[1:]  # split string into cards, remove initial formatting
         cards = [card.split(' ') for card in cards]
-        cards = [Item(name='trading-card', quantity=int(card[0]), card=' | '.join([card[1], card[2]])) for card in cards]
+        cards = [Item(name='trading-card', quantity=int(card[0]), card=' | '.join([' '.join(card[1:-1]), card[-1]])) for card in cards]
     elif draft_code.startswith('["Exported from https://pokemoncard.io"'):
         return error_embed("Please use the `Text` export method.")
     # # Commented out because this other export method doesn't give card names and I can't figure out an easy way to scrape them
