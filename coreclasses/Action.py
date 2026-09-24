@@ -1199,7 +1199,7 @@ class RewardPokemonAction(PlayerAction):
                  turn: int,
                  professionPrize: bool,
                  actionId: str = None,
-                 pokemon: str = ''):
+                 pokemon: Pokemon | None = None):
         super().__init__(turn, actionId)
         self.professionPrize = professionPrize
         self.pokemon = pokemon
@@ -1226,7 +1226,7 @@ class RewardPokemonAction(PlayerAction):
     @property
     def displayString(self) -> str:
         if self.pokemon:
-            return f"Got {SpeciesMap[self.pokemon].displayName} as a prize!"
+            return f"Got {self.pokemon.displayName} as a prize!"
         else:
             return f"Cashed in a prize"
 
@@ -1236,14 +1236,10 @@ class RewardPokemonAction(PlayerAction):
     def updatePlayer(self, player):
         # Grant the pokemon that was earned as a prize
         if self.pokemon:
-            pkmn = Pokemon.createNewCatch(species=self.pokemon,
-                                          level=player.pokemonLevel,
-                                          trainerName=player.playerName,
-                                          registration=PkmnRegStatus.Battle)
             if len([True for pkmn in player.team if pkmn.registration == PkmnRegStatus.Battle]) < 6:
-                player.team.append(pkmn)
+                player.team.append(self.pokemon)
             else:
-                player.box.append(pkmn)
+                player.box.append(self.pokemon)
 
         # If this is a reward for getting to profession level 2, mark the reward as having been received
         if self.professionPrize:

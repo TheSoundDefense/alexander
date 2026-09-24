@@ -4,7 +4,7 @@ from random import choice
 from coreclasses.Action import RewardPokemonAction
 from coreclasses.GameState import GameState
 from coreclasses.Player import BasePlayer, CurrentPlayer
-from coreclasses.Pokemon import SpeciesMap
+from coreclasses.Pokemon import SpeciesMap, Pokemon, PkmnRegStatus
 from coreclasses.Tile import WorldMap
 from enums.actions import ActionType
 from enums.items import Badge
@@ -38,7 +38,7 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
 
     # If the user wants info, it must match one of the gym's specializations
     if wantsInfo:
-        eligibleTypes = badge_info[badge]['types']
+        eligibleTypes = badge_info[badge]['types'].copy()
         eligibleTypes.append(badge_info[badge]['minorType'])
         if set(SpeciesMap[pokemon].getFinalEvoTypes()).isdisjoint(set(eligibleTypes)):
             return error_embed(f"As gym leader of {badge_info[badge]['city']}, {badge_info[badge]['leader']} has "
@@ -53,22 +53,30 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
         location = hiddenBiomeOnly[pokemon]
     else:
         biomes = [biome for biome in CatchRates
-                  if any([pkmn['pokemon'] == pokemon for pkmn in biome])
+                  if any([pkmn['pokemon'] == pokemon for pkmn in CatchRates[biome]])
                   and biome not in hiddenBiomes.values()]
         findableTiles = [coords for coords in WorldMap if WorldMap[coords].terrain in biomes]
         location = choice(findableTiles)
 
+    # Create the prize pokemon
+    pokemonObj = None
+    if pokemon:
+        pokemonObj = Pokemon.createNewCatch(species=pokemon,
+                                            level=currentPlayer.pokemonLevel,
+                                            trainerName=player.playerName,
+                                            registration=PkmnRegStatus.Battle)
+
     # Create the action. If the player already got this a prize this turn, edit the action instead
-    newAction = RewardPokemonAction(turn=gamestate.turn,
-                                    pokemon=pokemon if not wantsInfo else '',
-                                    professionPrize=False)
     oldAction = [a for a in player.queuedActions if a.actionType == ActionType.RewardPokemon and a.professionPrize == False]
     if oldAction:
         if oldAction[0].wantsInfo == True:
             return error_embed("You already gave them the information they asked for...\n\n"
                                "Knowledge can't be undone.")
-        oldAction[0].pokemon = newAction
+        oldAction[0].pokemon = pokemon if not wantsInfo else ''
     else:
+        newAction = RewardPokemonAction(turn=gamestate.turn,
+                                        pokemon=pokemonObj,
+                                        professionPrize=False)
         player.queuedActions.append(newAction)
     player.save()
 
