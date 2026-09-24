@@ -29,6 +29,7 @@ class ItemType(StrEnum):
     UltraTierBall = "Ultra Tier Ball"
     Untradeable = "Untradeable"
     WeatherStone = "Weather Stone"
+    TCGcard = "Trading Card"
 
 class Badge(StrEnum):
     Morgan = "Deserted Badge"
