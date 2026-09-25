@@ -3,13 +3,14 @@ from utils.message_utils import error_embed
 
 
 def addItem2List(itemList: list[Item], item: Item):
-    for ownedItem in itemList:
-        if ownedItem.name == item.name and ownedItem.qualityLevel == item.qualityLevel:
+    items = [Item.fromJson(i.toJson()) for i in itemList]
+    for ownedItem in items:
+        if ownedItem.name == item.name and ownedItem.card == item.card:
             ownedItem.quantity += item.quantity
             ownedItem.untradeableQuantity += item.untradeableQuantity
             return
     item = Item.fromJson(item.toJson())
-    itemList.append(item)
+    items.append(item)
 
 
 def itemizeCards(draft_code):
