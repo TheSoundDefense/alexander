@@ -846,9 +846,12 @@ class BasePlayer:
             # Append the player's action queue to their action history. But first make sure it's not already there
             jsonedActions = [a.toJson() for a in self.queuedActions]
             if all([action in actionHistory for action in jsonedActions]):
-                raise MultipleSaveException(f"{self.playerName} ({self.discordName} | {self.discordId})'s "
-                                            f"queued actions were already in their action history file.")
-            actionHistory += jsonedActions
+                # raise MultipleSaveException(f"{self.playerName} ({self.discordName} | {self.discordId})'s "
+                #                             f"queued actions were already in their action history file.")
+                print(f"{self.playerName} ({self.discordName} | {self.discordId})'s queued actions were "
+                      f"already in their action history file and so their actions have not been backed up again.")
+            else:
+                actionHistory += jsonedActions
             # Write it back out to file.
             with open(filePath, "w", encoding="utf-8") as f:
                 json.dump(actionHistory, f, indent=4)
