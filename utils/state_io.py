@@ -49,3 +49,10 @@ def write_backup_state_json(filename: str, jsonObj: dict | list):
         else:
             with open(state_path, "w", encoding="utf-8") as f:
                 json.dump(jsonObj, f, indent=4)
+
+def remove_old_state_backups(turn):
+    backups_path = Path("gamestate") / "state_backups"
+    backups = os.listdir(backups_path)
+    for file in backups:
+        if f"turn{turn-3}_end" in file:
+            os.remove(Path(backups_path / file))

@@ -9,9 +9,9 @@ from coreclasses.Tile import WorldMap
 from enums.actions import ActionType
 from enums.items import Badge
 from info.gyms import badge_info
-from info.rewards import badge3_reward_pkmn
+from info.rewards import badge3_reward_pkmn, profession_lv2_reward_pkmn
 from info.world import CatchRates, hiddenBiomeOnly
-from utils.message_utils import error_embed, ReturnField, CardType, PlayerMessage, format_list_with_and
+from utils.message_utils import error_embed, ReturnField, CardType, PlayerMessage, format_list_with_and, clean_and_split
 
 
 def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsInfo: bool = False):
@@ -41,22 +41,35 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
         eligibleTypes = badge_info[badge]['types'].copy()
         eligibleTypes.append(badge_info[badge]['minorType'])
         if set(SpeciesMap[pokemon].getFinalEvoTypes()).isdisjoint(set(eligibleTypes)):
-            return error_embed(f"As gym leader of {badge_info[badge]['city']}, {badge_info[badge]['leader']} has "
+            return error_embed(f"As Gym Leader of {badge_info[badge]['city']}, {badge_info[badge]['leader']} has "
                                f"information on pokemon of just three types: "
                                f"{format_list_with_and([t.value for t in eligibleTypes])}. {pokemonName}'s "
                                f"final evolution does not have any of these types, so you cannot help "
                                f"{player.playerName} with finding it.")
 
     # If the user wants info, figure that info out (what tile is that pokemon found on?)
-    hiddenBiomes = {coords: tile.name for coords, tile in WorldMap.items() if tile.isHidden}
-    if pokemon in hiddenBiomeOnly:
-        location = hiddenBiomeOnly[pokemon]
-    else:
-        biomes = [biome for biome in CatchRates
-                  if any([pkmn['pokemon'] == pokemon for pkmn in CatchRates[biome]])
-                  and biome not in hiddenBiomes.values()]
-        findableTiles = [coords for coords in WorldMap if WorldMap[coords].terrain in biomes]
-        location = choice(findableTiles)
+    if wantsInfo:
+        hiddenBiomes = {coords: tile.name for coords, tile in WorldMap.items() if tile.isHidden}
+        if pokemon in ['zygarde-10', 'brute-bonnet', 'sandy-shocks', 'slither-wing', 'nihilego']:
+            return error_embed("That pokemon is a secret! Shhhhhhhhhhhhhh. Ask them to try again.")
+        if pokemon in hiddenBiomeOnly:
+            location = hiddenBiomeOnly[pokemon]
+        else:
+            biomes = [biome for biome in CatchRates
+                      if any([pkmn == pokemon for pkmn in CatchRates[biome]])
+                      and biome.name not in hiddenBiomes.values()]
+            if not biomes:
+                return error_embed("Couldn't find any spots where this pokemon can be caught. "
+                                   "Please ask the player to try a different pokemon.")
+            biomes = [biome for biome in biomes
+                      if not (pokemon in gamestate.pokedex and biome.name in gamestate.pokedex[pokemon])
+                      and not (pokemon in gamestate.queuedPokedex and biome.name in gamestate.queuedPokedex[pokemon])]
+            print(biomes)
+            if not biomes:
+                return error_embed("Players have already found this pokemon in all the biomes it can be found in! "
+                                   "Please ask the player to try a different pokemon.")
+            findableTiles = [coords for coords in WorldMap if WorldMap[coords].terrain in biomes]
+            location = choice(findableTiles)
 
     # Create the prize pokemon
     pokemonObj = None
@@ -66,10 +79,10 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
                                             trainerName=player.playerName,
                                             registration=PkmnRegStatus.Battle)
 
-    # Create the action. If the player already got this a prize this turn, edit the action instead
+    # Create the action. If the player already got this prize this turn, edit the action instead
     oldAction = [a for a in player.queuedActions if a.actionType == ActionType.RewardPokemon and a.professionPrize == False]
     if oldAction:
-        if oldAction[0].wantsInfo == True:
+        if not oldAction[0].pokemon:
             return error_embed("You already gave them the information they asked for...\n\n"
                                "Knowledge can't be undone.")
         oldAction[0].pokemon = pokemonObj if not wantsInfo else ''
@@ -85,7 +98,7 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
         ldrmsg = (f"You offered {player.playerName} a partner as congratulations for getting your third badge, "
                   f"but they asked for "
                   f"information instead. They asked you where to find {pokemonName}, and "
-                  f"you told them they could be found in {location}.")
+                  f"you told them they could be found at {location}.")
     else:
         ldrmsg = (f"As congratulations for getting their third badge, you granted {player.playerName} a new pokemon: "
                   f"their very own {pokemonName}.")
@@ -99,7 +112,7 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
         message = (f"{badge_info[badge]['leader']} offered you a partner as congratulations for getting your third "
                    f"badge, but you asked for information instead. And so they told you, as you asked, where to find "
                    f"{pokemonName}...\n\n"
-                   f"They said you could find it in {location}.")
+                   f"They said you could find it at {location}.")
     else:
         message = (f"As congratulations for getting your third badge, {badge_info[badge]['leader']} has granted you "
                    f"a new pokemon: your very own {pokemonName}!\n "
@@ -114,3 +127,84 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
                      ReturnField.OtherPlayerMessages: [challenger_message]}
 
     return return_fields
+
+
+def professionLv2_reward_backend(userid: str, pokemon:str):
+    player = BasePlayer.load(userid)
+    currentPlayer = CurrentPlayer.load(userid)
+    gamestate = GameState.load()
+    pokemonName = SpeciesMap[pokemon].displayName
+
+    # Make sure they earned their first ever level 2 profession this turn
+    if not any([level >= 2 for level in [currentPlayer.labAssistantLevel, currentPlayer.gymTrainerLevel,
+                                         currentPlayer.aceTrainerLevel, currentPlayer.explorerLevel,
+                                         currentPlayer.teamBreakLevel]]):
+        return error_embed(f"You do not qualify for this prize yet; please use this command when you reach level 2 "
+                           f"in a profession for the first time.")
+    if currentPlayer.profession2RewardReceived:
+        if not all([level < 2 for level in [player.labAssistantLevel, player.gymTrainerLevel,
+                                            player.aceTrainerLevel, player.explorerLevel,
+                                            player.teamBreakLevel]]):  # If they redeemed it this turn, this action can still be used to edit their choice
+            return error_embed(f"You have already redeemed this prize.")
+
+    # If the user wants a pokemon, it must be from the profession 2 prize pool and match one of their specializations
+    possible_prizes = [profession_lv2_reward_pkmn[t] for t in currentPlayer.types]
+    possible_prizes = [pkmn for t in possible_prizes for pkmn in t]  # flatten list of lists
+    if pokemon not in possible_prizes:
+        return error_embed(f"{pokemonName} is not an eligible prize. Please select a pokemon from the "
+                           f"profession level 2 rewards list that matches one of your type specializations.")
+
+    # Create the prize pokemon
+    pokemonObj = Pokemon.createNewCatch(species=pokemon,
+                                        level=currentPlayer.pokemonLevel,
+                                        trainerName=player.playerName,
+                                        registration=PkmnRegStatus.Battle)
+
+    # Create the action. If the player already got this prize this turn, edit the action instead
+    oldAction = [a for a in player.queuedActions if a.actionType == ActionType.RewardPokemon and a.professionPrize == True]
+    if oldAction:
+        oldAction[0].pokemon = pokemonObj
+    else:
+        newAction = RewardPokemonAction(turn=gamestate.turn,
+                                        pokemon=pokemonObj,
+                                        professionPrize=True)
+        player.queuedActions.append(newAction)
+    player.save()
+
+    # Make a confirmation message for the player getting the reward
+    message = (f"As congratulations for advancing your profession, Laurum's Pokemon League has awarded you "
+               f"a new pokemon: your very own {pokemonName}!\n "
+               f"Take good care of {pokemonName}, now!")
+    resembed = Embed(title="You got a reward!",
+                             description=message,
+                             color=CardType.Trainer)
+    resembed.set_thumbnail(SpeciesMap[pokemon].defaultSprite)
+
+    return_fields = {ReturnField.Embeds: resembed}
+
+    return return_fields
+
+
+def first_stages4autocomplete() -> list[dict]:
+    options = []
+    for pokemon in SpeciesMap:
+        pokemonSpecies = SpeciesMap[pokemon]
+        if pokemonSpecies.evolvesFrom:
+            continue
+        pokemonName = pokemonSpecies.displayName
+        option = {
+            "name": pokemonName,
+            "value": pokemon,
+            "match_words": clean_and_split(pokemonName)}
+        options.append(option)
+    return options
+
+def profession2_prizes4autocomplete(userid) -> list[dict]:
+    currentPlayer = CurrentPlayer.load(userid)
+    possible_prizes = [profession_lv2_reward_pkmn[t] for t in currentPlayer.types]
+    possible_prizes = [pkmn for t in possible_prizes for pkmn in t]  # flatten list of lists
+    options = [{"name": SpeciesMap[pokemon].displayName,
+                "value": pokemon,
+                "match_words": clean_and_split(SpeciesMap[pokemon].displayName)}
+               for pokemon in possible_prizes]
+    return options

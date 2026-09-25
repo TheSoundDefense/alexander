@@ -152,11 +152,10 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
             prizesString = (f"\n\nYou just gave {player.playerName} their third badge! It's traditional that you should "
                             f"now award them a partner pokemon of their choice -- within reason, of course.\n"
                             f"The trainer may choose a pokemon within their specialties from the `Badge 3` section in "
-                            f"the `Reward Pokemon` tab of the Pokepedia. Please use the `/dtdadmin award_pokemon` "
+                            f"the `Reward Pokemon` tab of the Pokepedia. Please use the `/dtdadmin third_badge_reward` "
                             f"command to give them the pokemon they specify. If the pokemon they want isn't showing "
                             f"up as an option, they may need to lock in a new type specialization first. If they ask "
-                            f"for a pokemon location instead, please use the `/dtdadmin share_pkmn_location` "
-                            f"command instead.")
+                            f"for a pokemon location instead, please make sure to mark that in the `wants_info` field.")
         if professionPrize:
             prizesString += (f"\n\nOh my, they *also* get a reward for making it to level 2 "
                              f"in a profession for the first time! Don't worry, though -- "

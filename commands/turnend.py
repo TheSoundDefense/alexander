@@ -4,9 +4,10 @@ from random import randint
 
 from commands.battle_management import reset_rated_signups_backend
 from commands.card import trainer_card_backend
+from coreclasses.Battle import ActiveBattles, FinishedBattles
 from coreclasses.Item import Item, ItemCatalog, InsufficientItemException
-from coreclasses.Player import BasePlayer
 from coreclasses.GameState import GameState
+from coreclasses.Player import BasePlayer
 from data_private import players_role
 from enums.items import ItemType
 from enums.messages import ReturnField, CardType
@@ -14,7 +15,7 @@ from info.rewards import dexCompletionGoals
 from utils.locks import GetStateLock
 from utils.registry import PlayerRegistry
 from utils.message_utils import PlayerMessage
-from utils.state_io import read_state_json, write_backup_state_json, write_state_json
+from utils.state_io import read_state_json, write_state_json, write_backup_state_json, remove_old_state_backups
 from interactions import Embed
 
 def endturn_backend():
@@ -62,8 +63,24 @@ def endturn_backend():
 
         endPlayers[userid] = endPlayer
 
-    # Reset rated pool
+    # Back up gamestate files
+    for stateFile in ALL_STATE_FILES:
+        if stateFile == REGISTRY_FILE:
+            continue
+        backup = stateFile.split('.')
+        backup = backup[0] + f"_turn{gamestate.turn}_end." + backup[1]
+        state = read_state_json(stateFile)
+        write_backup_state_json(backup, state)
+    remove_old_state_backups(gamestate.turn)
+
+    # Reset gamestate files for new turn
     reset_rated_signups_backend()
+    activeBattles = ActiveBattles.load()
+    activeBattles.battles = []
+    activeBattles.save()
+    finishedBattles = FinishedBattles.load()
+    finishedBattles.battles = []
+    finishedBattles.save()
 
     # Save the players
     for endPlayer in endPlayers.values():
