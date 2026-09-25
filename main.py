@@ -7,7 +7,7 @@ from interactions.client.errors import HTTPException
 from commands.register import register_backend, finalize_registration, cancel_registration, starters4autocomplete
 from commands.card import trainer_card_backend
 from commands.user_updates import (nickname_backend, sprite_override_backend, my_actions_backend, players_backend,
-                                   party4autocomplete, currentparty4autocomplete)
+                                   change_portrait_backend, party4autocomplete, currentparty4autocomplete)
 from commands.battle_management import (battle_backend, respond_backend, cancel_backend, cancel_rated_backend,
                                         report_results_backend, close_rated_signups_backend, leader_rated_input_backend,
                                         trainers4autocomplete, mybattles4autocomplete, reset_rated_signups_backend)
@@ -270,18 +270,18 @@ async def profession_card(ctx: SlashContext):
 
 
 # # -------------------------------------------------------------------------------------------------------------------- #
-# """battlecard"""
-#
-#
-# @dtd.subcommand(sub_cmd_name="battlecard",
-#                 sub_cmd_description="Generate your battle card. Only you will be able to see it.")
-# @command_handler
-# async def battle_card(ctx: SlashContext):
-#     await ctx.defer(ephemeral=True)
-#
-#     return_fields = trainer_card_backend(userid=str(ctx.author_id), card_type=CardType.Battle)
-#
-#     await process_return_fields(ctx, return_fields)
+"""battlecard"""
+
+
+@dtd.subcommand(sub_cmd_name="battlecard",
+                sub_cmd_description="Generate your battle card. Only you will be able to see it.")
+@command_handler
+async def battle_card(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = trainer_card_backend(userid=str(ctx.author_id), card_type=CardType.Battle)
+
+    await process_return_fields(ctx, return_fields)
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -374,7 +374,7 @@ async def nickname(ctx: SlashContext, pokemon, new_name):
 @slash_option(name="image_url", description="Please input a url that points to the desired sprite.",
               opt_type=OptionType.STRING, required=True)
 @command_handler
-async def sprite_override(ctx: SlashContext, pokemon, image_url):
+async def sprite_override(ctx: SlashContext, pokemon: str, image_url: str):
     await ctx.defer(ephemeral=True)
     # Sanitize pokemon selection
     if pokemon not in [p['value'] for p in party4autocomplete(str(ctx.author_id))]:
@@ -385,6 +385,23 @@ async def sprite_override(ctx: SlashContext, pokemon, image_url):
         return
 
     return_fields = sprite_override_backend(userid=str(ctx.author_id), pokemon_id=pokemon, image_url=image_url)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""change_portrait"""
+
+
+@dtd.subcommand(sub_cmd_name="change_portrait",
+                sub_cmd_description="Change how you look")
+@slash_option(name="image_url", description="Please input a url that points to the desired image.",
+              opt_type=OptionType.STRING, required=True)
+@command_handler
+async def change_portrait(ctx: SlashContext, image_url: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = change_portrait_backend(userid=str(ctx.author_id), new_image=image_url)
 
     await process_return_fields(ctx, return_fields)
 

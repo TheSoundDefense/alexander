@@ -10,13 +10,15 @@ from coreclasses.Battle import BattleResult, ResultReport
 from coreclasses.GameState import GameState
 from coreclasses.Tile import Tile
 from enums.actions import ActionType
-from enums.items import Badge, Plushie
+from enums.items import Badge, Plushie, ItemType
 from enums.player import Start, Profession, BreakPromotionReq, Currency
 from enums.pokemon import EnergyType, PkmnRegStatus
 from enums.world import Terrain
+from info.gyms import badge_level_caps, badge_info
 from info.professions import *
 from info.world import Cities
 from utils.cache import LockableCache
+from utils.item_utils import addItem2List
 from utils.locks import GetFileLock, GetStateLock
 from utils.message_utils import CardType
 from utils.state_io import read_state_json
@@ -90,7 +92,7 @@ class BasePlayer:
                  duelReceiveWinloss: dict[ResultReport, int] = None,
                  studyableTrainers: dict[int, list[str]] = None,
                  recentlyStudied: dict[int, str] = None,
-                 consumedItems: dict[int, list[str]] = None
+                 consumedItems: dict[int, list[Item]] = None
                  ):
         if currency is None:
             currency = {
@@ -505,13 +507,14 @@ class BasePlayer:
 
     def generateTrainerCard(self) -> Embed:
         location = self.currentTile.getDisplayString()
-        movement_string = f"Movement(route): {self.movement}({self.routeMovement})/{self.baseMovement}({self.baseRouteMovement})"
+        movement_string = f"Movement(Route): **{self.movement}**({self.routeMovement}) / **{self.baseMovement}**({self.baseRouteMovement})"
         if self.ride:
             movement_string += " (adjusted for ride pokemon)"
-        actions_string = (f"Actions(Professional): {self.actionsRemaining + self.professionActionsRemaining}({self.professionActionsRemaining})"
-                          f"/{self.baseActions + self.baseProfessionActions}({self.baseProfessionActions})")
+        actions_string = (f"Actions(Professional): **{self.actionsRemaining}**({self.professionActionsRemaining})"
+                          f" / **{self.baseActions + self.baseProfessionActions}**({self.baseProfessionActions})")
 
-        descriptionString = (f"{location} - Win/Loss: {self.totalWins}/{self.totalLosses}\n"
+        descriptionString = (f"Bond Level {self.pokemonLevel}"
+                             f"{location} - Win/Loss: {self.totalWins}/{self.totalLosses}\n"
                              f"{movement_string}\n"
                              f"{actions_string}")
 
@@ -554,6 +557,39 @@ class BasePlayer:
         trainer_embed.add_field(name='Currencies', value=currency_string+' ', inline=True)
         trainer_embed.add_field(name='Professions', value=professions_string+' ', inline=True)
         trainer_embed.add_field(name='Badges', value=badges_string+' ')
+
+        if self.portrait_url:
+            trainer_embed.set_thumbnail(self.portrait_url)
+
+        return trainer_embed
+
+    def generateBattleCard(self) -> Embed:
+        location = self.currentTile.getDisplayString()
+
+        descriptionString = (f"Bond Level {self.pokemonLevel}\n"
+                             f"{location} - Win/Loss: {self.totalWins}/{self.totalLosses}")
+
+        # Create a string for listing available held items (including consumables iff they've been consumed)
+        items = [item for item in self.inventory if ItemType.HeldItem in item.types and ItemType.Consumable not in item.types]
+        consumables = self.consumedItems.values()
+        for item in consumables:
+            addItem2List(items, item)
+        items_string = '\n'.join([f"{item.quantity} {item.displayName}" for item in items])
+
+        # Create a string for listing level caps (verbose iff the trainer has a handicap)
+        baseLevelCap = badge_level_caps[len(self.badges) + 1]
+        if not self.gymHandicap:
+            levelCap_string = f"Level {baseLevelCap}"
+        else:
+            levelCap_string = '\n'.join([f"{badge_info[badge]['city']}: {baseLevelCap + self.gymHandicap[badge]}" for badge in Badge])
+
+        # Create the embed, which summarizes the trainer's status
+        trainer_embed = Embed(
+            title=f"{self.playerName} [Level {self.level}]",
+            description=descriptionString,
+            color=CardType.Trainer)
+        trainer_embed.add_field(name='Available Held Items', value=items_string+' ', inline=True)
+        trainer_embed.add_field(name='Gym Level Cap', value=levelCap_string+' ', inline=True)
 
         if self.portrait_url:
             trainer_embed.set_thumbnail(self.portrait_url)
@@ -946,7 +982,7 @@ class BasePlayer:
         box = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["box"]]
         pendingFromBox = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["pendingFromBox"]]
         portrait_url = ''
-        if 'portrait_url' in jsonObj:
+        if 'portraitURL' in jsonObj:
             portrait_url = jsonObj["portraitURL"]
         queuedActions = [PlayerAction.fromJson(a) for a in jsonObj["queuedActions"]]
         inventory = [Item.fromJson(i) for i in jsonObj["inventory"]]
