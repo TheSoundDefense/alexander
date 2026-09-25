@@ -44,8 +44,3 @@ def open_pack_backend(userid: str, draft_code: str):
     return_fields = {ReturnField.Embeds: resembed}
 
     return return_fields
-
-
-    imageURL = f"https://images.pokemoncard.io/images/{code.split('-')[0]}/{code}_hiresopt.jpg"
-
-    infoURL = f"https://pokemoncard.io/card/{card.lower.replace(' | ', '-').replace(' ', '-')}"

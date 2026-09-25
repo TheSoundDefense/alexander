@@ -72,13 +72,13 @@ class Item:
     @property
     def cardImageURL(self) -> str:
         if self.name != 'trading-card':
-            raise NotACardException("Only trading cards have cardNames")
+            raise NotACardException("Only trading cards have cardImageURLs")
         return f"https://images.pokemoncard.io/images/{self.code.split('-')[0]}/{self.code}_hiresopt.jpg"
 
     @property
     def cardInfoURL(self) -> str:
         if self.name != 'trading-card':
-            raise NotACardException("Only trading cards have cardNames")
+            raise NotACardException("Only trading cards have cardInfoURLs")
         return f"https://pokemoncard.io/card/{self.card.lower().replace(' | ', '-').replace(' ', '-')}"
 
     def getInventoryString(self) -> str:
