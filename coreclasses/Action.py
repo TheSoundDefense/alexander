@@ -11,6 +11,7 @@ from enums.battle import ResultReport
 from enums.items import Badge, Plushie
 from enums.pokemon import PkmnRegStatus
 from enums.player import Currency
+from enums.world import Terrain
 from info.gyms import badge_info
 from utils.message_utils import format_list_with_and
 
@@ -1332,12 +1333,24 @@ class OpenPackAction(PlayerAction):
 
 class CatchAction(PlayerAction):
     def __init__(self,
+                 resolved: bool,
                  turn: int,
                  species: str,
+                 biome: Terrain,
                  ball: str,
+                 remainingCatches: int,
                  caughtPokemon: Pokemon | None = None,
+                 locked: bool = False,
                  actionId: str = None):
         super().__init__(turn, actionId)
+        self.resolved = resolved
+        self.species = species
+        self.biome = biome
+        self.ball = ball
+        self.remainingCatches = remainingCatches
+        self.caughtPokemon = caughtPokemon
+        self.locked = locked
+        self.actionType = ActionType.Catch
 
     @property
     def actionCost(self) -> int:
@@ -1347,37 +1360,84 @@ class CatchAction(PlayerAction):
     def professionActionCost(self) -> int:
         return 0
 
-    # This returns true if this action can be skipped in the undo queue.
     @property
-    @abstractmethod
     def skippable(self) -> bool:
-        pass
+        return False
 
-    # This is true if this action cannot be undone.
     @property
-    @abstractmethod
     def isActionLocked(self) -> bool:
-        pass
+        return self.locked
 
     @property
-    @abstractmethod
     def displayString(self) -> str:
-        pass
+        article = "an" if self.species[0] in ["a","e","i","o","u"] else "a"
+        verbString = ("to successfully catch"
+                      if self.caughtPokemon
+                      else "to make progress on catching")
+        ball = ItemCatalog[self.ball].displayName
+        ballStr = f"an {ball}" if self.ball == "ultra-ball" else f"a {ball}"
+        species = SpeciesMap[self.species].displayName
+        biome = self.biome.value
+        remaining = "" if self.remainingCatches == 0 else f" ({self.remainingCatches} remaining)"
+        return f"Used {ballStr} {verbString} {article} {species} in {biome}{remaining}"
 
-    @abstractmethod
     def lockAction(self):
-        pass
+        self.locked = True
 
-    @abstractmethod
     def updatePlayer(self, player):
-        # This function applies the changes to the provided CurrentPlayer
-        # object. Most of the time, this will be a copy of the
-        # original Player.
-        pass
+        if not self.resolved:
+            return
+        if self.remainingCatches > 0:
+            player.catches[self.species][self.biome] = self.remainingCatches
+        else:
+            # Remove this biome from this species's catches.
+            player.catches[self.species] = {b: n for b, n in player.catches[self.species].items()
+                                            if b != self.biome}
+            # Remove any species with no catch data.
+            player.catches = {s: b for s, b in player.catches.items()
+                              if not not b}
+        # Add the Pokemon, if it was caught.
+        if self.caughtPokemon:
+            if self.caughtPokemon.registration == PkmnRegStatus.Battle:
+                if len(player.battleParty) < 6:
+                    player.team.append(self.caughtPokemon)
+                else:
+                    player.box.append(self.caughtPokemon)
+            elif self.caughtPokemon.registration == PkmnRegStatus.Utility:
+                if not player.utilityPokemon:
+                    player.team.append(self.caughtPokemon)
+                else:
+                    player.box.append(self.caughtPokemon)
+            else:
+                player.box.append(self.caughtPokemon)
+        # Remove the ball used.
+        player.removeItem(Item(self.ball, 1))
+        # Increment the player level.
+        player.level += 1
 
-    @abstractmethod
     def toJson(self) -> dict:
-        pass
+        # super().__init__(turn, actionId)
+        # self.resolved = resolved
+        # self.species = species
+        # self.biome = biome
+        # self.ball = ball
+        # self.remainingCatches = remainingCatches
+        # self.caughtPokemon = caughtPokemon
+        # self.locked = locked
+        # self.actionType = ActionType.Catch
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["turn"] = self.turn
+        jsonObj["resolved"] = self.resolved
+        jsonObj["species"] = self.species
+        jsonObj["biome"] = self.biome.value
+        jsonObj["ball"] = self.ball
+        jsonObj["remainingCatches"] = self.remainingCatches
+        if self.caughtPokemon:
+            jsonObj["caughtPokemon"] = self.caughtPokemon.toJson()
+        jsonObj["locked"] = self.locked
+        return jsonObj
 
     @classmethod
     def fromJson(cls, jsonObj: dict):

@@ -226,7 +226,13 @@ async def reg_confirm_callback(ctx: ComponentContext):
                                           user_name=f"{ctx.user.global_name} - {ctx.user.username}")
     # Assign the Players role to this user in Discord.
     member = ctx.member
-    await member.add_role(players_role)
+    if not not member:
+        await member.add_role(players_role)
+    else:
+        errMessage = ("Due to a bug outside of our control, you could "
+                      "not be assigned the `DtD Players` role automatically. "
+                      "Please ask an admin to assign you this role.")
+        return_fields[ReturnField.Message] = errMessage
     await process_return_fields(ctx, return_fields)
 
 
