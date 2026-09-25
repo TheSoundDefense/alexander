@@ -1,5 +1,5 @@
 from coreclasses.Item import Item
-from message_utils import error_embed
+from utils.message_utils import error_embed
 
 
 def addItem2List(itemList: list[Item], item: Item):
