@@ -485,90 +485,43 @@ class BasePlayer:
         self.items = [item for item in self.inventory if item.quantity > 0]
 
     def generateTrainerCard(self) -> Embed:
-        # # Establish the current location, converting coordinates to names where possible
-        # location = player.currentTile
-        # if location in location_names:
-        #     location = location_names[location]
-        # else:
-        #     location = f"Tile {location}"
+        # Establish the current location, converting coordinates to names where possible
+        location = self.currentTile.getCoordsString()
+        if location in Cities:
+            location = Cities[location]
+        else:
+            location = f"Tile {location}"
 
-        # Gather the win/loss record from the battle results list
-        # win, loss = self.getWinLossRecord()
+        descriptionString = (f"{location} - Win/Loss: {self.totalWins}/{self.totalLosses}"
+                             f"LP: {self.currency[Currency.LeaguePoints]}")  # TODO: add location, battle history summary, and wild points
 
-        descriptionString = f"LP: {self.currency[Currency.LeaguePoints]}"  # TODO: add location, battle history summary, and wild points
+        # Create string for listing Monet
+        currency_string = ''
+        for currency in self.currency:
+            currency_string += f"{currency.value}: {self.currency[currency]}"
 
-        # Create string for Lab Assistant info
+        # Create string for profession info
         labLevel = self.labAssistantLevel
-
-        basic = len(self.basicTasksCompleted)
-        med = len(self.intermediateTasksCompleted)
-        advanced = len(self.advancedTasksCompleted)
-        if basic >= max(labBasicTasks2Level) or labLevel+1 not in labBasicTasks2Level.values():
-            basics2nextRank = ''
-        else:
-            basics2nextRank = '/' + str(next(k for k, v in labBasicTasks2Level.items() if v == labLevel+1))
-        if med >= max(labIntermediateTasks2Level) or labLevel+1 not in labIntermediateTasks2Level.values():
-            meds2nextRank = ''
-        else:
-            meds2nextRank = '/' + str(next(k for k, v in aceBattles2Level.items() if v == labLevel+1))
-        if advanced >= max(labAdvancedTasks2Level) or labLevel+1 not in labAdvancedTasks2Level.values():
-            advanceds2nextRank = ''
-        else:
-            advanceds2nextRank = '/' + str(next(k for k, v in aceBattles2Level.items() if v == labLevel+1))
-        labAssistant_string = (f"Rank {labLevel} - {labTitle[labLevel]}\n"
-                               f"Basic tasks: {basic}{basics2nextRank}\n"
-                               f"Intermediate tasks: {med}{meds2nextRank}\n"
-                               f"Advanced tasks: {advanced}{advanceds2nextRank}")
-
-        # Create string for Gym Trainer info
+        labAssistant_string = f"Lab Assistant rank {labLevel} - {labTitle[labLevel]}"
         gymLevel = self.gymTrainerLevel
-        gymTrainer_string = f"Rank {gymLevel} - {gymTitle[gymLevel]}\n" + '\n'.join([b.name for b in self.badges])
-
-        # Create string for Ace Trainer info
+        gymTrainer_string = f"Gym Trainer rank {gymLevel} - {gymTitle[gymLevel]}"
         aceLevel = self.aceTrainerLevel
-        battles = len(self.ratedBattleHistory)
-        wins = self.ratedWins
-        standing_str = f"\nAce Standing: {self.aceStanding}" if self.aceStanding else ''
-        following_str = f"\nStream Following: {self.streamerFollowing}" if self.streamerFollowing else ''
-        funding_str = f"\nLP per turn: {60*self.aceHotshotWins + 50*self.aceNewStarCount}" if self.aceHotshotWins else ''
-        if battles >= max(aceBattles2Level) or aceLevel+1 not in aceBattles2Level.values():
-            battles2nextRank = ''
-        else:
-            battles2nextRank = '/' + str(next(k for k, v in aceBattles2Level.items() if v == aceLevel+1))
-        if wins >= max(aceWins2Level) or aceLevel+1 not in aceWins2Level.values():
-            wins2nextRank = ''
-        else:
-            wins2nextRank = '/' + str(next(k for k, v in aceWins2Level.items() if v == aceLevel+1))
-        aceTrainer_string = (f"Rank {aceLevel} - {aceTitle[aceLevel]}\n"
-                             f"Battles fought: {battles}{battles2nextRank}\n"
-                             f"Battles won: {wins}{wins2nextRank}"
-                             f"{standing_str}{following_str}{funding_str}")
-
-        # Create string for Explorer info
+        aceTrainer_string = f"Ace Trainer rank {aceLevel} - {aceTitle[aceLevel]}"
         explorerLevel = self.explorerLevel
-        if self.exploreCount >= max(exploreActions2Level):
-            explorations2nextRank = ''
-        else:
-            if self.start == Start.Inexperienced:
-                explorations2nextRank = '/' + str(next(k for k, v in exploreActions2Level.items() if v == explorerLevel+1)+3)
-            else:
-                explorations2nextRank = '/' + str(next(k for k, v in exploreActions2Level.items() if v == explorerLevel+1))
-        explorer_string = (f"Rank {explorerLevel} - {explorerTitle[explorerLevel]}\n"
-                             f"Explorations: {self.exploreCount}{explorations2nextRank}")
-
-        # Create string for Team Break info
+        explorer_string = f"Explorer rank {explorerLevel} - {explorerTitle[explorerLevel]}"
         breakLevel = self.teamBreakLevel
-        nextRank_string = "Complete"
-        if breakLevel == 1:
-            nextRank_string = "0/1 duel wins"
-        elif breakLevel == 2:
-            nextRank_string = f"{self.duelWins}/3 duel wins"
-        elif breakLevel == 3:
-            nextRank_string = f"Execute Break Summon"
-        elif breakLevel < 8:
-            nextRank_string = f"{breakTitle[breakLevel+1]} Promotion Duel"
-        teamBreak_string = (f"Rank {breakLevel} - {breakTitle[breakLevel]}\n"
-                            f"Next Rank: {nextRank_string}")
+        teamBreak_string = f"Team Break rank {breakLevel} - {breakTitle[breakLevel]}"
+
+        professions_dict = {explorer_string: explorerLevel,
+                            teamBreak_string: breakLevel,
+                            aceTrainer_string: aceLevel,
+                            labAssistant_string: labLevel,
+                            gymTrainer_string: gymLevel}
+        professions_string = ''
+        for level in range(9):
+            for profession in professions_dict:
+                if professions_dict[profession] == level:
+                    professions_string += profession
 
         # Create the embed, which summarizes the trainer's status
         trainer_embed = Embed(
