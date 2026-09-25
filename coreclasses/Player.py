@@ -486,16 +486,25 @@ class BasePlayer:
 
     def generateTrainerCard(self) -> Embed:
         location = self.currentTile.getDisplayString()
+        movement_string = f"Movement(route): {self.movement}({self.routeMovement})/{self.baseMovement}({self.baseRouteMovement})"
+        if any(True for pokemon in self.team if pokemon.ride):
+            movement_string += " (adjusted for ride pokemon)"
+        actions_string = (f"Actions(Professional): {self.actionsRemaining + self.professionActionsRemaining}({self.professionActionsRemaining})"
+                          f"/{self.baseActions + self.baseProfessionActions}({self.baseProfessionActions})")
 
-        descriptionString = (f"{location} - Win/Loss: {self.totalWins}/{self.totalLosses}"
-                             f"LP: {self.currency[Currency.LeaguePoints]}")  # TODO: add location, battle history summary, and wild points
+        descriptionString = (f"{location} - Win/Loss: {self.totalWins}/{self.totalLosses}\n"
+                             f"{movement_string}\n"
+                             f"{actions_string}")
 
-        # Create string for listing Monet
+        # Create a string for listing Monet
         currency_string = ''
         for currency in self.currency:
-            currency_string += f"{currency.value}: {self.currency[currency]}"
+            currency_string += f"{currency.value}: {self.currency[currency]}\n"
 
-        # Create string for profession info
+        # Create a string for listing badges earned
+        badges_string = '\n'.join([str(b.value) for b in self.badges])
+
+        # Create a string for profession info
         labLevel = self.labAssistantLevel
         labAssistant_string = f"Lab Assistant rank {labLevel} - {labTitle[labLevel]}"
         gymLevel = self.gymTrainerLevel
@@ -513,21 +522,19 @@ class BasePlayer:
                             labAssistant_string: labLevel,
                             gymTrainer_string: gymLevel}
         professions_string = ''
-        for level in range(9):
+        for level in reversed(range(9)):
             for profession in professions_dict:
                 if professions_dict[profession] == level:
-                    professions_string += profession
+                    professions_string += profession + '\n'
 
         # Create the embed, which summarizes the trainer's status
         trainer_embed = Embed(
             title=f"{self.playerName} [Level {self.level}]",
             description=descriptionString,
             color=CardType.Trainer)
-        trainer_embed.add_field(name='Lab Assistant', value=labAssistant_string+' ', inline=True)
-        trainer_embed.add_field(name='Explorer', value=explorer_string+' ', inline=True)
-        trainer_embed.add_field(name='Team Break', value=teamBreak_string+' ', inline=True)
-        trainer_embed.add_field(name='Gym Trainer', value=gymTrainer_string+' ', inline=True)
-        trainer_embed.add_field(name='Ace Trainer', value=aceTrainer_string+' ', inline=True)
+        trainer_embed.add_field(name='Currencies', value=currency_string+' ', inline=True)
+        trainer_embed.add_field(name='Professions', value=professions_string+' ', inline=True)
+        trainer_embed.add_field(name='Badges', value=badges_string+' ')
 
         if self.portrait_url:
             trainer_embed.set_thumbnail(self.portrait_url)
@@ -631,7 +638,7 @@ class BasePlayer:
         trainer_embed = Embed(
             title=f"{title} {self.playerName}",
             description=f"{location} - Win/Loss: {self.totalWins}/{self.totalLosses}",
-            color=CardType.Trainer)
+            color=CardType.Profession)
         trainer_embed.add_field(name='Lab Assistant', value=labAssistant_string+' ', inline=True)
         trainer_embed.add_field(name='Explorer', value=explorer_string+' ', inline=True)
         trainer_embed.add_field(name='Team Break', value=teamBreak_string+' ', inline=True)
