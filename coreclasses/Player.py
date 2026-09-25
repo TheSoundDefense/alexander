@@ -485,12 +485,7 @@ class BasePlayer:
         self.items = [item for item in self.inventory if item.quantity > 0]
 
     def generateTrainerCard(self) -> Embed:
-        # Establish the current location, converting coordinates to names where possible
-        location = self.currentTile.getCoordsString()
-        if location in Cities:
-            location = Cities[location]
-        else:
-            location = f"Tile {location}"
+        location = self.currentTile.getDisplayString()
 
         descriptionString = (f"{location} - Win/Loss: {self.totalWins}/{self.totalLosses}"
                              f"LP: {self.currency[Currency.LeaguePoints]}")  # TODO: add location, battle history summary, and wild points
