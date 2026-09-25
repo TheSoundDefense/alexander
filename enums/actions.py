@@ -15,3 +15,4 @@ class ActionType(StrEnum):
     Search = "Search"
     RewardPokemon = "Reward Pokemon"
     OpenPack = "Open Pack"
+    Catch = "Catch"

@@ -1331,3 +1331,82 @@ class OpenPackAction(PlayerAction):
                    cards=cards,
                    turn=turn)
 
+# Catch
+
+class CatchAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 species: str,
+                 ball: str,
+                 caughtPokemon: Pokemon | None = None,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+
+    @property
+    def actionCost(self) -> int:
+        return 1
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    # This returns true if this action can be skipped in the undo queue.
+    @property
+    @abstractmethod
+    def skippable(self) -> bool:
+        pass
+
+    # This is true if this action cannot be undone.
+    @property
+    @abstractmethod
+    def isActionLocked(self) -> bool:
+        pass
+
+    @property
+    @abstractmethod
+    def displayString(self) -> str:
+        pass
+
+    @abstractmethod
+    def lockAction(self):
+        pass
+
+    @abstractmethod
+    def updatePlayer(self, player):
+        # This function applies the changes to the provided CurrentPlayer
+        # object. Most of the time, this will be a copy of the
+        # original Player.
+        pass
+
+    @abstractmethod
+    def toJson(self) -> dict:
+        pass
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionType = ActionType(jsonObj["actionType"])
+        if actionType == ActionType.NormalBattle:
+            return NormalBattleAction.fromJson(jsonObj)
+        if actionType == ActionType.NormalMultiBattle:
+            return NormalMultiBattleAction.fromJson(jsonObj)
+        if actionType == ActionType.RatedBattle:
+            return RatedBattleAction.fromJson(jsonObj)
+        if actionType == ActionType.Duel:
+            return DuelAction.fromJson(jsonObj)
+        if actionType == ActionType.DuelReceive:
+            return DuelReceiveAction.fromJson(jsonObj)
+        if actionType == ActionType.Move:
+            return MoveAction.fromJson(jsonObj)
+        if actionType in (ActionType.Survey, ActionType.Fishing):
+            return SurveyAction.fromJson(jsonObj)
+        if actionType == ActionType.Search:
+            return SearchAction.fromJson(jsonObj)
+        if actionType == ActionType.Challenge:
+            return ChallengeAction.fromJson(jsonObj)
+        if actionType == ActionType.CompletedChallenge:
+            return CompletedChallengeAction.fromJson(jsonObj)
+        if actionType == ActionType.RewardPokemon:
+            return RewardPokemonAction.fromJson(jsonObj)
+        if actionType == ActionType.OpenPack:
+            return OpenPackAction.fromJson(jsonObj)
+        return NotImplemented
