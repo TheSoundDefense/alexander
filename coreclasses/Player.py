@@ -12,7 +12,7 @@ from coreclasses.Tile import Tile
 from enums.actions import ActionType
 from enums.items import Badge, Plushie
 from enums.player import Start, Profession, BreakPromotionReq, Currency
-from enums.pokemon import EnergyType
+from enums.pokemon import EnergyType, PkmnRegStatus
 from enums.world import Terrain
 from info.professions import *
 from info.world import Cities
@@ -281,6 +281,25 @@ class BasePlayer:
     @property
     def surf(self) -> bool:
         return any([p for p in self.team if p.surf])
+
+    @property
+    def battleParty(self) -> list[Pokemon]:
+        return [p for p in self.team if p.registration == PkmnRegStatus.Battle]
+
+    @property
+    def utilityPokemon(self) -> Pokemon | None:
+        for pokemon in self.team:
+            if pokemon.registration == PkmnRegStatus.Utility:
+                return pokemon
+        return None
+
+    @property
+    def tradePokemon(self) -> list[Pokemon]:
+        return [p for p in self.box if p.registration == PkmnRegStatus.Trade]
+
+    @property
+    def boxedPokemon(self) -> list[Pokemon]:
+        return [p for p in self.box if p.registration != PkmnRegStatus.Trade]
 
     @property
     def ratedBattles(self) -> int:
