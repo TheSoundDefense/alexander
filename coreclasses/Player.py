@@ -12,7 +12,7 @@ from coreclasses.Tile import Tile
 from enums.actions import ActionType
 from enums.items import Badge, Plushie, ItemType
 from enums.player import Start, Profession, BreakPromotionReq, Currency
-from enums.pokemon import EnergyType
+from enums.pokemon import EnergyType, PkmnRegStatus
 from enums.world import Terrain
 from info.gyms import badge_level_caps, badge_info
 from info.professions import *
@@ -285,6 +285,25 @@ class BasePlayer:
         return any([p for p in self.team if p.surf])
 
     @property
+    def battleParty(self) -> list[Pokemon]:
+        return [p for p in self.team if p.registration == PkmnRegStatus.Battle]
+
+    @property
+    def utilityPokemon(self) -> Pokemon | None:
+        for pokemon in self.team:
+            if pokemon.registration == PkmnRegStatus.Utility:
+                return pokemon
+        return None
+
+    @property
+    def tradePokemon(self) -> list[Pokemon]:
+        return [p for p in self.box if p.registration == PkmnRegStatus.Trade]
+
+    @property
+    def boxedPokemon(self) -> list[Pokemon]:
+        return [p for p in self.box if p.registration != PkmnRegStatus.Trade]
+
+    @property
     def ratedBattles(self) -> int:
         battles = len(self.ratedBattleHistory)
         # battles_this_turn = sum([1 for action in self.queuedActions
@@ -489,7 +508,7 @@ class BasePlayer:
     def generateTrainerCard(self) -> Embed:
         location = self.currentTile.getDisplayString()
         movement_string = f"Movement(Route): **{self.movement}**({self.routeMovement}) / **{self.baseMovement}**({self.baseRouteMovement})"
-        if any(True for pokemon in self.team if pokemon.ride):
+        if self.ride:
             movement_string += " (adjusted for ride pokemon)"
         actions_string = (f"Actions(Professional): **{self.actionsRemaining}**({self.professionActionsRemaining})"
                           f" / **{self.baseActions + self.baseProfessionActions}**({self.baseProfessionActions})")
