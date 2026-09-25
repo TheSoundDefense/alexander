@@ -545,7 +545,6 @@ class BasePlayer:
             for profession in professions_dict:
                 if professions_dict[profession] == level:
                     professions_string += profession + '\n'
-                    break
 
         # Create the embed, which summarizes the trainer's status
         trainer_embed = Embed(
