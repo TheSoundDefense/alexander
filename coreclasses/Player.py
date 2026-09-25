@@ -813,7 +813,9 @@ class BasePlayer:
             portrait_url = jsonObj["portraitURL"]
         queuedActions = [PlayerAction.fromJson(a) for a in jsonObj["queuedActions"]]
         inventory = [Item.fromJson(i) for i in jsonObj["inventory"]]
-        catches = {p: {Terrain(t): n for t, n in c.items()} for p, c in jsonObj["catches"].items()}
+        catches = {}
+        if "catches" in jsonObj:
+            catches = {p: {Terrain(t): n for t, n in c.items()} for p, c in jsonObj["catches"].items()}
         basicTasksCompleted = jsonObj["basicTasksCompleted"]
         intermediateTasksCompleted = jsonObj["intermediateTasksCompleted"]
         advancedTasksCompleted = jsonObj["advancedTasksCompleted"]

@@ -80,3 +80,5 @@ FishingChances = {}
 EventFishingChances = {}
 
 SearchTable = {}
+CatchRates = {}
+AltCatchRates = {}

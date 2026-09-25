@@ -172,10 +172,9 @@ def survey_confirmed(userid: str, coords: str):
     surveyChances = SurveyChances[surveyTile.terrain]
     # The survey chances for Tangled Nest change after the bug catching
     # competition.
-    if surveyTile.terrain == Terrain.TangledNest:
-        gameState = GameState.load()
-        if gameState.bugContestComplete:
-            surveyChances = AltSurveyChances[surveyTile.terrain]
+    gameState = GameState.load()
+    if gameState.bugContestComplete:
+        surveyChances = AltSurveyChances[surveyTile.terrain]
     # If the user is explorer rank 5 or higher, their first survey is
     # guaranteed to return a new Pokemon if one exists in this biome.
     basePlayer = BasePlayer.load(userid)
