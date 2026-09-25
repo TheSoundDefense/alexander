@@ -41,33 +41,35 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
         eligibleTypes = badge_info[badge]['types'].copy()
         eligibleTypes.append(badge_info[badge]['minorType'])
         if set(SpeciesMap[pokemon].getFinalEvoTypes()).isdisjoint(set(eligibleTypes)):
-            return error_embed(f"As gym leader of {badge_info[badge]['city']}, {badge_info[badge]['leader']} has "
+            return error_embed(f"As Gym Leader of {badge_info[badge]['city']}, {badge_info[badge]['leader']} has "
                                f"information on pokemon of just three types: "
                                f"{format_list_with_and([t.value for t in eligibleTypes])}. {pokemonName}'s "
                                f"final evolution does not have any of these types, so you cannot help "
                                f"{player.playerName} with finding it.")
 
     # If the user wants info, figure that info out (what tile is that pokemon found on?)
-    hiddenBiomes = {coords: tile.name for coords, tile in WorldMap.items() if tile.isHidden}
-    if pokemon in ['zygarde-10', 'brute-bonnet', 'sandy-shocks', 'slither-wing', 'nihilego']:
-        return error_embed("That pokemon is a secret! Shhhhhhhhhhhhhh. Ask them to try again.")
-    if pokemon in hiddenBiomeOnly:
-        location = hiddenBiomeOnly[pokemon]
-    else:
-        biomes = [biome for biome in CatchRates
-                  if any([pkmn['pokemon'] == pokemon for pkmn in CatchRates[biome]])
-                  and biome.name not in hiddenBiomes.values()]
-        if not biomes:
-            return error_embed("Couldn't find any spots where this pokemon can be caught. "
-                               "Please ask the player to try a different pokemon.")
-        biomes = [biome for biome in biomes
-                  if biome.name in gamestate.pokedex[pokemon]
-                  or biome.name in gamestate.queuedPokedex[pokemon]]
-        if not biomes:
-            return error_embed("Players have already surveyed all the biomes that this pokemon can be found in! "
-                               "Please ask the player to try a different pokemon.")
-        findableTiles = [coords for coords in WorldMap if WorldMap[coords].terrain in biomes]
-        location = choice(findableTiles)
+    if wantsInfo:
+        hiddenBiomes = {coords: tile.name for coords, tile in WorldMap.items() if tile.isHidden}
+        if pokemon in ['zygarde-10', 'brute-bonnet', 'sandy-shocks', 'slither-wing', 'nihilego']:
+            return error_embed("That pokemon is a secret! Shhhhhhhhhhhhhh. Ask them to try again.")
+        if pokemon in hiddenBiomeOnly:
+            location = hiddenBiomeOnly[pokemon]
+        else:
+            biomes = [biome for biome in CatchRates
+                      if any([pkmn == pokemon for pkmn in CatchRates[biome]])
+                      and biome.name not in hiddenBiomes.values()]
+            if not biomes:
+                return error_embed("Couldn't find any spots where this pokemon can be caught. "
+                                   "Please ask the player to try a different pokemon.")
+            biomes = [biome for biome in biomes
+                      if not (pokemon in gamestate.pokedex and biome.name in gamestate.pokedex[pokemon])
+                      and not (pokemon in gamestate.queuedPokedex and biome.name in gamestate.queuedPokedex[pokemon])]
+            print(biomes)
+            if not biomes:
+                return error_embed("Players have already found this pokemon in all the biomes it can be found in! "
+                                   "Please ask the player to try a different pokemon.")
+            findableTiles = [coords for coords in WorldMap if WorldMap[coords].terrain in biomes]
+            location = choice(findableTiles)
 
     # Create the prize pokemon
     pokemonObj = None
@@ -80,7 +82,7 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
     # Create the action. If the player already got this prize this turn, edit the action instead
     oldAction = [a for a in player.queuedActions if a.actionType == ActionType.RewardPokemon and a.professionPrize == False]
     if oldAction:
-        if oldAction[0].wantsInfo == True:
+        if not oldAction[0].pokemon:
             return error_embed("You already gave them the information they asked for...\n\n"
                                "Knowledge can't be undone.")
         oldAction[0].pokemon = pokemonObj if not wantsInfo else ''
@@ -96,7 +98,7 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
         ldrmsg = (f"You offered {player.playerName} a partner as congratulations for getting your third badge, "
                   f"but they asked for "
                   f"information instead. They asked you where to find {pokemonName}, and "
-                  f"you told them they could be found in {location}.")
+                  f"you told them they could be found at {location}.")
     else:
         ldrmsg = (f"As congratulations for getting their third badge, you granted {player.playerName} a new pokemon: "
                   f"their very own {pokemonName}.")
@@ -110,7 +112,7 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
         message = (f"{badge_info[badge]['leader']} offered you a partner as congratulations for getting your third "
                    f"badge, but you asked for information instead. And so they told you, as you asked, where to find "
                    f"{pokemonName}...\n\n"
-                   f"They said you could find it in {location}.")
+                   f"They said you could find it at {location}.")
     else:
         message = (f"As congratulations for getting your third badge, {badge_info[badge]['leader']} has granted you "
                    f"a new pokemon: your very own {pokemonName}!\n "

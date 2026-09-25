@@ -1164,6 +1164,7 @@ def autocomplete_currentparty(ctx: AutocompleteContext):
 @autocomplete_field(unrated_multi, "ally")
 @autocomplete_field(unrated_multi, "opponent_two")
 @autocomplete_field(duel, "opponent")
+@autocomplete_field(third_badge_reward, "trainer")
 @autocomplete_handler()
 def autocomplete_trainers(ctx: AutocompleteContext):
     """Fetch a list of all trainers playing Destined to Defend"""
