@@ -95,6 +95,8 @@ class PlayerAction(ABC):
             return CompletedChallengeAction.fromJson(jsonObj)
         if actionType == ActionType.RewardPokemon:
             return RewardPokemonAction.fromJson(jsonObj)
+        if actionType == ActionType.OpenPack:
+            return OpenPackAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -1266,3 +1268,66 @@ class RewardPokemonAction(PlayerAction):
                    pokemon=pokemon,
                    professionPrize=professionPrize,
                    turn=turn)
+
+
+# OpenPack
+
+class OpenPackAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 cards: list[Item],
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.cards = cards
+        self.actionType = ActionType.OpenPack
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return True
+
+    @property
+    def isActionLocked(self) -> bool:
+        return True
+
+    @property
+    def displayString(self) -> str:
+        return f"Opened a pack of cards"
+
+    def lockAction(self):
+        self.locked = True
+
+    def updatePlayer(self, player):
+        # Add the cards to the player's inventory
+        for card in self.cards:
+            player.addItem(card)
+
+        # Remove a pack from the player
+        player.packsToOpen -= 1
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["cards"] = [card.toJson() for card in self.cards]
+        jsonObj["turn"] = self.turn
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
+        cards = [Item.fromJson(card) for card in jsonObj["cards"]]
+        turn = jsonObj["turn"]
+        return cls(actionId=actionId,
+                   cards=cards,
+                   turn=turn)
+

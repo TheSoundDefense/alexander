@@ -321,6 +321,8 @@ class BasePlayer:
             level = 8
         else:
             level = badges
+        if level > 4 and GameState.load().turn < 10:
+            level = 4
         return level
 
     @property
@@ -338,6 +340,8 @@ class BasePlayer:
                 if aceWins2Level[tier] < level:
                     level = aceWins2Level[tier]
                 break
+        if level > 4 and GameState.load().turn < 10:
+            level = 4
         return level
 
     @property
@@ -406,6 +410,15 @@ class BasePlayer:
     def addItem(self, item: Item):
         if item.quantity <= 0:
             raise NegativeNumberException("Tried to add a number 0 or less")
+
+        if item.name == 'trading-card':
+            for ownedItem in self.inventory:
+                if ownedItem.card == item.card:
+                    ownedItem.quantity += item.quantity
+                    ownedItem.untradeableQuantity += item.untradeableQuantity
+                    return
+            self.inventory.append(item)
+            return
 
         for ownedItem in self.inventory:
             if ownedItem.name == item.name:

@@ -19,19 +19,26 @@ class NegativeNumberException(Exception):
 class WrongItemTypeException(Exception):
     pass
 
+class NotACardException(Exception):
+    pass
+
 # UntradeableItemTypes = {ItemType.MegaItem, ItemType.MegaItem.name}
 
 class Item:
     def __init__(self,
                  name: str,
                  quantity: int,
+                 card: str = '',
                  untradeableQuantity = 0):
         self.name = name
         self.quantity = quantity
+        self.card = card
         self.untradeableQuantity = untradeableQuantity
 
     @property
     def displayName(self) -> str:
+        if self.name == 'trading-card':
+            return self.card
         return ItemCatalog[self.name].displayName
 
     @property
@@ -49,6 +56,30 @@ class Item:
     @property
     def wildPointCost(self) -> int:
         return ItemCatalog[self.name].wildPointCost
+
+    @property
+    def code(self) -> str:
+        if self.name != 'trading-card':
+            raise NotACardException("Only trading cards have codes")
+        return self.card.split(' | ')[1]
+
+    @property
+    def cardName(self) -> str:
+        if self.name != 'trading-card':
+            raise NotACardException("Only trading cards have cardNames")
+        return self.card.split(' | ')[0]
+
+    @property
+    def cardImageURL(self) -> str:
+        if self.name != 'trading-card':
+            raise NotACardException("Only trading cards have cardNames")
+        return f"https://images.pokemoncard.io/images/{self.code.split('-')[0]}/{self.code}_hiresopt.jpg"
+
+    @property
+    def cardInfoURL(self) -> str:
+        if self.name != 'trading-card':
+            raise NotACardException("Only trading cards have cardNames")
+        return f"https://pokemoncard.io/card/{self.card.lower().replace(' | ', '-').replace(' ', '-')}"
 
     def getInventoryString(self) -> str:
         return f"{self.displayName} ({self.quantity})"
@@ -85,6 +116,8 @@ class Item:
         jsonObj = {}
         jsonObj["name"] = self.name
         jsonObj["quantity"] = self.quantity
+        if self.card:
+            jsonObj["card"] = self.card
         if self.untradeableQuantity > 0:
             jsonObj["untradeableQuantity"] = self.untradeableQuantity
         return jsonObj
@@ -93,11 +126,15 @@ class Item:
     def fromJson(cls, jsonObj: dict):
         name = jsonObj["name"]
         quantity = jsonObj["quantity"]
+        card = ''
+        if "card" in jsonObj:
+            card = jsonObj["card"]
         untradeableQuantity = 0
         if "untradeableQuantity" in jsonObj:
             untradeableQuantity = jsonObj["untradeableQuantity"]
         return cls(name=name,
                    quantity=quantity,
+                   card=card,
                    untradeableQuantity=untradeableQuantity)
 
 class ItemSpecs:

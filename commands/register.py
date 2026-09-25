@@ -6,7 +6,7 @@ from coreclasses.Player import BasePlayer
 from coreclasses.Pokemon import Species, SpeciesMap, Pokemon
 from coreclasses.Tile import Tile
 from enums.messages import CardType, ReturnField
-from enums.player import Start, Profession
+from enums.player import Start, Currency
 from enums.pokemon import EnergyType, StarterType, PkmnRegStatus
 from info.world import Cities
 from utils.registry import PlayerRegistry, RegistryEntry
@@ -92,7 +92,7 @@ def register_backend(user_id: str,
     if second_starter:
         second_starter = SpeciesMap[second_starter]
 
-    # Make sure the starter is matches the trainer's type
+    # Make sure the starter matches the trainer's type
     if start == Start.Rookie and not StarterType.Rookie in starter.starterTypes:
         return error_embed(f"You signed up as a rookie, but {starter.displayName} is not a valid starter for rookies.")
     if start == Start.Inexperienced and not StarterType.Inexperienced in starter.starterTypes:
@@ -242,6 +242,12 @@ def finalize_registration(user_id: str, user_name: str):
                             types=specializations,
                             start=start,
                             currentTile=Tile.fromCoords(start_coords))
+
+    # Manage the player's starting LP
+    if start == Start.Inexperienced:
+        new_player.currency[Currency.LeaguePoints] = 0
+    else:
+        new_player.currency[Currency.LeaguePoints] = 500
 
     # Give the player their starter(s)
     starterObj = Pokemon.createNewCatch(species=starter.name,

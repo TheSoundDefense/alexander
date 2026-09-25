@@ -15,9 +15,10 @@ from commands.challenge import (challenge_backend, complete_gym_challenge_backen
                                 plushies4autocomplete)
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
 from commands.move import move_backend, movedestinations4autocomplete
-from commands.inventory import inventory_display
+from commands.inventory import inventory_display, mycards_backend
 from commands.search import search_backend, search_confirmed, search_remove_item
 from commands.survey import fishing_backend, fishing_confirmed, fishingtiles4autocomplete, survey_backend, survey_confirmed
+from commands.team_break import open_pack_backend
 from commands.turnend import endturn_backend
 from commands.undo import undo_backend, undo_confirmed
 from commands.wallet import wallet_display
@@ -576,7 +577,7 @@ async def reset_rated_signups(ctx: SlashContext):
 
 
 @base_admin_command.subcommand(sub_cmd_name="leader_ratedbattle_input",
-                               sub_cmd_description="Input the result of a rated battle")
+                               sub_cmd_description="Input the result of a rated battle you participated in")
 @slash_option(name="player_won", description="Did the player win?",
               opt_type=OptionType.STRING, required=True,
               choices=[SlashCommandChoice(name="Yes, the player won :)", value="True"),
@@ -762,6 +763,38 @@ async def fishing_callback(ctx: ComponentContext, normalizedCoords: str):
     coords = normalizedCoords.replace("__",",").replace("_","-")
     return_fields = fishing_confirmed(userid=str(ctx.author_id),
                                       coords=coords)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""open pack"""
+
+
+@explore.subcommand(sub_cmd_name="open_pack",
+                    sub_cmd_description="Open a pack of pokemon cards for your Team Break shenanigans")
+@slash_option(name="draft_code", description="Please paste in the 'Text' export output from View Draft -> Export Deck",
+              opt_type=OptionType.STRING, required=True)
+@command_handler
+async def open_pack(ctx: SlashContext, draft_code: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = open_pack_backend(userid=str(ctx.author_id), draft_code=draft_code)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""mycards"""
+
+
+@dtd.subcommand(sub_cmd_name="mycards",
+                    sub_cmd_description="Take inventory of all the Pokemon TCG you have for Team Break shenanigans")
+@command_handler
+async def mycards(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = mycards_backend(userid=str(ctx.author_id))
 
     await process_return_fields(ctx, return_fields)
 
