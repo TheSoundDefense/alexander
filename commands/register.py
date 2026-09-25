@@ -2,6 +2,7 @@ from pathlib import Path
 
 from interactions import Button, ButtonStyle, spread_to_rows, Embed
 
+from commands.team_break import itemizeCards
 from coreclasses.Player import BasePlayer
 from coreclasses.Pokemon import Species, SpeciesMap, Pokemon
 from coreclasses.Tile import Tile
@@ -263,6 +264,30 @@ def finalize_registration(user_id: str, user_name: str):
                                             registration=PkmnRegStatus.Battle,
                                             starter=True)
         new_player.team.append(second_starterObj)
+
+    # Give the player their TCG starter deck
+    starterDeck = ("2 Staraptor xy8-127\n"
+                   "3 Staravia sv1-149\n"
+                   "4 Starly sv1-148\n"
+                   "2 Noctowl sv5-127\n"
+                   "2 Hoothoot sv5-126\n"
+                   "2 Gumshoos sv3-177\n"
+                   "3 Yungoos me1-109\n"
+                   "2 Delcatty swsh8-211\n"
+                   "2 Skitty sv5-130\n"
+                   "4 Professor's Research zsv10pt5-85\n"
+                   "2 Iono sv4pt5-80\n"
+                   "3 Boss's Orders me2pt5-183\n"
+                   "1 Team Skull Grunt sm1-133\n"
+                   "4 Poké Ball me3-80\n"
+                   "2 Earthen Vessel sv8pt5-106\n"
+                   "2 Night Stretcher me2pt5-196\n"
+                   "2 Leftovers sv3pt5-163\n"
+                   "1 Counter Catcher sv4-160\n"
+                   "1 Technical Machine: Evolution sv4-178")
+    starterCards = itemizeCards(starterDeck)
+    for card in starterCards:
+        new_player.addItem(card)
 
 
     new_player.save()
