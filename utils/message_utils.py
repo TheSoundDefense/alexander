@@ -133,7 +133,6 @@ async def send_message(send_object,
                                    components=message.components,
                                    embeds=message.embeds)
 
-
 def error_embed(message: str) -> dict:
     embed = Embed(title="Error",
                   description=message,
@@ -141,6 +140,10 @@ def error_embed(message: str) -> dict:
     embed.set_thumbnail("https://tse1.mm.bing.net/th/id/OIP."
                         "LMDVPwMTFGpnqJI7U3msywHaHL?r=0&rs=1&pid=ImgDetMain&o=7&rm=3")
     return {ReturnField.Embeds: embed}
+
+def unreachable_code_embed() -> dict:
+    return error_embed("This is awkward. You're not supposed to see this message. Please contact the bot team "
+                       "and let them know how you got here.")
 
 def format_list_with_and(items: list[str]) -> str:
     if not items:

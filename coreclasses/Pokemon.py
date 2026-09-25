@@ -352,7 +352,7 @@ class Pokemon:
         battle_level = min(pokemon_level, trainerLevel)
         battle_level = max(5, battle_level)
 
-        level_str = f"Moveset Level: {moveset_str}"
+        level_str = f"Level: {moveset_str}"
         battle_str = f"\nBattle Level: {battle_level}"
         level_str = level_str + battle_str
 
