@@ -7,7 +7,7 @@ from interactions.client.errors import HTTPException
 from commands.register import register_backend, finalize_registration, cancel_registration, starters4autocomplete
 from commands.card import trainer_card_backend
 from commands.user_updates import (nickname_backend, sprite_override_backend, my_actions_backend, players_backend,
-                                   party4autocomplete, currentparty4autocomplete)
+                                   change_portrait_backend, party4autocomplete, currentparty4autocomplete)
 from commands.battle_management import (battle_backend, respond_backend, cancel_backend, cancel_rated_backend,
                                         report_results_backend, close_rated_signups_backend, leader_rated_input_backend,
                                         trainers4autocomplete, mybattles4autocomplete, reset_rated_signups_backend)
@@ -16,6 +16,8 @@ from commands.challenge import (challenge_backend, complete_gym_challenge_backen
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
 from commands.move import move_backend, movedestinations4autocomplete
 from commands.inventory import inventory_display, mycards_backend
+from commands.reward import (professionLv2_reward_backend, thirdBadge_reward_backend, first_stages4autocomplete,
+                             profession2_prizes4autocomplete)
 from commands.search import search_backend, search_confirmed, search_remove_item
 from commands.survey import fishing_backend, fishing_confirmed, fishingtiles4autocomplete, survey_backend, survey_confirmed
 from commands.team_break import open_pack_backend
@@ -276,18 +278,18 @@ async def profession_card(ctx: SlashContext):
 
 
 # # -------------------------------------------------------------------------------------------------------------------- #
-# """battlecard"""
-#
-#
-# @dtd.subcommand(sub_cmd_name="battlecard",
-#                 sub_cmd_description="Generate your battle card. Only you will be able to see it.")
-# @command_handler
-# async def battle_card(ctx: SlashContext):
-#     await ctx.defer(ephemeral=True)
-#
-#     return_fields = trainer_card_backend(userid=str(ctx.author_id), card_type=CardType.Battle)
-#
-#     await process_return_fields(ctx, return_fields)
+"""battlecard"""
+
+
+@dtd.subcommand(sub_cmd_name="battlecard",
+                sub_cmd_description="Generate your battle card. Only you will be able to see it.")
+@command_handler
+async def battle_card(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = trainer_card_backend(userid=str(ctx.author_id), card_type=CardType.Battle)
+
+    await process_return_fields(ctx, return_fields)
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -380,7 +382,7 @@ async def nickname(ctx: SlashContext, pokemon, new_name):
 @slash_option(name="image_url", description="Please input a url that points to the desired sprite.",
               opt_type=OptionType.STRING, required=True)
 @command_handler
-async def sprite_override(ctx: SlashContext, pokemon, image_url):
+async def sprite_override(ctx: SlashContext, pokemon: str, image_url: str):
     await ctx.defer(ephemeral=True)
     # Sanitize pokemon selection
     if pokemon not in [p['value'] for p in party4autocomplete(str(ctx.author_id))]:
@@ -391,6 +393,23 @@ async def sprite_override(ctx: SlashContext, pokemon, image_url):
         return
 
     return_fields = sprite_override_backend(userid=str(ctx.author_id), pokemon_id=pokemon, image_url=image_url)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""change_portrait"""
+
+
+@dtd.subcommand(sub_cmd_name="change_portrait",
+                sub_cmd_description="Change how you look")
+@slash_option(name="image_url", description="Please input a url that points to the desired image.",
+              opt_type=OptionType.STRING, required=True)
+@command_handler
+async def change_portrait(ctx: SlashContext, image_url: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = change_portrait_backend(userid=str(ctx.author_id), new_image=image_url)
 
     await process_return_fields(ctx, return_fields)
 
@@ -675,6 +694,58 @@ async def complete_gym_challenge(ctx: SlashContext, trainer: str, badge: str, su
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""third_badge_reward"""
+
+
+@base_admin_command.subcommand(sub_cmd_name="third_badge_reward",
+                               sub_cmd_description="Give a reward to a player when they get their 3rd badge")
+@slash_option(name="badge", description="Which badge did they just win? (Which gym leader is doing the giving IC?)",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name=b.name, value=b.value) for b in Badge])
+@slash_option(name="trainer", description="Which trainer is getting the reward?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="pokemon", description="Which pokemon do they want/want information on?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="wants_info", description="Select this if they want to know a pokemon's location "
+                                             "instead of getting a pokemon from you.",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="They want a tip on where a certain pokemon can be found", value="True"),
+                       SlashCommandChoice(name="They want you to give them a pokemon", value="False")])
+@check(is_gym_leader())
+@command_handler
+async def third_badge_reward(ctx: SlashContext, badge: str, trainer: str, pokemon: str, wants_info: str = False):
+    await ctx.defer(ephemeral=True)
+
+    if wants_info == 'True':
+        wants_info = True
+    else:
+        wants_info = False
+    return_fields = thirdBadge_reward_backend(badge=Badge(badge),
+                                              trainerId=trainer,
+                                              pokemon=pokemon,
+                                              wantsInfo=wants_info)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""prize_pokemon"""
+
+
+@dtd.subcommand(sub_cmd_name="prize_pokemon",
+                sub_cmd_description="Get a pokemon as a reward")
+@slash_option(name="pokemon", description="Which pokemon do you want? You may need to declare a second type to get more options",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def prize_pokemon(ctx: SlashContext, pokemon: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = professionLv2_reward_backend(userid=str(ctx.author_id), pokemon=pokemon)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """travel"""
 
 
@@ -808,7 +879,7 @@ async def open_pack(ctx: SlashContext, draft_code: str):
 
 
 @dtd.subcommand(sub_cmd_name="mycards",
-                    sub_cmd_description="Take inventory of all the Pokemon TCG you have for Team Break shenanigans")
+                    sub_cmd_description="Take inventory of all the Pokemon TCG cards you have for Team Break shenanigans")
 @command_handler
 async def mycards(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
@@ -1041,6 +1112,22 @@ def autocomplete_available_starters(ctx: AutocompleteContext):
     return starters4autocomplete()
 
 
+@autocomplete_field(third_badge_reward, "pokemon")
+@autocomplete_handler()
+def autocomplete_first_stage_pokemon(ctx: AutocompleteContext):
+    """Fetch a list of all pokemon extant in DtD that are in their first stage"""
+
+    return first_stages4autocomplete()
+
+
+@autocomplete_field(prize_pokemon, "pokemon")
+@autocomplete_handler()
+def autocomplete_first_stage_pokemon(ctx: AutocompleteContext):
+    """Fetch a list of all the profession level 2 prizes available for the player based on their specializations"""
+
+    return profession2_prizes4autocomplete(str(ctx.author_id))
+
+
 @autocomplete_field(nickname, "pokemon")
 @autocomplete_field(sprite_override, "pokemon")
 @autocomplete_handler()
@@ -1083,6 +1170,7 @@ def autocomplete_currentparty(ctx: AutocompleteContext):
 @autocomplete_field(unrated_multi, "ally")
 @autocomplete_field(unrated_multi, "opponent_two")
 @autocomplete_field(duel, "opponent")
+@autocomplete_field(third_badge_reward, "trainer")
 @autocomplete_handler()
 def autocomplete_trainers(ctx: AutocompleteContext):
     """Fetch a list of all trainers playing Destined to Defend"""

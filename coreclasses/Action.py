@@ -1249,7 +1249,8 @@ class RewardPokemonAction(PlayerAction):
         jsonObj = {}
         jsonObj["actionType"] = self.actionType
         jsonObj["actionId"] = self.actionId
-        jsonObj["pokemon"] = self.pokemon
+        if self.pokemon:
+            jsonObj["pokemon"] = self.pokemon.toJson()
         jsonObj["professionPrize"] = self.professionPrize
         jsonObj["turn"] = self.turn
         return jsonObj
@@ -1259,7 +1260,9 @@ class RewardPokemonAction(PlayerAction):
         actionId = None
         if "actionId" in jsonObj:
             actionId = jsonObj["actionId"]
-        pokemon = jsonObj["pokemon"]
+        pokemon = None
+        if 'pokemon' in jsonObj:
+            pokemon = Pokemon.fromJson(jsonObj["pokemon"])
         professionPrize = jsonObj["professionPrize"]
         turn = jsonObj["turn"]
         return cls(actionId=actionId,

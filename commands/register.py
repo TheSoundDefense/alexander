@@ -2,7 +2,6 @@ from pathlib import Path
 
 from interactions import Button, ButtonStyle, spread_to_rows, Embed
 
-from commands.team_break import itemizeCards
 from coreclasses.Player import BasePlayer
 from coreclasses.Pokemon import Species, SpeciesMap, Pokemon
 from coreclasses.Tile import Tile
@@ -10,6 +9,7 @@ from enums.messages import CardType, ReturnField
 from enums.player import Start, Currency
 from enums.pokemon import EnergyType, StarterType, PkmnRegStatus
 from info.world import Cities
+from utils.item_utils import itemizeCards
 from utils.registry import PlayerRegistry, RegistryEntry
 from utils.message_utils import error_embed, clean_and_split
 
