@@ -63,6 +63,23 @@ def sprite_override_backend(userid, pokemon_id, image_url) -> dict:
     }
 
 
+def change_portrait_backend(userid: str, new_image: str):
+    # Change the player's portrait
+    baseplayer = BasePlayer.load(userid)
+    baseplayer.portrait_url = new_image
+    baseplayer.save()
+
+    # Create a message to send back to the user
+    result_embed = Embed(title="Portrait Changed",
+                         description="You look into the mirror and see someone different. It's a new day. A new you."
+                                     "\n\n(You should see your new portrait here. If you don't, try a different url.)",
+                         color=CardType.Trainer)
+    result_embed.set_image(new_image)
+
+    return_fields = {ReturnField.Embeds: result_embed}
+    return return_fields
+
+
 def my_actions_backend(userid):
     ok, errMessage = game_end_check()
     if not ok:
