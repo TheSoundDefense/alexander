@@ -506,7 +506,7 @@ class BasePlayer:
     def generateTrainerCard(self) -> Embed:
         location = self.currentTile.getDisplayString()
         movement_string = f"Movement(route): {self.movement}({self.routeMovement})/{self.baseMovement}({self.baseRouteMovement})"
-        if any(True for pokemon in self.team if pokemon.ride):
+        if self.ride:
             movement_string += " (adjusted for ride pokemon)"
         actions_string = (f"Actions(Professional): {self.actionsRemaining + self.professionActionsRemaining}({self.professionActionsRemaining})"
                           f"/{self.baseActions + self.baseProfessionActions}({self.baseProfessionActions})")
@@ -545,6 +545,7 @@ class BasePlayer:
             for profession in professions_dict:
                 if professions_dict[profession] == level:
                     professions_string += profession + '\n'
+                    break
 
         # Create the embed, which summarizes the trainer's status
         trainer_embed = Embed(
