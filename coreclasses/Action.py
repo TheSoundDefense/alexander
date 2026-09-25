@@ -166,7 +166,7 @@ class NormalBattleAction(PlayerAction):
                     player.aceStanding += self.aceStanding_inc
 
             # Adjust the player's total win/loss record
-            player.winloss[self.result] += 1
+            player.unratedWinloss[self.result] += 1
 
             # Add to studyable battles
             if self.turn in player.studyableTrainers:
@@ -275,7 +275,7 @@ class NormalMultiBattleAction(PlayerAction):
                     player.aceStanding += self.aceStanding_inc
 
             # Adjust the player's total win/loss record
-            player.winloss[self.result] += 1
+            player.unratedWinloss[self.result] += 1
 
             # Add to studyable battles
             if self.turn in player.studyableTrainers:
@@ -426,9 +426,6 @@ class RatedBattleAction(PlayerAction):
                 if pokemon.registration == PkmnRegStatus.Battle:
                     pokemon.battles += 1
 
-            # Adjust the player's total win/loss record
-            player.winloss[self.result] += 1
-
             # Add to studyable battles
             if self.turn in player.studyableTrainers:
                 if self.opponent_name not in player.studyableTrainers[self.turn]:
@@ -565,9 +562,6 @@ class DuelAction(PlayerAction):
                 if pokemon.registration == PkmnRegStatus.Battle:
                     pokemon.battles += 1
 
-            # Adjust the player's total win/loss record
-            player.winloss[self.result] += 1
-
             # Add to studyable battles
             if self.turn in player.studyableTrainers:
                 if self.opponent_name not in player.studyableTrainers[self.turn]:
@@ -671,7 +665,7 @@ class DuelReceiveAction(PlayerAction):
                     pokemon.battles += 1
 
             # Adjust the player's total win/loss record
-            player.winloss[self.result] += 1
+            player.duelReceiveWinloss[self.result] += 1
 
             # Add to studyable battles
             if self.turn in player.studyableTrainers:
@@ -1052,6 +1046,9 @@ class ChallengeAction(PlayerAction):
         # Level up the trainer and their pokemon
         player.level += 1
         player.addPokemonLevel()
+
+        # Increment the player's challenge count
+        player.challengeCount += 1
 
     def toJson(self) -> dict:
         jsonObj = {}
