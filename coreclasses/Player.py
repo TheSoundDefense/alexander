@@ -92,7 +92,8 @@ class BasePlayer:
                  duelReceiveWinloss: dict[ResultReport, int] = None,
                  studyableTrainers: dict[int, list[str]] = None,
                  recentlyStudied: dict[int, str] = None,
-                 consumedItems: dict[int, list[Item]] = None
+                 consumedItems: dict[int, list[Item]] = None,
+                 profession2RewardReceived: bool = False
                  ):
         if currency is None:
             currency = {
@@ -177,6 +178,7 @@ class BasePlayer:
         self.studyableTrainers = studyableTrainers
         self.recentlyStudied = recentlyStudied
         self.consumedItems = consumedItems
+        self.profession2RewardReceived = profession2RewardReceived
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):
@@ -506,14 +508,15 @@ class BasePlayer:
         self.items = [item for item in self.inventory if item.quantity > 0]
 
     def generateTrainerCard(self) -> Embed:
+        basePlayer = BasePlayer.load(self.discordId)
         location = self.currentTile.getDisplayString()
         movement_string = f"Movement(Route): **{self.movement}**({self.routeMovement}) / **{self.baseMovement}**({self.baseRouteMovement})"
         if self.ride:
             movement_string += " (adjusted for ride pokemon)"
-        actions_string = (f"Actions(Professional): **{self.actionsRemaining}**({self.professionActionsRemaining})"
+        actions_string = (f"Actions(Professional): **{basePlayer.actionsRemaining}**({basePlayer.professionActionsRemaining})"
                           f" / **{self.baseActions + self.baseProfessionActions}**({self.baseProfessionActions})")
 
-        descriptionString = (f"Bond Level {self.pokemonLevel}"
+        descriptionString = (f"Bond Level {self.pokemonLevel}\n"
                              f"{location} - Win/Loss: {self.totalWins}/{self.totalLosses}\n"
                              f"{movement_string}\n"
                              f"{actions_string}")
@@ -842,7 +845,7 @@ class BasePlayer:
                     actionHistory = json.load(f)
             # Append the player's action queue to their action history. But first make sure it's not already there
             jsonedActions = [a.toJson() for a in self.queuedActions]
-            if set(jsonedActions).issubset(actionHistory):
+            if all([action in actionHistory for action in jsonedActions]):
                 raise MultipleSaveException(f"{self.playerName} ({self.discordName} | {self.discordId})'s "
                                             f"queued actions were already in their action history file.")
             actionHistory += jsonedActions
@@ -920,6 +923,8 @@ class BasePlayer:
             jsonObj["recentlyStudied"] = self.recentlyStudied.copy()
         if self.consumedItems:
             jsonObj["consumedItems"] = self.consumedItems.copy()
+        if self.profession2RewardReceived:
+            jsonObj["profession2RewardReceived"] = self.profession2RewardReceived
         return jsonObj
     
     @classmethod
@@ -1041,6 +1046,9 @@ class BasePlayer:
         consumedItems = None
         if 'consumedItems' in jsonObj:
             consumedItems = {int(k): v for k, v in jsonObj["consumedItems"].items()}
+        profession2RewardReceived = False
+        if 'profession2RewardReceived' in jsonObj:
+            profession2RewardReceived = jsonObj["profession2RewardReceived"]
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
@@ -1083,7 +1091,8 @@ class BasePlayer:
                    duelReceiveWinloss=duelReceiveWinloss,
                    studyableTrainers=studyableTrainers,
                    recentlyStudied=recentlyStudied,
-                   consumedItems=consumedItems)
+                   consumedItems=consumedItems,
+                   profession2RewardReceived=profession2RewardReceived)
 
 
 class CurrentPlayer(BasePlayer):
