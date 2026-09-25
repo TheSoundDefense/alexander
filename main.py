@@ -249,26 +249,39 @@ async def reg_cancel_callback(ctx: ComponentContext):
 async def trainer_card(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
 
-    cardType = CardType.Trainer
-    return_fields = trainer_card_backend(userid=str(ctx.author_id), card_type=cardType)
+    return_fields = trainer_card_backend(userid=str(ctx.author_id), card_type=CardType.Trainer)
 
     await process_return_fields(ctx, return_fields)
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
-"""battlecard"""
+"""professioncard"""
 
 
-@dtd.subcommand(sub_cmd_name="battlecard",
-                sub_cmd_description="Generate your battle card. Only you will be able to see it.")
+@dtd.subcommand(sub_cmd_name="professioncard",
+                sub_cmd_description="Generate your profession card. Only you will be able to see it.")
 @command_handler
-async def battle_card(ctx: SlashContext):
+async def profession_card(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
 
-    cardType = CardType.Battle
-    return_fields = trainer_card_backend(userid=str(ctx.author_id), card_type=cardType)
+    return_fields = trainer_card_backend(userid=str(ctx.author_id), card_type=CardType.Profession)
 
     await process_return_fields(ctx, return_fields)
+
+
+# # -------------------------------------------------------------------------------------------------------------------- #
+# """battlecard"""
+#
+#
+# @dtd.subcommand(sub_cmd_name="battlecard",
+#                 sub_cmd_description="Generate your battle card. Only you will be able to see it.")
+# @command_handler
+# async def battle_card(ctx: SlashContext):
+#     await ctx.defer(ephemeral=True)
+#
+#     return_fields = trainer_card_backend(userid=str(ctx.author_id), card_type=CardType.Battle)
+#
+#     await process_return_fields(ctx, return_fields)
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
