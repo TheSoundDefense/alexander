@@ -364,6 +364,10 @@ class Pokemon:
             friendlyname = f"**{SpeciesMap[self.species].displayName}** "
             title_str = friendlyname
 
+        # If it's a trade pokemon, make it obvious
+        if self.registration == PkmnRegStatus.Trade:
+            title_str += " - For Trade"
+
         # Find the url for the image that will serve as the pokemon's sprite
         if not self.spriteOverride:
             if self.species not in [ "igglybuff", "milcery", "goldeen", "rotom", "rotom-wash", "rotom-frost"]:
