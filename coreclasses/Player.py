@@ -2,6 +2,7 @@ from interactions import Embed
 import json
 import os
 from pathlib import Path
+from random import choice
 from coreclasses.Item import Item, InsufficientItemException, NegativeNumberException
 from coreclasses.Pokemon import Pokemon, SpeciesMap
 from coreclasses.Action import PlayerAction, RatedBattleAction, ChallengeAction, CompletedChallengeAction
@@ -14,6 +15,7 @@ from enums.player import Start, Profession, BreakPromotionReq, Currency
 from enums.pokemon import EnergyType
 from enums.world import Terrain
 from info.professions import *
+from info.world import Cities
 from utils.cache import LockableCache
 from utils.locks import GetFileLock, GetStateLock
 from utils.message_utils import CardType
@@ -73,6 +75,8 @@ class BasePlayer:
                  duelHistory: list[BattleResult] = None,
                  breakPromotion: BreakPromotionReq = None,
                  exploreCount: int = 0,
+                 investigateCount: int = 0,
+                 challengeCount: int = 0,
                  aceStanding: int = 0,
                  streamerFollowing: int = 0,
                  aceHotshotWins: int = 0,
@@ -82,7 +86,8 @@ class BasePlayer:
                  plushies: list[Plushie] = None,
                  challenge: ChallengeAction = None,
                  gymHandicap: dict[Badge, int] = None,
-                 winloss: dict[ResultReport, int] = None,
+                 unratedWinloss: dict[ResultReport, int] = None,
+                 duelReceiveWinloss: dict[ResultReport, int] = None,
                  studyableTrainers: dict[int, list[str]] = None,
                  recentlyStudied: dict[int, str] = None,
                  consumedItems: dict[int, list[str]] = None
@@ -117,8 +122,10 @@ class BasePlayer:
             plushies = []
         if gymHandicap == None:
             gymHandicap = {}
-        if winloss == None:
-            winloss = {ResultReport.Win: 0, ResultReport.Loss: 0}
+        if unratedWinloss == None:
+            unratedWinloss = {ResultReport.Win: 0, ResultReport.Loss: 0}
+        if duelReceiveWinloss == None:
+            duelReceiveWinloss = {ResultReport.Win: 0, ResultReport.Loss: 0}
         if studyableTrainers == None:
             studyableTrainers = {}
         if recentlyStudied == None:
@@ -152,6 +159,8 @@ class BasePlayer:
         self.duelHistory = duelHistory
         self.breakPromotion = breakPromotion
         self.exploreCount = exploreCount
+        self.investigateCount = investigateCount
+        self.challengeCount = challengeCount
         self.aceStanding = aceStanding
         self.streamerFollowing = streamerFollowing
         self.aceHotshotWins = aceHotshotWins
@@ -161,7 +170,8 @@ class BasePlayer:
         self.plushies = plushies
         self.challenge = challenge
         self.gymHandicap = gymHandicap
-        self.winloss = winloss
+        self.unratedWinloss = unratedWinloss
+        self.duelReceiveWinloss = duelReceiveWinloss
         self.studyableTrainers = studyableTrainers
         self.recentlyStudied = recentlyStudied
         self.consumedItems = consumedItems
@@ -282,14 +292,42 @@ class BasePlayer:
     @property
     def ratedWins(self) -> int:
         wins = sum([1 for battle in self.ratedBattleHistory if battle.wasWon == True])
-        # wins_this_turn = sum([1 for action in self.queuedActions
-        #                       if isinstance(action, RatedBattleAction) and action.result == ResultReport.Win])
         return wins
 
     @property
-    def duelWins(self) -> int:
+    def ratedLosses(self) -> int:
+        losses = sum([1 for battle in self.ratedBattleHistory if battle.wasWon == False])
+        return losses
+
+    @property
+    def progressDuelWins(self) -> int:
+        """Only includes duels the player initiated themselves"""
         wins = sum([1 for battle in self.duelHistory if battle.wasWon == True])
         return wins
+
+    @property
+    def totalDuelWins(self) -> int:
+        """Includes all initiated duels and received duels"""
+        wins = sum([1 for battle in self.duelHistory if battle.wasWon == True])
+        wins += self.duelReceiveWinloss[ResultReport.Win]
+        return wins
+
+    @property
+    def totalDuelLosses(self) -> int:
+        """Includes all initiated duels and received duels"""
+        wins = sum([1 for battle in self.duelHistory if battle.wasWon == False])
+        wins += self.duelReceiveWinloss[ResultReport.Loss]
+        return wins
+
+    @property
+    def totalWins(self) -> int:
+        wins = self.totalDuelWins + self.ratedWins + self.unratedWinloss[ResultReport.Win]
+        return wins
+
+    @property
+    def totalLosses(self) -> int:
+        losses = self.totalDuelLosses + self.ratedLosses + self.unratedWinloss[ResultReport.Loss]
+        return losses
 
     @property
     def labAssistantLevel(self) -> int:
@@ -359,7 +397,7 @@ class BasePlayer:
 
     @property
     def teamBreakLevel(self) -> int:
-        wins = self.duelWins
+        wins = self.progressDuelWins
         if wins < 1:
             return 1
         if wins < 3:
@@ -447,21 +485,84 @@ class BasePlayer:
         self.items = [item for item in self.inventory if item.quantity > 0]
 
     def generateTrainerCard(self) -> Embed:
-        # # Establish the current location, converting coordinates to names where possible
-        # location = player.currentTile
-        # if location in location_names:
-        #     location = location_names[location]
-        # else:
-        #     location = f"Tile {location}"
+        # Establish the current location, converting coordinates to names where possible
+        location = self.currentTile.getCoordsString()
+        if location in Cities:
+            location = Cities[location]
+        else:
+            location = f"Tile {location}"
 
-        # Gather the win/loss record from the battle results list
-        # win, loss = self.getWinLossRecord()
+        descriptionString = (f"{location} - Win/Loss: {self.totalWins}/{self.totalLosses}"
+                             f"LP: {self.currency[Currency.LeaguePoints]}")  # TODO: add location, battle history summary, and wild points
 
-        descriptionString = f"LP: {self.currency[Currency.LeaguePoints]}"  # TODO: add location, battle history summary, and wild points
+        # Create string for listing Monet
+        currency_string = ''
+        for currency in self.currency:
+            currency_string += f"{currency.value}: {self.currency[currency]}"
+
+        # Create string for profession info
+        labLevel = self.labAssistantLevel
+        labAssistant_string = f"Lab Assistant rank {labLevel} - {labTitle[labLevel]}"
+        gymLevel = self.gymTrainerLevel
+        gymTrainer_string = f"Gym Trainer rank {gymLevel} - {gymTitle[gymLevel]}"
+        aceLevel = self.aceTrainerLevel
+        aceTrainer_string = f"Ace Trainer rank {aceLevel} - {aceTitle[aceLevel]}"
+        explorerLevel = self.explorerLevel
+        explorer_string = f"Explorer rank {explorerLevel} - {explorerTitle[explorerLevel]}"
+        breakLevel = self.teamBreakLevel
+        teamBreak_string = f"Team Break rank {breakLevel} - {breakTitle[breakLevel]}"
+
+        professions_dict = {explorer_string: explorerLevel,
+                            teamBreak_string: breakLevel,
+                            aceTrainer_string: aceLevel,
+                            labAssistant_string: labLevel,
+                            gymTrainer_string: gymLevel}
+        professions_string = ''
+        for level in range(9):
+            for profession in professions_dict:
+                if professions_dict[profession] == level:
+                    professions_string += profession
+
+        # Create the embed, which summarizes the trainer's status
+        trainer_embed = Embed(
+            title=f"{self.playerName} [Level {self.level}]",
+            description=descriptionString,
+            color=CardType.Trainer)
+        trainer_embed.add_field(name='Lab Assistant', value=labAssistant_string+' ', inline=True)
+        trainer_embed.add_field(name='Explorer', value=explorer_string+' ', inline=True)
+        trainer_embed.add_field(name='Team Break', value=teamBreak_string+' ', inline=True)
+        trainer_embed.add_field(name='Gym Trainer', value=gymTrainer_string+' ', inline=True)
+        trainer_embed.add_field(name='Ace Trainer', value=aceTrainer_string+' ', inline=True)
+
+        if self.portrait_url:
+            trainer_embed.set_thumbnail(self.portrait_url)
+
+        return trainer_embed
+
+    def generateProfessionCard(self) -> Embed:
+        # Establish the current location, converting coordinates to names where possible
+        location = self.currentTile.getCoordsString()
+        if location in Cities:
+            location = Cities[location]
+        else:
+            location = f"Tile {location}"
+
+        # Calculate profession levels
+        labLevel = self.labAssistantLevel
+        gymLevel = self.gymTrainerLevel
+        aceLevel = self.aceTrainerLevel
+        explorerLevel = self.explorerLevel
+        breakLevel = self.teamBreakLevel
+
+        # Figure out professional titles and pick one at random
+        lab = labTitle[labLevel]
+        gym = gymTitle[gymLevel]
+        ace = aceTitle[aceLevel]
+        explorer = explorerTitle[explorerLevel]
+        teambreak = breakTitle[breakLevel]
+        title = choice([lab, gym, ace, explorer, teambreak])
 
         # Create string for Lab Assistant info
-        labLevel = self.labAssistantLevel
-
         basic = len(self.basicTasksCompleted)
         med = len(self.intermediateTasksCompleted)
         advanced = len(self.advancedTasksCompleted)
@@ -477,17 +578,16 @@ class BasePlayer:
             advanceds2nextRank = ''
         else:
             advanceds2nextRank = '/' + str(next(k for k, v in aceBattles2Level.items() if v == labLevel+1))
-        labAssistant_string = (f"Rank {labLevel} - {labTitle[labLevel]}\n"
+        labAssistant_string = (f"Rank {labLevel} - {lab}\n"
                                f"Basic tasks: {basic}{basics2nextRank}\n"
                                f"Intermediate tasks: {med}{meds2nextRank}\n"
                                f"Advanced tasks: {advanced}{advanceds2nextRank}")
 
         # Create string for Gym Trainer info
-        gymLevel = self.gymTrainerLevel
-        gymTrainer_string = f"Rank {gymLevel} - {gymTitle[gymLevel]}\n" + '\n'.join([b.name for b in self.badges])
+        gymTrainer_string = (f"Rank {gymLevel} - {gym}\n" + f"Challenges: {self.challengeCount}\n"
+                             + '\n'.join([str(b.value) for b in self.badges]))
 
         # Create string for Ace Trainer info
-        aceLevel = self.aceTrainerLevel
         battles = len(self.ratedBattleHistory)
         wins = self.ratedWins
         standing_str = f"\nAce Standing: {self.aceStanding}" if self.aceStanding else ''
@@ -501,13 +601,12 @@ class BasePlayer:
             wins2nextRank = ''
         else:
             wins2nextRank = '/' + str(next(k for k, v in aceWins2Level.items() if v == aceLevel+1))
-        aceTrainer_string = (f"Rank {aceLevel} - {aceTitle[aceLevel]}\n"
+        aceTrainer_string = (f"Rank {aceLevel} - {ace}\n"
                              f"Battles fought: {battles}{battles2nextRank}\n"
                              f"Battles won: {wins}{wins2nextRank}"
                              f"{standing_str}{following_str}{funding_str}")
 
         # Create string for Explorer info
-        explorerLevel = self.explorerLevel
         if self.exploreCount >= max(exploreActions2Level):
             explorations2nextRank = ''
         else:
@@ -515,27 +614,28 @@ class BasePlayer:
                 explorations2nextRank = '/' + str(next(k for k, v in exploreActions2Level.items() if v == explorerLevel+1)+3)
             else:
                 explorations2nextRank = '/' + str(next(k for k, v in exploreActions2Level.items() if v == explorerLevel+1))
-        explorer_string = (f"Rank {explorerLevel} - {explorerTitle[explorerLevel]}\n"
-                             f"Explorations: {self.exploreCount}{explorations2nextRank}")
+        explorer_string = (f"Rank {explorerLevel} - {explorer}\n"
+                           f"Explorations: {self.exploreCount}{explorations2nextRank}\n"
+                           f"Investigations: {self.investigateCount}")
 
         # Create string for Team Break info
-        breakLevel = self.teamBreakLevel
         nextRank_string = "Complete"
         if breakLevel == 1:
             nextRank_string = "0/1 duel wins"
         elif breakLevel == 2:
-            nextRank_string = f"{self.duelWins}/3 duel wins"
+            nextRank_string = f"{self.progressDuelWins}/3 duel wins"
         elif breakLevel == 3:
             nextRank_string = f"Execute Break Summon"
         elif breakLevel < 8:
             nextRank_string = f"{breakTitle[breakLevel+1]} Promotion Duel"
-        teamBreak_string = (f"Rank {breakLevel} - {breakTitle[breakLevel]}\n"
-                            f"Next Rank: {nextRank_string}")
+        teamBreak_string = (f"Rank {breakLevel} - {teambreak}\n"
+                            f"Next Rank: {nextRank_string}\n"
+                            f"Duel Record: {self.totalDuelWins}:{self.totalDuelLosses}")
 
         # Create the embed, which summarizes the trainer's status
         trainer_embed = Embed(
-            title=f"{self.playerName} [Level {self.level}]",
-            description=descriptionString,
+            title=f"{title} {self.playerName}",
+            description=f"{location} - Win/Loss: {self.totalWins}/{self.totalLosses}",
             color=CardType.Trainer)
         trainer_embed.add_field(name='Lab Assistant', value=labAssistant_string+' ', inline=True)
         trainer_embed.add_field(name='Explorer', value=explorer_string+' ', inline=True)
@@ -735,6 +835,8 @@ class BasePlayer:
         jsonObj["duelHistory"] = [duel.toJson() for duel in self.duelHistory]
         jsonObj["breakPromotion"] = None if not self.breakPromotion else self.breakPromotion.value
         jsonObj["exploreCount"] = self.exploreCount
+        jsonObj["investigateCount"] = self.investigateCount
+        jsonObj["challengeCount"] = self.challengeCount
         if self.aceStanding:
             jsonObj["aceStanding"] = self.aceStanding
         if self.streamerFollowing:
@@ -753,7 +855,8 @@ class BasePlayer:
             jsonObj["challenge"] = self.challenge.toJson()
         if self.gymHandicap:
             jsonObj["gymHandicap"] = {k.value: v for k, v in self.gymHandicap.items()}
-        jsonObj["winloss"] = {k.name: v for k, v in self.winloss.items()}
+        jsonObj["unratedWinloss"] = {k.name: v for k, v in self.unratedWinloss.items()}
+        jsonObj["duelReceiveWinloss"] = {k.name: v for k, v in self.duelReceiveWinloss.items()}
         if self.studyableTrainers:
             jsonObj["studyableTrainers"] = self.studyableTrainers.copy()
         if self.recentlyStudied:
@@ -837,6 +940,8 @@ class BasePlayer:
         duelHistory = [BattleResult.fromJson(duel) for duel in jsonObj["duelHistory"]]
         breakPromotion = None if not jsonObj["breakPromotion"] else BreakPromotionReq(jsonObj["breakPromotion"])
         exploreCount = jsonObj["exploreCount"]
+        investigateCount = jsonObj["investigateCount"]
+        challengeCount = jsonObj["challengeCount"]
         aceStanding = 0
         if 'aceStanding' in jsonObj:
             aceStanding = jsonObj["aceStanding"]
@@ -864,9 +969,12 @@ class BasePlayer:
         gymHandicap = None
         if 'gymHandicap' in jsonObj:
             gymHandicap = {Badge(k): v for k, v in jsonObj["gymHandicap"].items()}
-        winloss = {}
-        if "winloss" in jsonObj:
-            winloss = {ResultReport[k]: v for k, v in jsonObj["winloss"].items()}
+        unratedWinloss = {}
+        if "unratedWinloss" in jsonObj:
+            unratedWinloss = {ResultReport[k]: v for k, v in jsonObj["unratedWinloss"].items()}
+        duelReceiveWinloss = {}
+        if "duelReceiveWinloss" in jsonObj:
+            duelReceiveWinloss = {ResultReport[k]: v for k, v in jsonObj["duelReceiveWinloss"].items()}
         studyableTrainers = None
         if 'studyableTrainers' in jsonObj:
             studyableTrainers = {int(k): v for k, v in jsonObj["studyableTrainers"].items()}
@@ -903,6 +1011,8 @@ class BasePlayer:
                    duelHistory=duelHistory,
                    breakPromotion=breakPromotion,
                    exploreCount=exploreCount,
+                   investigateCount=investigateCount,
+                   challengeCount=challengeCount,
                    aceStanding=aceStanding,
                    streamerFollowing=streamerFollowing,
                    aceHotshotWins=aceHotshotWins,
@@ -912,7 +1022,8 @@ class BasePlayer:
                    plushies=plushies,
                    challenge=challenge,
                    gymHandicap=gymHandicap,
-                   winloss=winloss,
+                   unratedWinloss=unratedWinloss,
+                   duelReceiveWinloss=duelReceiveWinloss,
                    studyableTrainers=studyableTrainers,
                    recentlyStudied=recentlyStudied,
                    consumedItems=consumedItems)

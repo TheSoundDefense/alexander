@@ -6,7 +6,7 @@ class CardType(IntEnum):
     Box = 16767542
     Explorer = 7844437
     Pending = 2067276
-    Contest = 15414476
+    Profession = 15414476
     Error = 15548997
 
 class ReturnField(StrEnum):
