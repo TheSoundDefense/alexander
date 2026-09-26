@@ -1022,8 +1022,6 @@ class BasePlayer:
         searchHistory = []
         if 'searchHistory' in jsonObj:
             searchHistory = jsonObj["searchHistory"]
-        investigateCount = jsonObj["investigateCount"]
-        challengeCount = jsonObj["challengeCount"]
         investigateCount = 0
         if "investigateCount" in jsonObj:
             investigateCount = jsonObj["investigateCount"]
