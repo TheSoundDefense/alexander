@@ -116,3 +116,5 @@ EventFishingChances = {}
 SearchTable = {}
 CatchRates = {}
 AltCatchRates = {}
+
+MoveNameMap = {}
