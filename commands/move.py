@@ -15,17 +15,18 @@ def getMovementCost(player: CurrentPlayer, destTile: Tile) -> tuple[int, bool]:
     isRoute = currentTile.isRoute or destTile.isRoute
     isOceanRoute = currentTile.isOceanRoute or destTile.isOceanRoute
 
-    # If the destination is a hidden tile, and this player discovered
-    # it, the movement cost is zero.
-    if destTile.isHidden:
-        discoverer = GameState.load().getHiddenBiomeDiscoverer(destTile.getCoordsString())
-        if discoverer == player.discordId:
-            return (0, False)
-
-    # If the current tile is a hidden tile, and this player discovered
-    # it, the movement cost is zero.
-    if currentTile.isHidden:
-        discoverer = GameState.load().getHiddenBiomeDiscoverer(currentTile.getCoordsString())
+    # If the player is moving to or from a hidden counterpart tile,
+    # the movement may be free.
+    if currentTile.row == destTile.row and currentTile.column == destTile.column:
+        # If the destination is a hidden tile, and this player discovered
+        # it, the movement cost is zero.
+        discoverer = ""
+        if destTile.isHidden:
+            discoverer = GameState.load().getHiddenBiomeDiscoverer(destTile.getCoordsString())
+        # If the current tile is a hidden tile, and this player discovered
+        # it, the movement cost is zero.
+        elif currentTile.isHidden:
+            discoverer = GameState.load().getHiddenBiomeDiscoverer(currentTile.getCoordsString())
         if discoverer == player.discordId:
             return (0, False)
 
