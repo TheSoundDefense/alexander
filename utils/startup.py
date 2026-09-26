@@ -15,11 +15,34 @@ from utils.locks import GetFileLock
 from utils.registry import PlayerRegistry
 from utils.state_io import read_state_json, StateCache
 
+def removeBannedMoves():
+    bannedMoves = {
+        "double-team",
+        "minimize",
+        "flash",
+        "kinesis",
+        "mud-slap",
+        "sand-attack",
+        "smokescreen",
+        "last-respects",
+        "fissure",
+        "sheer-cold",
+        "horn-drill",
+        "guillotine"
+    }
+    registry = PlayerRegistry.load()
+    for userid, _ in registry:
+        basePlayer = BasePlayer.load(userid)
+        for pkmn in basePlayer.team + basePlayer.pendingFromBox + basePlayer.box:
+            pkmn.moves = [m for m in pkmn.moves if m not in bannedMoves]
+        basePlayer.save()
+
 def startup_cleanup():
     """Run any special, one-time cleanup tasks that must be
     done on startup.
     """
     gameState = GameState.load()
+    removeBannedMoves()
 
 def initialize_caches():
     """Initialize the BasePlayerCache and the CurrentPlayerCache with

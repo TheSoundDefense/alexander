@@ -1005,8 +1005,12 @@ class BasePlayer:
         duelHistory = [BattleResult.fromJson(duel) for duel in jsonObj["duelHistory"]]
         breakPromotion = None if not jsonObj["breakPromotion"] else BreakPromotionReq(jsonObj["breakPromotion"])
         exploreCount = jsonObj["exploreCount"]
-        investigateCount = jsonObj["investigateCount"]
-        challengeCount = jsonObj["challengeCount"]
+        investigateCount = 0
+        if "investigateCount" in jsonObj:
+            investigateCount = jsonObj["investigateCount"]
+        challengeCount = 0
+        if "challengeCount" in jsonObj:
+            challengeCount = jsonObj["challengeCount"]
         aceStanding = 0
         if 'aceStanding' in jsonObj:
             aceStanding = jsonObj["aceStanding"]
