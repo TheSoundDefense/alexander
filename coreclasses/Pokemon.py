@@ -226,7 +226,8 @@ class Pokemon:
                  battles: int,
                  registration: PkmnRegStatus,
                  starter: bool,
-                 ace: bool = False):
+                 ace: bool = False,
+                 ball: str = ""):
         self.name = name
         self.id = id
         self.species = species
@@ -240,6 +241,7 @@ class Pokemon:
         self.registration = registration
         self.starter = starter
         self.ace = ace
+        self.ball = ball
 
     def __hash__(self):
         return hash(frozenset(self.toJson().items()))
@@ -401,6 +403,8 @@ class Pokemon:
         jsonObj["registration"] = self.registration.value
         jsonObj["starter"] = self.starter
         jsonObj["ace"] = self.ace
+        if self.ball:
+            jsonObj["ball"] = self.ball
         return jsonObj
 
     @classmethod
@@ -424,6 +428,9 @@ class Pokemon:
             registration = PkmnRegStatus(jsonObj["registration"])
             starter = jsonObj["starter"]
             ace = jsonObj["ace"]
+            ball = ""
+            if "ball" in jsonObj:
+                ball = jsonObj["ball"]
             return cls(name=name,
                        id=id,
                        species=species,
@@ -436,7 +443,8 @@ class Pokemon:
                        battles=battles,
                        registration=registration,
                        starter=starter,
-                       ace=ace)
+                       ace=ace,
+                       ball=ball)
 
     @classmethod
     def createNewCatch(cls,
@@ -445,6 +453,7 @@ class Pokemon:
                        trainerName: str,
                        registration: PkmnRegStatus,
                        starter: bool = False,
+                       ball: str = "",
                        uid: str = "") -> 'Pokemon':
         if not uid:
             uid = str(uuid.uuid1())
@@ -460,7 +469,8 @@ class Pokemon:
                              battles=0,
                              registration=registration,
                              starter=starter,
-                             ace=False)
+                             ace=False,
+                             ball=ball)
         newPokemon.createMoves()
         # If the Pokemon is below level 5, give it level 5 moves anyway.
         if newPokemon.level < 5:
