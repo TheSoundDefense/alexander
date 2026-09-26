@@ -1559,11 +1559,14 @@ class TaskAction(PlayerAction):
         taskType = TaskType(jsonObj["taskType"])
         taskId = jsonObj["taskId"]
         difficulty = TaskDifficulty(jsonObj["difficulty"])
+        toRemove = None
         if 'toRemove' in jsonObj:
-            if 'species' in jsonObj["toRemove"][0]:
+            if taskType == TaskType.Catch:
                 toRemove = [Pokemon.fromJson(pokemon) for pokemon in jsonObj["toRemove"]]
-            else:
+            elif taskType == TaskType.Craft:
                 toRemove = [Item.fromJson(item) for item in jsonObj["toRemove"]]
+            else:
+                raise unreachableCodeException("This type of task should not have a toRemove attribute")
         turn = jsonObj["turn"]
         return cls(actionId=actionId,
                    taskType=taskType,

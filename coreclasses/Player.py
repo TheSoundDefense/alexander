@@ -909,7 +909,7 @@ class BasePlayer:
         if self.surveyHistory:
             jsonObj["surveyHistory"] = self.surveyHistory
         if self.searchHistory:
-            jsonObj = self.searchHistory
+            jsonObj["searchHistory"] = self.surveyHistory
         jsonObj["investigateCount"] = self.investigateCount
         jsonObj["challengeCount"] = self.challengeCount
         if self.aceStanding:
