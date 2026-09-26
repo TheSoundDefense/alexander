@@ -10,7 +10,7 @@ from coreclasses.Pokemon import Species, SpeciesMap
 from coreclasses.Tile import Tile, WorldMap
 from enums.world import Terrain
 from info.state_files import ALL_STATE_FILES
-from info.world import AltCatchRates, AltSurveyChances, CatchRates, EventFishingChances, FishingChances, SearchTable, SurveyChances
+from info.world import AltCatchRates, AltSurveyChances, CatchRates, EventFishingChances, FishingChances, MoveNameMap, SearchTable, SurveyChances
 from utils.locks import GetFileLock
 from utils.registry import PlayerRegistry
 from utils.state_io import read_state_json, StateCache
@@ -44,6 +44,7 @@ def loadWorldData():
     loadSurveyData()
     loadSearchTable()
     loadCatchRates()
+    loadMoveNameMap()
 
 def loadPokedex():
     pokedexFile = Path("gamedata") / "pokedex.json"
@@ -135,3 +136,10 @@ def loadCatchRates():
             AltCatchRates[biome] = rates
         # Every other terrain gets added to both maps.
         CatchRates[biome] = rates
+
+def loadMoveNameMap():
+    moveMapFile = Path("gamedata") / "move_name_map.json"
+    with GetFileLock(str(moveMapFile)):
+        with open(moveMapFile, "r") as f:
+            moves = json.load(f)
+    MoveNameMap = moves

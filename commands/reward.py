@@ -64,7 +64,6 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
             biomes = [biome for biome in biomes
                       if not (pokemon in gamestate.pokedex and biome.name in gamestate.pokedex[pokemon])
                       and not (pokemon in gamestate.queuedPokedex and biome.name in gamestate.queuedPokedex[pokemon])]
-            print(biomes)
             if not biomes:
                 return error_embed("Players have already found this pokemon in all the biomes it can be found in! "
                                    "Please ask the player to try a different pokemon.")
