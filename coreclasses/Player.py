@@ -76,7 +76,8 @@ class BasePlayer:
                  ratedBattleHistory: list[BattleResult] = None,
                  duelHistory: list[BattleResult] = None,
                  breakPromotion: BreakPromotionReq = None,
-                 exploreCount: int = 0,
+                 surveyHistory: list[tuple[int, str]] = None,
+                 searchHistory: list[tuple[int, str]] = None,
                  investigateCount: int = 0,
                  challengeCount: int = 0,
                  aceStanding: int = 0,
@@ -135,6 +136,10 @@ class BasePlayer:
             recentlyStudied = {}
         if consumedItems == None:
             consumedItems = {}
+        if surveyHistory == None:
+            surveyHistory = []
+        if searchHistory == None:
+            searchHistory = []
         self.discordId = discordId
         self.discordName = discordName
         self.playerName = playerName
@@ -161,7 +166,8 @@ class BasePlayer:
         self.ratedBattleHistory = ratedBattleHistory
         self.duelHistory = duelHistory
         self.breakPromotion = breakPromotion
-        self.exploreCount = exploreCount
+        self.surveyHistory = surveyHistory
+        self.searchHistory = searchHistory
         self.investigateCount = investigateCount
         self.challengeCount = challengeCount
         self.aceStanding = aceStanding
@@ -353,6 +359,10 @@ class BasePlayer:
         return losses
 
     @property
+    def exploreCount(self) -> int:
+        return len(self.surveyHistory) + len(self.searchHistory)
+
+    @property
     def labAssistantLevel(self) -> int:
         level = 1
         for tier in labBasicTasks2Level:
@@ -446,11 +456,10 @@ class BasePlayer:
         self.queuedActions.append(action)
 
     def addPokemonLevel(self):
-        """Increase the player's pokemon Level and the levels of all their pokemon at the same time"""
+        """Increase the player's pokemon level and the levels of all their pokemon at the same time"""
         self.pokemonLevel += 1
         for pkmn in self.team:
-            for move in SpeciesMap[pkmn.species].getNewMoves(pkmn.level, pkmn.level + 1):
-                pkmn.learnMove(move)
+            pkmn.updateMoves(pkmn.level, pkmn.level + 1)
             pkmn.level += 1
 
     def getPokemon(self, pokemonId: str) -> Pokemon:
@@ -897,7 +906,10 @@ class BasePlayer:
         jsonObj["ratedBattleHistory"] = [battle.toJson() for battle in self.ratedBattleHistory]
         jsonObj["duelHistory"] = [duel.toJson() for duel in self.duelHistory]
         jsonObj["breakPromotion"] = None if not self.breakPromotion else self.breakPromotion.value
-        jsonObj["exploreCount"] = self.exploreCount
+        if self.surveyHistory:
+            jsonObj["surveyHistory"] = self.surveyHistory
+        if self.searchHistory:
+            jsonObj["searchHistory"] = self.surveyHistory
         jsonObj["investigateCount"] = self.investigateCount
         jsonObj["challengeCount"] = self.challengeCount
         if self.aceStanding:
@@ -1004,7 +1016,14 @@ class BasePlayer:
         ratedBattleHistory = [BattleResult.fromJson(battle) for battle in jsonObj["ratedBattleHistory"]]
         duelHistory = [BattleResult.fromJson(duel) for duel in jsonObj["duelHistory"]]
         breakPromotion = None if not jsonObj["breakPromotion"] else BreakPromotionReq(jsonObj["breakPromotion"])
-        exploreCount = jsonObj["exploreCount"]
+        surveyHistory = []
+        if 'surveyHistory' in jsonObj:
+            surveyHistory = jsonObj["surveyHistory"]
+        searchHistory = []
+        if 'searchHistory' in jsonObj:
+            searchHistory = jsonObj["searchHistory"]
+        investigateCount = jsonObj["investigateCount"]
+        challengeCount = jsonObj["challengeCount"]
         investigateCount = 0
         if "investigateCount" in jsonObj:
             investigateCount = jsonObj["investigateCount"]
@@ -1082,7 +1101,8 @@ class BasePlayer:
                    ratedBattleHistory=ratedBattleHistory,
                    duelHistory=duelHistory,
                    breakPromotion=breakPromotion,
-                   exploreCount=exploreCount,
+                   surveyHistory=surveyHistory,
+                   searchHistory=searchHistory,
                    investigateCount=investigateCount,
                    challengeCount=challengeCount,
                    aceStanding=aceStanding,

@@ -16,3 +16,4 @@ class ActionType(StrEnum):
     RewardPokemon = "Reward Pokemon"
     OpenPack = "Open Pack"
     Catch = "Catch"
+    Task = "Task"
