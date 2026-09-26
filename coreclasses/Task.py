@@ -1,0 +1,340 @@
+from interactions import Embed
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+from copy import deepcopy
+import uuid
+import json
+
+from coreclasses.Item import Item
+from enums.actions import ActionType
+from enums.pokemon import EnergyType
+from enums.task import TaskType, TaskDifficulty
+from info.state_files import TASKS_STATE_FILE
+from utils.locks import GetStateLock
+from utils.message_utils import format_list_with_and
+from utils.state_io import read_state_json, write_state_json
+
+
+class InvalidTaskException(Exception):
+    pass
+
+
+class Task(ABC):
+    _registry = {}
+
+    def __init__(self,
+                 turnAvailable: int,
+                 difficulty: TaskDifficulty,
+                 taskId: str = None,
+                 instructions: str = None):
+        if taskId == None:
+            taskId = str(uuid.uuid1())
+        if instructions == None:
+            instructions = self.autoInstructions
+        self.turnAvailable = turnAvailable
+        self.difficulty = difficulty
+        self.taskId = taskId
+        self.instructions = instructions
+
+
+    @property
+    @abstractmethod
+    def taskType(self) -> TaskType:
+        pass
+
+    @property
+    @abstractmethod
+    def TaskCompleteConfirmation(self, player) -> Embed:
+        pass
+
+    @property
+    @abstractmethod
+    def UncompleteableTaskConfirmation(self, player) -> Embed:
+        pass
+
+    @property
+    @abstractmethod
+    def autoInstructions(self) -> str:
+        pass
+
+    @abstractmethod
+    def checkCompletion(self, player) -> bool:
+        pass
+
+    def available(self, turn) -> bool:
+        if turn >= self.turnAvailable:
+            return True
+        return False
+
+    def save(self):
+        with GetStateLock(TASKS_STATE_FILE):
+            active_tasks = read_state_json(TASKS_STATE_FILE)
+            active_tasks[self.taskId] = self.toJson()
+            write_state_json(TASKS_STATE_FILE, active_tasks)
+
+    @classmethod
+    def load(cls, taskId) -> Task:
+        with GetStateLock(TASKS_STATE_FILE):
+            active_tasks = read_state_json(TASKS_STATE_FILE)
+        if taskId not in active_tasks:
+            raise InvalidTaskException(f"No task found with ID {taskId}.")
+        return cls.fromJson(active_tasks[taskId])
+
+    def linkedAction(self, basePlayer):
+        action = [action for action in basePlayer.queuedActions
+                  if action.actionType == ActionType.Task and action.taskId == self.taskId][0]
+        return action
+
+    # def currentPlayerBeforeBattle(self, basePlayer):
+    #     currentPlayer = deepcopy(basePlayer)
+    #     action = self.linkedAction(basePlayer)
+    #     actionIndex = basePlayer.queuedActions.index(action)
+    #     currentPlayer.queuedActions = currentPlayer.queuedActions[:actionIndex]
+    #     for action in currentPlayer.queuedActions:
+    #         action.updatePlayer(currentPlayer)
+    #     return currentPlayer
+
+    def delete(self):
+        with GetStateLock(TASKS_STATE_FILE):
+            active_tasks = read_state_json(TASKS_STATE_FILE)
+            active_tasks.pop(self.taskId)
+            write_state_json(TASKS_STATE_FILE, active_tasks)
+
+    def toJson(self):
+        jsonObj = {}
+        jsonObj["taskType"] = self.taskType.value
+        jsonObj["taskId"] = self.taskId
+        jsonObj["instructions"] = self.instructions
+        jsonObj["difficulty"] = self.difficulty.value
+        jsonObj["turnAvailable"] = self.turnAvailable
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj):
+        data = {}
+        taskType = TaskType(jsonObj["taskType"])
+        data["taskId"] = jsonObj["taskId"]
+        data["difficulty"] = TaskDifficulty(jsonObj["difficulty"])
+        data["turnAvailable"] = jsonObj["turnAvailable"]
+        data["instructions"] = jsonObj["instructions"]
+        if 'tiles' in jsonObj:
+            data["tiles"] = jsonObj["tiles"]
+        if 'types' in jsonObj:
+            data["types"] = [EnergyType(type) for type in jsonObj["types"]]
+        if 'quantity' in jsonObj:
+            data["quantity"] = jsonObj["quantity"]
+        if 'items' in jsonObj:
+            data["items"] = [Item.fromJson(item) for item in jsonObj["items"]]
+
+        if cls is Task:
+            if not taskType or taskType not in cls._registry:
+                raise ValueError(f"TaskType {taskType.value} ({taskType.value}) is not valid or not "
+                                 f"recognized as a child of the Task class")
+
+            child_class = cls._registry[taskType]
+            return child_class(**data)
+
+        return cls(**data)
+
+
+class SurveyTask(Task):
+    def __init__(self,
+                 turnAvailable: int,
+                 tiles: list[str],
+                 quantity: int,
+                 taskId: str = None):
+        super().__init__(turnAvailable, taskId)
+        self.tiles = tiles
+        self.quantity = quantity
+
+    @property
+    def taskType(self) -> TaskType:
+        return TaskType.Survey
+
+    @property
+    def taskCompleteConfirmation(self, player) -> Embed:
+        pass
+
+    @property
+    def uncompleteableTaskConfirmation(self, player) -> Embed:
+        pass
+
+    def checkCompletion(self, player) -> bool:
+        count = 0
+        for turn, tile in player.surveyHistory:
+            if tile in self.tiles and turn >= self.turnAvailable:
+                count += 1
+            if count >= self.quantity:
+                return True
+        return False
+
+    @property
+    def autoInstructions(self) -> str:
+        inst = f"Survey {self.quantity} times within: {format_list_with_and(self.tiles)}"
+        return inst
+
+    def toJson(self) -> dict:
+        jsonObj = super().toJson()
+        jsonObj["tiles"] = self.tiles
+        jsonObj["quantity"] = self.quantity
+        return jsonObj
+
+
+class SearchTask(Task):
+    def __init__(self,
+                 turnAvailable: int,
+                 tiles: list[str],
+                 quantity: int,
+                 taskId: str = None):
+        super().__init__(turnAvailable, taskId)
+        self.tiles = tiles
+        self.quantity = quantity
+
+    @property
+    def taskType(self) -> TaskType:
+        return TaskType.Search
+
+    @property
+    def taskCompleteConfirmation(self, player) -> Embed:
+        pass
+
+    @property
+    def uncompleteableTaskConfirmation(self, player) -> Embed:
+        pass
+
+    def checkCompletion(self, player) -> bool:
+        count = 0
+        for turn, tile in player.searchHistory:
+            if tile in self.tiles and turn >= self.turnAvailable:
+                count += 1
+            if count >= self.quantity:
+                return True
+        return False
+
+    @property
+    def autoInstructions(self) -> str:
+        inst = f"Survey {self.quantity} times within: {format_list_with_and(self.tiles)}"
+        return inst
+
+    def toJson(self) -> dict:
+        jsonObj = super().toJson()
+        jsonObj["tiles"] = self.tiles
+        jsonObj["quantity"] = self.quantity
+        return jsonObj
+
+
+class CatchTask(Task):
+    def __init__(self,
+                 turnAvailable: int,
+                 types: list[EnergyType],
+                 quantity: int,
+                 taskId: str = None):
+        super().__init__(turnAvailable, taskId)
+        self.types = types
+        self.quantity = quantity
+
+    @property
+    def taskType(self) -> TaskType:
+        return TaskType.Catch
+
+    @property
+    def taskCompleteConfirmation(self, player) -> Embed:
+        pass
+
+    @property
+    def uncompleteableTaskConfirmation(self, player) -> Embed:
+        pass
+
+    def checkCompletion(self, player) -> bool:
+        playerPokemon = player.team + player.box + player.pendingFromBox
+        count = 0
+        for pokemon in playerPokemon:
+            if not set(pokemon.types).isdisjoint(set(self.types)):
+                count += 1
+            if count >= self.quantity:
+                return True
+        return False
+
+    @property
+    def autoInstructions(self) -> str:
+        if len(self.types) == 1:
+            inst = f"Catch & submit {self.quantity} {self.types[0].name}-type Pokemon"
+        else:
+            inst = f"Catch & submit {self.quantity} {', '.join([t.name + '-' for t in self.types[:-1]])} or {self.types[-1].name}-type Pokemon"
+        return inst
+
+    def toJson(self) -> dict:
+        jsonObj = super().toJson()
+        jsonObj["type"] = [type.value for type in self.types]
+        jsonObj["quantity"] = self.quantity
+        return jsonObj
+
+
+class CraftTask(Task):
+    def __init__(self,
+                 turnAvailable: int,
+                 items: list[Item],
+                 taskId: str = None):
+        super().__init__(turnAvailable, taskId)
+        self.items = items
+
+    @property
+    def taskType(self) -> TaskType:
+        return TaskType.Catch
+
+    @property
+    def taskCompleteConfirmation(self, player) -> Embed:
+        pass
+
+    @property
+    def uncompleteableTaskConfirmation(self, player) -> Embed:
+        pass
+
+    def checkCompletion(self, player) -> bool:
+        for item in self.items:
+            ownedItem = player.getItem(item.name)
+            if not ownedItem:
+                return False
+            if ownedItem.quantity < item.quantity:
+                return False
+        return True
+
+    @property
+    def autoInstructions(self) -> str:
+        inst = f"Submit: {format_list_with_and([f'{item.quantity}x{item.displayName}' for item in self.items])}"
+        return inst
+
+    def toJson(self) -> dict:
+        jsonObj = super().toJson()
+        jsonObj["items"] = [item.toJson() for item in self.items]
+        return jsonObj
+
+
+Task._registry = {TaskType.Survey: SurveyTask,
+                  TaskType.Search: SearchTask,
+                  TaskType.Catch: CatchTask,
+                  TaskType.Craft: CraftTask}
+
+
+@dataclass
+class ActiveTasks:
+    battles: list[Task]
+
+    def toJson(self):
+        return [battle.toJson for battle in self.battles]
+
+    @classmethod
+    def fromJson(cls, jsonObj) -> ActiveTasks:
+        battles = [Task.fromJson(jsonObj[battle]) for battle in jsonObj]
+        return cls(battles=battles)
+
+    def save(self):
+        with GetStateLock(TASKS_STATE_FILE):
+            active_tasks = self.toJson()
+            write_state_json(TASKS_STATE_FILE, active_tasks)
+
+    @classmethod
+    def load(cls) -> ActiveTasks:
+        with GetStateLock(TASKS_STATE_FILE):
+            active_tasks = read_state_json(TASKS_STATE_FILE)
+        return cls.fromJson(active_tasks)

@@ -145,6 +145,9 @@ def unreachable_code_embed() -> dict:
     return error_embed("This is awkward. You're not supposed to see this message. Please contact the bot team "
                        "and let them know how you got here.")
 
+class unreachableCodeException(Exception):
+    pass
+
 def format_list_with_and(items: list[str]) -> str:
     if not items:
         return ""
