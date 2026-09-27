@@ -7,6 +7,7 @@ from coreclasses.GameState import GameState
 from coreclasses.Item import ItemCatalog
 from coreclasses.Player import BasePlayer, CurrentPlayer
 from coreclasses.Tile import Tile, WorldMap
+from enums.actions import ActionType
 from enums.messages import CardType, ReturnField
 from enums.world import Terrain
 from info.state_files import GAME_STATE_FILE
@@ -45,7 +46,7 @@ typeShardTable = [
 def search_checks(userid: str):
     checks = [
         ActionGuard.ActionsRemaining,
-        ActionGuard.MidAction,
+        ActionGuard.MidAction(exceptFor=ActionType.Search),
     ]
     ok, err = execute_single_player_checks(userid, checks)
     if not ok:

@@ -1380,7 +1380,8 @@ class CatchAction(PlayerAction):
                       if self.caughtPokemon
                       else "to make progress on catching")
         ball = ItemCatalog[self.ball].displayName
-        ballStr = f"an {ball}" if self.ball == "ultra-ball" else f"a {ball}"
+        ballArticle = "an" if self.ball[0] in ["a","e","i","o","u"] else "a"
+        ballStr = f"{ballArticle} {ball}"
         species = SpeciesMap[self.species].displayName
         biome = self.biome.value
         remaining = "" if self.remainingCatches == 0 else f" ({self.remainingCatches} remaining)"
@@ -1421,15 +1422,6 @@ class CatchAction(PlayerAction):
         player.level += 1
 
     def toJson(self) -> dict:
-        # super().__init__(turn, actionId)
-        # self.resolved = resolved
-        # self.species = species
-        # self.biome = biome
-        # self.ball = ball
-        # self.remainingCatches = remainingCatches
-        # self.caughtPokemon = caughtPokemon
-        # self.locked = locked
-        # self.actionType = ActionType.Catch
         jsonObj = {}
         jsonObj["actionType"] = self.actionType
         jsonObj["actionId"] = self.actionId
@@ -1446,33 +1438,26 @@ class CatchAction(PlayerAction):
 
     @classmethod
     def fromJson(cls, jsonObj: dict):
-        actionType = ActionType(jsonObj["actionType"])
-        if actionType == ActionType.NormalBattle:
-            return NormalBattleAction.fromJson(jsonObj)
-        if actionType == ActionType.NormalMultiBattle:
-            return NormalMultiBattleAction.fromJson(jsonObj)
-        if actionType == ActionType.RatedBattle:
-            return RatedBattleAction.fromJson(jsonObj)
-        if actionType == ActionType.Duel:
-            return DuelAction.fromJson(jsonObj)
-        if actionType == ActionType.DuelReceive:
-            return DuelReceiveAction.fromJson(jsonObj)
-        if actionType == ActionType.Move:
-            return MoveAction.fromJson(jsonObj)
-        if actionType in (ActionType.Survey, ActionType.Fishing):
-            return SurveyAction.fromJson(jsonObj)
-        if actionType == ActionType.Search:
-            return SearchAction.fromJson(jsonObj)
-        if actionType == ActionType.Challenge:
-            return ChallengeAction.fromJson(jsonObj)
-        if actionType == ActionType.CompletedChallenge:
-            return CompletedChallengeAction.fromJson(jsonObj)
-        if actionType == ActionType.RewardPokemon:
-            return RewardPokemonAction.fromJson(jsonObj)
-        if actionType == ActionType.OpenPack:
-            return OpenPackAction.fromJson(jsonObj)
-        return NotImplemented
-
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        resolved = jsonObj["resolved"]
+        species = jsonObj["species"]
+        biome = Terrain(jsonObj["biome"])
+        ball = jsonObj["ball"]
+        remainingCatches = jsonObj["remainingCatches"]
+        caughtPokemon = None
+        if "caughtPokemon" in jsonObj:
+            caughtPokemon = Pokemon.fromJson(jsonObj["caughtPokemon"])
+        locked = jsonObj["locked"]
+        return cls(actionId=actionId,
+                   turn=turn,
+                   resolved=resolved,
+                   species=species,
+                   biome=biome,
+                   ball=ball,
+                   remainingCatches=remainingCatches,
+                   caughtPokemon=caughtPokemon,
+                   locked=locked)
 
 # Task
 

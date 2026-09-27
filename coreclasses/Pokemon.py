@@ -287,6 +287,16 @@ class Pokemon:
     def surf(self) -> bool:
         return RideType.Surf in SpeciesMap[self.species].rideTypes
 
+    def getAllTypes(self) -> list[EnergyType]:
+        return SpeciesMap[self.species].getAllTypes()
+
+    def getFinalEvoTypes(self) -> list[EnergyType]:
+        return SpeciesMap[self.species].getFinalEvoTypes()
+
+    def canLearn(self, move: str) -> dict | None:
+        """Returns true if this species can learn the given move."""
+        return SpeciesMap[self.species].canLearn(move)
+
     def getBaseSpecies(self) -> Species:
         return SpeciesMap[self.species].getBaseForm()
 
