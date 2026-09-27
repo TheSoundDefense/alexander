@@ -10,7 +10,7 @@ from coreclasses.Tile import Tile
 from enums.actions import ActionType
 from enums.battle import ResultReport
 from enums.items import Badge, Plushie
-from enums.pokemon import PkmnRegStatus
+from enums.pokemon import PkmnRegStatus, EnergyType
 from enums.player import Currency
 from enums.task import TaskType, TaskDifficulty
 from enums.world import Terrain
@@ -100,6 +100,8 @@ class PlayerAction(ABC):
             return RewardPokemonAction.fromJson(jsonObj)
         if actionType == ActionType.OpenPack:
             return OpenPackAction.fromJson(jsonObj)
+        if actionType == ActionType.AddSpecialization:
+            return AddSpecializationAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -1438,43 +1440,42 @@ class CatchAction(PlayerAction):
 
     @classmethod
     def fromJson(cls, jsonObj: dict):
-        actionId = jsonObj["actionId"]
-        turn = jsonObj["turn"]
-        resolved = jsonObj["resolved"]
-        species = jsonObj["species"]
-        biome = Terrain(jsonObj["biome"])
-        ball = jsonObj["ball"]
-        remainingCatches = jsonObj["remainingCatches"]
-        caughtPokemon = None
-        if "caughtPokemon" in jsonObj:
-            caughtPokemon = Pokemon.fromJson(jsonObj["caughtPokemon"])
-        locked = jsonObj["locked"]
-        return cls(actionId=actionId,
-                   turn=turn,
-                   resolved=resolved,
-                   species=species,
-                   biome=biome,
-                   ball=ball,
-                   remainingCatches=remainingCatches,
-                   caughtPokemon=caughtPokemon,
-                   locked=locked)
+        actionType = ActionType(jsonObj["actionType"])
+        if actionType == ActionType.NormalBattle:
+            return NormalBattleAction.fromJson(jsonObj)
+        if actionType == ActionType.NormalMultiBattle:
+            return NormalMultiBattleAction.fromJson(jsonObj)
+        if actionType == ActionType.RatedBattle:
+            return RatedBattleAction.fromJson(jsonObj)
+        if actionType == ActionType.Duel:
+            return DuelAction.fromJson(jsonObj)
+        if actionType == ActionType.DuelReceive:
+            return DuelReceiveAction.fromJson(jsonObj)
+        if actionType == ActionType.Move:
+            return MoveAction.fromJson(jsonObj)
+        if actionType in (ActionType.Survey, ActionType.Fishing):
+            return SurveyAction.fromJson(jsonObj)
+        if actionType == ActionType.Search:
+            return SearchAction.fromJson(jsonObj)
+        if actionType == ActionType.Challenge:
+            return ChallengeAction.fromJson(jsonObj)
+        if actionType == ActionType.CompletedChallenge:
+            return CompletedChallengeAction.fromJson(jsonObj)
+        if actionType == ActionType.RewardPokemon:
+            return RewardPokemonAction.fromJson(jsonObj)
+        if actionType == ActionType.OpenPack:
+            return OpenPackAction.fromJson(jsonObj)
+        return NotImplemented
 
-# Task
-
-class TaskAction(PlayerAction):
+# AddSpecialization
+class AddSpecializationAction(PlayerAction):
     def __init__(self,
                  turn: int,
-                 taskType: TaskType,
-                 taskId: str,
-                 difficulty: TaskDifficulty,
-                 toRemove: list[Pokemon] | list[Item] | None = None,
+                 type: EnergyType,
                  actionId: str = None):
         super().__init__(turn, actionId)
-        self.taskType = taskType
-        self.taskId = taskId
-        self.difficulty = difficulty
-        self.toRemove = toRemove
-        self.actionType = ActionType.Task
+        self.type = type
+        self.actionType = ActionType.AddSpecialization
 
     @property
     def actionCost(self) -> int:
@@ -1482,7 +1483,7 @@ class TaskAction(PlayerAction):
 
     @property
     def professionActionCost(self) -> int:
-        return 1
+        return 0
 
     @property
     def skippable(self) -> bool:
@@ -1494,46 +1495,20 @@ class TaskAction(PlayerAction):
 
     @property
     def displayString(self) -> str:
-        return f"Completed {self.difficulty.name} task: {self.taskId}"
+        return f"Decided to become a {self.type.value} specialist"
 
     def lockAction(self):
         self.locked = True
 
     def updatePlayer(self, player):
-        # Take anything the player submitted
-        if self.taskType == TaskType.Catch:
-            for pokemon in self.toRemove:
-                if pokemon in player.team:
-                    player.team.remove(pokemon)
-                elif pokemon in player.box:
-                    player.box.remove(pokemon)
-                elif pokemon in player.pendingFromBox:
-                    player.pendingFromBox.remove(pokemon)
-                else:
-                    raise ValueError(f"Could not find {pokemon.displayName} ID {pokemon.id} "
-                                     f"with {player.playerName} ({player.discordName})")
-        if self.taskType == TaskType.Craft:
-            for item in self.toRemove:
-                player.removeItem(item)
-
-        # Add task to completed tasks list
-        if self.difficulty == TaskDifficulty.Basic:
-            player.basicTasksCompleted.append(self.taskId)
-        if self.difficulty == TaskDifficulty.Intermediate:
-            player.intermediateTasksCompleted.append(self.taskId)
-        if self.difficulty == TaskDifficulty.Advanced:
-            player.advancedTasksCompleted.append(self.taskId)
+        player.types.append(self.type)
 
     def toJson(self) -> dict:
         jsonObj = {}
         jsonObj["actionType"] = self.actionType
         jsonObj["actionId"] = self.actionId
-        jsonObj["taskType"] = self.taskType.value
-        jsonObj["taskId"] = self.taskId
-        jsonObj["difficulty"] = self.difficulty.value
+        jsonObj["type"] = self.type.value
         jsonObj["turn"] = self.turn
-        if self.toRemove:
-            jsonObj["toRemove"] = [i.toJson() for i in self.toRemove]
         return jsonObj
 
     @classmethod
@@ -1541,21 +1516,8 @@ class TaskAction(PlayerAction):
         actionId = None
         if "actionId" in jsonObj:
             actionId = jsonObj["actionId"]
-        taskType = TaskType(jsonObj["taskType"])
-        taskId = jsonObj["taskId"]
-        difficulty = TaskDifficulty(jsonObj["difficulty"])
-        toRemove = None
-        if 'toRemove' in jsonObj:
-            if taskType == TaskType.Catch:
-                toRemove = [Pokemon.fromJson(pokemon) for pokemon in jsonObj["toRemove"]]
-            elif taskType == TaskType.Craft:
-                toRemove = [Item.fromJson(item) for item in jsonObj["toRemove"]]
-            else:
-                raise unreachableCodeException("This type of task should not have a toRemove attribute")
+        type = EnergyType(jsonObj["type"])
         turn = jsonObj["turn"]
         return cls(actionId=actionId,
-                   taskType=taskType,
-                   taskId=taskId,
-                   difficulty=difficulty,
-                   toRemove=toRemove,
+                   type=type,
                    turn=turn)
