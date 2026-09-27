@@ -1,11 +1,15 @@
 from enum import auto, IntEnum
 
 from coreclasses.Player import BasePlayer, PlayerNotFoundException
+from enums.actions import ActionType
 
 class ActionGuard(IntEnum):
     ActionsRemaining = 1
     ProfessionActionsRemaining = auto()
-    MidAction = auto()
+
+    @classmethod
+    def MidAction(cls, *, exceptFor: ActionType = None):
+        return {"allowed": exceptFor}
 
 # Single-player checks
 
@@ -15,6 +19,11 @@ def execute_single_player_checks(userid: str, checks: list[ActionGuard]) -> tupl
     except PlayerNotFoundException:
         return False, "You are not registered as a player in the DTD game!"
     for check in checks:
+        if isinstance(check, dict):
+            ok, err = mid_action(basic_player, check["allowed"])
+            if not ok:
+                return False, err
+            continue
         ok, err = ActionGuardMap[check](basic_player)
         if not ok:
             return False, err
@@ -32,8 +41,14 @@ def profession_actions_remaining(player: BasePlayer) -> tuple[bool, str]:
         return True, ''
     return False, ("You do not have any profession actions remaining.")
 
-def mid_action(player: BasePlayer) -> tuple[bool, str]:
+def mid_action(player: BasePlayer, exceptFor: ActionType = None) -> tuple[bool, str]:
     """Ensure the player is not in the middle of an action."""
+    for action in player.queuedActions:
+        if not not exceptFor and action.toJson()["actionType"] == exceptFor.value:
+            continue
+        if hasattr(action, "resolved") and not action.resolved:
+            return False, ("You are in the middle of another action! You need to "
+                           "finish that one before taking this action.")
     return True, ''
 
 # Multi-player checks

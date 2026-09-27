@@ -1,8 +1,13 @@
 from coreclasses.Player import BasePlayer
+from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.confirmation import createConfirmationMessage
 from utils.message_utils import error_embed, ReturnField
 
 def undo_backend(userid: str):
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction()])
+    if not ok:
+        return error_embed(err)
+    
     basePlayer = BasePlayer.load(userid)
     undoAction = None
     for action in reversed(basePlayer.queuedActions):

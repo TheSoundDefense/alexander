@@ -19,7 +19,7 @@ from utils.message_utils import error_embed
 def survey_checks(userid: str):
     checks = [
         ActionGuard.ActionsRemaining,
-        ActionGuard.MidAction,
+        ActionGuard.MidAction(),
     ]
     ok, err = execute_single_player_checks(userid, checks)
     if not ok:

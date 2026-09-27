@@ -39,7 +39,7 @@ def getMovementCost(player: CurrentPlayer, destTile: Tile) -> tuple[int, bool]:
     return (movementCost, useRoute)
 
 def move_backend(userid: str, directionInt: int):
-    ok, err = execute_single_player_checks(userid, [])
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction()])
     if not ok:
         return error_embed(err)
 
