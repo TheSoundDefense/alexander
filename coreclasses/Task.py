@@ -44,12 +44,12 @@ class Task(ABC):
 
     @property
     @abstractmethod
-    def TaskCompleteConfirmation(self, player) -> Embed:
+    def taskCompleteConfirmation(self, player) -> Embed:
         pass
 
     @property
     @abstractmethod
-    def UncompleteableTaskConfirmation(self, player) -> Embed:
+    def uncompleteableTaskConfirmation(self, player) -> str:
         pass
 
     @property
@@ -140,10 +140,12 @@ class Task(ABC):
 class SurveyTask(Task):
     def __init__(self,
                  turnAvailable: int,
+                 difficulty: TaskDifficulty,
                  tiles: list[str],
                  quantity: int,
+                 instructions: str = None,
                  taskId: str = None):
-        super().__init__(turnAvailable, taskId)
+        super().__init__(turnAvailable, difficulty, taskId, instructions)
         self.tiles = tiles
         self.quantity = quantity
 
@@ -156,8 +158,9 @@ class SurveyTask(Task):
         pass
 
     @property
-    def uncompleteableTaskConfirmation(self, player) -> Embed:
-        pass
+    def uncompleteableTaskConfirmation(self, player) -> str:
+        return (f"You cannot turn this task in yet. Please complete two surveys spread however you like among the "
+                f"following tiles: {format_list_with_and(self.tiles)}")
 
     def checkCompletion(self, player) -> bool:
         count = 0
@@ -170,7 +173,7 @@ class SurveyTask(Task):
 
     @property
     def autoInstructions(self) -> str:
-        inst = f"Survey {self.quantity} times within: {format_list_with_and(self.tiles)}"
+        inst = f"Survey {self.quantity} times within: {format_list_with_and(self.tiles)}."
         return inst
 
     def toJson(self) -> dict:
@@ -183,10 +186,12 @@ class SurveyTask(Task):
 class SearchTask(Task):
     def __init__(self,
                  turnAvailable: int,
+                 difficulty: TaskDifficulty,
                  tiles: list[str],
                  quantity: int,
+                 instructions: str = None,
                  taskId: str = None):
-        super().__init__(turnAvailable, taskId)
+        super().__init__(turnAvailable, difficulty, taskId, instructions)
         self.tiles = tiles
         self.quantity = quantity
 
@@ -199,8 +204,9 @@ class SearchTask(Task):
         pass
 
     @property
-    def uncompleteableTaskConfirmation(self, player) -> Embed:
-        pass
+    def uncompleteableTaskConfirmation(self, player) -> str:
+        return (f"You cannot turn this task in yet. Please complete two search actions spread however you like "
+                f"among the following tiles: {format_list_with_and(self.tiles)}")
 
     def checkCompletion(self, player) -> bool:
         count = 0
@@ -213,7 +219,7 @@ class SearchTask(Task):
 
     @property
     def autoInstructions(self) -> str:
-        inst = f"Survey {self.quantity} times within: {format_list_with_and(self.tiles)}"
+        inst = f"Survey {self.quantity} times within: {format_list_with_and(self.tiles)}."
         return inst
 
     def toJson(self) -> dict:
@@ -226,10 +232,12 @@ class SearchTask(Task):
 class CatchTask(Task):
     def __init__(self,
                  turnAvailable: int,
+                 difficulty: TaskDifficulty,
                  types: list[EnergyType],
                  quantity: int,
+                 instructions: str = None,
                  taskId: str = None):
-        super().__init__(turnAvailable, taskId)
+        super().__init__(turnAvailable, difficulty, taskId, instructions)
         self.types = types
         self.quantity = quantity
 
@@ -242,8 +250,14 @@ class CatchTask(Task):
         pass
 
     @property
-    def uncompleteableTaskConfirmation(self, player) -> Embed:
-        pass
+    def uncompleteableTaskConfirmation(self, player) -> str:
+        msg = f"You cannot turn this task in yet. "
+        if len(self.types) == 1:
+            msg += f"Please catch & submit {self.quantity} {self.types[0].name}-type Pokemon"
+        else:
+            msg += (f"Please catch & submit {self.quantity} pokemon spread as you like among any of the "
+                    f"following types {', '.join([t.name + '-' for t in self.types[:-1]])} or {self.types[-1].name}.")
+        return msg
 
     def checkCompletion(self, player) -> bool:
         playerPokemon = player.team + player.box + player.pendingFromBox
@@ -273,22 +287,28 @@ class CatchTask(Task):
 class CraftTask(Task):
     def __init__(self,
                  turnAvailable: int,
+                 difficulty: TaskDifficulty,
                  items: list[Item],
+                 instructions: str = None,
                  taskId: str = None):
-        super().__init__(turnAvailable, taskId)
+        super().__init__(turnAvailable, difficulty, taskId, instructions)
         self.items = items
 
     @property
     def taskType(self) -> TaskType:
-        return TaskType.Catch
+        return TaskType.Craft
 
     @property
     def taskCompleteConfirmation(self, player) -> Embed:
         pass
 
     @property
-    def uncompleteableTaskConfirmation(self, player) -> Embed:
-        pass
+    def uncompleteableTaskConfirmation(self, player) -> str:
+        msg = f"You cannot turn this task in yet. "
+        msg += f"Please submit: {format_list_with_and([f'{item.quantity} {item.displayName}' if item.quantity == 1 
+                                                       else f'{item.quantity} {item.displayName}s' 
+                                                       for item in self.items])}"
+        return msg
 
     def checkCompletion(self, player) -> bool:
         for item in self.items:

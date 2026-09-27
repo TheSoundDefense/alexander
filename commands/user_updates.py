@@ -100,12 +100,14 @@ def players_backend():
         return error_embed(errMessage)
     registry = PlayerRegistry.load()
     players = [BasePlayer.load(user[0]) for user in registry]
+    players_string = '\n'.join([f"**{p.playerName}** | {p.discordName}" for p in players])
+    description = ''
+    if players_string:
+        description = '**__All players__:**\n' + players_string
     embed = Embed(
         title="Destined to Defend Players",
+        description=description,
         color=CardType.Trainer)
-    players_string = '\n'.join([f"**{p.playerName}** | {p.discordName}" for p in players])
-    if players_string:
-        embed.add_field(name='All players:', value=players_string, inline=True)
 
     return {ReturnField.Embeds: embed}
 
