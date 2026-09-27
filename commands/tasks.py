@@ -36,6 +36,13 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
             or taskId in currentPlayer.advancedTasksCompleted):
         return error_embed("You've already completed this task! You can't turn it in again!")
 
+    # Figure out anything that needs to be removed
+    toRemove = None
+    if task.taskType == TaskType.Catch:
+        toRemove = [currentPlayer.getPokemon(pokemon) for pokemon in pokemonList]
+    elif task.taskType == TaskType.Craft:
+        toRemove = task.items
+
     # If it's a catch task, make sure there's enough pokemon entered
     if task.taskType == TaskType.Catch:
         if len(pokemonList) < task.quantity:
@@ -52,17 +59,12 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
                                f"different individuals.")
 
         # Make sure the pokemon are all the correct type
-        for pokemon in pokemonList:
+        for pokemon in toRemove:
             if set(pokemon.types).isdisjoint(set(task.types)):
-                return error_embed(f"{SpeciesMap[pokemon].displayName} isn't any of the accepted types! Please submit "
+                return error_embed(f"{pokemon.displayName} isn't any of the accepted types! Please submit "
                                    f"only pokemon of the following types: {format_list_with_and(task.types)}")
 
     # Create a TaskAction and add it to the player's queue
-    toRemove = None
-    if task.taskType == TaskType.Catch:
-        toRemove = [currentPlayer.getPokemon(pokemon) for pokemon in pokemonList]
-    elif task.taskType == TaskType.Craft:
-        toRemove = task.items
     action = TaskAction(taskType=task.taskType,
                         taskId=task.taskId,
                         difficulty=task.difficulty,
