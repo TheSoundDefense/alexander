@@ -32,8 +32,7 @@ from commands.wallet import wallet_display
 from commands.choose_second_specialization import choose_second_specialization
 from coreclasses.Tile import WorldMap
 from data_private import (gm_userid, cogm_userids, private_bot_token, leader_alerts_channel, leader_userids_dict,
-                          gm_alerts_channel, announcements_channel, lab_assistant_alerts_channel, players_role,
-                          lab_assistant_alerts_channel)
+                          gm_alerts_channel, announcements_channel, lab_assistant_alerts_channel, players_role)
 from enums.battle import BattleType
 from enums.items import Badge, Plushie
 from enums.messages import CardType, ReturnField
