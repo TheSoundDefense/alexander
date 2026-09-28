@@ -1135,13 +1135,24 @@ class CompletedChallengeAction(PlayerAction):
             return message
         if self.result == ResultReport.Loss:
             return f"Lost your gym battle against {badge_info[self.badge]['leader']} of the {badge_info[self.badge]['city']} Gym"
+        else:
+            raise unreachableCodeException()
 
     def lockAction(self):
         self.locked = True
 
     def updatePlayer(self, player):
-        # Grant the gym's badge
         if self.result == ResultReport.Win:
+
+            # Give the player extra movement if it's not their first badge
+            if player.gymTrainerLevel >= 2:
+                player.movement += 2
+
+            # Give the player a voucher for a competitive item if they're Gym trainer level 5 or above
+            if player.gymTrainerLevel >= 5:
+                player.addItem(item='competitive-item-voucher', quantity='1')
+
+            # Grant the Gym's badge
             player.badges.append(self.badge)
 
             # Grant any plushies awarded
@@ -1545,6 +1556,14 @@ class TaskAction(PlayerAction):
         if self.taskType == TaskType.Craft:
             for item in self.toRemove:
                 player.removeItem(item)
+
+        # If player is lab assistant level 3 or higher, gain 2 movement
+        if player.labAssistantLevel >= 3:
+            player.movement += 2
+
+        # If players get 40 LP per turn per task done after lab assistant level 4
+        if player.labAssistantLevel >= 4:
+            player.internTaskCount += 1
 
         # Add task to completed tasks list
         if self.difficulty == TaskDifficulty.Basic:

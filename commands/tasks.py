@@ -39,6 +39,13 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
         return error_embed(f"You can't take this task just yet! "
                            f"It will become available starting turn {task.turnAvailable}")
 
+    # Make sure the player's lab assistant level is high enough for this task
+    if task.difficulty == TaskDifficulty.Intermediate and player.labAssistantLevel < 3:
+        return error_embed("You must be at least lab assistant level 3 to take on an intermediate task.")
+    if task.difficulty == TaskDifficulty.Advanced and player.labAssistantLevel < 6:
+        return error_embed("You must be at least lab assistant level 6 to take on an advanced task.")
+
+
     # Make sure this isn't a task the user has already cleared
     if (taskId in currentPlayer.basicTasksCompleted
             or taskId in currentPlayer.intermediateTasksCompleted

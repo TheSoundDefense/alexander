@@ -84,6 +84,7 @@ class BasePlayer:
                  streamerFollowing: int = 0,
                  aceHotshotWins: int = 0,
                  aceNewStarCount: int = 0,
+                 internTaskCount: int = 0,
                  stipend: bool = False,
                  packsToOpen: int = 0,
                  plushies: list[Plushie] = None,
@@ -174,6 +175,7 @@ class BasePlayer:
         self.streamerFollowing = streamerFollowing
         self.aceHotshotWins = aceHotshotWins
         self.aceNewStarCount = aceNewStarCount
+        self.internTaskCount = internTaskCount
         self.stipend = stipend
         self.packsToOpen = packsToOpen
         self.plushies = plushies
@@ -196,13 +198,24 @@ class BasePlayer:
         
     @property
     def baseActions(self) -> int:
+        actions = 2
         if GameState.load().getPokedexCount() >= 360:
-            return 3
-        return 2
+            actions += 1
+        if self.gymTrainerLevel >= 7 and any(action for action in self.queuedActions
+                                             if action.actionType == CompletedChallengeAction
+                                                and action.result == ResultReport.Loss):
+            actions += 1
+        return actions
 
     @property
     def baseProfessionActions(self) -> int:
         return 2
+
+    @property
+    def baseEventActions(self) -> int:
+        if 6 <= GameState.load().turn <= 13:
+            return 1
+        return 0
     
     @property
     def actionsRemaining(self) -> int:
@@ -920,6 +933,8 @@ class BasePlayer:
             jsonObj["aceHotshotWins"] = self.aceHotshotWins
         if self.aceNewStarCount:
             jsonObj["aceNewStarCount"] = self.aceNewStarCount
+        if self.internTaskCount:
+            jsonObj["internTaskCount"] = self.internTaskCount
         if self.stipend:
             jsonObj["stipend"] = self.stipend
         if self.packsToOpen:
@@ -1040,6 +1055,9 @@ class BasePlayer:
         aceNewStarCount = 0
         if 'aceNewStarCount' in jsonObj:
             aceNewStarCount = jsonObj["aceNewStarCount"]
+        internTaskCount = 0
+        if 'internTaskCount' in jsonObj:
+            internTaskCount = jsonObj["internTaskCount"]
         stipend = False
         if 'stipend' in jsonObj:
             stipend = jsonObj["stipend"]
@@ -1107,6 +1125,7 @@ class BasePlayer:
                    streamerFollowing=streamerFollowing,
                    aceHotshotWins=aceHotshotWins,
                    aceNewStarCount=aceNewStarCount,
+                   internTaskCount=internTaskCount,
                    stipend=stipend,
                    packsToOpen=packsToOpen,
                    plushies=plushies,

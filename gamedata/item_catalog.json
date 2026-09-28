@@ -2741,6 +2741,28 @@
             "UltraTierBall"
         ]
     },
+    "bike-voucher": {
+        "name": "bike-voucher",
+        "displayName": "Bike Voucher",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "KeyItem",
+            "Voucher",
+            "Untradeable"
+        ]
+    },
+    "competitive-item-voucher": {
+        "name": "competitive-item-voucher",
+        "displayName": "Competitive Item Voucher",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "KeyItem",
+            "Voucher",
+            "Untradeable"
+        ]
+    },
     "bike": {
         "name": "bike",
         "displayName": "Bike",
@@ -2749,17 +2771,6 @@
         "types": [
             "KeyItem",
             "Untradeable"
-        ]
-    },
-    "bike-voucher": {
-        "name": "bike-voucher",
-        "displayName": "Bike Voucher",
-        "lpCost": 0,
-        "wildPointCost": 0,
-        "types": [
-          "KeyItem",
-          "Voucher",
-          "Untradeable"
         ]
     },
     "mach-bike": {
