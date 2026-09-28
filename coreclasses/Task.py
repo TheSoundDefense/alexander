@@ -54,21 +54,21 @@ class Task(ABC):
     @property
     def creationConfirmation(self) -> Embed:
         resembed = Embed(title="Task created!",
-                         description=f"Task ID: {self.taskId}\n"
-                                     f"Instructions: {self.instructions}\n"
-                                     f"Task type: {self.taskType.value}\n"
-                                     f"Difficulty: {self.difficulty.value}\n"
-                                     f"Available starting turn {self.turnAvailable}",
+                         description=f"**Task ID**: {self.taskId}\n"
+                                     f"**Instructions**: {self.instructions}\n"
+                                     f"**Task type**: {self.taskType.value}\n"
+                                     f"**Difficulty**: {self.difficulty.value}\n"
+                                     f"Available starting turn **{self.turnAvailable}**",
                          color=CardType.Trainer)
         return resembed
 
     @property
     def creationAnnouncement(self) -> PlayerMessage:
         resembed = Embed(title="Maya has assigned you a new task!",
-                         description=f"Task: {self.taskId}\n"
-                                     f"Instructions: {self.instructions}\n"
-                                     f"Difficulty: {self.difficulty.value}\n"
-                                     f"Available starting turn {self.turnAvailable}",
+                         description=f"**Task**: {self.taskId}\n"
+                                     f"**Instructions**: {self.instructions}\n"
+                                     f"**Difficulty**: {self.difficulty.value}\n"
+                                     f"Available starting turn **{self.turnAvailable}**",
                          color=CardType.Trainer)
         resembed.set_thumbnail('https://media.discordapp.net/attachments/1457436938456928431/1553956696597078168/'
                                'image.psd33.png?ex=6abb2273&is=6ab9d0f3&hm=b7ee358c4c5b859f78b0c70195be9583d48ac3'

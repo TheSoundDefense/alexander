@@ -155,7 +155,7 @@ def create_survey_search_task_backend(surveySearch: TaskType, taskId: str, turn_
         if max_move_cost < 1:
             return error_embed("You can't have a maximum move cost lower than 1.")
         movecost_terrains = [terrain for terrain, cost in MovementCostMap.items()
-                             if min_move_cost >= cost >= max_move_cost]
+                             if min_move_cost <= cost <= max_move_cost]
         terrains += [terrain.name for terrain in movecost_terrains if terrain not in terrains]
 
     # Add terrains to tiles list
@@ -311,7 +311,7 @@ def availableTasks4autocomplete(userid):
     activeTasks = ActiveTasks.load()
     player = CurrentPlayer.load(userid)
     gamestate = GameState.load()
-    options = [{'name': task.taskId + ': ' + task.instructions,
+    options = [{'name': f"{task.taskId} {task.instructions}"[:99],
                 'value': task.taskId,
                 'match_words': clean_and_split(task.taskId + ': ' + task.instructions)}
                for task in activeTasks.tasks
