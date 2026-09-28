@@ -98,6 +98,31 @@ def rollSurveyResult(terrain: Terrain, chances: list[dict], forceNew: bool = Fal
 
     return chosenPokemon
 
+def getBonuses(userid: str):
+    currentPlayer = CurrentPlayer.load(userid)
+    explorerLevel = currentPlayer.explorerLevel
+    bonusPoints = 0
+    if explorerLevel >= 2:
+        bonusPoints += 1
+    if explorerLevel >= 3:
+        bonusPoints += 1
+    if explorerLevel >= 5:
+        bonusPoints += 3
+    if explorerLevel >= 6:
+        bonusPoints += 1
+
+    basePlayer = BasePlayer.load(userid)
+    freeAction = False
+    if explorerLevel >= 7:
+        freeAction = True
+        for action in basePlayer.queuedActions:
+            if isinstance(action, SurveyAction) or isinstance(action, SearchAction):
+                if action.freeAction:
+                    freeAction = False
+                    break
+
+    return (bonusPoints, freeAction)
+
 # This function works with both surveys and fishing. It obtains the full
 # survey result and returns all the data needed for an Action.
 def getSurveyResult(terrain: Terrain,
@@ -122,25 +147,7 @@ def getSurveyResult(terrain: Terrain,
         forceNew = False
     wildPoints = randint(1, 6)
 
-    basePlayer = BasePlayer.load(userid)
-    if explorerLevel >= 2:
-        wildPoints += 1
-    if explorerLevel >= 3:
-        wildPoints += 1
-    if explorerLevel >= 5:
-        wildPoints += 3
-    if explorerLevel >= 6:
-        wildPoints += 1
-    freeAction = False
-    if explorerLevel >= 7:
-        freeAction = True
-        for action in basePlayer.queuedActions:
-            if isinstance(action, SurveyAction) or isinstance(action, SearchAction):
-                if action.freeAction:
-                    freeAction = False
-                    break
-
-    return (surveyedPokemon, wildPoints, freeAction)
+    return (surveyedPokemon, wildPoints)
 
 def survey_backend(userid: str):
     ok, err = survey_checks(userid)
@@ -185,15 +192,16 @@ def survey_confirmed(userid: str, coords: str):
             if isinstance(action, SurveyAction):
                 forceNew = False
 
-    surveyedPokemon, wildPoints, freeAction = getSurveyResult(surveyTile.terrain,
-                                                              surveyChances,
-                                                              userid,
-                                                              forceNew)
+    surveyedPokemon, wildPoints = getSurveyResult(surveyTile.terrain,
+                                                  surveyChances,
+                                                  userid,
+                                                  forceNew)
+    bonusPoints, freeAction = getBonuses(userid)
 
     gameState = GameState.load()
     action = SurveyAction(coords=surveyTile.getCoordsString(),
                           surveyResults=surveyedPokemon,
-                          wildPoints=wildPoints,
+                          wildPoints=wildPoints+bonusPoints,
                           turn=gameState.turn,
                           fishing=False,
                           freeAction=freeAction)
@@ -219,9 +227,14 @@ def survey_confirmed(userid: str, coords: str):
     if (surveyTile.terrain == Terrain.EmptyDesert and
         any([s for s in surveyResults if "Nothing" not in s])):
         delibirdMessage = " the only thing worse than finding nothing at all"
+    bonusPointsMessage = ("." if bonusPoints == 0
+                          else f", plus {bonusPoints} additional Wild Points for your explorer prowess!")
+    freeActionMessage = ("" if not freeAction
+                         else "\n\nDue to your skills as an explorer, this survey did not cost you an action!")
     embedMessage = (f"While surveying on {surveyTile.getDisplayString()}, you found{delibirdMessage}:\n\n"
                     f"{surveyResultString}\n\n"
-                    f"You gained 1 Trainer level and {wildPoints} Wild Points.")
+                    f"You gained 1 Trainer level and {wildPoints} Wild Points{bonusPointsMessage}"
+                    f"{freeActionMessage}")
     successEmbed = Embed(title="You've scoured the land for new Pokemon!",
                          description=embedMessage,
                          color=CardType.Explorer)
@@ -265,15 +278,16 @@ def fishing_confirmed(userid: str, coords: str):
             if isinstance(action, SurveyAction):
                 forceNew = False
 
-    surveyedPokemon, wildPoints, freeAction = getSurveyResult(fishingTile.terrain,
-                                                              surveyChances,
-                                                              userid,
-                                                              forceNew)
+    surveyedPokemon, wildPoints = getSurveyResult(fishingTile.terrain,
+                                                  surveyChances,
+                                                  userid,
+                                                  forceNew)
+    bonusPoints, freeAction = getBonuses(userid)
 
     gameState = GameState.load()
     action = SurveyAction(coords=fishingTile.getCoordsString(),
                           surveyResults=surveyedPokemon,
-                          wildPoints=wildPoints,
+                          wildPoints=wildPoints+bonusPoints,
                           turn=gameState.turn,
                           fishing=True,
                           freeAction=freeAction)
@@ -291,9 +305,14 @@ def fishing_confirmed(userid: str, coords: str):
             surveyResults.append(surveyResult)
         gameState.save()
     surveyResultString = "\n".join(surveyResults)
+    bonusPointsMessage = ("." if bonusPoints == 0
+                          else f", plus {bonusPoints} additional Wild Points for your explorer prowess!")
+    freeActionMessage = ("" if not freeAction
+                         else "\n\nDue to your skills as an explorer, this fishing trip did not cost you an action!")
     embedMessage = (f"While fishing in {fishingTile.getDisplayString()}, you found:\n\n"
                     f"{surveyResultString}\n\n"
-                    f"You gained 1 Trainer level and {wildPoints} Wild Points.")
+                    f"You gained 1 Trainer level and {wildPoints} Wild Points{bonusPointsMessage}"
+                    f"{freeActionMessage}")
     successEmbed = Embed(title="You've scoured the sea for new Pokemon!",
                          description=embedMessage,
                          color=CardType.Explorer)

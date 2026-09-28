@@ -18,3 +18,4 @@ class ActionType(StrEnum):
     Catch = "Catch"
     Task = "Task"
     AddSpecialization = "Add Specialization"
+    Investigate = "Investigate"
