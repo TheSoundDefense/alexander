@@ -102,6 +102,8 @@ class PlayerAction(ABC):
             return OpenPackAction.fromJson(jsonObj)
         if actionType == ActionType.Catch:
             return CatchAction.fromJson(jsonObj)
+        if actionType == ActionType.AddSpecialization:
+            return AddSpecializationAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -1581,4 +1583,60 @@ class TaskAction(PlayerAction):
                    taskId=taskId,
                    difficulty=difficulty,
                    toRemove=toRemove,
+                   turn=turn)
+
+# AddSpecialization
+
+class AddSpecializationAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 type: EnergyType,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.type = type
+        self.actionType = ActionType.AddSpecialization
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        return f"Decided to become a {self.type.value} specialist"
+
+    def lockAction(self):
+        self.locked = True
+
+    def updatePlayer(self, player):
+        player.types.append(self.type)
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["type"] = self.type.value
+        jsonObj["turn"] = self.turn
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
+        type = EnergyType(jsonObj["type"])
+        turn = jsonObj["turn"]
+        return cls(actionId=actionId,
+                   type=type,
                    turn=turn)
