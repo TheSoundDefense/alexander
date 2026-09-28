@@ -30,6 +30,7 @@ class ItemType(StrEnum):
     Untradeable = "Untradeable"
     WeatherStone = "Weather Stone"
     TCGcard = "Trading Card"
+    Voucher = "Voucher"
 
 class Badge(StrEnum):
     Morgan = "Deserted Badge"

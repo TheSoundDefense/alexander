@@ -22,18 +22,25 @@ from commands.reward import (professionLv2_reward_backend, thirdBadge_reward_bac
                              profession2_prizes4autocomplete)
 from commands.search import search_backend, search_confirmed, search_remove_item
 from commands.survey import fishing_backend, fishing_confirmed, fishingtiles4autocomplete, survey_backend, survey_confirmed
+from commands.tasks import (turn_in_task_backend, create_survey_search_task_backend, create_catch_task_backend,
+                            create_craft_task_backend, availableTasks4autocomplete, allOwnedPokemon4autocomplete,
+                            allItems4autocomplete, allTiles4autocomplete, allTerrains4autocomplete)
 from commands.team_break import open_pack_backend
 from commands.turnend import endturn_backend
 from commands.undo import undo_backend, undo_confirmed
 from commands.wallet import wallet_display
 from commands.choose_second_specialization import choose_second_specialization
+from coreclasses.Tile import WorldMap
 from data_private import (gm_userid, cogm_userids, private_bot_token, leader_alerts_channel, leader_userids_dict,
-                          gm_alerts_channel, announcements_channel, players_role)
+                          gm_alerts_channel, announcements_channel, lab_assistant_alerts_channel, players_role,
+                          lab_assistant_alerts_channel)
 from enums.battle import BattleType
 from enums.items import Badge, Plushie
 from enums.messages import CardType, ReturnField
 from enums.player import Start
 from enums.pokemon import EnergyType
+from enums.task import TaskType, TaskDifficulty
+from enums.world import Terrain
 from info.state_files import ALL_STATE_FILES
 from info.world import Cities
 from utils.autocomplete import autocomplete_field, autocomplete_handler
@@ -145,7 +152,15 @@ async def process_return_fields(ctx: InteractionContext, return_fields: dict, ep
             await channel.send(content=message.playerMessage,
                                components=message.playerComponents,
                                embeds=message.playerEmbeds)
-            
+
+    if ReturnField.LabAssistantMessages in return_fields:
+        labAssistantMessages = return_fields[ReturnField.LabAssistantMessages]
+        channel = bot.get_channel(lab_assistant_alerts_channel)
+        for message in labAssistantMessages:
+            await channel.send(content=message.playerMessage,
+                               components=message.playerComponents,
+                               embeds=message.playerEmbeds)
+
     defaultMessage = ""
     defaultComponents = []
     defaultEmbeds = []
@@ -277,6 +292,7 @@ async def trainer_card(ctx: SlashContext):
     return_fields = trainer_card_backend(userid=str(ctx.author_id), card_type=CardType.Trainer)
 
     await process_return_fields(ctx, return_fields)
+
 
 # -------------------------------------------------------------------------------------------------------------------- #
 """professioncard"""
@@ -892,7 +908,7 @@ async def catch_registration_callback(ctx: ComponentContext, regStatus: str):
 @easy_button_callback("catchspecialization")
 async def catch_specialization_callback(ctx: ComponentContext, selection: str):
     await ctx.defer(edit_origin=True)
-    
+
     return_fields = catch_select_specialization(userid=str(ctx.author_id),
                                                 selection=selection)
 
@@ -956,6 +972,242 @@ async def mycards(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
 
     return_fields = mycards_backend(userid=str(ctx.author_id))
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""turn_in_task"""
+
+
+@explore.subcommand(sub_cmd_name="turn_in_task",
+                sub_cmd_description="Turn in a task given to you by Maya")
+@slash_option(name="task", description="Select a task to turn in",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="pokemon1", description="(For catching tasks) Select a pokemon to give to Maya",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="pokemon2", description="(For catching tasks) Select a pokemon to give to Maya",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="pokemon3", description="(For catching tasks) Select a pokemon to give to Maya",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="pokemon4", description="(For catching tasks) Select a pokemon to give to Maya",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="pokemon5", description="(For catching tasks) Select a pokemon to give to Maya",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="pokemon6", description="(For catching tasks) Select a pokemon to give to Maya",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="pokemon7", description="(For catching tasks) Select a pokemon to give to Maya",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@command_handler
+async def turn_in_task(ctx: SlashContext, task: str, pokemon1: str = None, pokemon2: str = None, pokemon3: str = None,
+                       pokemon4: str = None, pokemon5: str = None, pokemon6: str = None, pokemon7: str = None):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = turn_in_task_backend(userid=str(ctx.author_id),
+                                         taskId=task,
+                                         pokemon1=pokemon1,
+                                         pokemon2=pokemon2,
+                                         pokemon3=pokemon3,
+                                         pokemon4=pokemon4,
+                                         pokemon5=pokemon5,
+                                         pokemon6=pokemon6,
+                                         pokemon7=pokemon7)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""create_survey_search_task"""
+
+
+@base_admin_command.subcommand(sub_cmd_name="create_survey_search_task",
+                sub_cmd_description="Create a task where players need to survey or search where you specify")
+@slash_option(name="survey_or_search", description="Do players need to do SEARCHES or SURVEYS to complete this task?",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name="Survey", value="Survey"),
+                       SlashCommandChoice(name="Search", value="Search")])
+@slash_option(name="task_id", description="What should this task be titled? (players will see this)",
+              opt_type=OptionType.STRING, required=True)
+@slash_option(name="turn_available", description="On which turn can players start to turn this task in?",
+              opt_type=OptionType.INTEGER, required=True)
+@slash_option(name="difficulty", description="Is this a basic, intermediate, or advanced task?",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name="Basic", value="Basic"),
+                       SlashCommandChoice(name="Intermediate", value="Intermediate"),
+                       SlashCommandChoice(name="Advanced", value="Advanced")])
+@slash_option(name="quantity", description="How many searches or surveys must be done?",
+              opt_type=OptionType.INTEGER, required=True)
+@slash_option(name="instructions", description="What instructions would you write out for completing the task? "
+                                               "(automated if left blank)",
+              opt_type=OptionType.STRING, required=False)
+@slash_option(name="terrain1", description="Specify a terrain players can search/survey in to complete this quest",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="terrain2", description="Specify a terrain players can search/survey in to complete this quest",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="terrain3", description="Specify a terrain players can search/survey in to complete this quest",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="min_movement_cost", description="Specify a minimum movement cost. Any tile with a movement cost "
+                                                    "at or above this minimum is valid",
+              opt_type=OptionType.INTEGER, required=False)
+@slash_option(name="max_movement_cost", description="Specify a maximum movement cost. Any tile with a movement cost "
+                                                    "at or below this maximum is valid",
+              opt_type=OptionType.INTEGER, required=False)
+@slash_option(name="specific_tile1", description="Specify a tile players can search/survey in to complete this quest",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="specific_tile2", description="Specify a tile players can search/survey in to complete this quest",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="specific_tile3", description="Specify a tile players can search/survey in to complete this quest",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="specific_tile4", description="Specify a tile players can search/survey in to complete this quest",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="specific_tile5", description="Specify a tile players can search/survey in to complete this quest",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@check(is_admin())
+@command_handler
+async def create_survey_search_task(ctx: SlashContext, survey_or_search:str, task_id: str, turn_available: int,
+                                    difficulty: str, quantity: int, instructions: str = None,
+                                    terrain1: str = '', terrain2: str = '', terrain3: str = '',
+                                    min_movement_cost: int = None, max_movement_cost: int = None,
+                                    specific_tile1: str = '', specific_tile2: str = '', specific_tile3: str = '',
+                                    specific_tile4: str = '', specific_tile5: str = ''):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = create_survey_search_task_backend(surveySearch=TaskType(survey_or_search),
+                                                      taskId=task_id,
+                                                      turn_available=turn_available,
+                                                      difficulty=TaskDifficulty(difficulty),
+                                                      quantity=quantity,
+                                                      instructions=instructions,
+                                                      terrain1=terrain1,
+                                                      terrain2=terrain2,
+                                                      terrain3=terrain3,
+                                                      min_move_cost=min_movement_cost,
+                                                      max_move_cost=max_movement_cost,
+                                                      specific_tile1=specific_tile1,
+                                                      specific_tile2=specific_tile2,
+                                                      specific_tile3=specific_tile3,
+                                                      specific_tile4=specific_tile4,
+                                                      specific_tile5=specific_tile5)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""create_catch_task"""
+
+
+@base_admin_command.subcommand(sub_cmd_name="create_catch_task",
+                               sub_cmd_description="Create a task where players need to submit caught Pokemon")
+@slash_option(name="task_id", description="What should this task be titled? (players will see this)",
+              opt_type=OptionType.STRING, required=True)
+@slash_option(name="turn_available", description="On which turn can players start to turn this task in?",
+              opt_type=OptionType.INTEGER, required=True)
+@slash_option(name="difficulty", description="Is this a basic, intermediate, or advanced task?",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name="Basic", value="Basic"),
+                       SlashCommandChoice(name="Intermediate", value="Intermediate"),
+                       SlashCommandChoice(name="Advanced", value="Advanced")])
+@slash_option(name="quantity", description="How many pokemon must be turned in?",
+              opt_type=OptionType.INTEGER, required=True)
+@slash_option(name="type1", description="Specify a type of pokemon trainers can turn in to complete this quest",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name=str(t.value), value=t.name) for t in EnergyType])
+@slash_option(name="instructions", description="What instructions would you write out for completing the task? "
+                                               "(automated if left blank)",
+              opt_type=OptionType.STRING, required=False)
+@slash_option(name="type2", description="Specify a type of pokemon trainers can turn in to complete this quest",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name=str(t.value), value=t.name) for t in EnergyType])
+@slash_option(name="type3", description="Specify a type of pokemon trainers can turn in to complete this quest",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name=str(t.value), value=t.name) for t in EnergyType])
+@slash_option(name="type4", description="Specify a type of pokemon trainers can turn in to complete this quest",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name=str(t.value), value=t.name) for t in EnergyType])
+@slash_option(name="type5", description="Specify a type of pokemon trainers can turn in to complete this quest",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name=str(t.value), value=t.name) for t in EnergyType])
+@check(is_admin())
+@command_handler
+async def create_catch_task(ctx: SlashContext, task_id: str, turn_available: int, difficulty: str, quantity: int,
+                            type1: str, instructions: str = None,
+                            type2: str = None, type3: str = None, type4: str = None, type5: str = None):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = create_catch_task_backend(taskId=task_id,
+                                              turn_available=turn_available,
+                                              difficulty=TaskDifficulty(difficulty),
+                                              quantity=quantity,
+                                              instructions=instructions,
+                                              type1=EnergyType(type1),
+                                              type2=EnergyType(type2) if type2 else None,
+                                              type3=EnergyType(type3) if type3 else None,
+                                              type4=EnergyType(type4) if type4 else None,
+                                              type5=EnergyType(type5) if type5 else None)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""create_craft_task"""
+
+
+@base_admin_command.subcommand(sub_cmd_name="create_craft_task",
+                               sub_cmd_description="Create a task where players need to submit items")
+@slash_option(name="task_id", description="What should this task be titled? (players will see this)",
+              opt_type=OptionType.STRING, required=True)
+@slash_option(name="turn_available", description="On which turn can players start to turn this task in?",
+              opt_type=OptionType.INTEGER, required=True)
+@slash_option(name="difficulty", description="Is this a basic, intermediate, or advanced task?",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name="Basic", value="Basic"),
+                       SlashCommandChoice(name="Intermediate", value="Intermediate"),
+                       SlashCommandChoice(name="Advanced", value="Advanced")])
+@slash_option(name="item1", description="Specify an item trainers must turn in to complete this quest",
+              opt_type=OptionType.STRING, required=True, autocomplete = True)
+@slash_option(name="item1_quantity", description="How many of item1 must be turned in?",
+              opt_type=OptionType.INTEGER, required=True)
+@slash_option(name="instructions", description="What instructions would you write out for completing the task? "
+                                               "(automated if left blank)",
+              opt_type=OptionType.STRING, required=False)
+@slash_option(name="item2", description="Specify an item trainers must turn in to complete this quest",
+              opt_type=OptionType.STRING, required=False, autocomplete = True)
+@slash_option(name="item2_quantity", description="How many of item2 must be turned in?",
+              opt_type=OptionType.INTEGER, required=False)
+@slash_option(name="item3", description="Specify an item trainers must turn in to complete this quest",
+              opt_type=OptionType.STRING, required=False, autocomplete = True)
+@slash_option(name="item3_quantity", description="How many of item3 must be turned in?",
+              opt_type=OptionType.INTEGER, required=False)
+@slash_option(name="item4", description="Specify an item trainers must turn in to complete this quest",
+              opt_type=OptionType.STRING, required=False, autocomplete = True)
+@slash_option(name="item4_quantity", description="How many of item4 must be turned in?",
+              opt_type=OptionType.INTEGER, required=False)
+@slash_option(name="item5", description="Specify an item trainers must turn in to complete this quest",
+              opt_type=OptionType.STRING, required=False, autocomplete = True)
+@slash_option(name="item5_quantity", description="How many of item5 must be turned in?",
+              opt_type=OptionType.INTEGER, required=False)
+@check(is_admin())
+@command_handler
+async def create_craft_task(ctx: SlashContext, task_id: str, turn_available: int, difficulty: str,
+                            item1: str, item1_quantity: int, instructions: str = None,
+                            item2: str = None, item2_quantity: int = 0, item3: str = None, item3_quantity: int = 0,
+                            item4: str = None, item4_quantity: int = 0, item5: str = None, item5_quantity: int = 0):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = create_craft_task_backend(taskId=task_id,
+                                              turn_available=turn_available,
+                                              difficulty=TaskDifficulty(difficulty),
+                                              instructions=instructions,
+                                              item1=item1,
+                                              item1_quantity=item1_quantity,
+                                              item2=item2,
+                                              item2_quantity=item2_quantity,
+                                              item3=item3,
+                                              item3_quantity=item3_quantity,
+                                              item4=item4,
+                                              item4_quantity=item4_quantity,
+                                              item5=item5,
+                                              item5_quantity=item5_quantity)
 
     await process_return_fields(ctx, return_fields)
 
@@ -1171,14 +1423,6 @@ def autocomplete_locked_state_files(ctx: AutocompleteContext):
 @autocomplete_handler()
 def autocomplete_available_starters(ctx: AutocompleteContext):
     """Fetch a list of available starters based on a player's chosen registration"""
-    # if len(ctx.args) < 2:
-    #     return [{
-    #         "name": "You must select a name and profession first. "
-    #                 "Please delete the command and try again.",
-    #         "value": "",
-    #         "match_words": []
-    #     }]
-    # options = starters4autocomplete(Start(ctx.args[1]))
 
     return starters4autocomplete()
 
@@ -1193,8 +1437,8 @@ def autocomplete_first_stage_pokemon(ctx: AutocompleteContext):
 
 @autocomplete_field(prize_pokemon, "pokemon")
 @autocomplete_handler()
-def autocomplete_first_stage_pokemon(ctx: AutocompleteContext):
-    """Fetch a list of all the profession level 2 prizes available for the player based on their specializations"""
+def autocomplete_profession2_rewards(ctx: AutocompleteContext):
+    """Fetch a list of all the profession level 2 rewards available for the player based on their specializations"""
 
     return profession2_prizes4autocomplete(str(ctx.author_id))
 
@@ -1307,6 +1551,67 @@ def autocomplete_usable_balls(ctx: AutocompleteContext):
     balls = pokeballs4autocomplete(str(ctx.author_id), species)
 
     return balls
+
+@autocomplete_field(turn_in_task, "task")
+@autocomplete_handler()
+def autocomplete_available_tasks(ctx: AutocompleteContext):
+    """Fetch a list of all the tasks a player can try to turn in."""
+
+    tasks = availableTasks4autocomplete(str(ctx.author_id))
+
+    return tasks
+
+@autocomplete_field(turn_in_task, "pokemon1")
+@autocomplete_field(turn_in_task, "pokemon2")
+@autocomplete_field(turn_in_task, "pokemon3")
+@autocomplete_field(turn_in_task, "pokemon4")
+@autocomplete_field(turn_in_task, "pokemon5")
+@autocomplete_field(turn_in_task, "pokemon6")
+@autocomplete_field(turn_in_task, "pokemon7")
+@autocomplete_handler()
+def autocomplete_all_owned_pokemon(ctx: AutocompleteContext):
+    """Fetch a list of all the pokemon a trainer owns."""
+
+    pokemon = allOwnedPokemon4autocomplete(str(ctx.author_id))
+
+    return pokemon
+
+@autocomplete_field(create_craft_task, "item1")
+@autocomplete_field(create_craft_task, "item2")
+@autocomplete_field(create_craft_task, "item3")
+@autocomplete_field(create_craft_task, "item4")
+@autocomplete_field(create_craft_task, "item5")
+@autocomplete_handler()
+def autocomplete_all_items(ctx: AutocompleteContext):
+    """Fetch a list of all the items in the entire catalog."""
+
+    items = allItems4autocomplete()
+
+    return items
+
+@autocomplete_field(create_survey_search_task, "specific_tile1")
+@autocomplete_field(create_survey_search_task, "specific_tile2")
+@autocomplete_field(create_survey_search_task, "specific_tile3")
+@autocomplete_field(create_survey_search_task, "specific_tile4")
+@autocomplete_field(create_survey_search_task, "specific_tile5")
+@autocomplete_handler()
+def autocomplete_all_items(ctx: AutocompleteContext):
+    """Fetch a list of all the tiles in the entire world map."""
+
+    tiles = allTiles4autocomplete()
+
+    return tiles
+
+@autocomplete_field(create_survey_search_task, "terrain1")
+@autocomplete_field(create_survey_search_task, "terrain2")
+@autocomplete_field(create_survey_search_task, "terrain3")
+@autocomplete_handler()
+def autocomplete_all_terrains(ctx: AutocompleteContext):
+    """Fetch a list of all the terrains in the game."""
+
+    terrains = allTerrains4autocomplete()
+
+    return terrains
 
 # -------------------------------------------------------------------------------------------------------------------- #
 

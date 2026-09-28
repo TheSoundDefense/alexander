@@ -2751,6 +2751,17 @@
             "Untradeable"
         ]
     },
+    "bike-voucher": {
+        "name": "bike-voucher",
+        "displayName": "Bike Voucher",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+          "KeyItem",
+          "Voucher",
+          "Untradeable"
+        ]
+    },
     "mach-bike": {
         "name": "mach-bike",
         "displayName": "Mach Bike",

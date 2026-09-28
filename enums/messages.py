@@ -19,3 +19,4 @@ class ReturnField(StrEnum):
     LeaderMessages = "leaderMessages"
     PreserveLastMessage = "preserveLastMessage"
     Announcement = "announcement"
+    LabAssistantMessages = 'labAssistantMessages'
