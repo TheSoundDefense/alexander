@@ -24,6 +24,7 @@ from commands.team_break import open_pack_backend
 from commands.turnend import endturn_backend
 from commands.undo import undo_backend, undo_confirmed
 from commands.wallet import wallet_display
+from commands.choose_second_specialization import choose_second_specialization
 from data_private import (gm_userid, cogm_userids, private_bot_token, leader_alerts_channel, leader_userids_dict,
                           gm_alerts_channel, announcements_channel, players_role)
 from enums.battle import BattleType
@@ -246,6 +247,20 @@ async def reg_cancel_callback(ctx: ComponentContext):
     return_fields = cancel_registration(str(ctx.author_id))
     await process_return_fields(ctx, return_fields)
 
+# -------------------------------------------------------------------------------------------------------------------- #
+"""add_second_specialization"""
+
+@dtd.subcommand(sub_cmd_name="add_second_specialization",
+                sub_cmd_description="Choose a second type specialization for your character!")
+@slash_option(name="second_type", description="What Type of energy calls to you?",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name=type.name, value=type.name) for type in EnergyType])
+
+@command_handler
+async def second_specialization(ctx: SlashContext, second_type: str):
+    await ctx.defer(ephemeral=True)
+    return_fields = choose_second_specialization(userid=str(ctx.author_id), second_type=second_type)
+    await process_return_fields(ctx, return_fields)
 
 # -------------------------------------------------------------------------------------------------------------------- #
 """card"""
@@ -260,7 +275,6 @@ async def trainer_card(ctx: SlashContext):
     return_fields = trainer_card_backend(userid=str(ctx.author_id), card_type=CardType.Trainer)
 
     await process_return_fields(ctx, return_fields)
-
 
 # -------------------------------------------------------------------------------------------------------------------- #
 """professioncard"""
@@ -309,7 +323,7 @@ async def wallet(ctx: SlashContext):
 @dtd.subcommand(sub_cmd_name="inventory",
                 sub_cmd_description="Check your inventory.")
 @command_handler
-async def wallet(ctx: SlashContext):
+async def inventory(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
     return_fields = inventory_display(userid=str(ctx.author_id))
     await process_return_fields(ctx, return_fields  )
