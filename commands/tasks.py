@@ -5,13 +5,16 @@ from coreclasses.GameState import GameState
 from coreclasses.Item import Item, ItemCatalog
 from coreclasses.Player import BasePlayer, CurrentPlayer
 from coreclasses.Pokemon import SpeciesMap
-from coreclasses.Task import Task, SurveyTask, SearchTask, CatchTask, CraftTask
-from data_private import leader_userids_dict, leader_discordNames_dict
+from coreclasses.Task import Task, SurveyTask, SearchTask, CatchTask, CraftTask, ActiveTasks
+from coreclasses.Tile import WorldMap
 from enums.messages import CardType
 from enums.pokemon import EnergyType
 from enums.task import TaskType, TaskDifficulty
+from enums.world import Terrain
+from info.world import MovementCostMap
 from utils.action_guards import execute_single_player_checks, ActionGuard
-from utils.message_utils import error_embed, ReturnField, ordinal, PlayerMessage, clean_and_split, format_list_with_and
+from utils.message_utils import error_embed, ReturnField, PlayerMessage, format_list_with_and, unreachable_code_embed, \
+    clean_and_split
 
 
 def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon2: str = None, pokemon3: str = None,
@@ -20,21 +23,33 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
     currentPlayer = CurrentPlayer.load(userid)
     gamestate = GameState.load()
     task = Task.load(taskId)
-    pokemonList = [pokemon1, pokemon2, pokemon3, pokemon4, pokemon5, pokemon6, pokemon7]
+    pokemonList = [pokemon for pokemon in [pokemon1, pokemon2, pokemon3, pokemon4, pokemon5, pokemon6, pokemon7] if pokemon]
 
     ok, err = execute_single_player_checks(userid, [ActionGuard.ProfessionActionsRemaining])
     if not ok:
         return error_embed(err)
 
-    # Check to see if the user can complete this challenge
+    # Check to see if the user can complete this task
     if not task.checkCompletion(currentPlayer):
         return error_embed(task.uncompleteableTaskConfirmation)
+
+    # Make sure it's not too early to turn in this task
+    if not gamestate.turn >= task.turnAvailable:
+        return error_embed(f"You can't take this task just yet! "
+                           f"It will become available starting turn {task.turnAvailable}")
 
     # Make sure this isn't a task the user has already cleared
     if (taskId in currentPlayer.basicTasksCompleted
             or taskId in currentPlayer.intermediateTasksCompleted
             or taskId in currentPlayer.advancedTasksCompleted):
         return error_embed("You've already completed this task! You can't turn it in again!")
+
+    # Figure out anything that needs to be removed
+    toRemove = None
+    if task.taskType == TaskType.Catch:
+        toRemove = [currentPlayer.getPokemon(pokemon) for pokemon in pokemonList]
+    elif task.taskType == TaskType.Craft:
+        toRemove = task.items
 
     # If it's a catch task, make sure there's enough pokemon entered
     if task.taskType == TaskType.Catch:
@@ -47,22 +62,17 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
                 return error_embed(f"You submitted too many Pokemon! Please submit exactly {task.quantity} Pokemon.")
 
         # Make sure there's no repeat pokemon
-        if pokemonList and len(pokemonList) == len(set(pokemonList)):
+        if pokemonList and len(pokemonList) > len(set(pokemonList)):
             return error_embed(f"You entered the same Pokemon more than one time! Please submit {task.quantity} "
                                f"different individuals.")
 
         # Make sure the pokemon are all the correct type
-        for pokemon in pokemonList:
+        for pokemon in toRemove:
             if set(pokemon.types).isdisjoint(set(task.types)):
-                return error_embed(f"{SpeciesMap[pokemon].displayName} isn't any of the accepted types! Please submit "
+                return error_embed(f"{pokemon.displayName} isn't any of the accepted types! Please submit "
                                    f"only pokemon of the following types: {format_list_with_and(task.types)}")
 
     # Create a TaskAction and add it to the player's queue
-    toRemove = None
-    if task.taskType == TaskType.Catch:
-        toRemove = [currentPlayer.getPokemon(pokemon) for pokemon in pokemonList]
-    elif task.taskType == TaskType.Craft:
-        toRemove = task.items
     action = TaskAction(taskType=task.taskType,
                         taskId=task.taskId,
                         difficulty=task.difficulty,
@@ -71,51 +81,151 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
     player.queueAction(action)
     player.save()
 
-    # TODO: Make the damn embed
     # Create an embed to send back to the user
-    resembed = Embed(title="The die is cast!",
-                     description=f"{badge_info[badge]['leader']} has been notified of your challenge. Make sure to "
-                                 f"come to the gym 30 minutes before your appointed battle.\n\nGood luck, challenger."
-                                 f"\n\n"
-                                 f"Your level cap is: {badge_level_caps[challenge_level] + handicap}. "
-                                 f"Please limit your pokemon to this level if they are above it.\n"
-                                 f"You are allowed to bring {badge_usable_pokemon[challenge_level]} "
-                                 f"pokemon to this battle.\n"
-                                 f"Please DM or ping {leader_discordNames_dict[badge_info[badge]['leader']]} "
-                                 f"to schedule your battle if you haven't already.",
+    basic = len(currentPlayer.basicTasksCompleted)
+    med = len(currentPlayer.intermediateTasksCompleted)
+    adv = len(currentPlayer.advancedTasksCompleted)
+    if task.difficulty == TaskDifficulty.Basic:
+        basic += 1
+    elif task.difficulty == TaskDifficulty.Intermediate:
+        med += 1
+    elif task.difficulty == TaskDifficulty.Advanced:
+        adv += 1
+    resembed = Embed(title="Task completed!",
+                     description=f"You completed {'a' if task.difficulty == TaskDifficulty.Basic else 'an'} "
+                                 f"{task.difficulty.value.lower()} task! Maya approves.\n\n"
+                                 f"You have now completed:\n"
+                                 f"{basic} basic {'task' if basic == 1 else 'tasks'}\n"
+                                 f"{med} intermediate {'task' if med == 1 else 'tasks'}\n"
+                                 f"{adv} advanced {'task' if adv == 1 else 'tasks'}\n\n"
+                                 f"You gained 2 Trainer Levels.",
                      color=CardType.Trainer)
+    resembed.set_thumbnail("https://media.discordapp.net/attachments/1457436938456928431/1554142821802311762/"
+                           "image.png?ex=6abbcfcb&is=6aba7e4b&hm=e7788a834457ce316740fd5d2fb1d17ed508b8f51baf"
+                           "53e1148938635a63d242&=&format=webp&quality=lossless")
 
     return_fields = {ReturnField.Embeds: resembed}
     return return_fields
 
 
-def create_survey_task_backend(taskId: str, turn_available: int, difficulty: TaskDifficulty, instructions: str = None,
-                               terrain1: str = '', terrain2: str = '', terrain3: str = '',
-                               min_move_cost: int = None, max_move_cost: int = None,
-                               specific_tile1: str = '', specific_tile2: str = '', specific_tile3: str = '',
-                               specific_tile4: str = '', specific_tile5: str = ''):
-    pass
+def create_survey_search_task_backend(surveySearch: TaskType, taskId: str, turn_available: int,
+                                      difficulty: TaskDifficulty, quantity: int, instructions: str = None,
+                                      terrain1: str = '', terrain2: str = '', terrain3: str = '',
+                                      min_move_cost: int = None, max_move_cost: int = None,
+                                      specific_tile1: str = '', specific_tile2: str = '', specific_tile3: str = '',
+                                      specific_tile4: str = '', specific_tile5: str = ''):
 
+    # Make sure the ID isn't taken
+    activeTasks = ActiveTasks.load()
+    if taskId in [task.taskId for task in activeTasks.tasks]:
+        return error_embed(f"A task with the ID {taskId} already exists! Please choose a different ID.")
 
-def create_search_task_backend(taskId: str, turn_available: int, difficulty: TaskDifficulty, instructions: str = None,
-                               terrain1: str = '', terrain2: str = '', terrain3: str = '',
-                               min_move_cost: int = None, max_move_cost: int = None,
-                               specific_tile1: str = '', specific_tile2: str = '', specific_tile3: str = '',
-                               specific_tile4: str = '', specific_tile5: str = ''):
-    pass
+    tiles = []
+
+    # Add specific tiles
+    tiles += [tile for tile in [specific_tile1, specific_tile2, specific_tile3, specific_tile4, specific_tile5] if tile]
+    for tile in tiles:
+        if tile not in WorldMap:
+            return error_embed(f"{tile}, specified as a specific tile, is not a valid tile.")
+
+    # Add by terrain
+    terrains = [terrain for terrain in [terrain1, terrain2, terrain3] if terrain]
+
+    for terrain in terrains:
+        if not terrain in [t.name for t in Terrain]:
+            return error_embed(f"{terrain}, selected as a specific terrain, is not a valid terrain.")
+    terrains = [Terrain[terrain] for terrain in terrains]
+
+    # Add by movement cost
+    if min_move_cost or max_move_cost:
+        if min_move_cost != None and max_move_cost == None:
+            max_move_cost = 6
+        if max_move_cost != None and min_move_cost == None:
+            min_move_cost = 0
+        if min_move_cost > 6:
+            return error_embed("You can't have a minimum move cost higher than 6.")
+        if max_move_cost < 1:
+            return error_embed("You can't have a maximum move cost lower than 1.")
+        movecost_terrains = [terrain for terrain, cost in MovementCostMap.items()
+                             if min_move_cost >= cost >= max_move_cost]
+        terrains += [terrain.name for terrain in movecost_terrains if terrain not in terrains]
+
+    # Add terrains to tiles list
+    tiles_from_terrains = []
+    for terrain in terrains:
+        terrain_tiles = [tile for tile, tileObj in WorldMap.items() if tileObj.terrain == terrain]
+        tiles_from_terrains += [tile for tile in terrain_tiles if tile not in tiles_from_terrains]
+    tiles += [tile for tile in tiles_from_terrains if tile not in tiles]
+
+    # Make sure tiles were actually selected
+    if not tiles:
+        return error_embed("You didn't select any tiles.")
+
+    # Create the task
+    if surveySearch == TaskType.Survey:
+        task = SurveyTask(taskId=taskId,
+                          instructions=instructions,
+                          turnAvailable=turn_available,
+                          difficulty=difficulty,
+                          tiles=tiles,
+                          quantity=quantity)
+    elif surveySearch == TaskType.Search:
+        task = SearchTask(taskId=taskId,
+                          instructions=instructions,
+                          turnAvailable=turn_available,
+                          difficulty=difficulty,
+                          tiles=tiles,
+                          quantity=quantity)
+    else:
+        return unreachable_code_embed()
+    task.save()
+
+    # Create an embed to send back to da bawss and another one for lab assistants to see
+    resembed = task.creationConfirmation
+    announcement_embed = task.creationAnnouncement
+
+    return_fields = {ReturnField.Embeds: resembed,
+                     ReturnField.LabAssistantMessages: [announcement_embed]}
+    return return_fields
 
 
 def create_catch_task_backend(taskId: str, turn_available: int, difficulty: TaskDifficulty, quantity: int,
                               type1: EnergyType, instructions: str = None,
                               type2: EnergyType = None, type3: EnergyType = None,
                               type4: EnergyType = None, type5: EnergyType = None):
-    pass
+
+    # Make sure the ID isn't taken
+    activeTasks = ActiveTasks.load()
+    if taskId in [task.taskId for task in activeTasks.tasks]:
+        return error_embed(f"A task with the ID {taskId} already exists! Please choose a different ID.")
+
+    # Create the task
+    task = CatchTask(taskId=taskId,
+                     instructions=instructions,
+                     turnAvailable=turn_available,
+                     difficulty=difficulty,
+                     types=[type for type in [type1, type2, type3, type4, type5] if type],
+                     quantity=quantity)
+    task.save()
+
+    # Create an embed to send back to da bawss and another one for lab assistants to see
+    resembed = task.creationConfirmation
+    announcement_embed = task.creationAnnouncement
+
+    return_fields = {ReturnField.Embeds: resembed,
+                     ReturnField.LabAssistantMessages: [announcement_embed]}
+    return return_fields
 
 
 def create_craft_task_backend(taskId: str, turn_available: int, difficulty: TaskDifficulty,
                               item1: str, item1_quantity: int, instructions: str = None,
                               item2: str = '', item2_quantity: int = 0, item3: str = '', item3_quantity: int = 0,
                               item4: str = '', item4_quantity: int = 0, item5: str = '', item5_quantity: int = 0):
+
+    # Make sure the ID isn't taken
+    activeTasks = ActiveTasks.load()
+    if taskId in [task.taskId for task in activeTasks.tasks]:
+        return error_embed(f"A task with the ID {taskId} already exists! Please choose a different ID.")
 
     # Check for input issues
     catalog_str = " is not in the item catalog! Please make sure to choose from the dropdown."
@@ -179,3 +289,64 @@ def create_craft_task_backend(taskId: str, turn_available: int, difficulty: Task
                      difficulty=difficulty,
                      items=items)
     task.save()
+
+    # Create an embed to send back to da bawss and another one for lab assistants to see
+    resembed = task.creationConfirmation
+    announcement_embed = task.creationAnnouncement
+
+    return_fields = {ReturnField.Embeds: resembed,
+                     ReturnField.LabAssistantMessages: [announcement_embed]}
+    return return_fields
+
+
+def availableTasks4autocomplete(userid):
+    activeTasks = ActiveTasks.load()
+    player = CurrentPlayer.load(userid)
+    gamestate = GameState.load()
+    options = [{'name': task.taskId + ': ' + task.instructions,
+                'value': task.taskId,
+                'match_words': clean_and_split(task.taskId + ': ' + task.instructions)}
+               for task in activeTasks.tasks
+               if gamestate.turn >= task.turnAvailable
+               and task.taskId not in player.basicTasksCompleted
+               and task.taskId not in player.intermediateTasksCompleted
+               and task.taskId not in player.advancedTasksCompleted]
+    return options
+
+
+def allOwnedPokemon4autocomplete(userid):
+    player = CurrentPlayer.load(userid)
+    options = []
+    for pkmn in player.team + player.box + player.pendingFromBox:
+        visible = f"{pkmn.nameAndSpecies} lv{pkmn.level} [{', '.join([t.name for t in pkmn.types])}]: {pkmn.registration.value} Pokemon"
+        if pkmn.starter:
+            visible += ', starter'
+        if pkmn.ace:
+            visible += ', ace'
+        option = {'name': visible,
+                  'value': pkmn.id,
+                  'match_words': clean_and_split(visible)}
+        options.append(option)
+    return options
+
+
+def allItems4autocomplete():
+    options = [{'name': specs.displayName,
+                'value': item,
+                'match_words': clean_and_split(specs.displayName)}
+               for item, specs in ItemCatalog.items()]
+    return options
+
+def allTiles4autocomplete():
+    options = [{'name': tile.getDisplayString(),
+                'value': coords,
+                'match_words': clean_and_split(tile.getDisplayString())}
+               for coords, tile in WorldMap.items()]
+    return options
+
+def allTerrains4autocomplete():
+    options = [{'name': f"{terrain.value} ({MovementCostMap[terrain]} movement)",
+                'value': terrain.name,
+                'match_words': clean_and_split(f"{terrain.value} ({MovementCostMap[terrain]} movement)")}
+               for terrain in Terrain]
+    return options

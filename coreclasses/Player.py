@@ -901,9 +901,9 @@ class BasePlayer:
         jsonObj["queuedActions"] = [a.toJson() for a in self.queuedActions]
         jsonObj["inventory"] = [i.toJson() for i in self.inventory]
         jsonObj["catches"] = {p: {t.value: n for t, n in c.items()} for p, c in self.catches.items()}
-        jsonObj["basicTasksCompleted"] = self.basicTasksCompleted
-        jsonObj["intermediateTasksCompleted"] = self.intermediateTasksCompleted
-        jsonObj["advancedTasksCompleted"] = self.advancedTasksCompleted
+        jsonObj["basicTasksCompleted"] = self.basicTasksCompleted.copy()
+        jsonObj["intermediateTasksCompleted"] = self.intermediateTasksCompleted.copy()
+        jsonObj["advancedTasksCompleted"] = self.advancedTasksCompleted.copy()
         jsonObj["badges"] = [b.value for b in self.badges]
         jsonObj["ratedBattleHistory"] = [battle.toJson() for battle in self.ratedBattleHistory]
         jsonObj["duelHistory"] = [duel.toJson() for duel in self.duelHistory]

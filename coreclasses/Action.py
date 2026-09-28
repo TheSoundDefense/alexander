@@ -102,6 +102,8 @@ class PlayerAction(ABC):
             return OpenPackAction.fromJson(jsonObj)
         if actionType == ActionType.Catch:
             return CatchAction.fromJson(jsonObj)
+        if actionType == ActionType.Task:
+            return TaskAction.fromJson(jsonObj)
         if actionType == ActionType.AddSpecialization:
             return AddSpecializationAction.fromJson(jsonObj)
         return NotImplemented

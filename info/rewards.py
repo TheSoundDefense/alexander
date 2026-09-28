@@ -4,6 +4,17 @@ from enums.pokemon import EnergyType
 dexCompletionGoals = {40: 0, 80: 1, 120: 2, 160: 3, 200: 4, 240: 5, 280: 6, 320: 7, 360: 8}
 
 
+dexRewardMessages = {0: "Running shoes for enhanced mobility (+1 movement per turn)",
+                     1: "A fishing rod for aid in surveying aquatic biomes",
+                     2: "A bicycle for enhanced mobility",
+                     3: "A Soothe Bell for aid in befriending pokemon",
+                     4: "A one-time-use voucher to upgrade your bicycle to an Acro or Mach model (use `/bike_voucher`)",
+                     5: "An improved fishing rod for aid in further surveying aquatic biomes",
+                     6: "A toolkit for aid in crafting (+1 items per crafting action)",
+                     7: "An expansion to your basic taxi subsidy voucher (+1 free taxi ride per turn)",
+                     8: "A top-of-the-line Rotom-powered agenda (+1 basic action per turn)"}
+
+
 badge3_reward_pkmn = {
     EnergyType.Normal: ['kecleon', 'oranguru', 'audino'],
     EnergyType.Fighting: ['mankey', 'shroomish', 'mienfoo'],
