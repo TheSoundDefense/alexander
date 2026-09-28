@@ -11,7 +11,8 @@ from coreclasses.Player import BasePlayer
 from data_private import players_role
 from enums.items import ItemType
 from enums.messages import ReturnField, CardType
-from info.rewards import dexCompletionGoals
+from info.rewards import dexCompletionGoals, dexRewardMessages
+from info.state_files import ALL_STATE_FILES, REGISTRY_FILE, ACTIVE_BATTLES_STATE_FILE
 from info.state_files import ALL_STATE_FILES, REGISTRY_FILE
 from utils.locks import GetStateLock
 from utils.registry import PlayerRegistry
@@ -49,7 +50,7 @@ def endturn_backend():
         if 3 in rewards:
             endPlayer.addItem(Item(name='soothe-bell', quantity=1))
         if 4 in rewards:
-            pass  # mach/acro bike upgrade
+            endPlayer.addItem(Item(name='bike-voucher', quantity=1))
         if 5 in rewards:
             endPlayer.addItem(Item(name='good-rod', quantity=1))
         if 6 in rewards:
@@ -94,7 +95,7 @@ def endturn_backend():
 
     # Post a message about the turn ending to the announcements channel
     announcement = Embed(title=f"Dawn of Turn {gamestate.turn}",
-                         description=f"<@&{players_role}>s rejoice! The passing of time brings new adventures and "
+                         description=f"<@&{players_role}> rejoice! The passing of time brings new adventures and "
                                      f"new friends. Your actions and movement are back to full, so battle, explore, "
                                      f"craft, and be all around crazy to your hearts' content!\n\n"
                                      f"Oh, and make sure to register for rated battles quickly -- "
@@ -115,17 +116,28 @@ def endturn_backend():
     # Pokedex progress reward announcement
     formattedPokedexProgressEmbed = None
     if rewards:
-        dexProg_embed = Embed(title=f"Fresh meat alert",
-                              description=f"blahblahblah",
+        rewardsString = '- ' + '\n- '.join([dexRewardMessages[reward] for reward in rewards])
+        dexProg_embed = Embed(title=f"Esteemed trainers of Laurum,",
+                              description=f"You have worked hard to expand our knowledge of the pokemon native to "
+                                          f"Laurum. In recognition of your recent achievements, the Pokemon League "
+                                          f"has authorized the provision of the following to all registered trainers: "
+                                          f"\n\n{rewardsString}\n\n"
+                                          f"We hope you will continue to survey our land for the good of all those "
+                                          f"living in Laurum.\n\n"
+                                          f"Thank you for your service,\n"
+                                          f"Roland Byrne\n"
+                                          f"Laurum Champion",
                               color=CardType.Explorer)
-        dexProg_embed.set_image("https://pbs.twimg.com/media/GC3X4auawAAz0Cm.jpg")
+        dexProg_embed.set_image("https://media.discordapp.net/attachments/1457436938456928431/1552388342774243358/"
+                                "image.psd31.png?ex=6ab56dce&is=6ab41c4e&hm=e7b32a4d44db88273a3a9308750591a7bd0727"
+                                "6c0ac5f388599cde0283e75694&=&format=webp&quality=lossless")
         formattedPokedexProgressEmbed = PlayerMessage(playerEmbeds=[dexProg_embed])
 
     # Event status embed
     formattedEventEmbed = None
     if 5 <= gamestate.turn <= 14:
 
-        # Figure out which event it is (they overlap so I picked tried to balance them)
+        # Figure out which event is relevant this turn (they overlap so I picked tried to balance them)
         if 5 <= gamestate.turn <= 8:
             event = 'fish'
         elif 9 <= gamestate.turn <= 11:
@@ -133,32 +145,85 @@ def endturn_backend():
         else:
             event = 'fossil'
 
-        eventEmbed = Embed(title=f"Blah blah evebts blah",
-                                description=f"The blahblah is blahing",
-                                color=CardType.Explorer)
-        eventEmbed.set_image("https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/cf2ee033-82b6-4233-"
-                                  "9fad-5170ceec3779/dhtzkqu-f75077b7-fb8c-4c26-bfa4-99b6013868ad.png/v1/fill/w_"
-                                  "1095,h_730,q_70,strp/leafeon___fanart___pokemon_by_danielbogni_dhtzkqu-pre.jp"
-                                  "g?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5"
-                                  "ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczY"
-                                  "TVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9OTAwIiwicGF0aCI6Ii9mL2NmMm"
-                                  "VlMDMzLTgyYjYtNDIzMy05ZmFkLTUxNzBjZWVjMzc3OS9kaHR6a3F1LWY3NTA3N2I3LWZiOGMtNGM"
-                                  "yNi1iZmE0LTk5YjYwMTM4NjhhZC5wbmciLCJ3aWR0aCI6Ijw9MTM1MCJ9XV0sImF1ZCI6WyJ1cm46"
-                                  "c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.RFwN66jUFEekkKH5hRUttRtRkwfp9_l-VhDu9jlj"
-                                  "NP0")
+        # Craft a message to send about the event depending on what turn it is
+        if gamestate.turn == 5:
+            description = ("**From today's edition of the popular gossip magazine, the Azur City Herald.**\n\n"
+                           "... meanwhile, world-renowned fisherman T. R. Hunt is making a splash recently. "
+                           "Our famous celebrity has been riding quite the wave recently, but fears that the "
+                           "sport has crested in popularity. In the interests of encouraging the next "
+                           "generation's interest in the sea, Hunt has offered up his yacht as a place of "
+                           "learning and adventure for a period of several months- at no cost to local trainers! "
+                           "All those wishing to take part in this very generous offer should head to the small "
+                           "town of Wimble Bay prior to the spring season kicking in.\n\n "
+                           "According to our local reporters, the famed and feared fishing fanatic fears failure "
+                           "from fluvial fields; scientists say serious situations spanning the seas may start soon. "
+                           "Perchance, please practice proper precautions.")
+        elif gamestate.turn == 6:
+            description = "FISHING UPDATE"
+        elif gamestate.turn == 7:
+            description = "FISHING UPDATE"
+        elif gamestate.turn == 8:
+            description = ("FISHING UPDATE"
+                           "\n\n------------------------------------------------------------\n\n"
+                           "Pokemon-related incidents are on the rise. Analysis of incident data "
+                           "indicates clearly that this spike is composed almost entirely of incidents "
+                           "taking place in forests and other densely vegetated habitats.\n\n"
+                           "Trainers, if your journey takes you through woodlands, please take extra precautions.\n\n"
+                           "-Laurum Branch of the Global Society of Pokemon Rangers")
+        elif gamestate.turn == 9:
+            description = ("LAST TURN OF FISHING"
+                           "\n\n------------------------------------------------------------\n\n"
+                           "Bug-type Pokemon throughout the Laurum Region are exhibiting signs of extreme behavioral "
+                           "modification. This discrepancy is significantly disrupting many ecosystems, including "
+                           "both natural habitats and anthropogenic ones. We are requesting aid from all those "
+                           "individuals who dedicate themselves to the development of pokemon teams. Such aid "
+                           "can be rendered through the humane acquisition of wild Bug-type Pokemon specimens and "
+                           "their subsequent delivery to any research team working to address this emergency, "
+                           "referred to colloquially as a `/bug_catch`. Participation is incentivized in "
+                           "proportion to volume and significance of aid rendered.\n\n"
+                           "Professor Henessy Acacia,\n"
+                           "Laurum Region Pokemon Professor")
+        elif gamestate.turn == 7:
+            description = ("BUG CATCHING UPDATE"
+                           "\n\n------------------------------------------------------------\n\n"
+                           "FOSSILS ABOUT TO START")
+        elif gamestate.turn == 7:
+            description = ("LAST TURN OF BUG CATCHING"
+                           "\n\n------------------------------------------------------------\n\n"
+                           "START OF FOSSILS")
+        elif gamestate.turn == 7:
+            description = "FOSSILS UPDATE"
+        elif gamestate.turn == 7:
+            description = "LAST TURN OF FOSSILS"
+        elif gamestate.turn == 7:
+            description = "FOSSILS (AND EVENTS) OVER"
+
+
+        eventEmbed = Embed(title="NOTICE",
+                           description=description,
+                           color=CardType.Explorer)
+        if event == 'fish':
+            eventEmbed.set_image("https://media.discordapp.net/attachments/1457436938456928431/1552424811861639279/"
+                                 "image.psd32.png?ex=6ab58fc5&is=6ab43e45&hm=28af54d2b405d0299f417484411a30640a94b7"
+                                 "212d25f22b6e296e6c057714a4&=&format=webp&quality=lossless")
+        if event == 'bug':
+            eventEmbed.set_image("")
+        if event == 'fossil':
+            eventEmbed.set_image("")
         formattedEventEmbed = PlayerMessage(playerEmbeds=[eventEmbed])
 
     playerCards = create_player_cards()
 
-    returnfields = {ReturnField.Embeds: result_embed,
+    return_fields = {ReturnField.Embeds: result_embed,
                     ReturnField.Announcement: [formattedAnnouncement],
                     ReturnField.OtherPlayerMessages: playerCards}
     if formattedPokedexProgressEmbed:
-        returnfields[ReturnField.Announcement].append(formattedPokedexProgressEmbed)
+        return_fields[ReturnField.Announcement].append(formattedPokedexProgressEmbed)
     if formattedEventEmbed:
-        returnfields[ReturnField.Announcement].append(formattedEventEmbed)
+        return_fields[ReturnField.Announcement].append(formattedEventEmbed)
 
-    return returnfields
+    return return_fields
+
 
 def create_player_cards() -> list[PlayerMessage]:
     """Create a PlayerMessage containing the card for each player."""
