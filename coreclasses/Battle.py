@@ -2,6 +2,7 @@ from interactions import Embed
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from copy import deepcopy
+from random import shuffle
 import uuid
 import json
 
@@ -742,7 +743,8 @@ class RatedPool:
     def create_matchups(self):
         if not self.signups:
             raise MatchmakingError("Nobody's signed up for rated battles! How are we going to matchmake?")
-        orderedPool = sorted(deepcopy(self.signups), key=lambda player: player["winrate"])
+        orderedPool = shuffle(deepcopy(self.signups))
+        orderedPool = sorted(orderedPool, key=lambda player: player["winrate"])
         matchups = []
         runs = 0
         while orderedPool:
