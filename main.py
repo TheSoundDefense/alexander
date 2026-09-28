@@ -21,6 +21,7 @@ from commands.inventory import inventory_display, mycards_backend
 from commands.reward import (professionLv2_reward_backend, thirdBadge_reward_backend, first_stages4autocomplete,
                              profession2_prizes4autocomplete)
 from commands.search import search_backend, search_confirmed, search_remove_item
+from commands.study import study_backend, opponents_this_turn4autocomplete
 from commands.survey import fishing_backend, fishing_confirmed, fishingtiles4autocomplete, survey_backend, survey_confirmed
 from commands.tasks import (turn_in_task_backend, create_survey_search_task_backend, create_catch_task_backend,
                             create_craft_task_backend, availableTasks4autocomplete, allOwnedPokemon4autocomplete,
@@ -607,6 +608,23 @@ async def report_result(ctx: SlashContext, battle: str, win_loss: str,
 
     return_fields = report_results_backend(userid=str(ctx.author_id), battleId=battle, won=win_loss,
                                            my_unfainted=my_unfainted_pkmn, opponent_unfainted=opp_unfainted_pkmn)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""study"""
+
+
+@battle.subcommand(sub_cmd_name="study",
+                   sub_cmd_description="Study an opponent you battled this turn to improve your battling ability")
+@slash_option(name="opponent", description="Which of your opponents this turn do you want to study?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def study(ctx: SlashContext, opponent: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = study_backend(userid=str(ctx.author_id), opponent=opponent)
 
     await process_return_fields(ctx, return_fields)
 
@@ -1611,6 +1629,15 @@ def autocomplete_all_terrains(ctx: AutocompleteContext):
     terrains = allTerrains4autocomplete()
 
     return terrains
+
+@autocomplete_field(study, "opponent")
+@autocomplete_handler()
+def autocomplete_opponents_this_turn(ctx: AutocompleteContext):
+    """Fetch a list of the names of all the trainers the player has faced this turn."""
+
+    opponents = opponents_this_turn4autocomplete(str(ctx.author_id))
+
+    return opponents
 
 # -------------------------------------------------------------------------------------------------------------------- #
 

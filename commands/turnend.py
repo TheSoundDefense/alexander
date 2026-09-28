@@ -11,6 +11,7 @@ from coreclasses.Player import BasePlayer
 from data_private import players_role
 from enums.items import ItemType
 from enums.messages import ReturnField, CardType
+from enums.player import Currency
 from info.rewards import dexCompletionGoals, dexRewardMessages
 from info.state_files import ALL_STATE_FILES, REGISTRY_FILE, ACTIVE_BATTLES_STATE_FILE
 from info.state_files import ALL_STATE_FILES, REGISTRY_FILE
@@ -59,6 +60,11 @@ def endturn_backend():
             pass  # +1 free taxi per turn
         if 8 in rewards:
             pass  # +1 regular action
+
+        # Award start-of turn money from professions
+        endPlayer.currency[Currency.LeaguePoints] += 40 * endPlayer.internTaskCount
+        endPlayer.currency[Currency.LeaguePoints] += 60 * endPlayer.aceHotshotWins
+        endPlayer.currency[Currency.LeaguePoints] += 50 * endPlayer.aceNewStarCount
 
         # Set max movement
         endPlayer.movement = endPlayer.baseMovement

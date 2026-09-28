@@ -106,6 +106,8 @@ class PlayerAction(ABC):
             return TaskAction.fromJson(jsonObj)
         if actionType == ActionType.AddSpecialization:
             return AddSpecializationAction.fromJson(jsonObj)
+        if actionType == ActionType.Study:
+            return StudyAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -1140,13 +1142,24 @@ class CompletedChallengeAction(PlayerAction):
             return message
         if self.result == ResultReport.Loss:
             return f"Lost your gym battle against {badge_info[self.badge]['leader']} of the {badge_info[self.badge]['city']} Gym"
+        else:
+            raise unreachableCodeException()
 
     def lockAction(self):
         self.locked = True
 
     def updatePlayer(self, player):
-        # Grant the gym's badge
         if self.result == ResultReport.Win:
+
+            # Give the player extra movement if it's not their first badge
+            if player.gymTrainerLevel >= 2:
+                player.movement += 2
+
+            # Give the player a voucher for a competitive item if they're Gym trainer level 5 or above
+            if player.gymTrainerLevel >= 5:
+                player.addItem(item='competitive-item-voucher', quantity='1')
+
+            # Grant the Gym's badge
             player.badges.append(self.badge)
 
             # Grant any plushies awarded
@@ -1493,6 +1506,7 @@ class CatchAction(PlayerAction):
                    secondSpecialization=secondSpecialization,
                    locked=locked)
 
+
 # Task
 
 class TaskAction(PlayerAction):
@@ -1550,6 +1564,14 @@ class TaskAction(PlayerAction):
             for item in self.toRemove:
                 player.removeItem(item)
 
+        # If player is lab assistant level 3 or higher, gain 2 movement
+        if player.labAssistantLevel >= 3:
+            player.movement += 2
+
+        # If players get 40 LP per turn per task done after lab assistant level 4
+        if player.labAssistantLevel >= 4:
+            player.internTaskCount += 1
+
         # Add task to completed tasks list
         if self.difficulty == TaskDifficulty.Basic:
             player.basicTasksCompleted.append(self.taskId)
@@ -1593,6 +1615,7 @@ class TaskAction(PlayerAction):
                    difficulty=difficulty,
                    toRemove=toRemove,
                    turn=turn)
+
 
 # AddSpecialization
 
@@ -1648,4 +1671,72 @@ class AddSpecializationAction(PlayerAction):
         turn = jsonObj["turn"]
         return cls(actionId=actionId,
                    type=type,
+                   turn=turn)
+
+
+# Study
+
+class StudyAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 opponentName: str,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.opponentName = opponentName
+        self.actionType = ActionType.Study
+
+    @property
+    def actionCost(self) -> int:
+        return 1
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        return f"Studied your battle with {self.opponentName}"
+
+    def lockAction(self):
+        self.locked = True
+
+    def updatePlayer(self, player):
+        # Add to study history
+        player.recentlyStudied[self.turn] = self.opponentName
+
+        # Add levels
+        if player.level > player.pokemonLevel:
+            player.level += 2
+        elif player.level < player.pokemonLevel:
+            player.addPokemonLevel()
+            player.addPokemonLevel()
+        elif player.level == player.pokemonLevel:
+            player.level += 1
+            player.addPokemonLevel()
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["opponentName"] = self.opponentName
+        jsonObj["turn"] = self.turn
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
+        opponentName = jsonObj["opponentName"]
+        turn = jsonObj["turn"]
+        return cls(actionId=actionId,
+                   opponentName=opponentName,
                    turn=turn)
