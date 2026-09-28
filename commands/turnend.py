@@ -77,17 +77,17 @@ def endturn_backend():
     reset_rated_signups_backend()
     activeBattles = ActiveBattles.load()
     activeBattles.battles = []
-    activeBattles.save()
     finishedBattles = FinishedBattles.load()
     finishedBattles.battles = []
-    finishedBattles.save()
-
-    # Save the players
-    for endPlayer in endPlayers.values():
-        endPlayer.save()
 
     # Update the gamestate turn
     gamestate.advanceTurn()
+
+    # Save everything
+    for endPlayer in endPlayers.values():
+        endPlayer.save()
+    activeBattles.save()
+    finishedBattles.save()
     gamestate.save()
 
 
