@@ -6,11 +6,12 @@ from coreclasses.Player import CurrentPlayer, BasePlayer
 from enums.actions import ActionType
 from enums.messages import CardType, ReturnField
 from utils.action_guards import execute_single_player_checks, ActionGuard
-from utils.message_utils import error_embed, clean_and_split
+from utils.message_utils import error_embed, clean_and_split, unreachable_code_embed
 
 
 def study_backend(userid, opponent):
     player = BasePlayer.load(userid)
+    currentPlayer = CurrentPlayer.load(userid)
     gamestate = GameState.load()
 
     # Perform basic checks.
@@ -47,9 +48,18 @@ def study_backend(userid, opponent):
     player.save()
 
     # Make a nice embed to confirm success
+    if currentPlayer.level > currentPlayer.pokemonLevel:
+        level_string = "You gained two Bond Levels, and your partners gained two Levels each."
+    elif currentPlayer.level < currentPlayer.pokemonLevel:
+        level_string = "You gained two Trainer Levels."
+    elif currentPlayer.level == currentPlayer.pokemonLevel:
+        level_string = "You gained one Trainer Level and one Bond Level, and your partners gained one Level each."
+    else:
+        return unreachable_code_embed()
     resembed = Embed(title="One smart cookie",
                      description=f"Way to hit the books! Knowledge is power, and by studying your battle against "
-                                 f"{opponent}, you and your partners have become even stronger than before.",
+                                 f"{opponent}, you and your partners have become even stronger than before.\n\n"
+                                 f"{level_string}",
                      color=CardType.Trainer)
     resembed.set_thumbnail("https://encrypted-tbn0.gstatic.com/images?q=tbn:"
                            "ANd9GcSZVf1ATSloXRAqLpM-3aH4CQEtoYjajdoaBQ&s")
