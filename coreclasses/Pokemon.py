@@ -258,6 +258,12 @@ class Pokemon:
         return SpeciesMap[self.species].displayName
 
     @property
+    def nameAndSpecies(self) -> str:
+        if self.name:
+            return f"{self.name} ({self.speciesName})"
+        return self.speciesName
+
+    @property
     def speciesImageUrl(self) -> str:
         return SpeciesMap[self.species].speciesImageUrl
 

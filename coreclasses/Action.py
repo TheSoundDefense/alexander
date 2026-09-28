@@ -100,6 +100,8 @@ class PlayerAction(ABC):
             return RewardPokemonAction.fromJson(jsonObj)
         if actionType == ActionType.OpenPack:
             return OpenPackAction.fromJson(jsonObj)
+        if actionType == ActionType.Task:
+            return TaskAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #

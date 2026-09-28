@@ -7,11 +7,12 @@ import json
 
 from coreclasses.Item import Item
 from enums.actions import ActionType
+from enums.messages import CardType
 from enums.pokemon import EnergyType
 from enums.task import TaskType, TaskDifficulty
 from info.state_files import TASKS_STATE_FILE
 from utils.locks import GetStateLock
-from utils.message_utils import format_list_with_and
+from utils.message_utils import format_list_with_and, PlayerMessage
 from utils.state_io import read_state_json, write_state_json
 
 
@@ -29,8 +30,6 @@ class Task(ABC):
                  instructions: str = None):
         if taskId == None:
             taskId = str(uuid.uuid1())
-        if instructions == None:
-            instructions = self.autoInstructions
         self.turnAvailable = turnAvailable
         self.difficulty = difficulty
         self.taskId = taskId
@@ -44,18 +43,38 @@ class Task(ABC):
 
     @property
     @abstractmethod
-    def taskCompleteConfirmation(self, player) -> Embed:
-        pass
-
-    @property
-    @abstractmethod
-    def uncompleteableTaskConfirmation(self, player) -> str:
+    def uncompleteableTaskConfirmation(self) -> str:
         pass
 
     @property
     @abstractmethod
     def autoInstructions(self) -> str:
         pass
+
+    @property
+    def creationConfirmation(self) -> Embed:
+        resembed = Embed(title="Task created!",
+                         description=f"Task ID: {self.taskId}\n"
+                                     f"Instructions: {self.instructions}\n"
+                                     f"Task type: {self.taskType.value}\n"
+                                     f"Difficulty: {self.difficulty.value}\n"
+                                     f"Available starting turn {self.turnAvailable}",
+                         color=CardType.Trainer)
+        return resembed
+
+    @property
+    def creationAnnouncement(self) -> PlayerMessage:
+        resembed = Embed(title="Maya has assigned you a new task!",
+                         description=f"Task: {self.taskId}\n"
+                                     f"Instructions: {self.instructions}\n"
+                                     f"Difficulty: {self.difficulty.value}\n"
+                                     f"Available starting turn {self.turnAvailable}",
+                         color=CardType.Trainer)
+        resembed.set_thumbnail('https://media.discordapp.net/attachments/1457436938456928431/1553956696597078168/'
+                               'image.psd33.png?ex=6abb2273&is=6ab9d0f3&hm=b7ee358c4c5b859f78b0c70195be9583d48ac3'
+                               'b1a31b6782f782810b899435a4&=&format=webp&quality=lossless')
+        formatted_resembed = PlayerMessage(playerEmbeds=[resembed])
+        return formatted_resembed
 
     @abstractmethod
     def checkCompletion(self, player) -> bool:
@@ -148,19 +167,17 @@ class SurveyTask(Task):
         super().__init__(turnAvailable, difficulty, taskId, instructions)
         self.tiles = tiles
         self.quantity = quantity
+        if self.instructions == None:
+            self.instructions = self.autoInstructions
 
     @property
     def taskType(self) -> TaskType:
         return TaskType.Survey
 
     @property
-    def taskCompleteConfirmation(self, player) -> Embed:
-        pass
-
-    @property
-    def uncompleteableTaskConfirmation(self, player) -> str:
-        return (f"You cannot turn this task in yet. Please complete two surveys spread however you like among the "
-                f"following tiles: {format_list_with_and(self.tiles)}")
+    def uncompleteableTaskConfirmation(self) -> str:
+        return (f"You cannot turn this task in yet. Please complete {self.quantity} surveys spread "
+                f"however you like among the following tiles: {format_list_with_and(self.tiles)}")
 
     def checkCompletion(self, player) -> bool:
         count = 0
@@ -194,19 +211,17 @@ class SearchTask(Task):
         super().__init__(turnAvailable, difficulty, taskId, instructions)
         self.tiles = tiles
         self.quantity = quantity
+        if self.instructions == None:
+            self.instructions = self.autoInstructions
 
     @property
     def taskType(self) -> TaskType:
         return TaskType.Search
 
     @property
-    def taskCompleteConfirmation(self, player) -> Embed:
-        pass
-
-    @property
-    def uncompleteableTaskConfirmation(self, player) -> str:
-        return (f"You cannot turn this task in yet. Please complete two search actions spread however you like "
-                f"among the following tiles: {format_list_with_and(self.tiles)}")
+    def uncompleteableTaskConfirmation(self) -> str:
+        return (f"You cannot turn this task in yet. Please complete {self.quantity} search actions spread "
+                f"however you like among the following tiles: {format_list_with_and(self.tiles)}")
 
     def checkCompletion(self, player) -> bool:
         count = 0
@@ -240,17 +255,15 @@ class CatchTask(Task):
         super().__init__(turnAvailable, difficulty, taskId, instructions)
         self.types = types
         self.quantity = quantity
+        if self.instructions == None:
+            self.instructions = self.autoInstructions
 
     @property
     def taskType(self) -> TaskType:
         return TaskType.Catch
 
     @property
-    def taskCompleteConfirmation(self, player) -> Embed:
-        pass
-
-    @property
-    def uncompleteableTaskConfirmation(self, player) -> str:
+    def uncompleteableTaskConfirmation(self) -> str:
         msg = f"You cannot turn this task in yet. "
         if len(self.types) == 1:
             msg += f"Please catch & submit {self.quantity} {self.types[0].name}-type Pokemon"
@@ -279,7 +292,7 @@ class CatchTask(Task):
 
     def toJson(self) -> dict:
         jsonObj = super().toJson()
-        jsonObj["type"] = [type.value for type in self.types]
+        jsonObj["types"] = [type.value for type in self.types]
         jsonObj["quantity"] = self.quantity
         return jsonObj
 
@@ -293,6 +306,8 @@ class CraftTask(Task):
                  taskId: str = None):
         super().__init__(turnAvailable, difficulty, taskId, instructions)
         self.items = items
+        if self.instructions == None:
+            self.instructions = self.autoInstructions
 
     @property
     def taskType(self) -> TaskType:
@@ -303,7 +318,7 @@ class CraftTask(Task):
         pass
 
     @property
-    def uncompleteableTaskConfirmation(self, player) -> str:
+    def uncompleteableTaskConfirmation(self) -> str:
         msg = f"You cannot turn this task in yet. "
         msg += f"Please submit: {format_list_with_and([f'{item.quantity} {item.displayName}' if item.quantity == 1 
                                                        else f'{item.quantity} {item.displayName}s' 
@@ -338,15 +353,15 @@ Task._registry = {TaskType.Survey: SurveyTask,
 
 @dataclass
 class ActiveTasks:
-    battles: list[Task]
+    tasks: list[Task]
 
     def toJson(self):
-        return [battle.toJson for battle in self.battles]
+        return [task.toJson for task in self.tasks]
 
     @classmethod
     def fromJson(cls, jsonObj) -> ActiveTasks:
-        battles = [Task.fromJson(jsonObj[battle]) for battle in jsonObj]
-        return cls(battles=battles)
+        tasks = [Task.fromJson(jsonObj[task]) for task in jsonObj]
+        return cls(tasks=tasks)
 
     def save(self):
         with GetStateLock(TASKS_STATE_FILE):
