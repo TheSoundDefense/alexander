@@ -79,6 +79,7 @@ class BasePlayer:
                  surveyHistory: list[tuple[int, str]] = None,
                  searchHistory: list[tuple[int, str]] = None,
                  surveyDiscoveries: dict[str, list[Terrain]] = None,
+                 lastInvestigatedTile: Tile | None = None,
                  investigateCount: int = 0,
                  challengeCount: int = 0,
                  aceStanding: int = 0,
@@ -171,6 +172,7 @@ class BasePlayer:
         self.surveyHistory = surveyHistory
         self.searchHistory = searchHistory
         self.surveyDiscoveries = surveyDiscoveries if surveyDiscoveries else {}
+        self.lastInvestigatedTile = lastInvestigatedTile
         self.investigateCount = investigateCount
         self.challengeCount = challengeCount
         self.aceStanding = aceStanding
@@ -927,6 +929,8 @@ class BasePlayer:
             jsonObj["searchHistory"] = [h for h in self.searchHistory]
         if self.surveyDiscoveries:
             jsonObj["surveyDiscoveries"] = {p: [t.value for t in l] for p, l in self.surveyDiscoveries.items()}
+        if self.lastInvestigatedTile:
+            jsonObj["lastInvestigatedTile"] = self.lastInvestigatedTile.getCoordsString()
         jsonObj["investigateCount"] = self.investigateCount
         jsonObj["challengeCount"] = self.challengeCount
         if self.aceStanding:
@@ -1044,6 +1048,9 @@ class BasePlayer:
         surveyDiscoveries = {}
         if 'surveyDiscoveries' in jsonObj:
             surveyDiscoveries = {p: [Terrain(t) for t in l] for p, l in jsonObj["surveyDiscoveries"].items()}
+        lastInvestigatedTile = None
+        if 'lastInvestigatedTile' in jsonObj:
+            lastInvestigatedTile = Tile.fromCoords(jsonObj["lastInvestigatedTile"])
         investigateCount = 0
         if "investigateCount" in jsonObj:
             investigateCount = jsonObj["investigateCount"]
@@ -1127,6 +1134,7 @@ class BasePlayer:
                    surveyHistory=surveyHistory,
                    searchHistory=searchHistory,
                    surveyDiscoveries=surveyDiscoveries,
+                   lastInvestigatedTile=lastInvestigatedTile,
                    investigateCount=investigateCount,
                    challengeCount=challengeCount,
                    aceStanding=aceStanding,
