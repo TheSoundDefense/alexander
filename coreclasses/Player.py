@@ -78,6 +78,7 @@ class BasePlayer:
                  breakPromotion: BreakPromotionReq = None,
                  surveyHistory: list[tuple[int, str]] = None,
                  searchHistory: list[tuple[int, str]] = None,
+                 surveyDiscoveries: dict[str, list[Terrain]] = None,
                  investigateCount: int = 0,
                  challengeCount: int = 0,
                  aceStanding: int = 0,
@@ -168,6 +169,7 @@ class BasePlayer:
         self.breakPromotion = breakPromotion
         self.surveyHistory = surveyHistory
         self.searchHistory = searchHistory
+        self.surveyDiscoveries = surveyDiscoveries if surveyDiscoveries else {}
         self.investigateCount = investigateCount
         self.challengeCount = challengeCount
         self.aceStanding = aceStanding
@@ -907,9 +909,11 @@ class BasePlayer:
         jsonObj["duelHistory"] = [duel.toJson() for duel in self.duelHistory]
         jsonObj["breakPromotion"] = None if not self.breakPromotion else self.breakPromotion.value
         if self.surveyHistory:
-            jsonObj["surveyHistory"] = self.surveyHistory
+            jsonObj["surveyHistory"] = [h for h in self.surveyHistory]
         if self.searchHistory:
-            jsonObj["searchHistory"] = self.surveyHistory
+            jsonObj["searchHistory"] = [h for h in self.searchHistory]
+        if self.surveyDiscoveries:
+            jsonObj["surveyDiscoveries"] = {p: [t.value for t in l] for p, l in self.surveyDiscoveries.items()}
         jsonObj["investigateCount"] = self.investigateCount
         jsonObj["challengeCount"] = self.challengeCount
         if self.aceStanding:
@@ -1022,6 +1026,9 @@ class BasePlayer:
         searchHistory = []
         if 'searchHistory' in jsonObj:
             searchHistory = jsonObj["searchHistory"]
+        surveyDiscoveries = {}
+        if 'surveyDiscoveries' in jsonObj:
+            surveyDiscoveries = {p: [Terrain(t) for t in l] for p, l in jsonObj["surveyDiscoveries"].items()}
         investigateCount = 0
         if "investigateCount" in jsonObj:
             investigateCount = jsonObj["investigateCount"]
@@ -1101,6 +1108,7 @@ class BasePlayer:
                    breakPromotion=breakPromotion,
                    surveyHistory=surveyHistory,
                    searchHistory=searchHistory,
+                   surveyDiscoveries=surveyDiscoveries,
                    investigateCount=investigateCount,
                    challengeCount=challengeCount,
                    aceStanding=aceStanding,
