@@ -226,6 +226,7 @@ class Pokemon:
                  battles: int,
                  registration: PkmnRegStatus,
                  starter: bool,
+                 shiny: bool,
                  ace: bool = False,
                  ball: str = ""):
         self.name = name
@@ -240,6 +241,7 @@ class Pokemon:
         self.battles = battles
         self.registration = registration
         self.starter = starter
+        self.shiny = shiny
         self.ace = ace
         self.ball = ball
 
@@ -418,6 +420,7 @@ class Pokemon:
         jsonObj["battles"] = self.battles
         jsonObj["registration"] = self.registration.value
         jsonObj["starter"] = self.starter
+        jsonObj["shiny"] = self.shiny
         jsonObj["ace"] = self.ace
         if self.ball:
             jsonObj["ball"] = self.ball
@@ -443,6 +446,9 @@ class Pokemon:
             battles = jsonObj["battles"]
             registration = PkmnRegStatus(jsonObj["registration"])
             starter = jsonObj["starter"]
+            shiny = False
+            if "shiny" in jsonObj:
+                shiny = jsonObj["shiny"]
             ace = jsonObj["ace"]
             ball = ""
             if "ball" in jsonObj:
@@ -459,6 +465,7 @@ class Pokemon:
                        battles=battles,
                        registration=registration,
                        starter=starter,
+                       shiny=shiny,
                        ace=ace,
                        ball=ball)
 
@@ -470,6 +477,7 @@ class Pokemon:
                        registration: PkmnRegStatus,
                        starter: bool = False,
                        ball: str = "",
+                       shiny: bool = False,
                        uid: str = "") -> 'Pokemon':
         if not uid:
             uid = str(uuid.uuid1())
@@ -485,6 +493,7 @@ class Pokemon:
                              battles=0,
                              registration=registration,
                              starter=starter,
+                             shiny=shiny,
                              ace=False,
                              ball=ball)
         newPokemon.createMoves()

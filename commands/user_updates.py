@@ -17,12 +17,12 @@ from coreclasses.GameState import GameState
 
 def game_end_check():
     gameState = GameState.load()
-    if gameState.turn <= 13:
+    if gameState.turn <= 20:
         return True, ""
     else:
         return False, ("The game is now over. The only permitted actions are "
-                       "ending your current turn and checking your player card.\n\n"
-                       "Thank you for journeying through Kalos with us!")
+                       "checking your player card, inventory or wallet.\n\n"
+                       "Thank you for journeying through Laurum with us!")
 
 
 def nickname_backend(userid, pokemon_id, new_name) -> dict:

@@ -2596,7 +2596,7 @@
     },
     "great-ball": {
         "name": "great-ball",
-        "displayName": "Great Ball ",
+        "displayName": "Great Ball",
         "lpCost": "900",
         "wildPointCost": 0,
         "types": [

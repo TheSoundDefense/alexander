@@ -17,3 +17,5 @@ class ActionType(StrEnum):
     OpenPack = "Open Pack"
     Catch = "Catch"
     Task = "Task"
+    AddSpecialization = "Add Specialization"
+    Investigate = "Investigate"

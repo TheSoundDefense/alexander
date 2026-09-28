@@ -115,6 +115,31 @@ def getSearchResult(terrain: Terrain,
 
     return (foundItems, typeShard, wildPoints, freeAction)
 
+def getBonuses(userid: str):
+    currentPlayer = CurrentPlayer.load(userid)
+    explorerLevel = currentPlayer.explorerLevel
+    bonusPoints = 0
+    if explorerLevel >= 2:
+        bonusPoints += 1
+    if explorerLevel >= 3:
+        bonusPoints += 1
+    if explorerLevel >= 5:
+        bonusPoints += 3
+    if explorerLevel >= 6:
+        bonusPoints += 1
+
+    basePlayer = BasePlayer.load(userid)
+    freeAction = False
+    if explorerLevel >= 7:
+        freeAction = True
+        for action in basePlayer.queuedActions:
+            if isinstance(action, SurveyAction) or isinstance(action, SearchAction):
+                if action.freeAction:
+                    freeAction = False
+                    break
+
+    return (bonusPoints, freeAction)
+
 def search_backend(userid: str):
     ok, err = search_checks(userid)
     if not ok:
@@ -151,9 +176,10 @@ def search_confirmed(userid: str, coords: str):
 
     searchChances = SearchTable[searchTile.terrain]
 
-    foundItems, typeShard, wildPoints, freeAction = getSearchResult(searchTile.terrain,
-                                                                    searchChances,
-                                                                    userid)
+    foundItems, typeShard, wildPoints = getSearchResult(searchTile.terrain,
+                                                        searchChances,
+                                                        userid)
+    bonusPoints, freeAction = getBonuses(userid)
 
     # If the player is standing on an undiscovered hidden biome, flip a
     # coin to see if they find it.
@@ -176,7 +202,7 @@ def search_confirmed(userid: str, coords: str):
     action = SearchAction(coords=coords,
                           foundItems=foundItems,
                           typeShard=typeShard,
-                          wildPoints=wildPoints,
+                          wildPoints=wildPoints+bonusPoints,
                           turn=GameState.load().turn,
                           resolved=resolved,
                           freeAction=freeAction,
@@ -290,9 +316,16 @@ def search_finalize(userid: str,
     searchResults.append(ItemCatalog[typeShard].displayName)
     searchResults.append("Oran Berry")
     searchResultString = "\n".join(searchResults)
+
+    bonusPoints, freeAction = getBonuses(userid)
+    bonusPointsMessage = ("." if bonusPoints == 0
+                          else f", plus {bonusPoints} additional Wild Points for your explorer prowess!")
+    freeActionMessage = ("" if not freeAction
+                         else "\n\nDue to your skills as an explorer, this fishing trip did not cost you an action!")
     embedMessage = (f"While searching on {searchTile.getDisplayString()}, you found:\n\n"
                     f"{searchResultString}\n\n"
-                    f"You gained 1 Trainer level and {wildPoints} Wild Points.")
+                    f"You gained 1 Trainer level and {wildPoints} Wild Points{bonusPointsMessage}"
+                    f"{freeActionMessage}")
     if hiddenCoords:
         hiddenTile = Tile.fromCoords(hiddenCoords).name
         hiddenMessage = ("\n\nAs you explored your surroundings, you found "

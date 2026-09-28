@@ -10,7 +10,7 @@ from coreclasses.Tile import Tile
 from enums.actions import ActionType
 from enums.battle import ResultReport
 from enums.items import Badge, Plushie
-from enums.pokemon import PkmnRegStatus
+from enums.pokemon import EnergyType, PkmnRegStatus
 from enums.player import Currency
 from enums.task import TaskType, TaskDifficulty
 from enums.world import Terrain
@@ -100,8 +100,12 @@ class PlayerAction(ABC):
             return RewardPokemonAction.fromJson(jsonObj)
         if actionType == ActionType.OpenPack:
             return OpenPackAction.fromJson(jsonObj)
+        if actionType == ActionType.Catch:
+            return CatchAction.fromJson(jsonObj)
         if actionType == ActionType.Task:
             return TaskAction.fromJson(jsonObj)
+        if actionType == ActionType.AddSpecialization:
+            return AddSpecializationAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -1347,6 +1351,7 @@ class CatchAction(PlayerAction):
                  ball: str,
                  remainingCatches: int,
                  caughtPokemon: Pokemon | None = None,
+                 secondSpecialization: EnergyType | None = None,
                  locked: bool = False,
                  actionId: str = None):
         super().__init__(turn, actionId)
@@ -1356,6 +1361,7 @@ class CatchAction(PlayerAction):
         self.ball = ball
         self.remainingCatches = remainingCatches
         self.caughtPokemon = caughtPokemon
+        self.secondSpecialization = secondSpecialization
         self.locked = locked
         self.actionType = ActionType.Catch
 
@@ -1387,7 +1393,10 @@ class CatchAction(PlayerAction):
         species = SpeciesMap[self.species].displayName
         biome = self.biome.value
         remaining = "" if self.remainingCatches == 0 else f" ({self.remainingCatches} remaining)"
-        return f"Used {ballStr} {verbString} {article} {species} in {biome}{remaining}"
+        specString = (f" and chose {self.secondSpecialization.value} as a second specialization"
+                      if self.secondSpecialization
+                      else "")
+        return f"Used {ballStr} {verbString} {article} {species} in the {biome} biome{remaining}{specString}"
 
     def lockAction(self):
         self.locked = True
@@ -1396,6 +1405,8 @@ class CatchAction(PlayerAction):
         if not self.resolved:
             return
         if self.remainingCatches > 0:
+            if self.species not in player.catches:
+                player.catches[self.species] = {}
             player.catches[self.species][self.biome] = self.remainingCatches
         else:
             # Remove this biome from this species's catches.
@@ -1418,8 +1429,16 @@ class CatchAction(PlayerAction):
                     player.box.append(self.caughtPokemon)
             else:
                 player.box.append(self.caughtPokemon)
+        # If the player chose a second specialization, add it.
+        if self.secondSpecialization:
+            if len(player.types) == 2:
+                raise ValueError("Player already has two specializations.")
+            player.types.append(self.secondSpecialization)
         # Remove the ball used.
         player.removeItem(Item(self.ball, 1))
+        # If a Heavy Ball was used, use 5 movement.
+        if self.ball == "heavy-ball":
+            player.useMovement(5)
         # Increment the player level.
         player.level += 1
 
@@ -1435,6 +1454,8 @@ class CatchAction(PlayerAction):
         jsonObj["remainingCatches"] = self.remainingCatches
         if self.caughtPokemon:
             jsonObj["caughtPokemon"] = self.caughtPokemon.toJson()
+        if self.secondSpecialization:
+            jsonObj["secondSpecialization"] = self.secondSpecialization.value
         jsonObj["locked"] = self.locked
         return jsonObj
 
@@ -1450,6 +1471,9 @@ class CatchAction(PlayerAction):
         caughtPokemon = None
         if "caughtPokemon" in jsonObj:
             caughtPokemon = Pokemon.fromJson(jsonObj["caughtPokemon"])
+        secondSpecialization = None
+        if "secondSpecialization" in jsonObj:
+            secondSpecialization = EnergyType(jsonObj["secondSpecialization"])
         locked = jsonObj["locked"]
         return cls(actionId=actionId,
                    turn=turn,
@@ -1459,6 +1483,7 @@ class CatchAction(PlayerAction):
                    ball=ball,
                    remainingCatches=remainingCatches,
                    caughtPokemon=caughtPokemon,
+                   secondSpecialization=secondSpecialization,
                    locked=locked)
 
 # Task
@@ -1560,4 +1585,60 @@ class TaskAction(PlayerAction):
                    taskId=taskId,
                    difficulty=difficulty,
                    toRemove=toRemove,
+                   turn=turn)
+
+# AddSpecialization
+
+class AddSpecializationAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 type: EnergyType,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.type = type
+        self.actionType = ActionType.AddSpecialization
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        return f"Decided to become a {self.type.value} specialist"
+
+    def lockAction(self):
+        self.locked = True
+
+    def updatePlayer(self, player):
+        player.types.append(self.type)
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["type"] = self.type.value
+        jsonObj["turn"] = self.turn
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
+        type = EnergyType(jsonObj["type"])
+        turn = jsonObj["turn"]
+        return cls(actionId=actionId,
+                   type=type,
                    turn=turn)
