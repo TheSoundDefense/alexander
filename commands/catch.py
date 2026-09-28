@@ -94,7 +94,12 @@ def catch_checks(userid: str, pokemon: str, ball: str):
     gameState = GameState.load()
     currentPlayer = CurrentPlayer.load(userid)
     biome = currentPlayer.currentTile.terrain
-    if pokemon not in gameState.getPokemonInBiome(biome):
+    catchablePokemon = []
+    for pkmn, biomes in currentPlayer.surveyDiscoveries.items():
+        if biome in biomes:
+            catchablePokemon.append(pkmn)
+    catchablePokemon.extend(gameState.getPokemonInBiome(biome))
+    if pokemon not in catchablePokemon:
         return False, "That Pokemon has not been reported in this location."
 
     if not currentPlayer.getItem(ball):
@@ -385,6 +390,11 @@ def catchablepokemon4autocomplete(userid: str) -> list[dict]:
     currentBiome = currentPlayer.currentTile.terrain
     gameState = GameState.load()
     catchablePokemon = gameState.getPokemonInBiome(currentBiome)
+    playerSurveys = currentPlayer.surveyDiscoveries
+    for pokemon, biomes in playerSurveys.items():
+        if currentBiome in biomes:
+            if pokemon not in catchablePokemon:
+                catchablePokemon.append(pokemon)
     options = []
     for pokemon in catchablePokemon:
         pokemonName = SpeciesMap[pokemon].displayName

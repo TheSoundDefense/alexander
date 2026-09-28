@@ -870,6 +870,13 @@ class SurveyAction(PlayerAction):
         player.level += 1
         player.currency[Currency.WildsPoints] += self.wildPoints
         player.surveyHistory.append((self.turn, self.coords))
+        currentTile = Tile.fromCoords(self.coords)
+        if self.surveyResults:
+            for pokemon in self.surveyResults:
+                if pokemon not in player.surveyDiscoveries:
+                    player.surveyDiscoveries[pokemon] = []
+                if currentTile.terrain not in player.surveyDiscoveries[pokemon]:
+                    player.surveyDiscoveries[pokemon].append(currentTile.terrain)
 
     def toJson(self) -> dict:
         jsonObj = {}

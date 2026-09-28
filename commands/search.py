@@ -95,25 +95,8 @@ def getSearchResult(terrain: Terrain,
     typeShard = rollSearchResult(chances=typeShardTable)
 
     wildPoints = randint(1, 6)
-    basePlayer = BasePlayer.load(userid)
-    if explorerLevel >= 2:
-        wildPoints += 1
-    if explorerLevel >= 3:
-        wildPoints += 1
-    if explorerLevel >= 5:
-        wildPoints += 3
-    if explorerLevel >= 6:
-        wildPoints += 1
-    freeAction = False
-    if explorerLevel >= 7:
-        freeAction = True
-        for action in basePlayer.queuedActions:
-            if isinstance(action, SurveyAction) or isinstance(action, SearchAction):
-                if action.freeAction:
-                    freeAction = False
-                    break
 
-    return (foundItems, typeShard, wildPoints, freeAction)
+    return (foundItems, typeShard, wildPoints)
 
 def getBonuses(userid: str):
     currentPlayer = CurrentPlayer.load(userid)
