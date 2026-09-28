@@ -1056,7 +1056,7 @@ async def turn_in_task(ctx: SlashContext, task: str, pokemon1: str = None, pokem
               opt_type=OptionType.INTEGER, required=True)
 @slash_option(name="instructions", description="What instructions would you write out for completing the task? "
                                                "(automated if left blank)",
-              opt_type=OptionType.STRING, required=False)
+              opt_type=OptionType.STRING, required=True)
 @slash_option(name="terrain1", description="Specify a terrain players can search/survey in to complete this quest",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
 @slash_option(name="terrain2", description="Specify a terrain players can search/survey in to complete this quest",
@@ -1131,7 +1131,7 @@ async def create_survey_search_task(ctx: SlashContext, survey_or_search:str, tas
               choices=[SlashCommandChoice(name=str(t.value), value=t.name) for t in EnergyType])
 @slash_option(name="instructions", description="What instructions would you write out for completing the task? "
                                                "(automated if left blank)",
-              opt_type=OptionType.STRING, required=False)
+              opt_type=OptionType.STRING, required=True)
 @slash_option(name="type2", description="Specify a type of pokemon trainers can turn in to complete this quest",
               opt_type=OptionType.STRING, required=False,
               choices=[SlashCommandChoice(name=str(t.value), value=t.name) for t in EnergyType])
@@ -1186,7 +1186,7 @@ async def create_catch_task(ctx: SlashContext, task_id: str, turn_available: int
               opt_type=OptionType.INTEGER, required=True)
 @slash_option(name="instructions", description="What instructions would you write out for completing the task? "
                                                "(automated if left blank)",
-              opt_type=OptionType.STRING, required=False)
+              opt_type=OptionType.STRING, required=True)
 @slash_option(name="item2", description="Specify an item trainers must turn in to complete this quest",
               opt_type=OptionType.STRING, required=False, autocomplete = True)
 @slash_option(name="item2_quantity", description="How many of item2 must be turned in?",
