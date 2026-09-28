@@ -11,6 +11,8 @@ from commands.user_updates import (nickname_backend, sprite_override_backend, my
 from commands.battle_management import (battle_backend, respond_backend, cancel_backend, cancel_rated_backend,
                                         report_results_backend, close_rated_signups_backend, leader_rated_input_backend,
                                         trainers4autocomplete, mybattles4autocomplete, reset_rated_signups_backend)
+from commands.catch import (catch_backend, catch_confirmed, catch_select_slot, catch_select_specialization, catch_status_backend,
+                            catchablepokemon4autocomplete, catchesinprogress4autocomplete, pokeballs4autocomplete)
 from commands.challenge import (challenge_backend, complete_gym_challenge_backend, gymchallengers4autocomplete,
                                 plushies4autocomplete)
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
@@ -829,6 +831,61 @@ async def search_remove_item_callback(ctx: ComponentContext, normalizedItem: str
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""catch"""
+
+
+@explore.subcommand(sub_cmd_name="catch",
+                    sub_cmd_description="Make progress toward catching a Pokemon in this biome.")
+@slash_option(name="pokemon", description="Which Pokemon are you trying to catch?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="ball", description="Which Poke Ball will you use to catch?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def catch_command(ctx: SlashContext, pokemon: str, ball: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = catch_backend(userid=str(ctx.author_id),
+                                  pokemon=pokemon,
+                                  ball=ball)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("catchconfirmation")
+async def catch_callback(ctx: ComponentContext, normalizedPokemon: str, normalizedBall: str):
+    await ctx.defer(edit_origin=True)
+
+    pokemon = normalizedPokemon.replace("_","-")
+    ball = normalizedBall.replace("_","-")
+
+    return_fields = catch_confirmed(userid=str(ctx.author_id),
+                                    pokemon=pokemon,
+                                    ball=ball)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_button_callback("catchregistration")
+async def catch_registration_callback(ctx: ComponentContext, regStatus: str):
+    await ctx.defer(edit_origin=True)
+
+    return_fields = catch_select_slot(userid=str(ctx.author_id),
+                                      regStatus=regStatus)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_button_callback("catchspecialization")
+async def catch_specialization_callback(ctx: ComponentContext, selection: str):
+    await ctx.defer(edit_origin=True)
+    
+    return_fields = catch_select_specialization(userid=str(ctx.author_id),
+                                                selection=selection)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """fishing"""
 
 
@@ -1215,6 +1272,27 @@ def autocomplete_fishing_tiles(ctx: AutocompleteContext):
     tiles = fishingtiles4autocomplete(str(ctx.author_id))
 
     return tiles
+
+@autocomplete_field(catch_command, "pokemon")
+@autocomplete_handler()
+def autocomplete_catchable_pokemon(ctx: AutocompleteContext):
+    """Fetch a list of Pokemon to be caught on this tile."""
+
+    pokemon = catchablepokemon4autocomplete(str(ctx.author_id))
+
+    return pokemon
+
+@autocomplete_field(catch_command, "ball")
+@autocomplete_handler()
+def autocomplete_usable_balls(ctx: AutocompleteContext):
+    """Fetch a list of Poke Balls usable on this tile."""
+
+    species = ""
+    if len(ctx.args) == 2:
+        species = ctx.args[0]
+    balls = pokeballs4autocomplete(str(ctx.author_id), species)
+
+    return balls
 
 # -------------------------------------------------------------------------------------------------------------------- #
 
