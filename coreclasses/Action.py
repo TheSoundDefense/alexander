@@ -600,14 +600,12 @@ class DuelAction(PlayerAction):
         battleId = jsonObj["battleId"]
         result = jsonObj["result"]
         free = jsonObj["free"]
-        actionType = jsonObj["actionType"]
         return cls(opponent_id=opponent_id,
                    opponent_name=opponent_name,
                    turn=turn,
                    battleId=battleId,
                    result=result,
                    free=free,
-                   actionType=actionType,
                    actionId=actionId)
 
 
@@ -703,13 +701,11 @@ class DuelReceiveAction(PlayerAction):
         turn = jsonObj["turn"]
         battleId = jsonObj["battleId"]
         result = jsonObj["result"]
-        actionType = jsonObj["actionType"]
         return cls(opponent_id=opponent_id,
                    opponent_name=opponent_name,
                    turn=turn,
                    battleId=battleId,
                    result=result,
-                   actionType=actionType,
                    actionId=actionId)
 
 # Move
@@ -870,6 +866,8 @@ class SurveyAction(PlayerAction):
         currentTile = Tile.fromCoords(self.coords)
         if self.surveyResults:
             for pokemon in self.surveyResults:
+                if not pokemon:
+                    continue
                 if pokemon not in player.surveyDiscoveries:
                     player.surveyDiscoveries[pokemon] = []
                 if currentTile.terrain not in player.surveyDiscoveries[pokemon]:
@@ -971,6 +969,8 @@ class SearchAction(PlayerAction):
     def updatePlayer(self, player):
         if self.resolved:
             for itemName in self.foundItems:
+                if not itemName:
+                    continue
                 item = Item(itemName, 1)
                 player.addItem(item)
             player.addItem(Item(self.typeShard, 1))
