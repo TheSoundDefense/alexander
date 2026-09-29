@@ -84,7 +84,7 @@ def endturn_backend():
     # Reset gamestate files for new turn
     reset_rated_signups_backend()
     activeBattles = ActiveBattles.load()
-    activeBattles.battles = []
+    activeBattles.battles = {}
     finishedBattles = FinishedBattles.load()
     finishedBattles.battles = []
 

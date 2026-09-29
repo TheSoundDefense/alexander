@@ -842,14 +842,14 @@ class RatedPool:
 
 @dataclass
 class ActiveBattles:
-    battles: list[Battle]
+    battles: dict[str, Battle]
 
     def toJson(self):
-        return [battle.toJson for battle in self.battles]
+        return {battleId: battle.toJson() for battleId, battle in self.battles.items()}
 
     @classmethod
     def fromJson(cls, jsonObj) -> ActiveBattles:
-        battles = [Battle.fromJson(jsonObj[battle]) for battle in jsonObj]
+        battles = {battleId: Battle.fromJson(jsonObj[battle]) for battleId, battle in jsonObj}
         return cls(battles=battles)
 
     def save(self):
