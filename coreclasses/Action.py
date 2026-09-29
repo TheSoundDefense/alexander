@@ -409,9 +409,7 @@ class RatedBattleAction(PlayerAction):
 
             # Level up the trainer and their pokemon
             player.level += 1
-            pkmnList = player.team[:]
-            for pkmn in pkmnList:
-                pkmn.level += 1
+            player.addPokemonLevel()
 
             # Add Ace Standing
             if self.result == ResultReport.Loss:
@@ -1320,11 +1318,11 @@ class OpenPackAction(PlayerAction):
 
     @property
     def skippable(self) -> bool:
-        return True
+        return False
 
     @property
     def isActionLocked(self) -> bool:
-        return True
+        return False
 
     @property
     def displayString(self) -> str:
@@ -1571,6 +1569,9 @@ class TaskAction(PlayerAction):
         # If players get 40 LP per turn per task done after lab assistant level 4
         if player.labAssistantLevel >= 4:
             player.internTaskCount += 1
+
+        # Add levels
+        player.level += 2
 
         # Add task to completed tasks list
         if self.difficulty == TaskDifficulty.Basic:
