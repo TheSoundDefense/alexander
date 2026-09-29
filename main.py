@@ -1005,19 +1005,19 @@ async def mycards(ctx: SlashContext):
                 sub_cmd_description="Turn in a task given to you by Maya")
 @slash_option(name="task", description="Select a task to turn in",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
-@slash_option(name="pokemon1", description="(For catching tasks) Select a pokemon to give to Maya",
+@slash_option(name="pokemon1", description="(For tasks that involve turning in caught Pokemon) Select a Pokemon to give to Maya",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
-@slash_option(name="pokemon2", description="(For catching tasks) Select a pokemon to give to Maya",
+@slash_option(name="pokemon2", description="(For tasks that involve turning in caught Pokemon) Select a Pokemon to give to Maya",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
-@slash_option(name="pokemon3", description="(For catching tasks) Select a pokemon to give to Maya",
+@slash_option(name="pokemon3", description="(For tasks that involve turning in caught Pokemon) Select a Pokemon to give to Maya",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
-@slash_option(name="pokemon4", description="(For catching tasks) Select a pokemon to give to Maya",
+@slash_option(name="pokemon4", description="(For tasks that involve turning in caught Pokemon) Select a Pokemon to give to Maya",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
-@slash_option(name="pokemon5", description="(For catching tasks) Select a pokemon to give to Maya",
+@slash_option(name="pokemon5", description="(For tasks that involve turning in caught Pokemon) Select a Pokemon to give to Maya",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
-@slash_option(name="pokemon6", description="(For catching tasks) Select a pokemon to give to Maya",
+@slash_option(name="pokemon6", description="(For tasks that involve turning in caught Pokemon) Select a Pokemon to give to Maya",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
-@slash_option(name="pokemon7", description="(For catching tasks) Select a pokemon to give to Maya",
+@slash_option(name="pokemon7", description="(For tasks that involve turning in caught Pokemon) Select a Pokemon to give to Maya",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
 @command_handler
 async def turn_in_task(ctx: SlashContext, task: str, pokemon1: str = None, pokemon2: str = None, pokemon3: str = None,
