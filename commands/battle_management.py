@@ -8,7 +8,8 @@ from coreclasses.Action import (NormalBattleAction, NormalMultiBattleAction, Rat
 from enums.battle import BattleType, ResultReport
 from enums.actions import ActionType
 from enums.messages import ReturnField
-from utils.message_utils import error_embed, CardType, PlayerMessage
+from utils.action_guards import execute_single_player_checks, ActionGuard
+from utils.message_utils import error_embed, CardType, PlayerMessage, format_list_with_and
 from utils.registry import PlayerRegistry
 
 
@@ -41,6 +42,14 @@ def create_battle(battleType: BattleType, turn: int, senderId: str, senderName: 
 
 def battle_backend(battleType: BattleType, senderId: str, opponentId: str = None,
                    allyId: str = None, opponent2Id: str = None):
+    # Perform basic checks.
+    checks = ActionGuard.MidAction()
+    if battleType == BattleType.Rated or battleType == BattleType.Duel:
+        checks += ActionGuard.ProfessionActionsRemaining
+    ok, err = execute_single_player_checks(senderId, checks)
+    if not ok:
+        return error_embed(err)
+
     # Sanitize inputs and gather basic info
     if senderId == opponentId:
         return error_embed("You can't battle yourself!")
@@ -69,8 +78,6 @@ def battle_backend(battleType: BattleType, senderId: str, opponentId: str = None
             opponent2 = BasePlayer.load(opponent2Id)
         except PlayerNotFoundException:
             return error_embed("Your opponent 2 input was invalid. Please select from the dropdown.")
-
-    # TODO: add action guards (endgame? ActionCount)
 
     # Rated battle requests are sent to the rated battle pool for later matchmaking.
     # This can't be done if matchmaking is closed
@@ -213,8 +220,14 @@ def cancel_backend(userid: str, battleId: str):
     for playerId in battle.participants:
         player = BasePlayer.load(playerId)
         action = [action for action in player.queuedActions
-                  if hasattr(action, 'battleId') and action.battleId == battle.battleId][0]
-        player.queuedActions.remove(action)
+                  if hasattr(action, 'battleId') and action.battleId == battle.battleId]
+        if action:
+            action = action[0]
+            player.queuedActions.remove(action)
+        else:
+            print(f"An active_battles entry was created but not the corresponding actions. The entry has been erased.\n"
+                  f"The participants were "
+                  f"{format_list_with_and([battle.participants[p] for p in battle.participants])}.")
         player.save()
     battle.delete()
 
