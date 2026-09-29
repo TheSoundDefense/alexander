@@ -476,7 +476,7 @@ class BasePlayer:
         """Increase the player's pokemon level and the levels of all their pokemon at the same time"""
         self.pokemonLevel += 1
         for pkmn in self.team:
-            pkmn.updateMoves(pkmn.level, pkmn.level + 1)
+            pkmn.updateMoves(pkmn.level, 1)
             pkmn.level += 1
 
     def getPokemon(self, pokemonId: str) -> Pokemon:
