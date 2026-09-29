@@ -110,7 +110,8 @@ def getSurveyResult(surveyTile: Tile,
         rolls = 3
     elif explorerLevel >= 2:
         rolls = 2
-    if surveyTile.terrain != currentPlayer.lastInvestigatedTile.terrain:
+    if (not not currentPlayer.lastInvestigatedTile and
+        surveyTile.terrain != currentPlayer.lastInvestigatedTile.terrain):
         rolls += 1
     for _ in range(rolls):
         pokemon = rollSurveyResult(terrain=surveyTile.terrain,
@@ -152,7 +153,8 @@ def getSearchResult(searchTile: Tile,
     explorerLevel = currentPlayer.explorerLevel
     if explorerLevel >= 3:
         rolls = 4
-    if searchTile != currentPlayer.lastInvestigatedTile:
+    if (not not currentPlayer.lastInvestigatedTile and
+        searchTile != currentPlayer.lastInvestigatedTile):
         rolls += 1
     if searchTile.terrain != Terrain.EmptyDesert:
         for _ in range(rolls):
@@ -200,16 +202,16 @@ def investigate_checks(userid: str):
     return True, ''
 
 def investigate_backend(userid: str):
-    ok, err = investigate_checks(userid)
-    if not ok:
-         return error_embed(err)
-
     # Look for an unresolved InvestigateAction. If one exists, send out the
     # buttons again.
     basePlayer = BasePlayer.load(userid)
     for action in reversed(basePlayer.queuedActions):
         if isinstance(action, InvestigateAction) and not action.resolved:
             return investigate_create_drop_buttons(action.foundItems, action.actionId)
+
+    ok, err = investigate_checks(userid)
+    if not ok:
+         return error_embed(err)
 
     searchCoords = CurrentPlayer.load(userid).currentTile.getCoordsString()
     normalizedCoords = searchCoords.replace(",","__").replace("-","_")
@@ -242,11 +244,6 @@ def investigate_confirmed(userid: str, coords: str):
                                                         userid)
     bonusPoints = getBonusPoints(userid)
 
-    # If there are three or fewer items found, we can consider the action
-    # resolved, and we'll add on survey results before returning.
-    # Otherwise, it is unresolved, and the player needs to be prompted
-    # to discard an item.
-    resolved = len(foundItems) < 4
     basePlayer = BasePlayer.load(userid)
     action = InvestigateAction(coords=coords,
                                surveyResults=[],
@@ -254,14 +251,14 @@ def investigate_confirmed(userid: str, coords: str):
                                typeShard=typeShard,
                                wildPoints=wildPoints+bonusPoints,
                                turn=GameState.load().turn,
-                               resolved=resolved)
+                               resolved=False)
     basePlayer.queueAction(action)
     basePlayer.save()
 
     # If there are three or fewer items found, we can move right to
     # the survey portion. Otherwise, we need to prompt the player to
     # discard an item.
-    if resolved:
+    if len(foundItems) < 4:
         return investigate_add_survey_results(userid=userid,
                                               investigateTile=investigateTile,
                                               actionId=action.actionId)
@@ -324,16 +321,15 @@ def investigate_remove_item(userid: str,
         else:
             finalFoundItems.append(item)
 
-    # Set the new item list in the action and resolve it.
+    # Set the new item list in the action.
     investigateAction.foundItems = finalFoundItems
-    investigateAction.resolved = True
     basePlayer.save()
 
     # Move to adding survey results.
     investigateTile = Tile.fromCoords(investigateCoords)
     return investigate_add_survey_results(userid=userid,
                                           investigateTile=investigateTile,
-                                          action=actionId)
+                                          actionId=actionId)
 
 def investigate_add_survey_results(userid: str,
                                    investigateTile: Tile,
@@ -367,11 +363,12 @@ def investigate_add_survey_results(userid: str,
             if isinstance(action, SurveyAction) or isinstance(action, InvestigateAction):
                 forceNew = False
 
-    surveyedPokemon = getSurveyResult(investigateTile.terrain,
+    surveyedPokemon = getSurveyResult(investigateTile,
                                       surveyChances,
                                       userid,
                                       forceNew)
-    action.surveyResults = surveyedPokemon
+    investigateAction.surveyResults = surveyedPokemon
+    investigateAction.resolved = True
     basePlayer.save()
 
     return investigate_finalize(userid=userid,
