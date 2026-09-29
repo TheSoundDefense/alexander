@@ -15,7 +15,7 @@ from commands.catch import (catch_backend, catch_confirmed, catch_select_slot, c
                             catchablepokemon4autocomplete, catchesinprogress4autocomplete, pokeballs4autocomplete)
 from commands.challenge import (challenge_backend, complete_gym_challenge_backend, gymchallengers4autocomplete,
                                 plushies4autocomplete)
-from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
+from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lock_all_players_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
 from commands.move import move_backend, movedestinations4autocomplete
 from commands.inventory import inventory_display, mycards_backend
 from commands.reward import (professionLv2_reward_backend, thirdBadge_reward_backend, first_stages4autocomplete,
@@ -33,7 +33,8 @@ from commands.wallet import wallet_display
 from commands.choose_second_specialization import choose_second_specialization
 from coreclasses.Tile import WorldMap
 from data_private import (gm_userid, cogm_userids, private_bot_token, leader_alerts_channel, leader_userids_dict,
-                          gm_alerts_channel, announcements_channel, lab_assistant_alerts_channel, players_role)
+                          gm_alerts_channel, announcements_channel, lab_assistant_alerts_channel, players_role,
+                          backup_admin_userids)
 from enums.battle import BattleType
 from enums.items import Badge, Plushie
 from enums.messages import CardType, ReturnField
@@ -89,7 +90,9 @@ def is_admin():
     """This command may only be ran by an admin."""
 
     async def check(ctx: BaseContext) -> bool:
-        return ctx.author_id in cogm_userids or ctx.author_id == gm_userid
+        return (ctx.author_id in cogm_userids
+                or ctx.author_id == gm_userid
+                or ctx.author_id in backup_admin_userids)
 
     return check
 
@@ -100,6 +103,7 @@ def is_gym_leader():
     async def check(ctx: BaseContext) -> bool:
         return (ctx.author_id in leader_userids_dict or
                 ctx.author_id in cogm_userids or
+                ctx.author_id in backup_admin_userids or
                 ctx.author_id == gm_userid)
 
     return check
@@ -1299,6 +1303,28 @@ async def unlock_player(ctx: SlashContext, player: str):
     await ctx.defer(ephemeral=True)
 
     return_fields = lock_player_backend(userid=player, lockingPlayer=False)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@base_admin_command.subcommand(sub_cmd_name="lock_all_players",
+                               sub_cmd_description="Lock all player for editing, so they cannot take any actions.")
+@check(is_admin())
+async def lock_all_players(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = lock_all_players_backend(lockingPlayers=True)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@base_admin_command.subcommand(sub_cmd_name="unlock_all_players",
+                               sub_cmd_description="Unlock all player for editing, so they can take actions again.")
+@check(is_admin())
+async def unlock_all_players(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = lock_all_players_backend(lockingPlayers=False)
 
     await process_return_fields(ctx, return_fields)
 

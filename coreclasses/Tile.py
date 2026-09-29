@@ -47,6 +47,8 @@ class Tile:
             return Tile.fromCoords(counterCoords)
         hiddenCoords = f"{self.getCoordsString()}-h"
         if hiddenCoords in WorldMap:
+            if not GameState.load().isHiddenBiomeDiscovered(hiddenCoords):
+                return None
             return Tile.fromCoords(hiddenCoords)
         return None
 

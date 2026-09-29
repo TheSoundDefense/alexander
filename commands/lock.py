@@ -30,6 +30,30 @@ def lock_player_backend(userid: str, lockingPlayer: bool) -> dict:
     }
 
 
+def lock_all_players_backend(lockingPlayers: bool) -> dict:
+    try:
+        lockMsg = "locked"
+        if lockingPlayers:
+            BasePlayerCache.lockAll()
+            CurrentPlayerCache.lockAll()
+        else:
+            BasePlayerCache.unlockAll()
+            CurrentPlayerCache.unlockAll()
+            lockMsg = "unlocked"
+    except TimeoutException:
+        errMessage = ("Timed out while waiting to lock all players. "
+                      "Some player locks could not be acquired. "
+                      "Please try again.")
+        return {
+            ReturnField.Message: errMessage
+        }
+    
+    successMessage = f"All players have been {lockMsg}."
+    return {
+        ReturnField.Message: successMessage
+    }
+
+
 def lock_file_backend(filename: str, lockingFile: bool) -> dict:
     filepath = Path("gamestate") / filename
     try:
