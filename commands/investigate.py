@@ -242,14 +242,13 @@ def investigate_confirmed(userid: str, coords: str):
     foundItems, typeShard, wildPoints = getSearchResult(investigateTile,
                                                         searchChances,
                                                         userid)
-    bonusPoints = getBonusPoints(userid)
 
     basePlayer = BasePlayer.load(userid)
     action = InvestigateAction(coords=coords,
                                surveyResults=[],
                                foundItems=foundItems,
                                typeShard=typeShard,
-                               wildPoints=wildPoints+bonusPoints,
+                               wildPoints=wildPoints,
                                turn=GameState.load().turn,
                                resolved=False)
     basePlayer.queueAction(action)
@@ -363,11 +362,14 @@ def investigate_add_survey_results(userid: str,
             if isinstance(action, SurveyAction) or isinstance(action, InvestigateAction):
                 forceNew = False
 
+    bonusPoints = getBonusPoints(userid)
+
     surveyedPokemon = getSurveyResult(investigateTile,
                                       surveyChances,
                                       userid,
                                       forceNew)
     investigateAction.surveyResults = surveyedPokemon
+    investigateAction.wildPoints += bonusPoints
     investigateAction.resolved = True
     basePlayer.save()
 
