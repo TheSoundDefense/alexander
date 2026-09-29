@@ -68,6 +68,7 @@ def endturn_backend():
 
         # Set max movement
         endPlayer.movement = endPlayer.baseMovement
+        endPlayer.routeMovement = endPlayer.baseRouteMovement
 
         endPlayers[userid] = endPlayer
 
