@@ -548,6 +548,8 @@ class DuelAction(PlayerAction):
             player.addPokemonLevel()
             player.addPokemonLevel()
 
+            # Base money
+            player.currency[Currency.LeaguePoints] += 250
             # +Money if over break level 4
             if breakLevel >= 4:
                 player.currency[Currency.LeaguePoints] += 250
@@ -663,6 +665,8 @@ class DuelReceiveAction(PlayerAction):
 
             # Goodies
             player.currency[Currency.LeaguePoints] += 125
+            if player.teamBreakLevel >= 4:
+                player.currency[Currency.LeaguePoints] += 125
             player.packsToOpen += 1
 
             # Increase the battle count of all battle pokemon in the player's party

@@ -505,6 +505,8 @@ class Duel(Battle):
                 packs += 1
 
             money = 250
+            if player.teamBreakLevel >= 4:
+                money += 250
             if action.free:
                 money += 100
 
@@ -512,8 +514,11 @@ class Duel(Battle):
             money_string = f"\nYou collected {money} LP!"
             level_string = "\nYour pokemon gained two levels!"
         else:
+            money = 125
+            if player.teamBreakLevel >= 4:
+                money += 125
             packs_string = "\nYou got a booster pack! Open it and see what you get."
-            money_string = "\nYou got 125 LP for participating!"
+            money_string = f"\nYou got {money} LP for participating!"
             level_string = ""
         stipend_string = f"\nYou have received your stipend of {stipend} LP!" if stipend else ""
 
