@@ -1030,7 +1030,7 @@ class BasePlayer:
         movement = jsonObj["movement"]
         routeMovement = jsonObj["routeMovement"]
         rideBonusUsed = jsonObj["rideBonusUsed"]
-        taxisRidden = jsonObj["taxisRidden"]
+        taxisRidden = jsonObj["taxisRidden"] if 'taxisRidden' in jsonObj else 0
         currency = {Currency(k): v for k, v in jsonObj["currency"].items()}
         team = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["team"]]
         box = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["box"]]
