@@ -545,9 +545,8 @@ class DuelAction(PlayerAction):
             player.stipend = True
 
             # Level up the trainer's pokemon
-            pkmnList = player.team[:]
-            for pkmn in pkmnList:
-                pkmn.level += 2
+            player.addPokemonLevel()
+            player.addPokemonLevel()
 
             # +Money if over break level 4
             if breakLevel >= 4:
