@@ -304,7 +304,7 @@ def search_finalize(userid: str,
     bonusPointsMessage = ("." if bonusPoints == 0
                           else f", plus {bonusPoints} additional Wild Points for your explorer prowess!")
     freeActionMessage = ("" if not freeAction
-                         else "\n\nDue to your skills as an explorer, this fishing trip did not cost you an action!")
+                         else "\n\nDue to your skills as an explorer, this search did not cost you an action!")
     embedMessage = (f"While searching on {searchTile.getDisplayString()}, you found:\n\n"
                     f"{searchResultString}\n\n"
                     f"You gained 1 Bond level and {wildPoints} Wild Points{bonusPointsMessage}"

@@ -18,6 +18,7 @@ from commands.challenge import (challenge_backend, complete_gym_challenge_backen
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lock_all_players_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
 from commands.move import move_backend, movedestinations4autocomplete
 from commands.inventory import inventory_display, mycards_backend
+from commands.investigate import investigate_backend, investigate_confirmed, investigate_remove_item
 from commands.reward import (professionLv2_reward_backend, thirdBadge_reward_backend, first_stages4autocomplete,
                              profession2_prizes4autocomplete)
 from commands.search import search_backend, search_confirmed, search_remove_item
@@ -877,6 +878,45 @@ async def search_remove_item_callback(ctx: ComponentContext, normalizedItem: str
     return_fields = search_remove_item(userid=str(ctx.author_id),
                                        removedItem=removedItem,
                                        actionId=actionId)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""investigate"""
+
+
+@explore.subcommand(sub_cmd_name="investigate",
+                    sub_cmd_description="Look for useful items and new Pokemon in your current location.")
+@command_handler
+async def investigate_command(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = investigate_backend(userid=str(ctx.author_id))
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("investigateconfirmation")
+async def investigate_callback(ctx: ComponentContext, normalizedCoords: str):
+    await ctx.defer(edit_origin=True)
+
+    coords = normalizedCoords.replace("__",",").replace("_","-")
+    return_fields = investigate_confirmed(userid=str(ctx.author_id),
+                                          coords=coords)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_button_callback("investigateitemselect")
+async def investigate_remove_item_callback(ctx: ComponentContext, normalizedItem: str, normalizedActionId: str):
+    await ctx.defer(edit_origin=True)
+
+    removedItem = normalizedItem.replace("_","-")
+    actionId = normalizedActionId.replace("_","-")
+    return_fields = investigate_remove_item(userid=str(ctx.author_id),
+                                            removedItem=removedItem,
+                                            actionId=actionId)
 
     await process_return_fields(ctx, return_fields)
 

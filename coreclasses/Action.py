@@ -59,10 +59,6 @@ class PlayerAction(ABC):
         pass
 
     @abstractmethod
-    def lockAction(self):
-        pass
-
-    @abstractmethod
     def updatePlayer(self, player):
         # This function applies the changes to the provided CurrentPlayer
         # object. Most of the time, this will be a copy of the
@@ -108,6 +104,8 @@ class PlayerAction(ABC):
             return AddSpecializationAction.fromJson(jsonObj)
         if actionType == ActionType.Study:
             return StudyAction.fromJson(jsonObj)
+        if actionType == ActionType.Investigate:
+            return InvestigateAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -158,9 +156,6 @@ class NormalBattleAction(PlayerAction):
             return f"Challenged and beat {self.opponent_name} in a casual battle"
         elif self.result == ResultReport.Loss:
             return f"Challenged and lost to {self.opponent_name} in a casual battle"
-
-    def lockAction(self):
-        pass
 
     def updatePlayer(self, player):
         if self.result != ResultReport.Unreported:
@@ -267,9 +262,6 @@ class NormalMultiBattleAction(PlayerAction):
             return f"You and {self.ally_name} beat {self.opponent_name} and {self.opponent2_name} in a casual battle"
         elif self.result == ResultReport.Loss:
             return f"You and {self.ally_name} lost to {self.opponent_name} and {self.opponent2_name} in a casual battle"
-
-    def lockAction(self):
-        pass
 
     def updatePlayer(self, player):
         if self.result != ResultReport.Unreported:
@@ -391,9 +383,6 @@ class RatedBattleAction(PlayerAction):
             return f"Beat {self.opponent_name} in a rated battle"
         elif self.result == ResultReport.Loss:
             return f"Lost to {self.opponent_name} in a rated battle"
-
-    def lockAction(self):
-        pass
 
     def updatePlayer(self, player):
         if self.result != ResultReport.Unreported:
@@ -533,9 +522,6 @@ class DuelAction(PlayerAction):
         elif self.result == ResultReport.Loss:
             return f"Challenged and lost to {self.opponent_name} in a duel"
 
-    def lockAction(self):
-        pass
-
     def updatePlayer(self, player):
         if self.result != ResultReport.Unreported:
             breakLevel = player.teamBreakLevel
@@ -651,9 +637,6 @@ class DuelReceiveAction(PlayerAction):
         elif self.result == ResultReport.Loss:
             return f"Lost the duel {self.opponent_name} challenged you to"
 
-    def lockAction(self):
-        pass
-
     def updatePlayer(self, player):
         if self.result != ResultReport.Unreported:
             # Give out stipend if this is the player's first battle this turn
@@ -755,9 +738,6 @@ class MoveAction(PlayerAction):
         usedMovementString = format_list_with_and(usedMovement)
         return f"Moved to {self.destTile.getDisplayString()} (cost {usedMovementString})"
 
-    def lockAction(self):
-        self.locked = True
-
     def updatePlayer(self, player):
         player.currentTile = self.destTile
         if self.movementUsed:
@@ -856,9 +836,6 @@ class SurveyAction(PlayerAction):
         return (f"{actString} in {tileName}, earning {self.wildPoints} "
                 f"Wild Points, and found {resultString}")
 
-    def lockAction(self):
-        pass
-
     def updatePlayer(self, player):
         player.level += 1
         player.currency[Currency.WildsPoints] += self.wildPoints
@@ -946,10 +923,10 @@ class SearchAction(PlayerAction):
 
     @property
     def displayString(self) -> str:
+        hiddenString = ""
         if self.hiddenCoords:
-            tileName = Tile.fromCoords(self.coords).getDisplayString()
             biomeName = Tile.fromCoords(self.hiddenCoords).getDisplayString()
-            return f"Discovered {biomeName} while searching on {tileName}"
+            hiddenString = f", discovering {biomeName} in the process"
 
         results = []
         for item in self.foundItems:
@@ -960,11 +937,8 @@ class SearchAction(PlayerAction):
         resultString = format_list_with_and(results) if results else "nothing"
         tileName = Tile.fromCoords(self.coords).getDisplayString()
         resolvedString = "" if self.resolved else " (and needs to discard one)"
-        return (f"Search in {tileName}, earning {self.wildPoints} "
-                f"Wild Points, and found {resultString}{resolvedString}")
-
-    def lockAction(self):
-        pass
+        return (f"Searched in {tileName}, earning {self.wildPoints} "
+                f"Wild Points, and found {resultString}{resolvedString}{hiddenString}")
 
     def updatePlayer(self, player):
         if self.resolved:
@@ -1054,9 +1028,6 @@ class ChallengeAction(PlayerAction):
     def displayString(self) -> str:
         return f"Challenged {badge_info[self.badge]['leader']} of the {badge_info[self.badge]['city']} Gym for their badge"
 
-    def lockAction(self):
-        self.locked = True
-
     def updatePlayer(self, player):
         # Level up the trainer and their pokemon
         player.level += 1
@@ -1141,9 +1112,6 @@ class CompletedChallengeAction(PlayerAction):
             return f"Lost your gym battle against {badge_info[self.badge]['leader']} of the {badge_info[self.badge]['city']} Gym"
         else:
             raise unreachableCodeException()
-
-    def lockAction(self):
-        self.locked = True
 
     def updatePlayer(self, player):
         if self.result == ResultReport.Win:
@@ -1255,9 +1223,6 @@ class RewardPokemonAction(PlayerAction):
         else:
             return f"Cashed in a prize"
 
-    def lockAction(self):
-        self.locked = True
-
     def updatePlayer(self, player):
         # Grant the pokemon that was earned as a prize
         if self.pokemon:
@@ -1326,9 +1291,6 @@ class OpenPackAction(PlayerAction):
     @property
     def displayString(self) -> str:
         return f"Opened a pack of cards"
-
-    def lockAction(self):
-        self.locked = True
 
     def updatePlayer(self, player):
         # Add the cards to the player's inventory
@@ -1414,9 +1376,6 @@ class CatchAction(PlayerAction):
                       if self.secondSpecialization
                       else "")
         return f"Used {ballStr} {verbString} {article} {species} in the {biome} biome{remaining}{specString}"
-
-    def lockAction(self):
-        self.locked = True
 
     def updatePlayer(self, player):
         if not self.resolved:
@@ -1542,9 +1501,6 @@ class TaskAction(PlayerAction):
     def displayString(self) -> str:
         return f"Completed {self.difficulty.name} task: {self.taskId}"
 
-    def lockAction(self):
-        self.locked = True
-
     def updatePlayer(self, player):
         # Take anything the player submitted
         if self.taskType == TaskType.Catch:
@@ -1649,9 +1605,6 @@ class AddSpecializationAction(PlayerAction):
     def displayString(self) -> str:
         return f"Decided to become a {self.type.value} specialist"
 
-    def lockAction(self):
-        self.locked = True
-
     def updatePlayer(self, player):
         player.types.append(self.type)
 
@@ -1706,9 +1659,6 @@ class StudyAction(PlayerAction):
     def displayString(self) -> str:
         return f"Studied your battle with {self.opponentName}"
 
-    def lockAction(self):
-        self.locked = True
-
     def updatePlayer(self, player):
         # Add to study history
         player.recentlyStudied[self.turn] = self.opponentName
@@ -1741,3 +1691,122 @@ class StudyAction(PlayerAction):
         return cls(actionId=actionId,
                    opponentName=opponentName,
                    turn=turn)
+
+# Investigate
+
+class InvestigateAction(PlayerAction):
+    def __init__(self,
+                 coords: str,
+                 surveyResults: list[str | None],
+                 foundItems: list[str | None],
+                 typeShard: str,
+                 wildPoints: int,
+                 turn: int,
+                 resolved: bool,
+                 actionId: str = None):
+        super().__init__(turn=turn, actionId=actionId)
+        self.coords = coords
+        self.surveyResults = surveyResults
+        self.foundItems = foundItems
+        self.typeShard = typeShard
+        self.wildPoints = wildPoints
+        self.resolved = resolved
+        self.actionType = ActionType.Investigate
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 1
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return True
+
+    @property
+    def displayString(self) -> str:
+        results = []
+        for item in self.foundItems:
+            if item:
+                results.append(ItemCatalog[item].displayName)
+        results.append(ItemCatalog[self.typeShard].displayName)
+        results.append("an Oran Berry")
+        itemString = format_list_with_and(results) if results else "no items"
+
+        results = []
+        for result in self.surveyResults:
+            if result:
+                results.append(SpeciesMap[result].displayName)
+        pokemonString = format_list_with_and(results) if results else "no Pokemon"
+        surveyString = f"while discovering {pokemonString}"
+
+        tileName = Tile.fromCoords(self.coords).getDisplayString()
+        resolvedString = "" if self.resolved else " (and needs to discard one)"
+        return (f"Investigated {tileName}, earning {self.wildPoints} "
+                f"Wild Points, and found {itemString}{resolvedString}, {surveyString}")
+
+    def updatePlayer(self, player):
+        if self.resolved:
+            currentTile = Tile.fromCoords(self.coords)
+            player.lastInvestigatedTile = currentTile
+            player.investigateCount += 1
+            player.addPokemonLevel()
+            player.addPokemonLevel()
+            player.currency[Currency.WildsPoints] += self.wildPoints
+            # Search portion
+            for itemName in self.foundItems:
+                if not itemName:
+                    continue
+                item = Item(itemName, 1)
+                player.addItem(item)
+            player.addItem(Item(self.typeShard, 1))
+            player.addItem(Item("oran-berry", 1))
+            # Survey portion
+            if self.surveyResults:
+                for pokemon in self.surveyResults:
+                    if not pokemon:
+                        continue
+                    if pokemon not in player.surveyDiscoveries:
+                        player.surveyDiscoveries[pokemon] = []
+                    if currentTile.terrain not in player.surveyDiscoveries[pokemon]:
+                        player.surveyDiscoveries[pokemon].append(currentTile.terrain)
+
+        
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["coords"] = self.coords
+        jsonObj["surveyResults"] = [p for p in self.surveyResults]
+        jsonObj["foundItems"] = [i for i in self.foundItems]
+        jsonObj["typeShard"] = self.typeShard
+        jsonObj["wildPoints"] = self.wildPoints
+        jsonObj["turn"] = self.turn
+        jsonObj["resolved"] = self.resolved
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        coords = jsonObj["coords"]
+        surveyResults = jsonObj["surveyResults"]
+        foundItems = jsonObj["foundItems"]
+        typeShard = jsonObj["typeShard"]
+        wildPoints = jsonObj["wildPoints"]
+        turn = jsonObj["turn"]
+        resolved = jsonObj["resolved"]
+        return cls(actionId=actionId,
+                   coords=coords,
+                   surveyResults=surveyResults,
+                   foundItems=foundItems,
+                   typeShard=typeShard,
+                   wildPoints=wildPoints,
+                   turn=turn,
+                   resolved=resolved)

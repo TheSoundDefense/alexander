@@ -2,7 +2,7 @@ from random import randint, random
 
 from interactions import Embed
 
-from coreclasses.Action import SearchAction, SurveyAction
+from coreclasses.Action import InvestigateAction, SearchAction, SurveyAction
 from coreclasses.GameState import GameState
 from coreclasses.Player import BasePlayer, CurrentPlayer
 from coreclasses.Pokemon import SpeciesMap
@@ -199,7 +199,7 @@ def survey_confirmed(userid: str, coords: str):
     if currentPlayer.explorerLevel >= 5:
         forceNew = True
         for action in basePlayer.queuedActions:
-            if isinstance(action, SurveyAction):
+            if isinstance(action, SurveyAction) or isinstance(action, InvestigateAction):
                 forceNew = False
 
     surveyedPokemon, wildPoints = getSurveyResult(surveyTile.terrain,
