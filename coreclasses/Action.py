@@ -409,9 +409,7 @@ class RatedBattleAction(PlayerAction):
 
             # Level up the trainer and their pokemon
             player.level += 1
-            pkmnList = player.team[:]
-            for pkmn in pkmnList:
-                pkmn.level += 1
+            player.addPokemonLevel()
 
             # Add Ace Standing
             if self.result == ResultReport.Loss:
