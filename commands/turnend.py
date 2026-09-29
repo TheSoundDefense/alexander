@@ -66,9 +66,13 @@ def endturn_backend():
         endPlayer.currency[Currency.LeaguePoints] += 60 * endPlayer.aceHotshotWins
         endPlayer.currency[Currency.LeaguePoints] += 50 * endPlayer.aceNewStarCount
 
-        # Set max movement
+        # Reset stipend status
+        endPlayer.stipend = False
+
+        # Reset movement
         endPlayer.movement = endPlayer.baseMovement
         endPlayer.routeMovement = endPlayer.baseRouteMovement
+        endPlayer.taxisRidden = 0
 
         endPlayers[userid] = endPlayer
 
@@ -85,7 +89,7 @@ def endturn_backend():
     # Reset gamestate files for new turn
     reset_rated_signups_backend()
     activeBattles = ActiveBattles.load()
-    activeBattles.battles = []
+    activeBattles.battles = {}
     finishedBattles = FinishedBattles.load()
     finishedBattles.battles = []
 

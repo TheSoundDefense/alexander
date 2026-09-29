@@ -20,3 +20,4 @@ class ActionType(StrEnum):
     AddSpecialization = "Add Specialization"
     Investigate = "Investigate"
     Study = "Study"
+    Transit = "Transit"

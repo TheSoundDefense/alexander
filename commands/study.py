@@ -26,8 +26,8 @@ def study_backend(userid, opponent):
 
     # Make sure the player battled the specified opponent this turn
     # if not any (True for action in player.queuedActions
-    #             if (hasattr(action, "battleId") and (action.opponentName == opponent
-    #                                                  or (hasattr(action, "opponent2Name") and action.opponent2Name == opponent)))
+    #             if (hasattr(action, "battleId") and (action.opponent_name == opponent
+    #                                                  or (hasattr(action, "opponent2_name") and action.opponent2Name == opponent)))
     #             or (isinstance(action, CompletedChallengeAction))):
     if opponent not in currentPlayer.studyableTrainers[gamestate.turn]:
         return error_embed(f"You haven't battled {opponent} this turn! "
@@ -42,7 +42,7 @@ def study_backend(userid, opponent):
                            f"You can study {opponent} again starting on turn {turnStudied + 4}.")
 
     # Apply study action to player
-    action = StudyAction(opponentName=opponent,
+    action = StudyAction(opponent_name=opponent,
                          turn=gamestate.turn)
     player.queueAction(action)
     player.save()
@@ -73,9 +73,9 @@ def opponents_this_turn4autocomplete(userid):
     gamestate = GameState.load()
     player = CurrentPlayer.load(userid)
 
-    options = [{'name': opponentName,
-                'value': opponentName,
-                'match_words': clean_and_split(opponentName)}
-               for opponentName in player.studyableTrainers[gamestate.turn]
-               if opponentName not in player.recentlyStudied.values()]
+    options = [{'name': opponent_name,
+                'value': opponent_name,
+                'match_words': clean_and_split(opponent_name)}
+               for opponent_name in player.studyableTrainers[gamestate.turn]
+               if opponent_name not in player.recentlyStudied.values()]
     return options
