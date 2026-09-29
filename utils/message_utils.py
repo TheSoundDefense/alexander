@@ -167,7 +167,7 @@ def set_typed_items_to_string(items: list[str], itemType: set, notItemType: set 
         return typedItemString
     else:
         for currentItem in items: # for every currentItem in the items list
-            currentItemSet = set((currentItem.types))
+            currentItemSet = set(currentItem.types)
             if currentItemSet.isdisjoint(notItemType) == True: # if these two sets have nothing in common
                 if currentItemSet.isdisjoint(itemType) == False: # if these two sets have something in common
                     typedItemList.append(currentItem.getInventoryString())

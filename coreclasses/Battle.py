@@ -743,7 +743,8 @@ class RatedPool:
     def create_matchups(self):
         if not self.signups:
             raise MatchmakingError("Nobody's signed up for rated battles! How are we going to matchmake?")
-        orderedPool = shuffle(deepcopy(self.signups))
+        orderedPool = deepcopy(self.signups)
+        shuffle(orderedPool)
         orderedPool = sorted(orderedPool, key=lambda player: player["winrate"])
         matchups = []
         runs = 0
