@@ -4,6 +4,7 @@ import uuid
 
 from dataclasses import dataclass, field
 from enums.pokemon import EnergyType, EvolutionMethod, MoveSource, RideType, StarterType, Stat, PkmnRegStatus
+from info.world import MoveNameMap
 
 
 @dataclass
@@ -397,12 +398,13 @@ class Pokemon:
         else:
             sprite_url = self.spriteOverride
 
+        moves = [MoveNameMap[m] for m in self.moves]
         pokemon_embed = Embed(
             title=title_str,
             description=level_str,
             color=embedColor, )
         pokemon_embed.add_field(name='Moves',
-                                value=', '.join(self.moves) + ' ')
+                                value=', '.join(moves) + ' ')
         pokemon_embed.set_thumbnail(sprite_url)
         return pokemon_embed
 

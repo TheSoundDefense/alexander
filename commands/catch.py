@@ -386,6 +386,19 @@ def catch_status_backend(userid: str, pokemon: str):
     pass
 
 def catchablepokemon4autocomplete(userid: str) -> list[dict]:
+    # If the player is mid-catch, only show the Pokemon they are
+    # catching.
+    for action in reversed(BasePlayer.load(userid).queuedActions):
+        if isinstance(action, CatchAction) and not action.resolved:
+            name = SpeciesMap[action.species].displayName
+            value = action.species
+            match_words = name.split(" ")
+            return [{
+                "name": f"{name} (in progress)",
+                "value": value,
+                "match_words": match_words
+            }]
+    
     currentPlayer = CurrentPlayer.load(userid)
     currentBiome = currentPlayer.currentTile.terrain
     gameState = GameState.load()
@@ -408,6 +421,19 @@ def catchablepokemon4autocomplete(userid: str) -> list[dict]:
     return options
 
 def pokeballs4autocomplete(userid: str, species: str = "") -> list[dict]:
+    # If the player is mid-catch, only show the ball they are
+    # catching with.
+    for action in reversed(BasePlayer.load(userid).queuedActions):
+        if isinstance(action, CatchAction) and not action.resolved:
+            name = ItemCatalog[action.ball].displayName
+            value = action.ball
+            match_words = name.split(" ")
+            return [{
+                "name": name,
+                "value": value,
+                "match_words": match_words
+            }]
+    
     currentPlayer = CurrentPlayer.load(userid)
     options = []
     for item in currentPlayer.inventory:

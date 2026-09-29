@@ -1433,8 +1433,9 @@ class CatchAction(PlayerAction):
             player.catches[self.species][self.biome] = self.remainingCatches
         else:
             # Remove this biome from this species's catches.
-            player.catches[self.species] = {b: n for b, n in player.catches[self.species].items()
-                                            if b != self.biome}
+            if self.species in player.catches:
+                player.catches[self.species] = {b: n for b, n in player.catches[self.species].items()
+                                                if b != self.biome}
             # Remove any species with no catch data.
             player.catches = {s: b for s, b in player.catches.items()
                               if not not b}

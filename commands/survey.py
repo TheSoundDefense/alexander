@@ -63,11 +63,21 @@ def rollSurveyResult(terrain: Terrain, chances: list[dict], forceNew: bool = Fal
         # We need to guarantee the user finds a new species, if there is one.
         gameState = GameState.load()
         for option in chances:
-            if gameState.isNewPokemonDiscovery(option["pokemon"], terrain):
+            if gameState.isNewPokemon(option["pokemon"]):
                 finalChances.append(option)
         # If there's only one option, return it right away.
         if len(finalChances) == 1:
             return finalChances[0]["pokemon"]
+        # If there are no new species here, try again for new species in
+        # this biome specifically.
+        if not finalChances:
+            gameState = GameState.load()
+            for option in chances:
+                if gameState.isNewPokemonForBiome(option["pokemon"], terrain):
+                    finalChances.append(option)
+            # If there's only one option, return it right away.
+            if len(finalChances) == 1:
+                return finalChances[0]["pokemon"]
     # If there are no new species here, revert back to the original
     # roll table.
     if not finalChances:
@@ -211,14 +221,25 @@ def survey_confirmed(userid: str, coords: str):
     surveyResults = []
     with GetStateLock(GAME_STATE_FILE):
         gameState = GameState.load()
+        # If we're in the desert, do some filtering.
+        if surveyTile.terrain == Terrain.EmptyDesert:
+            if any([True for p in surveyedPokemon if not not p]):
+                surveyedPokemon = [p for p in surveyedPokemon if not not p]
+            else:
+                surveyedPokemon = [None]
         for pokemon in surveyedPokemon:
             if not pokemon:
                 surveyResults.append("Nothing. It's hard finding Pokemon in an empty desert.")
             else:
                 surveyResult = SpeciesMap[pokemon].displayName
-                if gameState.isNewPokemonDiscovery(pokemon, surveyTile.terrain):
+                discoveryString = ""
+                if gameState.isNewPokemon(pokemon):
+                    discoveryString = " (new species!)"
+                elif gameState.isNewPokemonForBiome(pokemon, surveyTile.terrain):
+                    discoveryString = " (new species for this biome!)"
+                if discoveryString:
                     gameState.queueDiscoveredPokemon(pokemon, surveyTile.terrain)
-                    surveyResult += " (new discovery!)"
+                    surveyResult += discoveryString
                 surveyResults.append(surveyResult)
         gameState.save()
     surveyResultString = "\n".join(surveyResults)
@@ -299,9 +320,14 @@ def fishing_confirmed(userid: str, coords: str):
         gameState = GameState.load()
         for pokemon in surveyedPokemon:
             surveyResult = SpeciesMap[pokemon].displayName
-            if gameState.isNewPokemonDiscovery(pokemon, fishingTile.terrain):
+            discoveryString = ""
+            if gameState.isNewPokemon(pokemon):
+                discoveryString = " (new species!)"
+            elif gameState.isNewPokemonForBiome(pokemon, fishingTile.terrain):
+                discoveryString = " (new species for this biome!)"
+            if discoveryString:
                 gameState.queueDiscoveredPokemon(pokemon, fishingTile.terrain)
-                surveyResult += " (new discovery!)"
+                surveyResult += discoveryString
             surveyResults.append(surveyResult)
         gameState.save()
     surveyResultString = "\n".join(surveyResults)
