@@ -60,7 +60,11 @@ class GameState:
             self.queuedPokedex[pokemonName] = set()
         self.queuedPokedex[pokemonName].add(biome)
 
-    def isNewPokemonDiscovery(self, pokemonName: str, biome: Terrain) -> bool:
+    def isNewPokemon(self, pokemonName: str) -> bool:
+        return (pokemonName not in self.pokedex and
+                pokemonName not in self.queuedPokedex)
+
+    def isNewPokemonForBiome(self, pokemonName: str, biome: Terrain) -> bool:
         if pokemonName in self.pokedex:
             if biome in self.pokedex[pokemonName]:
                 return False

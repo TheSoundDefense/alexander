@@ -142,4 +142,5 @@ def loadMoveNameMap():
     with GetFileLock(str(moveMapFile)):
         with open(moveMapFile, "r") as f:
             moves = json.load(f)
-    MoveNameMap = moves
+    for rawName, displayName in moves.items():
+        MoveNameMap[rawName] = displayName
