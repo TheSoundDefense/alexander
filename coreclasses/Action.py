@@ -1683,10 +1683,10 @@ class AddSpecializationAction(PlayerAction):
 class StudyAction(PlayerAction):
     def __init__(self,
                  turn: int,
-                 opponentName: str,
+                 opponent_name: str,
                  actionId: str = None):
         super().__init__(turn, actionId)
-        self.opponentName = opponentName
+        self.opponent_name = opponent_name
         self.actionType = ActionType.Study
 
     @property
@@ -1707,14 +1707,14 @@ class StudyAction(PlayerAction):
 
     @property
     def displayString(self) -> str:
-        return f"Studied your battle with {self.opponentName}"
+        return f"Studied your battle with {self.opponent_name}"
 
     def lockAction(self):
         self.locked = True
 
     def updatePlayer(self, player):
         # Add to study history
-        player.recentlyStudied[self.turn] = self.opponentName
+        player.recentlyStudied[self.turn] = self.opponent_name
 
         # Add levels
         if player.level > player.pokemonLevel:
@@ -1730,7 +1730,7 @@ class StudyAction(PlayerAction):
         jsonObj = {}
         jsonObj["actionType"] = self.actionType
         jsonObj["actionId"] = self.actionId
-        jsonObj["opponentName"] = self.opponentName
+        jsonObj["opponentName"] = self.opponent_name
         jsonObj["turn"] = self.turn
         return jsonObj
 
@@ -1739,8 +1739,8 @@ class StudyAction(PlayerAction):
         actionId = None
         if "actionId" in jsonObj:
             actionId = jsonObj["actionId"]
-        opponentName = jsonObj["opponentName"]
+        opponent_name = jsonObj["opponentName"]
         turn = jsonObj["turn"]
         return cls(actionId=actionId,
-                   opponentName=opponentName,
+                   opponent_name=opponent_name,
                    turn=turn)
