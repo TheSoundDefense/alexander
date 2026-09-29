@@ -29,7 +29,7 @@ def study_backend(userid, opponent):
     #             if (hasattr(action, "battleId") and (action.opponentName == opponent
     #                                                  or (hasattr(action, "opponent2Name") and action.opponent2Name == opponent)))
     #             or (isinstance(action, CompletedChallengeAction))):
-    if opponent not in player.studyableTrainers[gamestate.turn]:
+    if opponent not in currentPlayer.studyableTrainers[gamestate.turn]:
         return error_embed(f"You haven't battled {opponent} this turn! "
                            f"You can only study players you've battled this turn.")
 
