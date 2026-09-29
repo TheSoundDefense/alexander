@@ -1572,6 +1572,9 @@ class TaskAction(PlayerAction):
         if player.labAssistantLevel >= 4:
             player.internTaskCount += 1
 
+        # Add levels
+        player.level += 2
+
         # Add task to completed tasks list
         if self.difficulty == TaskDifficulty.Basic:
             player.basicTasksCompleted.append(self.taskId)
