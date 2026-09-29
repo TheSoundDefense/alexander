@@ -66,6 +66,9 @@ def endturn_backend():
         endPlayer.currency[Currency.LeaguePoints] += 60 * endPlayer.aceHotshotWins
         endPlayer.currency[Currency.LeaguePoints] += 50 * endPlayer.aceNewStarCount
 
+        # Reset stipend status
+        endPlayer.stipend = False
+
         # Set max movement
         endPlayer.movement = endPlayer.baseMovement
 
