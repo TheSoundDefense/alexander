@@ -11,7 +11,7 @@ from enums.actions import ActionType
 from enums.battle import BattleType, ResultReport, ParticipantType
 from utils.locks import GetStateLock
 from utils.state_io import read_state_json, write_state_json
-from utils.message_utils import PlayerMessage, CardType, format_list_with_and
+from utils.message_utils import PlayerMessage, CardType, format_list_with_and, unreachableCodeException
 
 
 class InvalidBattleException(Exception):
@@ -495,6 +495,7 @@ class Duel(Battle):
         breakLevel = currentPlayer.teamBreakLevel
 
         stipend = currentPlayer.stipendPayout
+        stipend_string = f"\nYou have received your stipend of {stipend} LP!" if stipend else ""
 
         if self.sender == player.discordId:
             packs = 2
@@ -505,23 +506,45 @@ class Duel(Battle):
                 packs += 1
 
             money = 250
+            if player.teamBreakLevel >= 4:
+                money += 250
             if action.free:
                 money += 100
 
+            if action.result == ResultReport.Win:
+                winloss_string = "Victory in that battle was sweet! But that's not what really matters. "
+            elif action.result == ResultReport.Loss:
+                winloss_string = "Well, you lost. It doesn't really feel like it, though. "
+            else:
+                raise unreachableCodeException()
             packs_string = f"\nYou got {packs} booster packs! Open them and see what you get."
             money_string = f"\nYou collected {money} LP!"
             level_string = "\nYour pokemon gained two levels!"
+            description = (f"{winloss_string} You and your pokemon friends put on a marvelous performance "
+                           f"with a little help from {action.opponent_name}! The tension, the "
+                           f"joy -- what a time to be alive.\n"
+                           f"And the best part? You came out of it with even *more* friends.\n"
+                           f"{packs_string}{money_string}{level_string}{stipend_string}")
         else:
+            money = 125
+            if player.teamBreakLevel >= 4:
+                money += 125
+
+            if action.result == ResultReport.Win:
+                winloss_string = ("You won, though! All's well that ends well.")
+            elif action.result == ResultReport.Loss:
+                winloss_string = "Bummer that you lost the battle. It wasn't too bad, though."
+            else:
+                raise unreachableCodeException()
             packs_string = "\nYou got a booster pack! Open it and see what you get."
-            money_string = "\nYou got 125 LP for participating!"
+            money_string = f"\nYou got {money} LP for participating!"
             level_string = ""
-        stipend_string = f"\nYou have received your stipend of {stipend} LP!" if stipend else ""
+            description = (f"Well, that was sudden. You didn't expect to get caught up with Team Break today, or "
+                           f"to be challenged by {action.opponent_name}. "
+                           f"{winloss_string}{packs_string}{money_string}{level_string}{stipend_string}")
 
         embed = Embed(title="Bravo!",
-                      description=f"You and your pokemon friends put on a marvelous performance! The tension, the "
-                                  f"joy -- what a time to be alive.\n"
-                                  f"And the best part? You came out of it with even *more* friends.\n"
-                                  f"{packs_string}{money_string}{level_string}{stipend_string}",
+                      description=description,
                       color=CardType.Battle)
         messageObj = PlayerMessage(playerId=player.discordId, playerEmbeds=[embed])
         return [messageObj]
@@ -842,14 +865,14 @@ class RatedPool:
 
 @dataclass
 class ActiveBattles:
-    battles: list[Battle]
+    battles: dict[str, Battle]
 
     def toJson(self):
-        return [battle.toJson for battle in self.battles]
+        return {battleId: battle.toJson() for battleId, battle in self.battles.items()}
 
     @classmethod
     def fromJson(cls, jsonObj) -> ActiveBattles:
-        battles = [Battle.fromJson(jsonObj[battle]) for battle in jsonObj]
+        battles = {battleId: Battle.fromJson(jsonObj[battle]) for battleId, battle in jsonObj}
         return cls(battles=battles)
 
     def save(self):

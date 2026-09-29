@@ -108,6 +108,8 @@ class PlayerAction(ABC):
             return AddSpecializationAction.fromJson(jsonObj)
         if actionType == ActionType.Study:
             return StudyAction.fromJson(jsonObj)
+        if actionType == ActionType.Transit:
+            return TransitAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -548,6 +550,8 @@ class DuelAction(PlayerAction):
             player.addPokemonLevel()
             player.addPokemonLevel()
 
+            # Base money
+            player.currency[Currency.LeaguePoints] += 250
             # +Money if over break level 4
             if breakLevel >= 4:
                 player.currency[Currency.LeaguePoints] += 250
@@ -663,6 +667,8 @@ class DuelReceiveAction(PlayerAction):
 
             # Goodies
             player.currency[Currency.LeaguePoints] += 125
+            if player.teamBreakLevel >= 4:
+                player.currency[Currency.LeaguePoints] += 125
             player.packsToOpen += 1
 
             # Increase the battle count of all battle pokemon in the player's party
@@ -1680,10 +1686,10 @@ class AddSpecializationAction(PlayerAction):
 class StudyAction(PlayerAction):
     def __init__(self,
                  turn: int,
-                 opponentName: str,
+                 opponent_name: str,
                  actionId: str = None):
         super().__init__(turn, actionId)
-        self.opponentName = opponentName
+        self.opponent_name = opponent_name
         self.actionType = ActionType.Study
 
     @property
@@ -1704,14 +1710,14 @@ class StudyAction(PlayerAction):
 
     @property
     def displayString(self) -> str:
-        return f"Studied your battle with {self.opponentName}"
+        return f"Studied your battle with {self.opponent_name}"
 
     def lockAction(self):
         self.locked = True
 
     def updatePlayer(self, player):
         # Add to study history
-        player.recentlyStudied[self.turn] = self.opponentName
+        player.recentlyStudied[self.turn] = self.opponent_name
 
         # Add levels
         if player.level > player.pokemonLevel:
@@ -1727,7 +1733,7 @@ class StudyAction(PlayerAction):
         jsonObj = {}
         jsonObj["actionType"] = self.actionType
         jsonObj["actionId"] = self.actionId
-        jsonObj["opponentName"] = self.opponentName
+        jsonObj["opponentName"] = self.opponent_name
         jsonObj["turn"] = self.turn
         return jsonObj
 
@@ -1736,8 +1742,88 @@ class StudyAction(PlayerAction):
         actionId = None
         if "actionId" in jsonObj:
             actionId = jsonObj["actionId"]
-        opponentName = jsonObj["opponentName"]
+        opponent_name = jsonObj["opponentName"]
         turn = jsonObj["turn"]
         return cls(actionId=actionId,
-                   opponentName=opponentName,
+                   opponent_name=opponent_name,
+                   turn=turn)
+
+
+# Transit
+
+class TransitAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 destination: str,
+                 taxi: bool,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.destination = destination
+        self.taxi = taxi
+        self.actionType = ActionType.Transit
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        disp = "Took a ferry to "
+        if self.taxi:
+            disp = "Rode a Pokemon to "
+        place = Tile.fromCoords(self.destination).getDisplayString()
+        return disp + place
+
+    def lockAction(self):
+        self.locked = True
+
+    def updatePlayer(self, player):
+        # Move the player
+        player.currentTile = Tile.fromCoords(self.destination)
+
+        # Take away their money
+        if self.taxi:
+            player.currency[Currency.LeaguePoints] -= player.taxiPrice
+        else:
+            player.currency[Currency.LeaguePoints] -= 400
+
+        # Take away their movement
+        player.movement -= 1
+
+        # If it's a taxi, record the ride in the player's file
+        if self.taxi:
+            player.taxisRidden += 1
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["destination"] = self.destination
+        jsonObj["taxi"] = self.taxi
+        jsonObj["turn"] = self.turn
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
+        destination = jsonObj["destination"]
+        taxi = jsonObj["taxi"]
+        turn = jsonObj["turn"]
+        return cls(actionId=actionId,
+                   destination=destination,
+                   taxi=taxi,
                    turn=turn)
