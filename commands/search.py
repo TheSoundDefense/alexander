@@ -307,7 +307,7 @@ def search_finalize(userid: str,
                          else "\n\nDue to your skills as an explorer, this fishing trip did not cost you an action!")
     embedMessage = (f"While searching on {searchTile.getDisplayString()}, you found:\n\n"
                     f"{searchResultString}\n\n"
-                    f"You gained 1 Trainer level and {wildPoints} Wild Points{bonusPointsMessage}"
+                    f"You gained 1 Bond level and {wildPoints} Wild Points{bonusPointsMessage}"
                     f"{freeActionMessage}")
     if hiddenCoords:
         hiddenTile = Tile.fromCoords(hiddenCoords).name

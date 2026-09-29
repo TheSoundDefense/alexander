@@ -979,7 +979,7 @@ class SearchAction(PlayerAction):
             player.addItem(Item(self.typeShard, 1))
             player.addItem(Item("oran-berry", 1))
             player.currency[Currency.WildsPoints] += self.wildPoints
-            player.pokemonLevel += 1
+            player.addPokemonLevel()
             player.searchHistory.append((self.turn, self.coords))
 
     def toJson(self) -> dict:
