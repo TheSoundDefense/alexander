@@ -221,7 +221,7 @@ class Battle(ABC):
         embed = Embed(title="Houston, we have a disagreement",
                       description=f"A group of players held a {self.battleType.value} on turn {self.turn}. When "
                                   f"they filled out their result reports, however, they disagreed on who won:"
-                                  f"\n{self.reportsString}"
+                                  f"\n\n{self.reportsString}\n\n"
                                   f"Could someone please step in to sort this out? This can be solved by "
                                   f"just having the player who misreported fill out their report again but correctly.",
                       color=CardType.Battle)

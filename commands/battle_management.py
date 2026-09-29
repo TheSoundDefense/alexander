@@ -1,7 +1,7 @@
 from interactions import Embed
 from coreclasses.GameState import GameState
 from coreclasses.Battle import (Battle, UnratedBattle, UnratedMultiBattle, RatedBattle, Duel, RatedPool, BattleResult,
-                                MatchmakingError, ActiveBattles)
+                                MatchmakingError, ActiveBattles, InvalidBattleException)
 from coreclasses.Player import BasePlayer, CurrentPlayer, PlayerNotFoundException
 from coreclasses.Action import (NormalBattleAction, NormalMultiBattleAction, RatedBattleAction, DuelAction,
                                 DuelReceiveAction)
@@ -197,7 +197,7 @@ def respond_backend(userid: str, battleId: str, accept: bool):
 def cancel_backend(userid: str, battleId: str):
     try:
         battle = Battle.load(battleId)
-    except ValueError:
+    except InvalidBattleException:
         return error_embed("Battle not found. Please make sure to select from the dropdown.")
 
     if battle.battleType == BattleType.Rated:
