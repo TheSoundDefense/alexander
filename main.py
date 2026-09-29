@@ -27,6 +27,7 @@ from commands.tasks import (turn_in_task_backend, create_survey_search_task_back
                             create_craft_task_backend, availableTasks4autocomplete, allOwnedPokemon4autocomplete,
                             allItems4autocomplete, allTiles4autocomplete, allTerrains4autocomplete)
 from commands.team_break import open_pack_backend
+from commands.transit import transit_backend, transit_destinations4autocomplete
 from commands.turnend import endturn_backend
 from commands.undo import undo_backend, undo_confirmed
 from commands.wallet import wallet_display
@@ -812,6 +813,24 @@ async def travel_command(ctx: SlashContext, destination: int):
 
     return_fields = move_backend(userid=str(ctx.author_id),
                                  directionInt=destination)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""transit"""
+
+
+@move.subcommand(sub_cmd_name="transit",
+                 sub_cmd_description="Travel by Dodrio taxi, flyway, or ferry to a new location.")
+@slash_option(name="destination", description="Where are you off to?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def transit(ctx: SlashContext, destination: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = transit_backend(userid=str(ctx.author_id),
+                                    destination=destination)
 
     await process_return_fields(ctx, return_fields)
 
@@ -1664,6 +1683,15 @@ def autocomplete_opponents_this_turn(ctx: AutocompleteContext):
     opponents = opponents_this_turn4autocomplete(str(ctx.author_id))
 
     return opponents
+
+@autocomplete_field(transit, "destination")
+@autocomplete_handler()
+def autocomplete_transit_destinations(ctx: AutocompleteContext):
+    """Fetch a list of the places a player could get to via transit from their current tile."""
+
+    destinations = transit_destinations4autocomplete(str(ctx.author_id))
+
+    return destinations
 
 # -------------------------------------------------------------------------------------------------------------------- #
 

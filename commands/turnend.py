@@ -69,8 +69,10 @@ def endturn_backend():
         # Reset stipend status
         endPlayer.stipend = False
 
-        # Set max movement
+        # Reset movement
         endPlayer.movement = endPlayer.baseMovement
+        endPlayer.routeMovement = endPlayer.baseRouteMovement
+        endPlayer.taxisRidden = 0
 
         endPlayers[userid] = endPlayer
 

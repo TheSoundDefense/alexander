@@ -108,6 +108,8 @@ class PlayerAction(ABC):
             return AddSpecializationAction.fromJson(jsonObj)
         if actionType == ActionType.Study:
             return StudyAction.fromJson(jsonObj)
+        if actionType == ActionType.Transit:
+            return TransitAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -1743,4 +1745,84 @@ class StudyAction(PlayerAction):
         turn = jsonObj["turn"]
         return cls(actionId=actionId,
                    opponent_name=opponent_name,
+                   turn=turn)
+
+
+# Transit
+
+class TransitAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 destination: str,
+                 taxi: bool,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.destination = destination
+        self.taxi = taxi
+        self.actionType = ActionType.Transit
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        disp = "Took a ferry to "
+        if self.taxi:
+            disp = "Rode a Pokemon to "
+        place = Tile.fromCoords(self.destination).getDisplayString()
+        return disp + place
+
+    def lockAction(self):
+        self.locked = True
+
+    def updatePlayer(self, player):
+        # Move the player
+        player.currentTile = Tile.fromCoords(self.destination)
+
+        # Take away their money
+        if self.taxi:
+            player.currency[Currency.LeaguePoints] -= player.taxiPrice
+        else:
+            player.currency[Currency.LeaguePoints] -= 400
+
+        # Take away their movement
+        player.movement -= 1
+
+        # If it's a taxi, record the ride in the player's file
+        if self.taxi:
+            player.taxisRidden += 1
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["destination"] = self.destination
+        jsonObj["taxi"] = self.taxi
+        jsonObj["turn"] = self.turn
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
+        destination = jsonObj["destination"]
+        taxi = jsonObj["taxi"]
+        turn = jsonObj["turn"]
+        return cls(actionId=actionId,
+                   destination=destination,
+                   taxi=taxi,
                    turn=turn)
