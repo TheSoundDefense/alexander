@@ -7456,7 +7456,7 @@
                 "evolves_into": "raichu",
                 "evolution_type": "use-item",
                 "evolution_level": 28,
-                "evolution_item": "Thunder Stone"
+                "evolution_item": "thunder-stone"
             }
         ],
         "weight": 60,
@@ -8959,7 +8959,7 @@
                 "evolves_into": "sandslash-alola",
                 "evolution_type": "use-item",
                 "evolution_level": 22,
-                "evolution_item": "Ice Stone"
+                "evolution_item": "ice-stone"
             }
         ],
         "weight": 400,
@@ -10410,7 +10410,7 @@
                 "evolves_into": "nidoqueen",
                 "evolution_type": "use-item",
                 "evolution_level": 26,
-                "evolution_item": "Moon Stone"
+                "evolution_item": "moon-stone"
             }
         ],
         "weight": 200,
@@ -11413,7 +11413,7 @@
                 "evolves_into": "nidoking",
                 "evolution_type": "use-item",
                 "evolution_level": 26,
-                "evolution_item": "Moon Stone"
+                "evolution_item": "moon-stone"
             }
         ],
         "weight": 195,
@@ -12130,7 +12130,7 @@
                 "evolves_into": "clefable",
                 "evolution_type": "use-item",
                 "evolution_level": 25,
-                "evolution_item": "Moon Stone"
+                "evolution_item": "moon-stone"
             }
         ],
         "weight": 75,
@@ -14553,7 +14553,7 @@
                 "evolves_into": "wigglytuff",
                 "evolution_type": "use-item",
                 "evolution_level": 20,
-                "evolution_item": "Moon Stone"
+                "evolution_item": "moon-stone"
             }
         ],
         "weight": 55,
@@ -16464,13 +16464,13 @@
                 "evolves_into": "vileplume",
                 "evolution_type": "use-item",
                 "evolution_level": 34,
-                "evolution_item": "Leaf Stone"
+                "evolution_item": "leaf-stone"
             },
             {
                 "evolves_into": "bellossom",
                 "evolution_type": "use-item",
                 "evolution_level": 34,
-                "evolution_item": "Sun Stone"
+                "evolution_item": "sun-stone"
             }
         ],
         "weight": 86,
@@ -23049,7 +23049,7 @@
                 "evolves_into": "arcanine",
                 "evolution_type": "use-item",
                 "evolution_level": 36,
-                "evolution_item": "Fire Stone"
+                "evolution_item": "fire-stone"
             }
         ],
         "weight": 190,
@@ -23382,7 +23382,7 @@
                 "evolves_into": "arcanine-hisui",
                 "evolution_type": "use-item",
                 "evolution_level": 36,
-                "evolution_item": "Fire Stone"
+                "evolution_item": "fire-stone"
             }
         ],
         "weight": 227,
@@ -24761,13 +24761,13 @@
                 "evolves_into": "poliwrath",
                 "evolution_type": "use-item",
                 "evolution_level": 30,
-                "evolution_item": "Water Stone"
+                "evolution_item": "water-stone"
             },
             {
                 "evolves_into": "politoed",
                 "evolution_type": "use-item",
                 "evolution_level": 32,
-                "evolution_item": "Kings Rock"
+                "evolution_item": "kings-rock"
             }
         ],
         "weight": 200,
@@ -27923,7 +27923,7 @@
                 "evolves_into": "victreebel",
                 "evolution_type": "use-item",
                 "evolution_level": 32,
-                "evolution_item": "Leaf Stone"
+                "evolution_item": "leaf-stone"
             }
         ],
         "weight": 64,
@@ -31450,7 +31450,7 @@
                 "evolves_into": "rapidash",
                 "evolution_type": "use-item",
                 "evolution_level": 25,
-                "evolution_item": "Fire Stone"
+                "evolution_item": "fire-stone"
             }
         ],
         "weight": 300,
@@ -31725,7 +31725,7 @@
                 "evolves_into": "rapidash-galar",
                 "evolution_type": "use-item",
                 "evolution_level": 25,
-                "evolution_item": "Dawn Stone"
+                "evolution_item": "dawn-stone"
             }
         ],
         "weight": 240,
@@ -32648,7 +32648,7 @@
                 "evolves_into": "slowking",
                 "evolution_type": "use-item",
                 "evolution_level": 37,
-                "evolution_item": "Kings Rock"
+                "evolution_item": "kings-rock"
             }
         ],
         "weight": 360,
@@ -33040,13 +33040,13 @@
                 "evolves_into": "slowbro-galar",
                 "evolution_type": "use-item",
                 "evolution_level": 37,
-                "evolution_item": "Galarica Cuff"
+                "evolution_item": "galarica-cuff"
             },
             {
                 "evolves_into": "slowking-galar",
                 "evolution_type": "use-item",
                 "evolution_level": 37,
-                "evolution_item": "Galarica Wreath"
+                "evolution_item": "galarica-wreath"
             }
         ],
         "weight": 360,
@@ -34700,7 +34700,7 @@
                 "evolves_into": "magnezone",
                 "evolution_type": "use-item",
                 "evolution_level": 38,
-                "evolution_item": "Thunder Stone"
+                "evolution_item": "thunder-stone"
             }
         ],
         "weight": 600,
@@ -38490,7 +38490,7 @@
                 "evolves_into": "cloyster",
                 "evolution_type": "use-item",
                 "evolution_level": 32,
-                "evolution_item": "Water Stone"
+                "evolution_item": "water-stone"
             }
         ],
         "weight": 40,
@@ -40256,7 +40256,7 @@
                 "evolves_into": "steelix",
                 "evolution_type": "use-item",
                 "evolution_level": 32,
-                "evolution_item": "Metal Alloy"
+                "evolution_item": "metal-alloy"
             }
         ],
         "weight": 2100,
@@ -42372,7 +42372,7 @@
                 "evolves_into": "electrode-hisui",
                 "evolution_type": "use-item",
                 "evolution_level": 26,
-                "evolution_item": "Leaf Stone"
+                "evolution_item": "leaf-stone"
             }
         ],
         "weight": 130,
@@ -43284,13 +43284,13 @@
                 "evolves_into": "exeggutor-alola",
                 "evolution_type": "use-item",
                 "evolution_level": 30,
-                "evolution_item": "Sun Stone"
+                "evolution_item": "sun-stone"
             },
             {
                 "evolves_into": "exeggutor",
                 "evolution_type": "use-item",
                 "evolution_level": 30,
-                "evolution_item": "Leaf Stone"
+                "evolution_item": "leaf-stone"
             }
         ],
         "weight": 25,
@@ -44387,7 +44387,7 @@
                 "evolves_into": "marowak-alola",
                 "evolution_type": "use-item",
                 "evolution_level": 28,
-                "evolution_item": "Dusk Stone"
+                "evolution_item": "dusk-stone"
             },
             {
                 "evolves_into": "marowak",
@@ -46692,7 +46692,7 @@
                 "evolves_into": "weezing-galar",
                 "evolution_type": "use-item",
                 "evolution_level": 30,
-                "evolution_item": "Dawn Stone"
+                "evolution_item": "dawn-stone"
             },
             {
                 "evolves_into": "weezing",
@@ -49909,7 +49909,7 @@
                 "evolves_into": "kingdra",
                 "evolution_type": "use-item",
                 "evolution_level": 40,
-                "evolution_item": "Water Stone"
+                "evolution_item": "water-stone"
             }
         ],
         "weight": 250,
@@ -50714,7 +50714,7 @@
                 "evolves_into": "starmie",
                 "evolution_type": "use-item",
                 "evolution_level": 32,
-                "evolution_item": "Water Stone"
+                "evolution_item": "water-stone"
             }
         ],
         "weight": 345,
@@ -52323,13 +52323,13 @@
                 "evolves_into": "scizor",
                 "evolution_type": "use-item",
                 "evolution_level": 36,
-                "evolution_item": "Metal Alloy"
+                "evolution_item": "metal-alloy"
             },
             {
                 "evolves_into": "kleavor",
                 "evolution_type": "use-item",
                 "evolution_level": 36,
-                "evolution_item": "Black Augurite"
+                "evolution_item": "black-augurite"
             }
         ],
         "weight": 560,
@@ -53033,7 +53033,7 @@
                 "evolves_into": "electivire",
                 "evolution_type": "use-item",
                 "evolution_level": 34,
-                "evolution_item": "Thunder Stone"
+                "evolution_item": "thunder-stone"
             }
         ],
         "weight": 300,
@@ -53396,7 +53396,7 @@
                 "evolves_into": "magmortar",
                 "evolution_type": "use-item",
                 "evolution_level": 34,
-                "evolution_item": "Fire Stone"
+                "evolution_item": "fire-stone"
             }
         ],
         "weight": 445,
@@ -55235,43 +55235,43 @@
                 "evolves_into": "vaporeon",
                 "evolution_type": "use-item",
                 "evolution_level": 25,
-                "evolution_item": "Water Stone"
+                "evolution_item": "water-stone"
             },
             {
                 "evolves_into": "jolteon",
                 "evolution_type": "use-item",
                 "evolution_level": 25,
-                "evolution_item": "Thunder Stone"
+                "evolution_item": "thunder-stone"
             },
             {
                 "evolves_into": "flareon",
                 "evolution_type": "use-item",
                 "evolution_level": 25,
-                "evolution_item": "Fire Stone"
+                "evolution_item": "fire-stone"
             },
             {
                 "evolves_into": "espeon",
                 "evolution_type": "use-item",
                 "evolution_level": 25,
-                "evolution_item": "Sun Stone"
+                "evolution_item": "sun-stone"
             },
             {
                 "evolves_into": "umbreon",
                 "evolution_type": "use-item",
                 "evolution_level": 25,
-                "evolution_item": "Moon Stone"
+                "evolution_item": "moon-stone"
             },
             {
                 "evolves_into": "leafeon",
                 "evolution_type": "use-item",
                 "evolution_level": 25,
-                "evolution_item": "Leaf Stone"
+                "evolution_item": "leaf-stone"
             },
             {
                 "evolves_into": "glaceon",
                 "evolution_type": "use-item",
                 "evolution_level": 25,
-                "evolution_item": "Ice Stone"
+                "evolution_item": "ice-stone"
             }
         ],
         "weight": 65,
@@ -56591,7 +56591,7 @@
                 "evolves_into": "porygon2",
                 "evolution_type": "use-item",
                 "evolution_level": 30,
-                "evolution_item": "Upgrade"
+                "evolution_item": "upgrade"
             }
         ],
         "weight": 365,
@@ -61384,7 +61384,7 @@
                 "evolves_into": "typhlosion-hisui",
                 "evolution_type": "use-item",
                 "evolution_level": 36,
-                "evolution_item": "Dusk Stone"
+                "evolution_item": "dusk-stone"
             },
             {
                 "evolves_into": "typhlosion",
@@ -68805,7 +68805,7 @@
                 "evolves_into": "togekiss",
                 "evolution_type": "use-item",
                 "evolution_level": 36,
-                "evolution_item": "Shiny Stone"
+                "evolution_item": "shiny-stone"
             }
         ],
         "weight": 32,
@@ -76309,7 +76309,7 @@
                 "evolves_into": "honchkrow",
                 "evolution_type": "use-item",
                 "evolution_level": 36,
-                "evolution_item": "Dusk Stone"
+                "evolution_item": "dusk-stone"
             }
         ],
         "weight": 21,
@@ -77693,7 +77693,7 @@
                 "evolves_into": "mismagius",
                 "evolution_type": "use-item",
                 "evolution_level": 34,
-                "evolution_item": "Dusk Stone"
+                "evolution_item": "dusk-stone"
             }
         ],
         "weight": 10,
@@ -79795,7 +79795,7 @@
                 "evolves_into": "gliscor",
                 "evolution_type": "use-item",
                 "evolution_level": 38,
-                "evolution_item": "Razor Fang"
+                "evolution_item": "razor-fang"
             }
         ],
         "weight": 648,
@@ -83427,7 +83427,7 @@
                 "evolves_into": "weavile",
                 "evolution_type": "use-item",
                 "evolution_level": 37,
-                "evolution_item": "Razor Claw"
+                "evolution_item": "razor-claw"
             }
         ],
         "weight": 280,
@@ -83825,7 +83825,7 @@
                 "evolves_into": "sneasler",
                 "evolution_type": "use-item",
                 "evolution_level": 37,
-                "evolution_item": "Razor Claw"
+                "evolution_item": "razor-claw"
             }
         ],
         "weight": 270,
@@ -90549,7 +90549,7 @@
                 "evolves_into": "porygon-z",
                 "evolution_type": "use-item",
                 "evolution_level": 0,
-                "evolution_item": "Dubious Disk"
+                "evolution_item": "dubious-disk"
             }
         ],
         "weight": 325,
@@ -90831,7 +90831,7 @@
                 "evolves_into": "wyrdeer",
                 "evolution_type": "use-item",
                 "evolution_level": 30,
-                "evolution_item": "Shiny Stone"
+                "evolution_item": "shiny-stone"
             }
         ],
         "weight": 712,
@@ -101383,7 +101383,7 @@
                 "evolves_into": "ludicolo",
                 "evolution_type": "use-item",
                 "evolution_level": 28,
-                "evolution_item": "Water Stone"
+                "evolution_item": "water-stone"
             }
         ],
         "weight": 325,
@@ -102455,7 +102455,7 @@
                 "evolves_into": "shiftry",
                 "evolution_type": "use-item",
                 "evolution_level": 30,
-                "evolution_item": "Leaf Stone"
+                "evolution_item": "leaf-stone"
             }
         ],
         "weight": 280,
@@ -105005,7 +105005,7 @@
                 "evolves_into": "gallade",
                 "evolution_type": "use-item",
                 "evolution_level": 30,
-                "evolution_item": "Dawn Stone"
+                "evolution_item": "dawn-stone"
             }
         ],
         "weight": 202,
@@ -111105,7 +111105,7 @@
                 "evolves_into": "probopass",
                 "evolution_type": "use-item",
                 "evolution_level": 31,
-                "evolution_item": "Thunder Stone"
+                "evolution_item": "thunder-stone"
             }
         ],
         "weight": 970,
@@ -111455,7 +111455,7 @@
                 "evolves_into": "delcatty",
                 "evolution_type": "use-item",
                 "evolution_level": 19,
-                "evolution_item": "Moon Stone"
+                "evolution_item": "moon-stone"
             }
         ],
         "weight": 110,
@@ -116935,7 +116935,7 @@
                 "evolves_into": "roserade",
                 "evolution_type": "use-item",
                 "evolution_level": 32,
-                "evolution_item": "Shiny Stone"
+                "evolution_item": "shiny-stone"
             }
         ],
         "weight": 20,
@@ -129096,7 +129096,7 @@
                 "evolves_into": "milotic",
                 "evolution_type": "use-item",
                 "evolution_level": 30,
-                "evolution_item": "Shiny Stone"
+                "evolution_item": "shiny-stone"
             }
         ],
         "weight": 74,
@@ -133041,7 +133041,7 @@
                 "evolves_into": "froslass",
                 "evolution_type": "use-item",
                 "evolution_level": 30,
-                "evolution_item": "Dawn Stone"
+                "evolution_item": "dawn-stone"
             }
         ],
         "weight": 168,
@@ -134443,13 +134443,13 @@
                 "evolves_into": "huntail",
                 "evolution_type": "use-item",
                 "evolution_level": 23,
-                "evolution_item": "Deep Sea Tooth"
+                "evolution_item": "deep-sea-tooth"
             },
             {
                 "evolves_into": "gorebyss",
                 "evolution_type": "use-item",
                 "evolution_level": 23,
-                "evolution_item": "Deep Sea Scale"
+                "evolution_item": "deep-sea-scale"
             }
         ],
         "weight": 525,
@@ -155630,7 +155630,7 @@
                 "evolves_into": "chansey",
                 "evolution_type": "use-item",
                 "evolution_level": 16,
-                "evolution_item": "Shiny Stone"
+                "evolution_item": "shiny-stone"
             }
         ],
         "weight": 244,
@@ -173831,7 +173831,7 @@
                 "evolves_into": "samurott-hisui",
                 "evolution_type": "use-item",
                 "evolution_level": 36,
-                "evolution_item": "Kings Rock"
+                "evolution_item": "kings-rock"
             },
             {
                 "evolves_into": "samurott",
@@ -179165,7 +179165,7 @@
                 "evolves_into": "musharna",
                 "evolution_type": "use-item",
                 "evolution_level": 28,
-                "evolution_item": "Moon Stone"
+                "evolution_item": "moon-stone"
             }
         ],
         "weight": 233,
@@ -187576,7 +187576,7 @@
                 "evolves_into": "whimsicott",
                 "evolution_type": "use-item",
                 "evolution_level": 33,
-                "evolution_item": "Leaf Stone"
+                "evolution_item": "leaf-stone"
             }
         ],
         "weight": 6,
@@ -188144,13 +188144,13 @@
                 "evolves_into": "lilligant-hisui",
                 "evolution_type": "use-item",
                 "evolution_level": 25,
-                "evolution_item": "Sun Stone"
+                "evolution_item": "sun-stone"
             },
             {
                 "evolves_into": "lilligant",
                 "evolution_type": "use-item",
                 "evolution_level": 25,
-                "evolution_item": "Leaf Stone"
+                "evolution_item": "leaf-stone"
             }
         ],
         "weight": 66,
@@ -191344,7 +191344,7 @@
                 "evolves_into": "darmanitan-galar",
                 "evolution_type": "use-item",
                 "evolution_level": 35,
-                "evolution_item": "Ice Stone"
+                "evolution_item": "ice-stone"
             }
         ],
         "weight": 400,
@@ -198879,7 +198879,7 @@
                 "evolves_into": "cinccino",
                 "evolution_type": "use-item",
                 "evolution_level": 32,
-                "evolution_item": "Shiny Stone"
+                "evolution_item": "shiny-stone"
             }
         ],
         "weight": 58,
@@ -207639,7 +207639,7 @@
                 "evolves_into": "eelektross",
                 "evolution_type": "use-item",
                 "evolution_level": 34,
-                "evolution_item": "Thunder Stone"
+                "evolution_item": "thunder-stone"
             }
         ],
         "weight": 220,
@@ -209296,7 +209296,7 @@
                 "evolves_into": "chandelure",
                 "evolution_type": "use-item",
                 "evolution_level": 38,
-                "evolution_item": "Fire Stone"
+                "evolution_item": "fire-stone"
             }
         ],
         "weight": 130,
@@ -216089,7 +216089,7 @@
                 "evolves_into": "braviary-hisui",
                 "evolution_type": "use-item",
                 "evolution_level": 30,
-                "evolution_item": "Dawn Stone"
+                "evolution_item": "dawn-stone"
             },
             {
                 "evolves_into": "braviary",
@@ -221708,7 +221708,7 @@
                 "evolves_into": "sliggoo-hisui",
                 "evolution_type": "use-item",
                 "evolution_level": 30,
-                "evolution_item": "Metal Alloy"
+                "evolution_item": "metal-alloy"
             },
             {
                 "evolves_into": "sliggoo",
@@ -223231,13 +223231,13 @@
                 "evolves_into": "avalugg-hisui",
                 "evolution_type": "use-item",
                 "evolution_level": 27,
-                "evolution_item": "Moon Stone"
+                "evolution_item": "moon-stone"
             },
             {
                 "evolves_into": "avalugg",
                 "evolution_type": "use-item",
                 "evolution_level": 27,
-                "evolution_item": "Ice Stone"
+                "evolution_item": "ice-stone"
             }
         ],
         "weight": 995,
@@ -225470,7 +225470,7 @@
                 "evolves_into": "decidueye-hisui",
                 "evolution_type": "use-item",
                 "evolution_level": 34,
-                "evolution_item": "Sun Stone"
+                "evolution_item": "sun-stone"
             },
             {
                 "evolves_into": "decidueye",
@@ -230429,7 +230429,7 @@
                 "evolves_into": "vikavolt",
                 "evolution_type": "use-item",
                 "evolution_level": 28,
-                "evolution_item": "Thunder Stone"
+                "evolution_item": "thunder-stone"
             }
         ],
         "weight": 105,
@@ -231037,7 +231037,7 @@
                 "evolves_into": "crabominable",
                 "evolution_type": "use-item",
                 "evolution_level": 25,
-                "evolution_item": "Ice Stone"
+                "evolution_item": "ice-stone"
             }
         ],
         "weight": 70,
@@ -233504,19 +233504,19 @@
                 "evolves_into": "lycanroc-dusk",
                 "evolution_type": "use-item",
                 "evolution_level": 25,
-                "evolution_item": "Dusk Stone"
+                "evolution_item": "dusk-stone"
             },
             {
                 "evolves_into": "lycanroc-midnight",
                 "evolution_type": "use-item",
                 "evolution_level": 25,
-                "evolution_item": "Moon Stone"
+                "evolution_item": "moon-stone"
             },
             {
                 "evolves_into": "lycanroc-midday",
                 "evolution_type": "use-item",
                 "evolution_level": 25,
-                "evolution_item": "Dawn Stone"
+                "evolution_item": "dawn-stone"
             }
         ],
         "weight": 92,
@@ -254647,19 +254647,19 @@
                 "evolves_into": "flapple",
                 "evolution_type": "use-item",
                 "evolution_level": 28,
-                "evolution_item": "Leaf Stone"
+                "evolution_item": "leaf-stone"
             },
             {
                 "evolves_into": "appletun",
                 "evolution_type": "use-item",
                 "evolution_level": 28,
-                "evolution_item": "Fire Stone"
+                "evolution_item": "fire-stone"
             },
             {
                 "evolves_into": "dipplin",
                 "evolution_type": "use-item",
                 "evolution_level": 28,
-                "evolution_item": "Water Stone"
+                "evolution_item": "water-stone"
             }
         ],
         "weight": 5,
@@ -258634,7 +258634,7 @@
                 "evolves_into": "polteageist",
                 "evolution_type": "use-item",
                 "evolution_level": 30,
-                "evolution_item": "Dusk Stone"
+                "evolution_item": "dusk-stone"
             }
         ],
         "weight": 2,
@@ -259449,7 +259449,7 @@
                 "evolves_into": "hatterene",
                 "evolution_type": "use-item",
                 "evolution_level": 35,
-                "evolution_item": "Dawn Stone"
+                "evolution_item": "dawn-stone"
             }
         ],
         "weight": 48,
@@ -290679,7 +290679,7 @@
                 "evolves_into": "poliwrath",
                 "evolution_type": "use-item",
                 "evolution_level": 30,
-                "evolution_item": "Water Stone"
+                "evolution_item": "water-stone"
             }
         ],
         "weight": 200,
@@ -291443,7 +291443,7 @@
                 "evolves_into": "exeggutor-alola",
                 "evolution_type": "use-item",
                 "evolution_level": 30,
-                "evolution_item": "Sun Stone"
+                "evolution_item": "sun-stone"
             }
         ],
         "weight": 25,

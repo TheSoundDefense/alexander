@@ -15,6 +15,7 @@ from enums.player import Currency
 from enums.task import TaskType, TaskDifficulty
 from enums.world import Terrain
 from info.gyms import badge_info
+from info.world import MoveNameMap
 from utils.message_utils import format_list_with_and, unreachableCodeException
 
 # Every player action class must inherit from this class.
@@ -33,41 +34,41 @@ class PlayerAction(ABC):
     @property
     @abstractmethod
     def actionCost(self) -> int:
-        pass
+        return NotImplemented
 
     # This is 1 for profession actions.
     @property
     @abstractmethod
     def professionActionCost(self) -> int:
-        pass
+        return NotImplemented
 
     # This returns true if this action can be skipped in the undo queue.
     @property
     @abstractmethod
     def skippable(self) -> bool:
-        pass
+        return NotImplemented
 
     # This is true if this action cannot be undone.
     @property
     @abstractmethod
     def isActionLocked(self) -> bool:
-        pass
+        return NotImplemented
 
     @property
     @abstractmethod
     def displayString(self) -> str:
-        pass
+        return NotImplemented
 
     @abstractmethod
     def updatePlayer(self, player):
         # This function applies the changes to the provided CurrentPlayer
         # object. Most of the time, this will be a copy of the
         # original Player.
-        pass
+        return NotImplemented
 
     @abstractmethod
     def toJson(self) -> dict:
-        pass
+        return NotImplemented
 
     @classmethod
     def fromJson(cls, jsonObj: dict):
@@ -108,6 +109,8 @@ class PlayerAction(ABC):
             return InvestigateAction.fromJson(jsonObj)
         if actionType == ActionType.Transit:
             return TransitAction.fromJson(jsonObj)
+        if actionType == ActionType.Evolve:
+            return EvolveAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -1896,3 +1899,96 @@ class InvestigateAction(PlayerAction):
                    wildPoints=wildPoints,
                    turn=turn,
                    resolved=resolved)
+
+# Evolve
+
+class EvolveAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 pkmnId: str,
+                 pkmnName: str,
+                 newSpecies: str,
+                 newMoves: list[str] = None,
+                 item: str = "",
+                 shedinja: Pokemon = None,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.pkmnId = pkmnId
+        self.pkmnName = pkmnName
+        self.newSpecies = newSpecies
+        self.newMoves = newMoves if newMoves else []
+        self.item = item
+        self.shedinja = shedinja
+        self.actionType = ActionType.Evolve
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        speciesName = SpeciesMap[self.newSpecies].displayName
+        moveString = ""
+        if self.newMoves:
+            moveDisplayNames = [MoveNameMap[m] for m in self.newMoves]
+            moveString = f", who learned the moves {format_list_with_and(moveDisplayNames)}"
+        shedinjaString = " (and caught a Shedinja)" if self.shedinja else ""
+        return f"Evolved {self.pkmnName} into {speciesName}{moveString}{shedinjaString}"
+
+    def updatePlayer(self, player):
+        pkmn: Pokemon = player.getPokemon(self.pkmnId)
+        pkmn.species = self.newSpecies
+        if self.item:
+            item = Item(self.item, 1)
+            player.removeItem(item)
+        for move in self.newMoves:
+            pkmn.learnMove(move)
+        if self.shedinja:
+            player.team.append(self.shedinja)
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["turn"] = self.turn
+        jsonObj["pkmnId"] = self.pkmnId
+        jsonObj["pkmnName"] = self.pkmnName
+        jsonObj["newSpecies"] = self.newSpecies
+        if self.newMoves:
+            jsonObj["newMoves"] = self.newMoves.copy()
+        if self.shedinja:
+            jsonObj["shedinja"] = self.shedinja.toJson()
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        pkmnId = jsonObj["pkmnId"]
+        pkmnName = jsonObj["pkmnName"]
+        newSpecies = jsonObj["newSpecies"]
+        newMoves = []
+        if "newMoves" in jsonObj:
+            newMoves = jsonObj["newMoves"]
+        shedinja = None
+        if "shedinja" in jsonObj:
+            shedinja = Pokemon.fromJson(jsonObj["shedinja"])
+        return cls(actionId=actionId,
+                   turn=turn,
+                   pkmnId=pkmnId,
+                   pkmnName=pkmnName,
+                   newSpecies=newSpecies,
+                   newMoves=newMoves,
+                   shedinja=shedinja)

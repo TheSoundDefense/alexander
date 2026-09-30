@@ -21,3 +21,4 @@ class ActionType(StrEnum):
     Investigate = "Investigate"
     Study = "Study"
     Transit = "Transit"
+    Evolve = "Evolve"

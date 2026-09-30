@@ -135,3 +135,15 @@ def currentparty4autocomplete(userid):
                                    'value': Pkmn.id,
                                    'match_words': [species_name, nickname.split()]})
     return party_autocomplete
+
+def currentpokemon4autocomplete(userid):
+    player = CurrentPlayer.load(userid)
+    party_autocomplete = []
+    for Pkmn in player.team + player.pendingFromBox + player.box:
+        nickname = Pkmn.name if Pkmn.name else "no nickname"
+        species_name = Pkmn.speciesName
+        autocomplete_name = f"{species_name} ({nickname})"
+        party_autocomplete.append({'name': autocomplete_name,
+                                   'value': Pkmn.id,
+                                   'match_words': [species_name, nickname.split()]})
+    return party_autocomplete

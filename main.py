@@ -1,4 +1,4 @@
-from interactions import (AutocompleteContext, BaseContext, Client, ComponentContext, component_callback,
+from interactions import (AutocompleteContext, BaseContext, Client, ComponentContext, component_callback, ContextType,
                           Intents, InteractionContext, ModalContext, listen, OptionType, slash_option, Embed,
                           SlashCommand, SlashCommandChoice, SlashContext, check, is_owner)
 from interactions.client.errors import HTTPException
@@ -7,7 +7,7 @@ from interactions.client.errors import HTTPException
 from commands.register import register_backend, finalize_registration, cancel_registration, starters4autocomplete
 from commands.card import trainer_card_backend
 from commands.user_updates import (nickname_backend, sprite_override_backend, my_actions_backend, players_backend,
-                                   change_portrait_backend, party4autocomplete, currentparty4autocomplete)
+                                   change_portrait_backend, party4autocomplete, currentparty4autocomplete, currentpokemon4autocomplete)
 from commands.battle_management import (battle_backend, respond_backend, cancel_backend, cancel_rated_backend,
                                         report_results_backend, close_rated_signups_backend, leader_rated_input_backend,
                                         trainers4autocomplete, mybattles4autocomplete, reset_rated_signups_backend)
@@ -15,6 +15,7 @@ from commands.catch import (catch_backend, catch_confirmed, catch_select_slot, c
                             catchablepokemon4autocomplete, catchesinprogress4autocomplete, pokeballs4autocomplete)
 from commands.challenge import (challenge_backend, complete_gym_challenge_backend, gymchallengers4autocomplete,
                                 plushies4autocomplete)
+from commands.evolve import evolve_backend, evolve_chosen_evolution
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lock_all_players_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
 from commands.move import move_backend, movedestinations4autocomplete
 from commands.inventory import inventory_display, mycards_backend
@@ -1025,6 +1026,45 @@ async def fishing_callback(ctx: ComponentContext, normalizedCoords: str):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""evolve"""
+
+
+@dtd.subcommand(sub_cmd_name="evolve",
+                sub_cmd_description="Evolve one of your Pokemon, or check evolution requirements.")
+@slash_option(name="pokemon", description="Which Pokemon do you want to evolve?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def evolve_command(ctx: SlashContext, pokemon: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = evolve_backend(userid=str(ctx.author_id), pkmnId=pokemon)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_button_callback("evolutionselect")
+async def evolve_callback(ctx: ComponentContext, normalizedId: str, normalizedSpecies: str):
+    await ctx.defer(edit_origin=True)
+
+    pkmnId = normalizedId.replace("_","-")
+    species = normalizedSpecies.replace("_","-")
+    return_fields = evolve_chosen_evolution(userid=str(ctx.author_id),
+                                            pkmnId=pkmnId,
+                                            newSpecies=species)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@component_callback("evolutioncancel")
+async def evolve_cancel_callback(ctx: ComponentContext):
+    await ctx.defer(edit_origin=True)
+
+    return_fields = {ReturnField.Message: "This action has been cancelled."}
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """open pack"""
 
 
@@ -1581,6 +1621,15 @@ def autocomplete_currentparty(ctx: AutocompleteContext):
     party = currentparty4autocomplete(str(ctx.author.id))
 
     return party
+
+@autocomplete_field(evolve_command, "pokemon")
+@autocomplete_handler()
+def autocomplete_currentpokemon(ctx: AutocompleteContext):
+    """Fetch a list of all Pokemon the player currently has."""
+
+    pokemon = currentpokemon4autocomplete(str(ctx.author_id))
+
+    return pokemon
 
 @autocomplete_field(unrated, "opponent")
 @autocomplete_field(unrated_multi, "opponent")

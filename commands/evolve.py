@@ -1,0 +1,192 @@
+from random import random
+
+from interactions import Button, ButtonStyle, Embed
+
+from coreclasses.Action import EvolveAction
+from coreclasses.GameState import GameState
+from coreclasses.Player import BasePlayer, CurrentPlayer
+from coreclasses.Pokemon import EvolutionData, Pokemon, SpeciesMap
+from enums.messages import CardType, ReturnField
+from enums.pokemon import EnergyType, EvolutionMethod, MoveSource, PkmnRegStatus
+from info.world import MoveNameMap
+from utils.action_guards import ActionGuard, execute_single_player_checks
+from utils.easy_button import build_easy_button
+from utils.message_utils import error_embed, format_list_with_and
+
+def evolve_checks(userid: str, pkmnId: str):
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction()])
+    if not ok:
+        return False, err
+
+    currentPlayer = CurrentPlayer.load(userid)
+    pkmn = currentPlayer.getPokemon(pkmnId)
+    if not pkmn.evolutions:
+        return False, "The Pokemon you chose has no evolutions!"
+    return True, ''
+
+def pokemonCanEvolve(pkmn: Pokemon, evo: EvolutionData, player: CurrentPlayer):
+    if pkmn.level < evo.evolution_level:
+        return False
+    if evo.evolution_type == EvolutionMethod.UseItem:
+        if not player.getItem(evo.evolution_item):
+            return False
+    elif evo.evolution_type == EvolutionMethod.TurnsOnTeam:
+        turnsRequired = evo.evolution_turns
+        if not not player.getItem("soothe-bell"):
+            turnsRequired = turnsRequired // 2
+        if pkmn.ball == "friend-ball":
+            turnsRequired -= 1
+        elif pkmn.ball == "luxury-ball":
+            turnsRequired = 1
+        # Implement a minimum 1-turn requirement.
+        turnsRequired = max(turnsRequired, 1)
+        if pkmn.turnsInParty < turnsRequired:
+            return False
+    elif evo.evolution_type == EvolutionMethod.IvanEvent:
+        # TODO: figure this out later.
+        return False
+    elif evo.evolution_type == EvolutionMethod.OpenSlot:
+        # Shedinja doesn't directly evolve from anything.
+        return False
+    return True
+
+def evolve_backend(userid: str, pkmnId: str):
+    ok, err = evolve_checks(userid, pkmnId)
+    if not ok:
+        return error_embed(err)
+
+    currentPlayer = CurrentPlayer.load(userid)
+    pkmn = currentPlayer.getPokemon(pkmnId)
+    evolutionsString = "\n".join([e.getDisplayString() for e in pkmn.evolutions])
+    possibleEvolutions = [e.evolves_into for e in pkmn.evolutions
+                          if pokemonCanEvolve(pkmn, e, currentPlayer)]
+    if not possibleEvolutions:
+        errMessage = (f"{pkmn.displayName} has the following evolutions:\n\n"
+                      f"{evolutionsString}\n\n"
+                      f"{pkmn.displayName} is not eligible to evolve at this time.")
+        return {ReturnField.Message: errMessage}
+
+    buttons = []
+    for evo in possibleEvolutions:
+        displayName = SpeciesMap[evo].displayName
+        normalizedId = pkmnId.replace("-","_")
+        normalizedSpecies = evo.replace("-","_")
+        buttons.append(build_easy_button("evolutionselect",
+                                         f"Evolve into {displayName}",
+                                         normalizedId,
+                                         normalizedSpecies))
+    buttons.append(Button(style=ButtonStyle.SECONDARY,
+                          label="Cancel",
+                          custom_id="evolutioncancel"))
+
+    # Check for Shedinja.
+    shedinjaString = ""
+    if pkmn.species == "nincada":
+        hasSpace = len(currentPlayer.battleParty) < 6
+        hasBall = not not currentPlayer.getItem("poke-ball")
+        if not hasSpace:
+            shedinjaString = ("**WARNING:** you do not have any space in "
+                              "your battle party. You will not receive a "
+                              "Shedinja after this evolution.\n\n")
+        elif not hasBall:
+            shedinjaString = ("**WARNING:** you do not have a spare Poke "
+                              "Ball. You will not receive a Shedinja after "
+                              "this evolution. (A basic-level Poke Ball "
+                              "is required.)\n\n")
+        else:
+            typeMatch = not set([EnergyType.Bug, EnergyType.Ghost]).isdisjoint(currentPlayer.types)
+            openType = len(currentPlayer.types) < 2
+            typeString = ""
+            if not typeMatch:
+                if openType:
+                    typeString += (" Because you do not have a Bug or Ghost "
+                                   "specialization, Shedinja will automatically be "
+                                   "designated as a Trade Pokemon. You will need to "
+                                   "choose a Bug or Ghost specialization with the "
+                                   "`add_second_specialization` command if you want "
+                                   "Shedinja to be a Battle Pokemon.")
+                else:
+                    typeString = (" Because you do not have a Bug or Ghost specialization, "
+                                  "Shedinja will automatically be designated as a "
+                                  "Trade Pokemon.")
+            shedinjaString = ("As part of this evolution, you will receive "
+                              "a Shedinja. It will consume one Poke Ball "
+                              f"and take up a slot in your party.{typeString}\n\n")
+    message = (f"{pkmn.displayName} has the following evolutions:\n\n"
+               f"{evolutionsString}\n\n{shedinjaString}"
+               f"Would you like to evolve {pkmn.displayName}?")
+    return {
+        ReturnField.Message: message,
+        ReturnField.Components: buttons
+    }
+
+def evolve_chosen_evolution(userid: str, pkmnId: str, newSpecies: str):
+    ok, err = evolve_checks(userid, pkmnId)
+    if not ok:
+        return error_embed(err)
+
+    currentPlayer = CurrentPlayer.load(userid)
+    pkmn = currentPlayer.getPokemon(pkmnId)
+    possibleEvolutions = [e for e in pkmn.evolutions
+                            if pokemonCanEvolve(pkmn, e, currentPlayer)]
+    evoData = None
+    for evo in possibleEvolutions:
+        if evo.evolves_into == newSpecies:
+            evoData = evo
+            break
+    if not evoData:
+        newDisplayName = SpeciesMap[newSpecies].displayName
+        return error_embed(f"For some reason, {pkmn.displayName} can no "
+                           f"longer evolve into {newDisplayName}.")
+    itemUsed = (evoData.evolution_item
+                if evoData.evolution_type == EvolutionMethod.UseItem
+                else "")
+    # Look for evolution-learned moves.
+    newMoves = []
+    for move in SpeciesMap[newSpecies].moves:
+        if move.move_learn_method == MoveSource.Evolution:
+            newMoves.append(move.name)
+    shedinja = None
+    if pkmn.species == "nincada":
+        hasSpace = len(currentPlayer.battleParty) < 6
+        hasBall = not not currentPlayer.getItem("poke-ball")
+        if hasSpace and hasBall:
+            shiny = random() >= 0.95
+            typeMatch = not set([EnergyType.Bug, EnergyType.Ghost]).isdisjoint(currentPlayer.types)
+            regStatus = PkmnRegStatus.Battle if typeMatch else PkmnRegStatus.Trade
+            shedinja = Pokemon.createNewCatch(species="shedinja",
+                                              level=pkmn.level,
+                                              trainerName=currentPlayer.playerName,
+                                              registration=regStatus,
+                                              ball="poke-ball",
+                                              shiny=shiny)
+
+    basePlayer = BasePlayer.load(userid)
+    action = EvolveAction(turn=GameState.load().turn,
+                          pkmnId=pkmnId,
+                          pkmnName=pkmn.displayName,
+                          newSpecies=newSpecies,
+                          newMoves=newMoves,
+                          item=itemUsed,
+                          shedinja=shedinja)
+    basePlayer.queueAction(action)
+    basePlayer.save()
+
+    newDisplayName = SpeciesMap[newSpecies].displayName
+    moveListString = format_list_with_and([MoveNameMap[m] for m in newMoves])
+    moveString = f"\n\nYour Pokemon learned the following moves: {moveListString}"
+    successEmbed = Embed(title=f"What? {pkmn.displayName} is evolving!",
+                         description=(f"Congratulations! Your {pkmn.displayName} "
+                                      f"evolved into {newDisplayName}!{moveString}"),
+                         color=CardType.Trainer)
+    successEmbed.set_thumbnail(SpeciesMap[newSpecies].speciesImageUrl)
+    embeds = [successEmbed]
+    if shedinja:
+        shedEmbed = Embed(title="A second Pokemon?!",
+                          description=(f"The evolution of {pkmn.displayName} has "
+                                       "caused a Shedinja to appear! Lucky you!"),
+                          color=CardType.Trainer)
+        shedEmbed.set_thumbnail(SpeciesMap["shedinja"].speciesImageUrl)
+        embeds.append(shedEmbed)
+    return {ReturnField.Embeds: embeds}
+    
