@@ -73,7 +73,7 @@ def transit_backend(userid: str, destination: str):
     # Create an embed to send back to the player
     resembed = Embed(title="What is travel, anyways?",
                      description=f"No, I mean, think about it for a sec. You're going from one place to another, "
-                                 f"but what even is a place? We're talking about coordinates on a big, three-di-- "
+                                 f"but what even is a place? We're talking about coordinates on a big three-di-- "
                                  f"no, four-dimensional grid. Why are we so picky about which coordinates we're at? "
                                  f"I mean, ok, maybe I don't want to get too far away from the Earth's crust, "
                                  f"fine. Or under it.\n"
@@ -84,7 +84,9 @@ def transit_backend(userid: str, destination: str):
                                  f"bring {destinationName} closer to you? How would you know one way or the other? "
                                  f"Didn't Poke-Galileo have some thought experiment about this or something?\n"
                                  f"...Are we there yet?\n\n"
-                                 f"Welcome to {destinationName}. Your journey took 1 movement. You paid {price} LP.",
+                                 f"Welcome to {destinationName}!\n"
+                                 f"Your journey took 1 movement.\n"
+                                 f"You paid {price} LP.",
                      color=CardType.Trainer)
     resembed.set_thumbnail('https://media.discordapp.net/attachments/1457436938456928431/1554521807816753283/'
                            'image.psd34.png?backend=b2&ex=6abd30c0&is=6abbdf40&hm=ea11466d82326bc105c32a5006f'
