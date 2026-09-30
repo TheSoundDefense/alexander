@@ -22,3 +22,5 @@ class ActionType(StrEnum):
     Study = "Study"
     Transit = "Transit"
     Evolve = "Evolve"
+    Box = "Box"
+    Release = "Release"

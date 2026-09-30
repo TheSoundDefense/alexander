@@ -111,6 +111,10 @@ class PlayerAction(ABC):
             return TransitAction.fromJson(jsonObj)
         if actionType == ActionType.Evolve:
             return EvolveAction.fromJson(jsonObj)
+        if actionType == ActionType.Box:
+            return BoxAction.fromJson(jsonObj)
+        if actionType == ActionType.Release:
+            return ReleaseAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -1404,7 +1408,7 @@ class CatchAction(PlayerAction):
         # Add the Pokemon, if it was caught.
         if self.caughtPokemon:
             if self.caughtPokemon.registration == PkmnRegStatus.Battle:
-                if len(player.battleParty) < 6:
+                if player.openBattlePartySlots > 0:
                     player.team.append(self.caughtPokemon)
                 else:
                     player.box.append(self.caughtPokemon)
@@ -1992,3 +1996,131 @@ class EvolveAction(PlayerAction):
                    newSpecies=newSpecies,
                    newMoves=newMoves,
                    shedinja=shedinja)
+
+# Box
+
+class BoxAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 pkmnId: str,
+                 pkmnName: str,
+                 store: bool,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.pkmnId = pkmnId
+        self.pkmnName = pkmnName
+        self.store = store
+        self.actionType = ActionType.Box
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        verb = "Sent" if self.store else "Retrieved"
+        adverb = "to" if self.store else "from"
+        return f"{verb} {self.pkmnName} {adverb} the box"
+
+    def updatePlayer(self, player):
+        pkmn = player.getPokemon(self.pkmnId)
+        if self.store:
+            player.team = [p for p in player.team if p.id != self.pkmnId]
+            player.pendingFromBox = [p for p in player.pendingFromBox if p.id != self.pkmnId]
+            player.box.append(pkmn)
+        else:
+            player.box = [p for p in player.box if p.id != self.pkmnId]
+            player.pendingFromBox.append(pkmn)
+
+    def toJson(self) -> dict:
+        return {
+            "actionType": self.actionType,
+            "actionId": self.actionId,
+            "turn": self.turn,
+            "pkmnId": self.pkmnId,
+            "pkmnName": self.pkmnName,
+            "store": self.store
+        }
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        pkmnId = jsonObj["pkmnId"]
+        pkmnName = jsonObj["pkmnName"]
+        store = jsonObj["store"]
+        return cls(actionId=actionId,
+                   turn=turn,
+                   pkmnId=pkmnId,
+                   pkmnName=pkmnName,
+                   store=store)
+
+# Release
+
+class ReleaseAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 pkmnId: str,
+                 pkmnName: str,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.pkmnId = pkmnId
+        self.pkmnName = pkmnName
+        self.actionType = ActionType.Release
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return True
+
+    @property
+    def displayString(self) -> str:
+        return f"Released {self.pkmnName}"
+
+    def updatePlayer(self, player):
+        player.team = [p for p in player.team if p.id != self.pkmnId]
+        player.pendingFromBox = [p for p in player.pendingFromBox if p.id != self.pkmnId]
+        player.box = [p for p in player.box if p.id != self.pkmnId]
+
+    def toJson(self) -> dict:
+        return {
+            "actionType": self.actionType,
+            "actionId": self.actionId,
+            "turn": self.turn,
+            "pkmnId": self.pkmnId,
+            "pkmnName": self.pkmnName
+        }
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        pkmnId = jsonObj["pkmnId"]
+        pkmnName = jsonObj["pkmnName"]
+        return cls(actionId=actionId,
+                   turn=turn,
+                   pkmnId=pkmnId,
+                   pkmnName=pkmnName)
