@@ -1972,6 +1972,8 @@ class EvolveAction(PlayerAction):
         jsonObj["newSpecies"] = self.newSpecies
         if self.newMoves:
             jsonObj["newMoves"] = self.newMoves.copy()
+        if self.item:
+            jsonObj["item"] = self.item
         if self.shedinja:
             jsonObj["shedinja"] = self.shedinja.toJson()
         return jsonObj
@@ -1986,6 +1988,9 @@ class EvolveAction(PlayerAction):
         newMoves = []
         if "newMoves" in jsonObj:
             newMoves = jsonObj["newMoves"]
+        item = ""
+        if "item" in jsonObj:
+            item = jsonObj["item"]
         shedinja = None
         if "shedinja" in jsonObj:
             shedinja = Pokemon.fromJson(jsonObj["shedinja"])
@@ -1995,6 +2000,7 @@ class EvolveAction(PlayerAction):
                    pkmnName=pkmnName,
                    newSpecies=newSpecies,
                    newMoves=newMoves,
+                   item=item,
                    shedinja=shedinja)
 
 # Box

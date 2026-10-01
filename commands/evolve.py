@@ -1,6 +1,6 @@
 from random import random
 
-from interactions import Button, ButtonStyle, Embed
+from interactions import Button, ButtonStyle, Embed, spread_to_rows
 
 from coreclasses.Action import EvolveAction
 from coreclasses.GameState import GameState
@@ -50,6 +50,14 @@ def pokemonCanEvolve(pkmn: Pokemon, evo: EvolutionData, player: CurrentPlayer):
         return False
     return True
 
+def evolutionMatchesType(species: str, player: CurrentPlayer) -> bool:
+    pkmn = SpeciesMap[species]
+    types = pkmn.types
+    for energyType in types:
+        if energyType in player.types:
+            return True
+    return False
+
 def evolve_backend(userid: str, pkmnId: str):
     ok, err = evolve_checks(userid, pkmnId)
     if not ok:
@@ -59,7 +67,8 @@ def evolve_backend(userid: str, pkmnId: str):
     pkmn = currentPlayer.getPokemon(pkmnId)
     evolutionsString = "\n".join([e.getDisplayString() for e in pkmn.evolutions])
     possibleEvolutions = [e.evolves_into for e in pkmn.evolutions
-                          if pokemonCanEvolve(pkmn, e, currentPlayer)]
+                          if pokemonCanEvolve(pkmn, e, currentPlayer)
+                          and evolutionMatchesType(e.evolves_into, currentPlayer)]
     if not possibleEvolutions:
         errMessage = (f"{pkmn.displayName} has the following evolutions:\n\n"
                       f"{evolutionsString}\n\n"
@@ -78,6 +87,18 @@ def evolve_backend(userid: str, pkmnId: str):
     buttons.append(Button(style=ButtonStyle.SECONDARY,
                           label="Cancel",
                           custom_id="evolutioncancel"))
+
+    # Look for evolutions that are not type-eligible.
+    typeEvoString = ""
+    for evo in pkmn.evolutions:
+        if not evolutionMatchesType(evo.evolves_into, currentPlayer):
+            evoTypes = SpeciesMap[evo.evolves_into].types
+            evoName = SpeciesMap[evo.evolves_into].displayName
+            evoTypeInfo = ", ".join([t.value for t in evoTypes])
+            evoString = f"{evoName}'s types ({evoTypeInfo}) do not match the player's types.\n"
+            typeEvoString += evoString
+    if typeEvoString:
+        typeEvoString += "\n"
 
     # Check for Shedinja.
     shedinjaString = ""
@@ -113,11 +134,11 @@ def evolve_backend(userid: str, pkmnId: str):
                               "a Shedinja. It will consume one Poke Ball "
                               f"and take up a slot in your party.{typeString}\n\n")
     message = (f"{pkmn.displayName} has the following evolutions:\n\n"
-               f"{evolutionsString}\n\n{shedinjaString}"
+               f"{evolutionsString}\n\n{typeEvoString}{shedinjaString}"
                f"Would you like to evolve {pkmn.displayName}?")
     return {
         ReturnField.Message: message,
-        ReturnField.Components: buttons
+        ReturnField.Components: spread_to_rows(*buttons)
     }
 
 def evolve_chosen_evolution(userid: str, pkmnId: str, newSpecies: str):
@@ -141,6 +162,7 @@ def evolve_chosen_evolution(userid: str, pkmnId: str, newSpecies: str):
     itemUsed = (evoData.evolution_item
                 if evoData.evolution_type == EvolutionMethod.UseItem
                 else "")
+
     # Look for evolution-learned moves.
     newMoves = []
     for move in SpeciesMap[newSpecies].moves:
