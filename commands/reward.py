@@ -24,6 +24,10 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
     eligibleTypes = badge_info[badge]['types'].copy()
     eligibleTypes.append(badge_info[badge]['minorType'])
 
+    # Make sure it's a real pokemon
+    if not pokemon in SpeciesMap:
+        return error_embed(f"{pokemon} is not a real Pokemon. Please select from the dropdown")
+
     # Make sure they earned their third badge this turn
     if not len(currentPlayer.badges) == 3:
         return error_embed(f"{player.playerName} does not have exactly 3 badges, so they are ineligible for "
@@ -46,7 +50,7 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
                                f"{format_list_with_and(eligibleTypes)}.")
 
         # The pokemon must also match one of the trainer's types.
-        if set(SpeciesMap[pokemon].getFinalEvoTypes()).isdisjoint(set(player.types)):
+        if not any(pkmnType for pkmnType in SpeciesMap[pokemon].getFinalEvoTypes() if pkmnType in currentPlayer.types):
             return error_embed(f"{pokemonName} is not an eligible prize. Please ask the player to select a Pokemon from "
                                f"the badge 3 rewards list that matches one of their type specializations: "
                                f"{format_list_with_and(player.types)}.")
@@ -147,6 +151,10 @@ def professionLv2_reward_backend(userid: str, pokemon:str):
     gamestate = GameState.load()
     pokemonName = SpeciesMap[pokemon].displayName
 
+    # Make sure they haven't gotten this reward already
+    if player.profession2RewardReceived:
+        return error_embed("You already got this reward!")
+
     # Make sure they earned their first ever level 2 profession this turn
     if not any([level >= 2 for level in [currentPlayer.labAssistantLevel, currentPlayer.gymTrainerLevel,
                                          currentPlayer.aceTrainerLevel, currentPlayer.explorerLevel,
@@ -160,7 +168,7 @@ def professionLv2_reward_backend(userid: str, pokemon:str):
             return error_embed(f"You have already redeemed this prize.")
 
     # If the user wants a pokemon, it must match their specializations
-    possible_prizes = [pkmn for t in profession_lv2_reward_pkmn for pkmn in t]  # flatten list of lists
+    possible_prizes = [pkmn for t in profession_lv2_reward_pkmn.values() for pkmn in t]  # flatten list of lists
     possible_prizes = [pkmn for pkmn in possible_prizes
                        if not set(SpeciesMap[pkmn].getFinalEvoTypes()).isdisjoint(currentPlayer.types)]
     if pokemon not in possible_prizes:
@@ -214,9 +222,10 @@ def first_stages4autocomplete() -> list[dict]:
 
 def profession2_prizes4autocomplete(userid) -> list[dict]:
     currentPlayer = CurrentPlayer.load(userid)
-    possible_prizes = [pkmn for t in profession_lv2_reward_pkmn for pkmn in t]  # flatten list of lists
+    possible_prizes = [pkmn for t in profession_lv2_reward_pkmn.values() for pkmn in t]  # flatten list of lists
     possible_prizes = [pkmn for pkmn in possible_prizes
-                       if not set(SpeciesMap[pkmn].getFinalEvoTypes()).isdisjoint(currentPlayer.types)]
+                       if any(pkmnType for pkmnType in SpeciesMap[pkmn].getFinalEvoTypes()
+                              if pkmnType in currentPlayer.types)]
     options = [{"name": SpeciesMap[pokemon].displayName,
                 "value": pokemon,
                 "match_words": clean_and_split(SpeciesMap[pokemon].displayName)}
