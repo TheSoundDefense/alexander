@@ -4,6 +4,7 @@ from coreclasses.Action import BoxAction, ReleaseAction
 from coreclasses.GameState import GameState
 from coreclasses.Player import BasePlayer, CurrentPlayer, PokemonNotFoundException, SpeciesMap
 from enums.messages import CardType, ReturnField
+from enums.player import Currency
 from enums.pokemon import PkmnRegStatus
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.confirmation import createConfirmationMessage
@@ -96,6 +97,10 @@ def release_checks(userid: str, pkmnId: str):
     if onTeam and len(currentPlayer.team) == 1:
         return False, "You can't release the only Pokemon on your team!"
 
+    cost = 1000 * (1 + currentPlayer.releaseCount)
+    if currentPlayer.currency[Currency.LeaguePoints] < cost:
+        return False, f"You do not have the {cost} LP required to release this Pokemon."
+
     return True, ''
 
 def release_backend(userid: str, pkmnId: str):
@@ -105,10 +110,12 @@ def release_backend(userid: str, pkmnId: str):
 
     currentPlayer = CurrentPlayer.load(userid)
     pkmn = currentPlayer.getPokemon(pkmnId)
+    cost = 1000 * (1 + currentPlayer.releaseCount)
 
     normalizedId = pkmnId.replace("-","_")
     confText = (f"You are about to permanently release {pkmn.displayName} "
-                "from your team. **This action cannot be undone.**\n\n"
+                f"from your team. It will cost {cost} LP. "
+                "**This action cannot be undone.**\n\n"
                 f"Are you sure you want to release {pkmn.displayName}?")
     message = createConfirmationMessage("releaseconfirmation",
                                         confText,
@@ -122,10 +129,12 @@ def release_confirmed(userid: str, pkmnId: str):
 
     currentPlayer = CurrentPlayer.load(userid)
     pkmn = currentPlayer.getPokemon(pkmnId)
+    cost = 1000 * (1 + currentPlayer.releaseCount)
 
     action = ReleaseAction(GameState.load().turn,
                            pkmnId=pkmnId,
-                           pkmnName=pkmn.displayName)
+                           pkmnName=pkmn.displayName,
+                           cost=cost)
     basePlayer = BasePlayer.load(userid)
     basePlayer.queueAction(action)
     basePlayer.save()
@@ -133,7 +142,8 @@ def release_confirmed(userid: str, pkmnId: str):
     embed = Embed(title=f"Take care, {pkmn.displayName}!",
                   description=(f"You've sent {pkmn.displayName} back out "
                                "into the wild. Maybe you'll see them again "
-                               "someday..."),
+                               "someday...\n\n"
+                               f"You have paid {cost} LP to release this Pokemon."),
                   color=CardType.Trainer)
     embed.set_thumbnail(pkmn.spriteImageUrl)
 

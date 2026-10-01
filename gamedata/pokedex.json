@@ -21838,6 +21838,9 @@
             "SpD": 80,
             "Spe": 85
         },
+        "rideTypes": [
+            "surf"
+        ],
         "moves": [
             {
                 "name": "ice-punch",
@@ -169727,6 +169730,38 @@
             "Electric",
             "Ghost"
         ],
+        "evolutions": [
+            {
+                "evolves_into": "rotom-heat",
+                "evolution_type": "use-item",
+                "evolution_level": 30,
+                "evolution_item": "upgrade"
+            },
+            {
+                "evolves_into": "rotom-wash",
+                "evolution_type": "use-item",
+                "evolution_level": 30,
+                "evolution_item": "upgrade"
+            },
+            {
+                "evolves_into": "rotom-frost",
+                "evolution_type": "use-item",
+                "evolution_level": 30,
+                "evolution_item": "upgrade"
+            },
+            {
+                "evolves_into": "rotom-fan",
+                "evolution_type": "use-item",
+                "evolution_level": 30,
+                "evolution_item": "upgrade"
+            },
+            {
+                "evolves_into": "rotom-mow",
+                "evolution_type": "use-item",
+                "evolution_level": 30,
+                "evolution_item": "upgrade"
+            }
+        ],
         "weight": 3,
         "stats": {
             "HP": 50,
@@ -170002,6 +170037,7 @@
             "Electric",
             "Fire"
         ],
+        "evolvesFrom": "rotom",
         "weight": 3,
         "stats": {
             "HP": 50,
@@ -170282,6 +170318,7 @@
             "Electric",
             "Water"
         ],
+        "evolvesFrom": "rotom",
         "weight": 3,
         "stats": {
             "HP": 50,
@@ -170562,6 +170599,7 @@
             "Electric",
             "Ice"
         ],
+        "evolvesFrom": "rotom",
         "weight": 3,
         "stats": {
             "HP": 50,
@@ -170842,6 +170880,7 @@
             "Electric",
             "Flying"
         ],
+        "evolvesFrom": "rotom",
         "weight": 3,
         "stats": {
             "HP": 50,
@@ -171122,6 +171161,7 @@
             "Electric",
             "Grass"
         ],
+        "evolvesFrom": "rotom",
         "weight": 3,
         "stats": {
             "HP": 50,
@@ -256642,6 +256682,18 @@
             "Electric",
             "Poison"
         ],
+        "evolutions": [
+            {
+                "evolves_into": "toxtricity-low-key",
+                "evolution_type": "level-up",
+                "evolution_level": 30
+            },
+            {
+                "evolves_into": "toxtricity-amped",
+                "evolution_type": "level-up",
+                "evolution_level": 30
+            }
+        ],
         "weight": 110,
         "stats": {
             "HP": 40,
@@ -256760,6 +256812,7 @@
             "Electric",
             "Poison"
         ],
+        "evolvesFrom": "toxel",
         "weight": 400,
         "stats": {
             "HP": 75,
@@ -257175,6 +257228,7 @@
             "Electric",
             "Poison"
         ],
+        "evolvesFrom": "toxel",
         "weight": 400,
         "stats": {
             "HP": 75,
