@@ -115,6 +115,10 @@ class PlayerAction(ABC):
             return BoxAction.fromJson(jsonObj)
         if actionType == ActionType.Release:
             return ReleaseAction.fromJson(jsonObj)
+        if actionType == ActionType.Trade:
+            return TradeAction.fromJson(jsonObj)
+        if actionType == ActionType.TradeReceive:
+            return TradeReceiveAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -2137,3 +2141,189 @@ class ReleaseAction(PlayerAction):
                    pkmnId=pkmnId,
                    pkmnName=pkmnName,
                    cost=cost)
+
+# Trade
+
+class TradeAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 recipientId: str,
+                 recipientName: str,
+                 pokemon: Pokemon = None,
+                 item: Item = None,
+                 lp: int = 0,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.recipientId = recipientId
+        self.recipientName = recipientName
+        self.pokemon = pokemon
+        self.item = item
+        self.lp = lp
+        self.actionType = ActionType.Trade
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return True
+
+    @property
+    def displayString(self) -> str:
+        if self.pokemon:
+            return f"Traded {self.pokemon.displayName} to {self.recipientName}"
+        elif self.item:
+            return f"Traded {self.item.displayName} ({self.item.quantity}) to {self.recipientName}"
+        else:
+            return f"Traded {self.lp} LP to {self.recipientName}"
+
+    def updatePlayer(self, player):
+        if self.pokemon:
+            player.box = [p for p in player.box if p.id != self.pokemon.id]
+        elif self.item:
+            player.removeItem(self.item)
+        else:
+            player.currency[Currency.LeaguePoints] -= self.lp
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["turn"] = self.turn
+        jsonObj["recipientId"] = self.recipientId
+        jsonObj["recipientName"] = self.recipientName
+        if self.pokemon:
+            jsonObj["pokemon"] = self.pokemon.toJson()
+        if self.item:
+            jsonObj["item"] = self.item.toJson()
+        if self.lp:
+            jsonObj["lp"] = self.lp
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        recipientId = jsonObj["recipientId"]
+        recipientName = jsonObj["recipientName"]
+        pokemon = None
+        if "pokemon" in jsonObj:
+            pokemon = Pokemon.fromJson(jsonObj["pokemon"])
+        item = None
+        if "item" in jsonObj:
+            item = Item.fromJson(jsonObj["item"])
+        lp = 0
+        if "lp" in jsonObj:
+            lp = jsonObj["lp"]
+        return cls(actionId=actionId,
+                   turn=turn,
+                   recipientId=recipientId,
+                   recipientName=recipientName,
+                   pokemon=pokemon,
+                   item=item,
+                   lp=lp)
+
+# Trade Receive
+
+class TradeReceiveAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 senderId: str,
+                 senderName: str,
+                 pokemon: Pokemon = None,
+                 item: Item = None,
+                 lp: int = 0,
+                 resolved: bool = False,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.senderId = senderId
+        self.senderName = senderName
+        self.pokemon = pokemon
+        self.item = item
+        self.lp = lp
+        self.resolved = resolved
+        self.actionType = ActionType.TradeReceive
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return True
+
+    @property
+    def isActionLocked(self) -> bool:
+        return True
+
+    @property
+    def displayString(self) -> str:
+        if self.pokemon:
+            return f"Received {self.pokemon.displayName} from {self.senderName}"
+        elif self.item:
+            return f"Received {self.item.displayName} ({self.item.quantity}) from {self.senderName}"
+        else:
+            return f"Received {self.lp} LP from {self.senderName}"
+
+    def updatePlayer(self, player):
+        if self.resolved:
+            if self.pokemon:
+                player.box.append(self.pokemon)
+            elif self.item:
+                player.addItem(self.item)
+            else:
+                player.currency[Currency.LeaguePoints] += self.lp
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["turn"] = self.turn
+        jsonObj["senderId"] = self.senderId
+        jsonObj["senderName"] = self.senderName
+        if self.pokemon:
+            jsonObj["pokemon"] = self.pokemon.toJson()
+        if self.item:
+            jsonObj["item"] = self.item.toJson()
+        if self.lp:
+            jsonObj["lp"] = self.lp
+        jsonObj["resolved"] = self.resolved
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        senderId = jsonObj["senderId"]
+        senderName = jsonObj["senderName"]
+        pokemon = None
+        if "pokemon" in jsonObj:
+            pokemon = Pokemon.fromJson(jsonObj["pokemon"])
+        item = None
+        if "item" in jsonObj:
+            item = Item.fromJson(jsonObj["item"])
+        lp = 0
+        if "lp" in jsonObj:
+            lp = jsonObj["lp"]
+        resolved = jsonObj["resolved"]
+        return cls(actionId=actionId,
+                   turn=turn,
+                   senderId=senderId,
+                   senderName=senderName,
+                   pokemon=pokemon,
+                   item=item,
+                   lp=lp,
+                   resolved=resolved)
