@@ -2242,7 +2242,7 @@ class TradeReceiveAction(PlayerAction):
                  pokemon: Pokemon = None,
                  item: Item = None,
                  lp: int = 0,
-                 resolved: bool = False,
+                 resolved: bool = True,
                  actionId: str = None):
         super().__init__(turn, actionId)
         self.senderId = senderId
