@@ -175,3 +175,23 @@ def set_typed_items_to_string(items: list[str], itemType: set, notItemType: set 
     if (typedItemList):
         typedItemString = ", ".join(typedItemList) # Concatenate everything in the list in that format
     return f"{typedItemString}"
+
+def items2string(items: list, compressed: bool = False) -> str:
+    if len(items) == 0:
+        return ''
+    if len(items) == 1:
+        item = items[0]
+        if compressed:
+            return f"{item.quantity}x{item.displayName}"
+        else:
+            return f"{item.displayName} ({item.quantity})"
+    else:
+        if compressed:
+            items_str = [f"{item.quantity}x{item.displayName}" for item in items]
+            msg = ', '.join(items_str)
+        else:
+            items_str = [f"{item.displayName} ({item.quantity})" for item in items]
+            final_item = items_str[-1]
+            first_items = items_str[:-1]
+            msg = ', '.join(first_items) + ' and ' + final_item
+    return msg
