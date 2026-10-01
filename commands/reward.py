@@ -101,6 +101,11 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
         if not oldAction[0].pokemon:
             return error_embed("You already gave them the information they asked for...\n\n"
                                "Knowledge can't be undone.")
+        if not oldAction == player.queuedActions[-1]:
+            return error_embed("The player's gone too far forward in time! If you want to change their prize, "
+                               "they'll need to undo all the actions they've taken since you gave them their "
+                               "prize pokemon.")
+        oldAction[0].pokemon = pokemonObj
         oldAction[0].pokemon = pokemonObj if not wantsInfo else ''
     else:
         newAction = RewardPokemonAction(turn=gamestate.turn,
@@ -184,6 +189,9 @@ def professionLv2_reward_backend(userid: str, pokemon:str):
     # Create the action. If the player already got this prize this turn, edit the action instead
     oldAction = [a for a in player.queuedActions if a.actionType == ActionType.RewardPokemon and a.professionPrize == True]
     if oldAction:
+        if not oldAction == player.queuedActions[-1]:
+            return error_embed("You've gone too far forward in time! If you want to change your prize, please undo "
+                               "all the actions you've taken since you got your prize pokemon.")
         oldAction[0].pokemon = pokemonObj
     else:
         newAction = RewardPokemonAction(turn=gamestate.turn,
