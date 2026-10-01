@@ -1,8 +1,10 @@
-from interactions import Embed
+from dataclasses import dataclass, field
 import json
 import uuid
 
-from dataclasses import dataclass, field
+from interactions import Embed
+
+from coreclasses.Item import ItemCatalog
 from enums.pokemon import EnergyType, EvolutionMethod, MoveSource, RideType, StarterType, Stat, PkmnRegStatus
 from info.world import MoveNameMap
 
@@ -14,6 +16,25 @@ class EvolutionData:
     evolution_level: int = 0
     evolution_item: str = ""
     evolution_turns: int = 0
+
+    def getDisplayString(self):
+        if self.evolution_type == EvolutionMethod.OpenSlot:
+            return ("A Shedinja mysteriously appears if the player "
+                    "has an open party slot and a free Poke Ball")
+        speciesName = SpeciesMap[self.evolves_into].displayName
+        levelString = (f" at level {self.evolution_level}"
+                       if self.evolution_level
+                       else "")
+        itemString = (f" after using a {ItemCatalog[self.evolution_item].displayName}"
+                      if self.evolution_item
+                      else "")
+        turnsString = (f" after {self.evolution_turns} turns on the player's team"
+                       if self.evolution_turns
+                       else "")
+        ivanString = (f" after Ivan's event"
+                      if self.evolution_type == EvolutionMethod.IvanEvent
+                      else "")
+        return f"Evolves into {speciesName}{levelString}{itemString}{turnsString}{ivanString}"
 
     def toJson(self):
         jsonObj = {}
@@ -281,7 +302,7 @@ class Pokemon:
         return SpeciesMap[self.species].types
 
     @property
-    def evolutions(self) -> dict[str, 'EvolutionMethod']:
+    def evolutions(self) -> list[EvolutionData]:
         return SpeciesMap[self.species].evolutions
 
     @property

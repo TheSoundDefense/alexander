@@ -1,4 +1,4 @@
-from interactions import (AutocompleteContext, BaseContext, Client, ComponentContext, component_callback,
+from interactions import (AutocompleteContext, BaseContext, Client, ComponentContext, component_callback, ContextType,
                           Intents, InteractionContext, ModalContext, listen, OptionType, slash_option, Embed,
                           SlashCommand, SlashCommandChoice, SlashContext, check, is_owner)
 from interactions.client.errors import HTTPException
@@ -7,7 +7,7 @@ from interactions.client.errors import HTTPException
 from commands.register import register_backend, finalize_registration, cancel_registration, starters4autocomplete
 from commands.card import trainer_card_backend
 from commands.user_updates import (nickname_backend, sprite_override_backend, my_actions_backend, players_backend,
-                                   change_portrait_backend, party4autocomplete, currentparty4autocomplete)
+                                   change_portrait_backend, party4autocomplete, currentparty4autocomplete, currentpokemon4autocomplete)
 from commands.battle_management import (battle_backend, respond_backend, cancel_backend, cancel_rated_backend,
                                         report_results_backend, close_rated_signups_backend, leader_rated_input_backend,
                                         trainers4autocomplete, mybattles4autocomplete, reset_rated_signups_backend)
@@ -15,10 +15,12 @@ from commands.catch import (catch_backend, catch_confirmed, catch_select_slot, c
                             catchablepokemon4autocomplete, catchesinprogress4autocomplete, pokeballs4autocomplete)
 from commands.challenge import (challenge_backend, complete_gym_challenge_backend, gymchallengers4autocomplete,
                                 plushies4autocomplete)
+from commands.evolve import evolve_backend, evolve_chosen_evolution
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lock_all_players_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
 from commands.move import move_backend, movedestinations4autocomplete
 from commands.inventory import inventory_display, mycards_backend
 from commands.investigate import investigate_backend, investigate_confirmed, investigate_remove_item
+from commands.party_management import box_backend, boxedpokemon4autocomplete, release_backend, release_confirmed, unboxedpokemon4autocomplete
 from commands.reward import (professionLv2_reward_backend, thirdBadge_reward_backend, first_stages4autocomplete,
                              profession2_prizes4autocomplete)
 from commands.search import search_backend, search_confirmed, search_remove_item
@@ -1025,6 +1027,45 @@ async def fishing_callback(ctx: ComponentContext, normalizedCoords: str):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""evolve"""
+
+
+@dtd.subcommand(sub_cmd_name="evolve",
+                sub_cmd_description="Evolve one of your Pokemon, or check evolution requirements.")
+@slash_option(name="pokemon", description="Which Pokemon do you want to evolve?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def evolve_command(ctx: SlashContext, pokemon: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = evolve_backend(userid=str(ctx.author_id), pkmnId=pokemon)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_button_callback("evolutionselect")
+async def evolve_callback(ctx: ComponentContext, normalizedId: str, normalizedSpecies: str):
+    await ctx.defer(edit_origin=True)
+
+    pkmnId = normalizedId.replace("_","-")
+    species = normalizedSpecies.replace("_","-")
+    return_fields = evolve_chosen_evolution(userid=str(ctx.author_id),
+                                            pkmnId=pkmnId,
+                                            newSpecies=species)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@component_callback("evolutioncancel")
+async def evolve_cancel_callback(ctx: ComponentContext):
+    await ctx.defer(edit_origin=True)
+
+    return_fields = {ReturnField.Message: "This action has been cancelled."}
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """open pack"""
 
 
@@ -1052,6 +1093,65 @@ async def mycards(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
 
     return_fields = mycards_backend(userid=str(ctx.author_id))
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""store/retrieve/release"""
+
+
+@dtd.subcommand(sub_cmd_name="store",
+                sub_cmd_description="Send one of your Pokemon to your storage box.")
+@slash_option(name="pokemon", description="Which Pokemon do you want to store?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def store_command(ctx: SlashContext, pokemon: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = box_backend(userid=str(ctx.author_id),
+                                pkmnId=pokemon,
+                                store=True)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@dtd.subcommand(sub_cmd_name="retrieve",
+                sub_cmd_description="Obtain one of your Pokemon from your storage box.")
+@slash_option(name="pokemon", description="Which Pokemon do you want to retrieve?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def retrieve_command(ctx: SlashContext, pokemon: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = box_backend(userid=str(ctx.author_id),
+                                pkmnId=pokemon,
+                                store=False)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@dtd.subcommand(sub_cmd_name="release",
+                sub_cmd_description="Release one of your Pokemon back into the wild.")
+@slash_option(name="pokemon", description="Which Pokemon do you want to release?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def release_command(ctx: SlashContext, pokemon: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = release_backend(userid=str(ctx.author_id),
+                                    pkmnId=pokemon)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("releaseconfirmation")
+async def release_callback(ctx: ComponentContext, normalizedId: str):
+    await ctx.defer(edit_origin=True)
+
+    pkmnId = normalizedId.replace("_","-")
+    return_fields = release_confirmed(userid=str(ctx.author_id),
+                                      pkmnId=pkmnId)
 
     await process_return_fields(ctx, return_fields)
 
@@ -1582,6 +1682,16 @@ def autocomplete_currentparty(ctx: AutocompleteContext):
 
     return party
 
+@autocomplete_field(evolve_command, "pokemon")
+@autocomplete_field(release_command, "pokemon")
+@autocomplete_handler()
+def autocomplete_currentpokemon(ctx: AutocompleteContext):
+    """Fetch a list of all Pokemon the player currently has."""
+
+    pokemon = currentpokemon4autocomplete(str(ctx.author_id))
+
+    return pokemon
+
 @autocomplete_field(unrated, "opponent")
 @autocomplete_field(unrated_multi, "opponent")
 @autocomplete_field(unrated_multi, "ally")
@@ -1732,6 +1842,24 @@ def autocomplete_transit_destinations(ctx: AutocompleteContext):
     destinations = transit_destinations4autocomplete(str(ctx.author_id))
 
     return destinations
+
+@autocomplete_field(store_command, "pokemon")
+@autocomplete_handler()
+def autocomplete_unboxed_pokemon(ctx: AutocompleteContext):
+    """Fetch a list of all the player's Pokemon not in the box."""
+
+    pokemon = unboxedpokemon4autocomplete(str(ctx.author_id))
+
+    return pokemon
+
+@autocomplete_field(retrieve_command, "pokemon")
+@autocomplete_handler()
+def autocomplete_boxed_pokemon(ctx: AutocompleteContext):
+    """Fetch a list of all the player's Pokemon in the box."""
+
+    pokemon = boxedpokemon4autocomplete(str(ctx.author_id))
+
+    return pokemon
 
 # -------------------------------------------------------------------------------------------------------------------- #
 

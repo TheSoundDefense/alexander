@@ -323,11 +323,21 @@ class BasePlayer:
         return [p for p in self.team if p.registration == PkmnRegStatus.Battle]
 
     @property
+    def openBattlePartySlots(self) -> int:
+        return 6 - len([p for p in self.team + self.pendingFromBox
+                        if p.registration == PkmnRegStatus.Battle])
+
+    @property
     def utilityPokemon(self) -> Pokemon | None:
         for pokemon in self.team:
             if pokemon.registration == PkmnRegStatus.Utility:
                 return pokemon
         return None
+
+    @property
+    def utilitySlotOpen(self) -> bool:
+        return not any([p for p in self.team + self.pendingFromBox
+                        if p.registration == PkmnRegStatus.Utility])
 
     @property
     def tradePokemon(self) -> list[Pokemon]:
