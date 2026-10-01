@@ -20,6 +20,7 @@ from commands.lock import lock_all_caches_backend, lock_file_backend, lock_playe
 from commands.move import move_backend, movedestinations4autocomplete
 from commands.inventory import inventory_display, mycards_backend
 from commands.investigate import investigate_backend, investigate_confirmed, investigate_remove_item
+from commands.party_management import box_backend, boxedpokemon4autocomplete, release_backend, release_confirmed, unboxedpokemon4autocomplete
 from commands.reward import (professionLv2_reward_backend, thirdBadge_reward_backend, first_stages4autocomplete,
                              profession2_prizes4autocomplete)
 from commands.search import search_backend, search_confirmed, search_remove_item
@@ -1097,6 +1098,65 @@ async def mycards(ctx: SlashContext):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""store/retrieve/release"""
+
+
+@dtd.subcommand(sub_cmd_name="store",
+                sub_cmd_description="Send one of your Pokemon to your storage box.")
+@slash_option(name="pokemon", description="Which Pokemon do you want to store?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def store_command(ctx: SlashContext, pokemon: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = box_backend(userid=str(ctx.author_id),
+                                pkmnId=pokemon,
+                                store=True)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@dtd.subcommand(sub_cmd_name="retrieve",
+                sub_cmd_description="Obtain one of your Pokemon from your storage box.")
+@slash_option(name="pokemon", description="Which Pokemon do you want to retrieve?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def retrieve_command(ctx: SlashContext, pokemon: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = box_backend(userid=str(ctx.author_id),
+                                pkmnId=pokemon,
+                                store=False)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@dtd.subcommand(sub_cmd_name="release",
+                sub_cmd_description="Release one of your Pokemon back into the wild.")
+@slash_option(name="pokemon", description="Which Pokemon do you want to release?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def release_command(ctx: SlashContext, pokemon: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = release_backend(userid=str(ctx.author_id),
+                                    pkmnId=pokemon)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("releaseconfirmation")
+async def release_callback(ctx: ComponentContext, normalizedId: str):
+    await ctx.defer(edit_origin=True)
+
+    pkmnId = normalizedId.replace("_","-")
+    return_fields = release_confirmed(userid=str(ctx.author_id),
+                                      pkmnId=pkmnId)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """turn_in_task"""
 
 
@@ -1623,6 +1683,7 @@ def autocomplete_currentparty(ctx: AutocompleteContext):
     return party
 
 @autocomplete_field(evolve_command, "pokemon")
+@autocomplete_field(release_command, "pokemon")
 @autocomplete_handler()
 def autocomplete_currentpokemon(ctx: AutocompleteContext):
     """Fetch a list of all Pokemon the player currently has."""
@@ -1781,6 +1842,24 @@ def autocomplete_transit_destinations(ctx: AutocompleteContext):
     destinations = transit_destinations4autocomplete(str(ctx.author_id))
 
     return destinations
+
+@autocomplete_field(store_command, "pokemon")
+@autocomplete_handler()
+def autocomplete_unboxed_pokemon(ctx: AutocompleteContext):
+    """Fetch a list of all the player's Pokemon not in the box."""
+
+    pokemon = unboxedpokemon4autocomplete(str(ctx.author_id))
+
+    return pokemon
+
+@autocomplete_field(retrieve_command, "pokemon")
+@autocomplete_handler()
+def autocomplete_boxed_pokemon(ctx: AutocompleteContext):
+    """Fetch a list of all the player's Pokemon in the box."""
+
+    pokemon = boxedpokemon4autocomplete(str(ctx.author_id))
+
+    return pokemon
 
 # -------------------------------------------------------------------------------------------------------------------- #
 
