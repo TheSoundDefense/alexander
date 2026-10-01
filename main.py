@@ -1221,11 +1221,11 @@ async def release_callback(ctx: ComponentContext, normalizedId: str):
 @slash_option(name="quantity", description="How many are you sending?",
               opt_type=OptionType.INTEGER, required=True)
 @command_handler
-async def trade_item_command(ctx: SlashContext, receipient: str, item: str, quantity: int):
+async def trade_item_command(ctx: SlashContext, recipient: str, item: str, quantity: int):
     await ctx.defer(ephemeral=True)
 
     return_fields = trade_item_backend(userid=str(ctx.author_id),
-                                       recipientId=receipient,
+                                       recipientId=recipient,
                                        itemName=item,
                                        quantity=quantity)
 
@@ -1253,11 +1253,11 @@ async def trade_item_callback(ctx: ComponentContext, recipientId: str, normalize
 @slash_option(name="amount", description="How much are you sending?",
               opt_type=OptionType.INTEGER, required=True)
 @command_handler
-async def trade_money_command(ctx: SlashContext, receipient: str, amount: int):
+async def trade_money_command(ctx: SlashContext, recipient: str, amount: int):
     await ctx.defer(ephemeral=True)
 
     return_fields = trade_money_backend(userid=str(ctx.author_id),
-                                       recipientId=receipient,
+                                       recipientId=recipient,
                                        lp=amount)
 
     await process_return_fields(ctx, return_fields)

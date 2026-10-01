@@ -210,6 +210,8 @@ def tradeableitems4autocomplete(userid: str):
     currentPlayer = CurrentPlayer.load(userid)
     options = []
     for item in currentPlayer.inventory:
+        if item.name == "trading-card":
+            continue
         tradeableQuantity = item.quantity - item.untradeableQuantity
         if tradeableQuantity <= 0:
             continue
