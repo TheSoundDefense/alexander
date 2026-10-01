@@ -2080,10 +2080,12 @@ class ReleaseAction(PlayerAction):
                  turn: int,
                  pkmnId: str,
                  pkmnName: str,
+                 cost: int,
                  actionId: str = None):
         super().__init__(turn, actionId)
         self.pkmnId = pkmnId
         self.pkmnName = pkmnName
+        self.cost = cost
         self.actionType = ActionType.Release
 
     @property
@@ -2104,12 +2106,14 @@ class ReleaseAction(PlayerAction):
 
     @property
     def displayString(self) -> str:
-        return f"Released {self.pkmnName}"
+        return f"Released {self.pkmnName} (cost: {self.cost} LP)"
 
     def updatePlayer(self, player):
         player.team = [p for p in player.team if p.id != self.pkmnId]
         player.pendingFromBox = [p for p in player.pendingFromBox if p.id != self.pkmnId]
         player.box = [p for p in player.box if p.id != self.pkmnId]
+        player.currency[Currency.LeaguePoints] -= self.cost
+        player.releaseCount += 1
 
     def toJson(self) -> dict:
         return {
@@ -2117,7 +2121,8 @@ class ReleaseAction(PlayerAction):
             "actionId": self.actionId,
             "turn": self.turn,
             "pkmnId": self.pkmnId,
-            "pkmnName": self.pkmnName
+            "pkmnName": self.pkmnName,
+            "cost": self.cost
         }
 
     @classmethod
@@ -2126,7 +2131,9 @@ class ReleaseAction(PlayerAction):
         turn = jsonObj["turn"]
         pkmnId = jsonObj["pkmnId"]
         pkmnName = jsonObj["pkmnName"]
+        cost = jsonObj["cost"]
         return cls(actionId=actionId,
                    turn=turn,
                    pkmnId=pkmnId,
-                   pkmnName=pkmnName)
+                   pkmnName=pkmnName,
+                   cost=cost)
