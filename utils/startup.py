@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+from coreclasses.Craft import CraftsCatalog, Craft
 from coreclasses.GameState import GameState
 from coreclasses.Item import ItemCatalog, ItemSpecs
 from coreclasses.Player import BasePlayer, BasePlayerCache, CurrentPlayerCache
@@ -144,3 +145,12 @@ def loadMoveNameMap():
             moves = json.load(f)
     for rawName, displayName in moves.items():
         MoveNameMap[rawName] = displayName
+
+def loadCrafts():
+    craftFile = Path("gamedata") / "crafting_recipes.json"
+    with GetFileLock(str(craftFile)):
+        with open(craftFile, "r") as f:
+            craftList = json.load(f)
+
+    for recipe_name, recipe_data in craftList.items():
+        CraftsCatalog[recipe_name] = Craft.fromJson(recipe_data)
