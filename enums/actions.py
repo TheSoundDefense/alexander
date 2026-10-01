@@ -24,3 +24,4 @@ class ActionType(StrEnum):
     Evolve = "Evolve"
     Box = "Box"
     Release = "Release"
+    Craft = "Craft"

@@ -11,6 +11,7 @@ def addItem2List(itemList: list[Item], item: Item):
             return
     item = Item.fromJson(item.toJson())
     items.append(item)
+    return items
 
 
 def itemizeCards(draft_code):

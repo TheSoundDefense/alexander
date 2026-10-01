@@ -6,6 +6,7 @@ import uuid
 import json
 
 from coreclasses.Item import Item
+from coreclasses.Tile import WorldMap
 from enums.actions import ActionType
 from enums.messages import CardType
 from enums.pokemon import EnergyType
@@ -176,8 +177,9 @@ class SurveyTask(Task):
 
     @property
     def uncompleteableTaskConfirmation(self) -> str:
-        return (f"You cannot turn this task in yet. Please complete {self.quantity} surveys spread "
-                f"however you like among the following tiles: {format_list_with_and(self.tiles)}")
+        return (f"You cannot turn this task in yet. Please complete {self.quantity} "
+                f"{'survey' if self.quantity == 1 else 'surveys'} spread however you like among the following tiles: "
+                f"{format_list_with_and([WorldMap[tile].getDisplayString(spoilerProof=True) for tile in self.tiles])}")
 
     def checkCompletion(self, player) -> bool:
         count = 0
@@ -220,8 +222,9 @@ class SearchTask(Task):
 
     @property
     def uncompleteableTaskConfirmation(self) -> str:
-        return (f"You cannot turn this task in yet. Please complete {self.quantity} search actions spread "
-                f"however you like among the following tiles: {format_list_with_and(self.tiles)}")
+        return (f"You cannot turn this task in yet. Please complete {self.quantity} search "
+                f"{'action' if self.quantity == 1 else 'actions'} spread however you like among the following tiles: "
+                f"{format_list_with_and([WorldMap[tile].getDisplayString(spoilerProof=True) for tile in self.tiles])}")
 
     def checkCompletion(self, player) -> bool:
         count = 0
