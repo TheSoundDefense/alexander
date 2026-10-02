@@ -868,6 +868,12 @@ class SurveyAction(PlayerAction):
                     player.surveyDiscoveries[pokemon] = []
                 if currentTile.terrain not in player.surveyDiscoveries[pokemon]:
                     player.surveyDiscoveries[pokemon].append(currentTile.terrain)
+                if pokemon == "oricorio-baile":
+                    for oricorio in ["oricorio-pom-pom", "oricorio-pau", "oricorio-sensu"]:
+                        if oricorio not in player.surveyDiscoveries:
+                            player.surveyDiscoveries[oricorio] = []
+                        if currentTile.terrain not in player.surveyDiscoveries[oricorio]:
+                            player.surveyDiscoveries[oricorio].append(currentTile.terrain)
 
     def toJson(self) -> dict:
         jsonObj = {}
@@ -1875,6 +1881,12 @@ class InvestigateAction(PlayerAction):
                         player.surveyDiscoveries[pokemon] = []
                     if currentTile.terrain not in player.surveyDiscoveries[pokemon]:
                         player.surveyDiscoveries[pokemon].append(currentTile.terrain)
+                    if pokemon == "oricorio-baile":
+                        for oricorio in ["oricorio-pom-pom", "oricorio-pau", "oricorio-sensu"]:
+                            if oricorio not in player.surveyDiscoveries:
+                                player.surveyDiscoveries[oricorio] = []
+                            if currentTile.terrain not in player.surveyDiscoveries[oricorio]:
+                                player.surveyDiscoveries[oricorio].append(currentTile.terrain)
 
         
 

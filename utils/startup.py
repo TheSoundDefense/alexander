@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+from coreclasses.Action import SurveyAction, InvestigateAction
 from coreclasses.Craft import CraftsCatalog, Craft
 from coreclasses.GameState import GameState
 from coreclasses.Item import ItemCatalog, ItemSpecs, TMCatalog
@@ -17,13 +18,15 @@ from utils.locks import GetFileLock
 from utils.registry import PlayerRegistry
 from utils.state_io import read_state_json, StateCache
 
-def fixStarterDecks():
+def fixOricorio():
     registry = PlayerRegistry.load()
     for userid, _ in registry:
         player = BasePlayer.load(userid)
-        for item in player.inventory:
-            if item.name == "trading-card":
-                item.untradeableQuantity = item.quantity
+        for action in player.queuedActions:
+            if isinstance(action, SurveyAction) or isinstance(action, InvestigateAction):
+                for i, species in enumerate(action.surveyResults):
+                    if species == "oricorio":
+                        action.surveyResults[i] = "oricorio-baile"
         player.save()
 
 def startup_cleanup():
@@ -31,9 +34,9 @@ def startup_cleanup():
     done on startup.
     """
     gameState = GameState.load()
-    if not gameState.starterDecksFixed:
-        fixStarterDecks()
-        gameState.starterDecksFixed = True
+    if not gameState.oricorioFixed:
+        fixOricorio()
+        gameState.oricorioFixed = True
         gameState.save()
 
 def initialize_caches():
