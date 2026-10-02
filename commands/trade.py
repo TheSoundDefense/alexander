@@ -52,6 +52,9 @@ def trade_item_checks(userid: str, recipientId: str, itemName: str, quantity: in
         return False, ("The recipient is in the middle of something important! "
                        "Wait for them to finish their current action.")
 
+    if quantity < 1:
+        return False, "You need to trade at least one of something!"
+
     currentPlayer = CurrentPlayer.load(userid)
     ownedItem = currentPlayer.getItem(itemName)
     if not ownedItem or (ownedItem.quantity - ownedItem.untradeableQuantity) < quantity:
@@ -132,6 +135,9 @@ def trade_money_checks(userid: str, recipientId: str, lp: int):
     if not ok:
         return False, ("The recipient is in the middle of something important! "
                        "Wait for them to finish their current action.")
+
+    if lp < 1:
+        return False, "You need to trade at least one LP!"
 
     currentPlayer = CurrentPlayer.load(userid)
     if currentPlayer.currency[Currency.LeaguePoints] < lp:
