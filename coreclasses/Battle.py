@@ -872,7 +872,7 @@ class ActiveBattles:
 
     @classmethod
     def fromJson(cls, jsonObj) -> ActiveBattles:
-        battles = {battleId: Battle.fromJson(jsonObj[battle]) for battleId, battle in jsonObj}
+        battles = {battleId: Battle.fromJson(jsonObj[battleId]) for battleId, battle in jsonObj.items()}
         return cls(battles=battles)
 
     def save(self):
