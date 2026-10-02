@@ -34,7 +34,7 @@ from commands.team_break import open_pack_backend
 from commands.trade import (trade_item_backend, trade_item_confirmed, trade_money_backend, trade_money_confirmed, trade_pokemon_backend,
                             trade_pokemon_confirmed, receive_pokemon_backend, receive_pokemon_confirmed, receive_pokemon_rejected,
                             tradeableitems4autocomplete, trade_card_backend, trade_card_confirmed, tradeablecards4autocomplete,
-                            receivedtrades4autocomplete)
+                            receivedtrades4autocomplete, tradeablepkmn4autocomplete)
 from commands.transit import transit_backend, transit_destinations4autocomplete
 from commands.turnend import endturn_backend
 from commands.undo import undo_backend, undo_confirmed
@@ -43,7 +43,7 @@ from commands.choose_second_specialization import choose_second_specialization
 from coreclasses.Tile import WorldMap
 from data_private import (gm_userid, cogm_userids, private_bot_token, leader_alerts_channel, leader_userids_dict,
                           gm_alerts_channel, announcements_channel, lab_assistant_alerts_channel, players_role,
-                          backup_admin_userids)
+                          backup_admin_userids, gym_leader_userids)
 from enums.battle import BattleType
 from enums.items import Badge, Plushie
 from enums.messages import CardType, ReturnField
@@ -118,7 +118,7 @@ def is_gym_leader():
     """This command may only be ran by an admin or Gym Leader."""
 
     async def check(ctx: BaseContext) -> bool:
-        return (ctx.author_id in leader_userids_dict or
+        return (ctx.author_id in gym_leader_userids or
                 ctx.author_id in cogm_userids or
                 ctx.author_id in backup_admin_userids or
                 ctx.author_id == gm_userid)
@@ -1114,6 +1114,7 @@ async def evolve_callback(ctx: ComponentContext, normalizedId: str, normalizedSp
 
 
 @component_callback("evolutioncancel")
+@command_handler
 async def evolve_cancel_callback(ctx: ComponentContext):
     await ctx.defer(edit_origin=True)
 
@@ -1310,6 +1311,72 @@ async def trade_money_callback(ctx: ComponentContext, recipientId: str, amount: 
     return_fields = trade_money_confirmed(userid=str(ctx.author_id),
                                           recipientId=recipientId,
                                           lp=amount)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@trade.subcommand(sub_cmd_name="pokemon",
+                  sub_cmd_description="Send a Trade Pokemon to another player.")
+@slash_option(name="recipient", description="Which player are you sending this Pokemon to?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="pokemon", description="Which Pokemon are you sending?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def trade_pokemon_command(ctx: SlashContext, recipient: str, pokemon: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = trade_pokemon_backend(userid=str(ctx.author_id),
+                                          recipientId=recipient,
+                                          pkmnId=pokemon)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("pokemontradeconfirmation")
+async def trade_pokemon_callback(ctx: ComponentContext, recipientId: str, normalizedPkmnId: str):
+    await ctx.defer(edit_origin=True)
+
+    pkmnId = normalizedPkmnId.replace("_","-")
+    return_fields = trade_pokemon_confirmed(userid=str(ctx.author_id),
+                                            recipientId=recipientId,
+                                            pkmnId=pkmnId)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@trade.subcommand(sub_cmd_name="receive_pokemon",
+                  sub_cmd_description="Review your unresolved Pokemon trades that hav ebeen sent to you.")
+@slash_option(name="pokemon", description="Which Pokemon trade do you want to review?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def receive_pokemon_command(ctx: SlashContext, pokemon: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = receive_pokemon_backend(userid=str(ctx.author_id),
+                                            actionId=pokemon)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_button_callback("pokemontradeaccept")
+async def receive_pokemon_accept_callback(ctx: ComponentContext, normalizedActionId: str, regStatus: str):
+    await ctx.defer(edit_origin=True)
+
+    actionId = normalizedActionId.replace("_","-")
+    return_fields = receive_pokemon_confirmed(userid=str(ctx.author_id),
+                                              actionId=actionId,
+                                              regStatus=regStatus)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_button_callback("pokemontradereject")
+async def receive_pokemon_reject_callback(ctx: ComponentContext, normalizedActionId: str):
+    await ctx.defer(edit_origin=True)
+
+    actionId = normalizedActionId.replace("_","-")
+    return_fields = receive_pokemon_rejected(userid=str(ctx.author_id),
+                                              actionId=actionId)
 
     await process_return_fields(ctx, return_fields)
 
@@ -1681,7 +1748,7 @@ async def unlock_state(ctx: SlashContext, state_file: str):
 async def lock_all_caches(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
 
-    return_fields = lock_all_caches_backend(lockingPlayers=True)
+    return_fields = lock_all_caches_backend(lockingCaches=True)
 
     await process_return_fields(ctx, return_fields)
 
@@ -1693,7 +1760,7 @@ async def lock_all_caches(ctx: SlashContext):
 async def unlock_all_caches(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
 
-    return_fields = lock_all_caches_backend(lockingPlayers=False)
+    return_fields = lock_all_caches_backend(lockingCaches=False)
 
     await process_return_fields(ctx, return_fields)
 
@@ -1753,6 +1820,7 @@ def autocomplete_locked_players(ctx: AutocompleteContext):
 @autocomplete_field(trade_item_command, "recipient")
 @autocomplete_field(trade_money_command, "recipient")
 @autocomplete_field(trade_card_command, "recipient")
+@autocomplete_field(trade_pokemon_command, "recipient")
 @autocomplete_handler()
 def autocomplete_other_players(ctx: AutocompleteContext):
     """Fetch a list of all players other than the caller."""
@@ -2082,6 +2150,24 @@ def autocomplete_tradeable_cards(ctx: AutocompleteContext):
     cards = tradeablecards4autocomplete(str(ctx.author_id))
 
     return cards
+
+@autocomplete_field(trade_pokemon_command, "pokemon")
+@autocomplete_handler()
+def autocomplete_tradeable_pkmn(ctx: AutocompleteContext):
+    """Fetch a list of all Pokemon you can trade."""
+
+    pokemon = tradeablepkmn4autocomplete(str(ctx.author_id))
+
+    return pokemon
+
+@autocomplete_field(receive_pokemon_command, "pokemon")
+@autocomplete_handler()
+def autocomplete_received_pkmn_trades(ctx: AutocompleteContext):
+    """Fetch a list of all received trade offers for Pokemon."""
+
+    tradeactions = receivedtrades4autocomplete(str(ctx.author_id))
+
+    return tradeactions
 
 # -------------------------------------------------------------------------------------------------------------------- #
 

@@ -17,11 +17,24 @@ from utils.locks import GetFileLock
 from utils.registry import PlayerRegistry
 from utils.state_io import read_state_json, StateCache
 
+def fixStarterDecks():
+    registry = PlayerRegistry.load()
+    for userid, _ in registry:
+        player = BasePlayer.load(userid)
+        for item in player.inventory:
+            if item.name == "trading-card":
+                item.untradeableQuantity = item.quantity
+        player.save()
+
 def startup_cleanup():
     """Run any special, one-time cleanup tasks that must be
     done on startup.
     """
     gameState = GameState.load()
+    if not gameState.starterDecksFixed:
+        fixStarterDecks()
+        gameState.starterDecksFixed = True
+        gameState.save()
 
 def initialize_caches():
     """Initialize the BasePlayerCache and the CurrentPlayerCache with
