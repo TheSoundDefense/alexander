@@ -559,7 +559,7 @@ def mybattles4autocomplete(userid, only_unconfirmed):
         my_battles = [btl for btl in battles.battles
                       if battles.battles[btl].userInBattle(userid) and not battles.battles[btl].userConfirmedForBattle(userid)]
     else:
-        my_battles = [btl for btl in battles.battles if btl.userInBattle(userid)]
+        my_battles = [btl for btl in battles.battles if battles.battles[btl].userInBattle(userid)]
 
     # Create + format the values that get seen
     options = []
