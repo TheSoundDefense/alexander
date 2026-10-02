@@ -57,7 +57,7 @@ class Craft:
                     break
         mats = []
         for mat in self.itemizedIngredients:
-            if ItemType.TypeShard in mat.types and self.TMspecs['support']:
+            if ItemType.TypeShard in mat.types and self.TMspecs.support:
                 if moveKnown:
                     continue  # Shard not needed if a partner knows this move
                 # Figure out how many support shards and type shards the player has left

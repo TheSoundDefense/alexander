@@ -141,7 +141,7 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
         # a type shard can be subbed out for a support shard
         if refunded_mat == 'support-shard' and 'support-shard' not in [mat.name for mat in mats]:
             supportTMs = [craft for craft in crafts
-                          if ItemType.TM in craft.specs.types and craft.TMspecs['support']]
+                          if ItemType.TM in craft.specs.types and craft.TMspecs.support]
             if not supportTMs:
                 return error_embed(f"You asked for a Support Shard to be refunded, but none of the items you're "
                                    f"trying to make can be made using Support Shards.")
@@ -170,7 +170,7 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
     if 5 <= currentPlayer.labAssistantLevel < 7:
         for mat in mats:
             if matchFound(mat.types, [ItemType.PokeBall, ItemType.TMCrafting]):
-                refund += int(mat.lpCost)//2
+                refund += mat.lpCost//2
     elif currentPlayer.labAssistantLevel >= 7:
         for mat in mats:
             if mat.name == 'ultra-ball':
@@ -274,7 +274,7 @@ def mats_in_this_craft4autocomplete(userid: str, args: list[str]) -> list[dict]:
                 'value': mat.name,
                 'match_words': clean_and_split(f"{mat.displayName} {mat.quantity})")} for mat in mats]
     # Make sure there's a support shard in there as an option if relevant
-    if (any(ItemType.TM in recipe.specs.types and recipe.TMspecs['support'] for recipe in recipes)
+    if (any(ItemType.TM in recipe.specs.types and recipe.TMspecs.support for recipe in recipes)
             and not any(option['value'] == 'support-shard' for option in options)):
         options.append({'name': "Support Shard",
                         'value': "support-shard",
