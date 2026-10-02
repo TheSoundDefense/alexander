@@ -39,13 +39,13 @@ badge3_reward_pkmn = {
 
 profession_lv2_reward_pkmn = {
     EnergyType.Normal: ['whismur', 'zigzagoon', 'bidoof'],
-    EnergyType.Fighting: ['crabbrawler', 'clobbopus', 'poliwag'],
+    EnergyType.Fighting: ['crabrawler', 'clobbopus', 'poliwag'],
     EnergyType.Flying: ['doduo', 'pikipek', 'natu'],
     EnergyType.Poison: ['bellsprout', 'nidoran-purple', 'grimer'],
     EnergyType.Ground: ['sandshrew', 'yamask-galar', 'cubone'],
     EnergyType.Rock: ['geodude-alola', 'slugma', 'anorith'],
     EnergyType.Bug: ['blipbug', 'sewaddle', 'surskit'],
-    EnergyType.Ghost: ['duskull', 'drifloon', 'sandyghast'],
+    EnergyType.Ghost: ['duskull', 'drifloon', 'sandygast'],
     EnergyType.Steel: ['meowth-galar', 'burmy', 'stunfisk-galar'],
     EnergyType.Fire: ['pansear', 'ponyta', 'numel'],
     EnergyType.Water: ['lotad', 'wailmer', 'panpour'],

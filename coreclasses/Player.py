@@ -475,6 +475,8 @@ class BasePlayer:
         level = 3
         if self.breakPromotion:
             level = self.breakPromotion.value
+        if level > 4 and GameState.load().turn < 10:
+            level = 4
         return level
 
     @property

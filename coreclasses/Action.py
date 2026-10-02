@@ -1250,7 +1250,7 @@ class RewardPokemonAction(PlayerAction):
 
         # If this is a reward for getting to profession level 2, mark the reward as having been received
         if self.professionPrize:
-            player.profPrizeReceived = True
+            player.profession2RewardReceived = True
 
     def toJson(self) -> dict:
         jsonObj = {}
