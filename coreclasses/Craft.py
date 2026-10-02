@@ -43,7 +43,7 @@ class Craft:
 
     @property
     def TMspecs(self) -> TMSpecs | None:
-        if ItemType.TMCrafting in self.specs.types:
+        if ItemType.TM in self.specs.types:
             return TMCatalog[self.move]
         return None
 
@@ -57,19 +57,19 @@ class Craft:
                     break
         mats = []
         for mat in self.itemizedIngredients:
-            if ItemType.TypeShard in mat.types:
+            if ItemType.TypeShard in mat.types and self.TMspecs.support:
                 if moveKnown:
                     continue  # Shard not needed if a partner knows this move
                 # Figure out how many support shards and type shards the player has left
                 playerSptShards = player.getItem('support-shard')
                 playerSptShards = playerSptShards.quantity if playerSptShards else 0
                 matsSptShards = [item for item in mats_spent if item.name == 'support-shard']
-                matsSptShards = matsSptShards[0] if matsSptShards else 0
+                matsSptShards = matsSptShards[0].quantity if matsSptShards else 0
                 SptShards = playerSptShards - matsSptShards
                 playerTypeShards = player.getItem(mat.name)
                 playerTypeShards = playerTypeShards.quantity if playerTypeShards else 0
                 matsTypeShards = [item for item in mats_spent if item.name == mat.name]
-                matsTypeShards = matsTypeShards[0] if matsTypeShards else 0
+                matsTypeShards = matsTypeShards[0].quantity if matsTypeShards else 0
                 TypeShards = playerTypeShards - matsTypeShards
                 # Do the aforementioned shard substitutions
                 if supportShardsPreferred:

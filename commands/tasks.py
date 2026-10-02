@@ -26,6 +26,7 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
     pokemonList = [pokemon for pokemon in [pokemon1, pokemon2, pokemon3, pokemon4, pokemon5, pokemon6, pokemon7] if pokemon]
 
     ok, err = execute_single_player_checks(userid, [ActionGuard.ProfessionActionsRemaining,
+                                                    ActionGuard.ActionsRemaining,
                                                     ActionGuard.MidAction()])
     if not ok:
         return error_embed(err)
