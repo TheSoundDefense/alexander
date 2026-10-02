@@ -20,7 +20,7 @@ badge_info = {
         'name': Badge.Frederick.value,
         'leader': "Frederick",
         'city': "Whiterock",
-        'types': [EnergyType.Bug, EnergyType.Flying],
+        'types': [EnergyType.Bug, EnergyType.Water],
         'minorType': EnergyType.Poison},
 
     Badge.Antonio: {

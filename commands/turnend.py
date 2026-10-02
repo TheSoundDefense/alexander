@@ -194,19 +194,19 @@ def endturn_backend():
                            "proportion to volume and significance of aid rendered.\n\n"
                            "Professor Henessy Acacia,\n"
                            "Laurum Region Pokemon Professor")
-        elif gamestate.turn == 7:
+        elif gamestate.turn == 10:
             description = ("BUG CATCHING UPDATE"
                            "\n\n------------------------------------------------------------\n\n"
                            "FOSSILS ABOUT TO START")
-        elif gamestate.turn == 7:
+        elif gamestate.turn == 11:
             description = ("LAST TURN OF BUG CATCHING"
                            "\n\n------------------------------------------------------------\n\n"
                            "START OF FOSSILS")
-        elif gamestate.turn == 7:
+        elif gamestate.turn == 12:
             description = "FOSSILS UPDATE"
-        elif gamestate.turn == 7:
+        elif gamestate.turn == 13:
             description = "LAST TURN OF FOSSILS"
-        elif gamestate.turn == 7:
+        elif gamestate.turn == 14:
             description = "FOSSILS (AND EVENTS) OVER"
 
 

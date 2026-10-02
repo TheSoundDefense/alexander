@@ -2306,6 +2306,18 @@
             "Consumable"
         ]
     },
+    "persim-berry": {
+        "name": "persim-berry",
+        "displayName": "Persim Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "HeldItem",
+            "StatusCureBerry",
+            "Consumable"
+        ]
+    },
     "lum-berry": {
         "name": "lum-berry",
         "displayName": "Lum Berry",
@@ -2315,6 +2327,17 @@
             "Berry",
             "HeldItem",
             "StatusCureBerry",
+            "Consumable"
+        ]
+    },
+    "sitrus-berry": {
+        "name": "sitrus-berry",
+        "displayName": "Sitrus Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "HeldItem",
             "Consumable"
         ]
     },
@@ -2366,9 +2389,9 @@
             "Consumable"
         ]
     },
-    "tapapa-berry": {
-        "name": "tapapa-berry",
-        "displayName": "Tapapa Berry",
+    "iapapa-berry": {
+        "name": "iapapa-berry",
+        "displayName": "Iapapa Berry",
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
@@ -2591,6 +2614,167 @@
             "Berry",
             "HeldItem",
             "TypeResistBerry",
+            "Consumable"
+        ]
+    },
+    "liechi-berry": {
+        "name": "liechi-berry",
+        "displayName": "Liechi Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "HeldItem",
+            "PinchBerry",
+            "Consumable"
+        ]
+    },
+    "ganlon-berry": {
+        "name": "ganlon-berry",
+        "displayName": "Ganlon Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "HeldItem",
+            "PinchBerry",
+            "Consumable"
+        ]
+    },
+    "salac-berry": {
+        "name": "salac-berry",
+        "displayName": "Salac Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "HeldItem",
+            "PinchBerry",
+            "Consumable"
+        ]
+    },
+    "petaya-berry": {
+        "name": "petaya-berry",
+        "displayName": "Petaya Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "HeldItem",
+            "PinchBerry",
+            "Consumable"
+        ]
+    },
+    "apicot-berry": {
+        "name": "apicot-berry",
+        "displayName": "Apicot Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "HeldItem",
+            "PinchBerry",
+            "Consumable"
+        ]
+    },
+    "lansat-berry": {
+        "name": "lansat-berry",
+        "displayName": "Lansat Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "HeldItem",
+            "PinchBerry",
+            "Consumable"
+        ]
+    },
+    "starf-berry": {
+        "name": "starf-berry",
+        "displayName": "Starf Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "HeldItem",
+            "PinchBerry",
+            "Consumable"
+        ]
+    },
+    "enigma-berry": {
+        "name": "enigma-berry",
+        "displayName": "Enigma Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "HeldItem",
+            "Consumable"
+        ]
+    },
+    "micle-berry": {
+        "name": "micle-berry",
+        "displayName": "Micle Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "HeldItem",
+            "Consumable"
+        ]
+    },
+    "custap-berry": {
+        "name": "custap-berry",
+        "displayName": "Custap Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "HeldItem",
+            "Consumable"
+        ]
+    },
+    "jaboca-berry": {
+        "name": "jaboca-berry",
+        "displayName": "Jaboca Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "HeldItem",
+            "Consumable"
+        ]
+    },
+    "rowap-berry": {
+        "name": "rowap-berry",
+        "displayName": "Rowap Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "HeldItem",
+            "Consumable"
+        ]
+    },
+    "kee-berry": {
+        "name": "kee-berry",
+        "displayName": "Kee Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "HeldItem",
+            "Consumable"
+        ]
+    },
+    "maranga-berry": {
+        "name": "maranga-berry",
+        "displayName": "Maranga Berry",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Berry",
+            "HeldItem",
             "Consumable"
         ]
     },

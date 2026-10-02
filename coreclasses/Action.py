@@ -119,6 +119,8 @@ class PlayerAction(ABC):
             return TradeAction.fromJson(jsonObj)
         if actionType == ActionType.TradeReceive:
             return TradeReceiveAction.fromJson(jsonObj)
+        if actionType == ActionType.Craft:
+            return CraftAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -1250,7 +1252,7 @@ class RewardPokemonAction(PlayerAction):
 
         # If this is a reward for getting to profession level 2, mark the reward as having been received
         if self.professionPrize:
-            player.profPrizeReceived = True
+            player.profession2RewardReceived = True
 
     def toJson(self) -> dict:
         jsonObj = {}
@@ -2327,3 +2329,77 @@ class TradeReceiveAction(PlayerAction):
                    item=item,
                    lp=lp,
                    resolved=resolved)
+
+
+# Craft
+
+class CraftAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 created: list[str],
+                 used: list[Item],
+                 cost: int,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.created = created
+        self.used = used
+        self.cost = cost
+        self.actionType = ActionType.Craft
+
+    @property
+    def actionCost(self) -> int:
+        return 1
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        return f"Crafted: {format_list_with_and([ItemCatalog[item].displayName for item in self.created])}"
+
+    def updatePlayer(self, player):
+        # Raise the player's Trainer Level
+        player.level += 1
+
+        # Put the created items into the trainer's inventory
+        for item in self.created:
+            itemObj = Item(name=item, quantity=1)
+            player.addItem(itemObj)
+
+        # Take the used mats out of the trainer's inventory
+        for itemObj in self.used:
+            player.removeItem(itemObj)
+
+        # Subtract the cost (and give the refund if applicable)
+        player.currency[Currency.LeaguePoints] -= self.cost
+
+    def toJson(self) -> dict:
+        return {
+            "actionType": self.actionType,
+            "actionId": self.actionId,
+            "turn": self.turn,
+            "created": self.created,
+            "used": [mat.toJson() for mat in self.used],
+            "cost": self.cost}
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        created = jsonObj["created"]
+        used = [Item.fromJson(mat) for mat in jsonObj["used"]]
+        cost = jsonObj["cost"]
+        return cls(actionId=actionId,
+                   turn=turn,
+                   created=created,
+                   used=used,
+                   cost=cost)

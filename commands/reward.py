@@ -20,6 +20,14 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
     gamestate = GameState.load()
     pokemonName = SpeciesMap[pokemon].displayName
 
+    # Narrow down which types this gym leader can give out or give out information on
+    eligibleTypes = badge_info[badge]['types'].copy()
+    eligibleTypes.append(badge_info[badge]['minorType'])
+
+    # Make sure it's a real pokemon
+    if not pokemon in SpeciesMap:
+        return error_embed(f"{pokemon} is not a real Pokemon. Please select from the dropdown.")
+
     # Make sure they earned their third badge this turn
     if not len(currentPlayer.badges) == 3:
         return error_embed(f"{player.playerName} does not have exactly 3 badges, so they are ineligible for "
@@ -28,21 +36,30 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
         return error_embed(f"{player.playerName} did start this turn with 2 badges, so they are ineligible for "
                            f"this prize.")
 
-    # If the user wants a pokemon, it must be from the 3rd badge prize pool and match one of their specializations
+    # If the user wants a pokemon, it must be from the 3rd badge prize pool and match one of the gym's types.
     if not wantsInfo:
-        possible_prizes = [badge3_reward_pkmn[t] for t in currentPlayer.types]
+        possible_prizes = [badge3_reward_pkmn[t] for t in eligibleTypes]
+        for prize_type in possible_prizes:
+            if 'oricorio' in prize_type:
+                prize_type.remove('oricorio')
+                prize_type += ['oricorio-baile', 'oricorio-pom-pom', 'oricorio-pau', 'oricorio-sensu']
         possible_prizes = [pkmn for t in possible_prizes for pkmn in t]  # flatten list of lists
         if pokemon not in possible_prizes:
-            return error_embed(f"{pokemonName} is not an eligible prize. Please select a pokemon from the "
-                               f"badge 3 rewards list that matches one of the player's type specializations.")
+            return error_embed(f"{pokemonName} is not an eligible prize. Please select a Pokemon from the "
+                               f"badge 3 rewards list that matches one of your gym's types: "
+                               f"{format_list_with_and(eligibleTypes)}.")
+
+        # The pokemon must also match one of the trainer's types.
+        if not any(pkmnType for pkmnType in SpeciesMap[pokemon].getFinalEvoTypes() if pkmnType in currentPlayer.types):
+            return error_embed(f"{pokemonName} is not an eligible prize. Please ask the player to select a Pokemon from "
+                               f"the badge 3 rewards list that matches one of their type specializations: "
+                               f"{format_list_with_and(player.types)}.")
 
     # If the user wants info, it must match one of the gym's specializations
     if wantsInfo:
-        eligibleTypes = badge_info[badge]['types'].copy()
-        eligibleTypes.append(badge_info[badge]['minorType'])
         if set(SpeciesMap[pokemon].getFinalEvoTypes()).isdisjoint(set(eligibleTypes)):
             return error_embed(f"As Gym Leader of {badge_info[badge]['city']}, {badge_info[badge]['leader']} has "
-                               f"information on pokemon of just three types: "
+                               f"information on Pokemon of just three types: "
                                f"{format_list_with_and([t.value for t in eligibleTypes])}. {pokemonName}'s "
                                f"final evolution does not have any of these types, so you cannot help "
                                f"{player.playerName} with finding it.")
@@ -74,7 +91,7 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
     pokemonObj = None
     if pokemon:
         pokemonObj = Pokemon.createNewCatch(species=pokemon,
-                                            level=currentPlayer.pokemonLevel,
+                                            level=currentPlayer.level,
                                             trainerName=player.playerName,
                                             registration=PkmnRegStatus.Battle)
 
@@ -138,6 +155,14 @@ def professionLv2_reward_backend(userid: str, pokemon:str):
     gamestate = GameState.load()
     pokemonName = SpeciesMap[pokemon].displayName
 
+    # Make sure they haven't gotten this reward already
+    if player.profession2RewardReceived:
+        return error_embed("You already got this reward!")
+
+    # Make sure it's a real pokemon
+    if not pokemon in SpeciesMap:
+        return error_embed(f"{pokemon} is not a real Pokemon. Please select from the dropdown.")
+
     # Make sure they earned their first ever level 2 profession this turn
     if not any([level >= 2 for level in [currentPlayer.labAssistantLevel, currentPlayer.gymTrainerLevel,
                                          currentPlayer.aceTrainerLevel, currentPlayer.explorerLevel,
@@ -150,23 +175,24 @@ def professionLv2_reward_backend(userid: str, pokemon:str):
                                             player.teamBreakLevel]]):  # If they redeemed it this turn, this action can still be used to edit their choice
             return error_embed(f"You have already redeemed this prize.")
 
-    # If the user wants a pokemon, it must be from the profession 2 prize pool and match one of their specializations
-    possible_prizes = [profession_lv2_reward_pkmn[t] for t in currentPlayer.types]
-    possible_prizes = [pkmn for t in possible_prizes for pkmn in t]  # flatten list of lists
+    # If the user wants a pokemon, it must match their specializations
+    possible_prizes = [pkmn for t in profession_lv2_reward_pkmn.values() for pkmn in t]  # flatten list of lists
+    possible_prizes = [pkmn for pkmn in possible_prizes
+                       if not set(SpeciesMap[pkmn].getFinalEvoTypes()).isdisjoint(currentPlayer.types)]
     if pokemon not in possible_prizes:
         return error_embed(f"{pokemonName} is not an eligible prize. Please select a pokemon from the "
                            f"profession level 2 rewards list that matches one of your type specializations.")
 
     # Create the prize pokemon
     pokemonObj = Pokemon.createNewCatch(species=pokemon,
-                                        level=currentPlayer.pokemonLevel,
+                                        level=currentPlayer.level,
                                         trainerName=player.playerName,
                                         registration=PkmnRegStatus.Battle)
 
     # Create the action. If the player already got this prize this turn, edit the action instead
     oldAction = [a for a in player.queuedActions if a.actionType == ActionType.RewardPokemon and a.professionPrize == True]
     if oldAction:
-        if not oldAction == player.queuedActions[-1]:
+        if not oldAction[0] == player.queuedActions[-1]:
             return error_embed("You've gone too far forward in time! If you want to change your prize, please undo "
                                "all the actions you've taken since you got your prize pokemon.")
         oldAction[0].pokemon = pokemonObj
@@ -207,8 +233,10 @@ def first_stages4autocomplete() -> list[dict]:
 
 def profession2_prizes4autocomplete(userid) -> list[dict]:
     currentPlayer = CurrentPlayer.load(userid)
-    possible_prizes = [profession_lv2_reward_pkmn[t] for t in currentPlayer.types]
-    possible_prizes = [pkmn for t in possible_prizes for pkmn in t]  # flatten list of lists
+    possible_prizes = [pkmn for t in profession_lv2_reward_pkmn.values() for pkmn in t]  # flatten list of lists
+    possible_prizes = [pkmn for pkmn in possible_prizes
+                       if any(pkmnType for pkmnType in SpeciesMap[pkmn].getFinalEvoTypes()
+                              if pkmnType in currentPlayer.types)]
     options = [{"name": SpeciesMap[pokemon].displayName,
                 "value": pokemon,
                 "match_words": clean_and_split(SpeciesMap[pokemon].displayName)}

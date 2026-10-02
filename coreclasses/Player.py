@@ -475,6 +475,8 @@ class BasePlayer:
         level = 3
         if self.breakPromotion:
             level = self.breakPromotion.value
+        if level > 4 and GameState.load().turn < 10:
+            level = 4
         return level
 
     @property
@@ -633,7 +635,7 @@ class BasePlayer:
         items = [item for item in self.inventory if ItemType.HeldItem in item.types and ItemType.Consumable not in item.types]
         consumables = self.consumedItems.values()
         for item in consumables:
-            addItem2List(items, item)
+            items = addItem2List(items, item)
         items_string = '\n'.join([f"{item.quantity} {item.displayName}" for item in items])
 
         # Create a string for listing level caps (verbose iff the trainer has a handicap)

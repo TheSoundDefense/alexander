@@ -26,3 +26,4 @@ class ActionType(StrEnum):
     Release = "Release"
     Trade = "Trade"
     TradeReceive = "TradeReceive"
+    Craft = "Craft"

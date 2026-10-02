@@ -227,4 +227,4 @@ class TMSpecs:
                    tier=tier,
                    support=support)
 
-TMCatalog = dict[str, TMSpecs]
+TMCatalog: dict[str, TMSpecs] = {}

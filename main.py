@@ -15,6 +15,7 @@ from commands.catch import (catch_backend, catch_confirmed, catch_select_slot, c
                             catchablepokemon4autocomplete, catchesinprogress4autocomplete, pokeballs4autocomplete)
 from commands.challenge import (challenge_backend, complete_gym_challenge_backend, gymchallengers4autocomplete,
                                 plushies4autocomplete)
+from commands.craft import craft_backend, available_crafts4autocomplete, mats_in_this_craft4autocomplete
 from commands.evolve import evolve_backend, evolve_chosen_evolution
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lock_all_players_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
 from commands.move import move_backend, movedestinations4autocomplete
@@ -92,6 +93,10 @@ explore = SlashCommand(
 trade = SlashCommand(
     name="dtdtrade",
     description="Commands for trading.")
+
+shop = SlashCommand(
+    name="dtdshop",
+    description="Commands for shopping.")
 
 base_admin_command = SlashCommand(
     name="dtdadmin",
@@ -1030,6 +1035,50 @@ async def fishing_callback(ctx: ComponentContext, normalizedCoords: str):
     coords = normalizedCoords.replace("__",",").replace("_","-")
     return_fields = fishing_confirmed(userid=str(ctx.author_id),
                                       coords=coords)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""craft"""
+
+
+@explore.subcommand(sub_cmd_name="craft",
+                    sub_cmd_description="Craft items. Please carefully fill out the "
+                                        "fields from left to right without skipping any.")
+@slash_option(name="item1", description="What item would you like to craft?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="item2", description="What item would you like to craft?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="item3", description="What item would you like to craft?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="item4", description="What item would you like to craft?",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="refunded_resource", description="If you're a Researcher (or higher), "
+                                                    "you can get one resource refunded",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="prefer_support_shards", description="Preferentially use Support Shards over Type Shards for "
+                                                        "crafting status move TMs (no by default)",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes, please use Support Shard where possible", value="True"),
+                       SlashCommandChoice(name="No, I'd rather use Type Shards", value="False")])
+@command_handler
+async def craft(ctx: SlashContext, item1: str, item2: str, item3: str, item4: str = None,
+                          refunded_resource: str = None, prefer_support_shards: str = "False"):
+    await ctx.defer(ephemeral=True)
+
+    if prefer_support_shards == 'True':
+        prefer_support_shards = True
+    else:
+        prefer_support_shards = False
+
+    return_fields = craft_backend(userid=str(ctx.author_id),
+                                  item1=item1,
+                                  item2=item2,
+                                  item3=item3,
+                                  item4=item4,
+                                  refunded_mat=refunded_resource,
+                                  supportShardsPreferred=prefer_support_shards)
 
     await process_return_fields(ctx, return_fields)
 
@@ -2070,6 +2119,28 @@ def autocomplete_tradeable_items(ctx: AutocompleteContext):
     items = tradeableitems4autocomplete(str(ctx.author_id))
 
     return items
+
+@autocomplete_field(craft, "item1")
+@autocomplete_field(craft, "item2")
+@autocomplete_field(craft, "item3")
+@autocomplete_field(craft, "item4")
+@autocomplete_handler()
+def autocomplete_available_crafts(ctx: AutocompleteContext):
+    """Fetch a list of all the crafts a player can make and their resource costs."""
+
+    pokemon = available_crafts4autocomplete(str(ctx.author_id), ctx.args)
+
+    return pokemon
+
+@autocomplete_field(craft, "refunded_resource")
+@autocomplete_handler()
+def autocomplete_mats_listed_for_use(ctx: AutocompleteContext):
+    """Fetch a list of all the materials used in this craft command that can be refunded."""
+
+    pokemon = mats_in_this_craft4autocomplete(str(ctx.author_id), ctx.args)
+
+    return pokemon
+
 
 @autocomplete_field(trade_card_command, "card")
 @autocomplete_handler()

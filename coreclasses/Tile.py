@@ -28,9 +28,14 @@ class Tile:
         hiddenSuffix = "-h" if self.isHidden else ""
         return f"{self.column},{self.row}{hiddenSuffix}"
     
-    def getDisplayString(self) -> str:
-        """Returns a nicely-formatted name for the tile."""
+    def getDisplayString(self, spoilerProof: bool = False) -> str:
+        """Returns a nicely-formatted name for the tile. If spoilerProof, hide the coordinates."""
         coordsString = f"{self.column},{self.row}"
+        if spoilerProof:
+            if self.name:
+                return f"{self.name} ({self.terrain.value})"
+            else:
+                return f"REDACTED ({self.terrain.value})"
         if self.name:
             return f"{self.name} ({coordsString})"
         else:

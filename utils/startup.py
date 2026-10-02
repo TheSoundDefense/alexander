@@ -3,11 +3,13 @@
 import json
 from pathlib import Path
 
+from coreclasses.Craft import CraftsCatalog, Craft
 from coreclasses.GameState import GameState
-from coreclasses.Item import ItemCatalog, ItemSpecs
+from coreclasses.Item import ItemCatalog, ItemSpecs, TMCatalog
 from coreclasses.Player import BasePlayer, BasePlayerCache, CurrentPlayerCache
 from coreclasses.Pokemon import Species, SpeciesMap
 from coreclasses.Tile import Tile, WorldMap
+from enums.items import ItemType
 from enums.world import Terrain
 from info.state_files import ALL_STATE_FILES
 from info.world import AltCatchRates, AltSurveyChances, CatchRates, EventFishingChances, FishingChances, MoveNameMap, SearchTable, SurveyChances
@@ -58,6 +60,8 @@ def loadWorldData():
     loadSearchTable()
     loadCatchRates()
     loadMoveNameMap()
+    loadTMCatalog()
+    loadCrafts()
 
 def loadPokedex():
     pokedexFile = Path("gamedata") / "pokedex.json"
@@ -157,3 +161,29 @@ def loadMoveNameMap():
             moves = json.load(f)
     for rawName, displayName in moves.items():
         MoveNameMap[rawName] = displayName
+
+def loadTMCatalog():
+    TMsFile = Path("gamedata") / "tm_catalog.json"
+    with GetFileLock(str(TMsFile)):
+        with open(TMsFile, "r") as f:
+            tms = json.load(f)
+    for moveName, tmData in tms.items():
+        MoveNameMap[moveName] = tmData
+
+def loadCrafts():
+    craftFile = Path("gamedata") / "crafting_recipes.json"
+    with GetFileLock(str(craftFile)):
+        with open(craftFile, "r") as f:
+            craftList = json.load(f)
+    for recipe_name, recipe_data in craftList.items():
+        if ItemType.TMCrafting in ItemCatalog[recipe_name].types:
+            tier = [int(c) for c in recipe_name if c.isdigit()]
+            for moveName, TMspecs in TMCatalog.items():
+                if TMspecs.tier == tier:
+                    recipe_data['move'] = moveName
+                    recipe_data['name'] = TMspecs.name
+                    recipe_data['ingredients'].remove('type-shard')
+                    recipe_data['ingredients'].append(TMspecs.type.lower() + '-shard')
+                    CraftsCatalog[recipe_name] = Craft.fromJson(recipe_data)
+        else:
+            CraftsCatalog[recipe_name] = Craft.fromJson(recipe_data)
