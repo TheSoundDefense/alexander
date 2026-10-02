@@ -5,6 +5,7 @@ from coreclasses.GameState import GameState
 from coreclasses.Item import Item, ItemCatalog
 from coreclasses.Player import BasePlayer, CurrentPlayer, PokemonNotFoundException
 from coreclasses.Pokemon import Pokemon
+from enums.actions import ActionType
 from enums.messages import CardType, ReturnField
 from enums.player import Currency
 from enums.pokemon import PkmnRegStatus
@@ -20,7 +21,7 @@ def trade_pokemon_checks(userid: str, recipientId: str, pkmnId: str):
     ok, err = execute_single_player_checks(recipientId, [])
     if not ok:
         return False, err
-    ok, err = execute_single_player_checks(recipientId, [ActionGuard.MidAction()])
+    ok, err = execute_single_player_checks(recipientId, [ActionGuard.MidAction(exceptFor=ActionType.TradeReceive)])
     if not ok:
         return False, ("The recipient is in the middle of something important! "
                        "Wait for them to finish their current action.")
@@ -33,6 +34,10 @@ def trade_pokemon_checks(userid: str, recipientId: str, pkmnId: str):
 
     if pkmn.registration != PkmnRegStatus.Trade:
         return False, "This Pokemon has not been marked as a Trade Pokemon!"
+
+    baseRecipient = BasePlayer.load(recipientId)
+    if pkmn.originalTrainer == baseRecipient.playerName:
+        return False, "A Pokemon cannot be traded back to its original trainer!"
     return True, ''
 
 def trade_pokemon_backend(userid: str, recipientId: str, pkmnId: str):
@@ -84,7 +89,7 @@ def trade_pokemon_confirmed(userid: str, recipientId: str, pkmnId: str):
     basePlayer.save()
     baseRecipient.save()
 
-    recipientMessage = receive_pokemon_backend(recipientId)
+    recipientMessage = receive_pokemon_backend(recipientId, tradeReceiveAction.actionId)
     recMessage = PlayerMessage(playerId=recipientId,
                                playerMessage=recipientMessage[ReturnField.Message],
                                playerComponents=recipientMessage[ReturnField.Components])
@@ -515,7 +520,7 @@ def receivedtrades4autocomplete(userid: str):
             continue
         if not action.pokemon:
             continue
-        if not action.resolved:
+        if action.resolved:
             continue
         pkmn = action.pokemon
         sender = action.senderName

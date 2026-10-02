@@ -1748,7 +1748,7 @@ async def unlock_state(ctx: SlashContext, state_file: str):
 async def lock_all_caches(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
 
-    return_fields = lock_all_caches_backend(lockingPlayers=True)
+    return_fields = lock_all_caches_backend(lockingCaches=True)
 
     await process_return_fields(ctx, return_fields)
 
@@ -1760,7 +1760,7 @@ async def lock_all_caches(ctx: SlashContext):
 async def unlock_all_caches(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
 
-    return_fields = lock_all_caches_backend(lockingPlayers=False)
+    return_fields = lock_all_caches_backend(lockingCaches=False)
 
     await process_return_fields(ctx, return_fields)
 
