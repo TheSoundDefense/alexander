@@ -102,7 +102,8 @@ def move_backend(userid: str, directionInt: int):
     basePlayer.save()
 
     # Create the response embed.
-    remainingMovement = currentPlayer.totalMovement - movementCost
+    remainingMovement = currentPlayer.movement
+    remainingRouteMovement = currentPlayer.routeMovement
     trekMessage = ""
     if movementCost <= 1:
         trekMessage = "After a leisurely stroll"
@@ -117,7 +118,8 @@ def move_backend(userid: str, directionInt: int):
     else:
         trekMessage = "After an exhausting slog"
     description = (f"{trekMessage}, you have arrived at {destTile.getDisplayString()}!\n\n"
-                   f"You have {remainingMovement} total movement remaining.")
+                   f"You have {remainingMovement} movement and "
+                   f"{remainingRouteMovement} route movement remaining.")
     embed = Embed(title="You made it!",
                   description=description,
                   color=CardType.Trainer)

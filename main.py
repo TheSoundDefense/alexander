@@ -43,7 +43,7 @@ from commands.choose_second_specialization import choose_second_specialization
 from coreclasses.Tile import WorldMap
 from data_private import (gm_userid, cogm_userids, private_bot_token, leader_alerts_channel, leader_userids_dict,
                           gm_alerts_channel, announcements_channel, lab_assistant_alerts_channel, players_role,
-                          backup_admin_userids, gym_leader_userids)
+                          backup_admin_userids, gym_leader_userids, developer_ids)
 from enums.battle import BattleType
 from enums.items import Badge, Plushie
 from enums.messages import CardType, ReturnField
@@ -98,6 +98,10 @@ shop = SlashCommand(
     name="dtdshop",
     description="Commands for shopping.")
 
+bot = SlashCommand(
+    name="dtdbot",
+    description="Commands for bot management.")
+
 base_admin_command = SlashCommand(
     name="dtdadmin",
     description="Admin commands for interacting with the DTD bot.")
@@ -122,6 +126,18 @@ def is_gym_leader():
                 ctx.author_id in cogm_userids or
                 ctx.author_id in backup_admin_userids or
                 ctx.author_id == gm_userid)
+
+    return check
+
+
+def is_developer():
+    """This command may only be ran by a developer or admin."""
+
+    async def check(ctx: BaseContext) -> bool:
+        return (ctx.author_id in cogm_userids
+                or ctx.author_id == gm_userid
+                or ctx.author_id in backup_admin_userids
+                or ctx.author_id in developer_ids)
 
     return check
 
@@ -1663,11 +1679,11 @@ async def undo_callback(ctx: ComponentContext, normalizedId: str):
 """lock_player"""
 
 
-@base_admin_command.subcommand(sub_cmd_name="lock_player",
-                               sub_cmd_description="Lock a player for editing, so they cannot take any actions.")
+@bot.subcommand(sub_cmd_name="lock_player",
+                sub_cmd_description="Lock a player for editing, so they cannot take any actions.")
 @slash_option(name="player", description="Which player should be locked?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
-@check(is_admin())
+@check(is_developer())
 @command_handler
 async def lock_player(ctx: SlashContext, player: str):
     await ctx.defer(ephemeral=True)
@@ -1677,11 +1693,11 @@ async def lock_player(ctx: SlashContext, player: str):
     await process_return_fields(ctx, return_fields)
 
 
-@base_admin_command.subcommand(sub_cmd_name="unlock_player",
-                               sub_cmd_description="Unlock a player so they can take actions again.")
+@bot.subcommand(sub_cmd_name="unlock_player",
+                sub_cmd_description="Unlock a player so they can take actions again.")
 @slash_option(name="player", description="Which player should be unlocked?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
-@check(is_admin())
+@check(is_developer())
 @command_handler
 async def unlock_player(ctx: SlashContext, player: str):
     await ctx.defer(ephemeral=True)
@@ -1691,9 +1707,9 @@ async def unlock_player(ctx: SlashContext, player: str):
     await process_return_fields(ctx, return_fields)
 
 
-@base_admin_command.subcommand(sub_cmd_name="lock_all_players",
-                               sub_cmd_description="Lock all player for editing, so they cannot take any actions.")
-@check(is_admin())
+@bot.subcommand(sub_cmd_name="lock_all_players",
+                sub_cmd_description="Lock all player for editing, so they cannot take any actions.")
+@check(is_developer())
 async def lock_all_players(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
 
@@ -1702,9 +1718,9 @@ async def lock_all_players(ctx: SlashContext):
     await process_return_fields(ctx, return_fields)
 
 
-@base_admin_command.subcommand(sub_cmd_name="unlock_all_players",
-                               sub_cmd_description="Unlock all player for editing, so they can take actions again.")
-@check(is_admin())
+@bot.subcommand(sub_cmd_name="unlock_all_players",
+                sub_cmd_description="Unlock all player for editing, so they can take actions again.")
+@check(is_developer())
 async def unlock_all_players(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
 
@@ -1713,11 +1729,11 @@ async def unlock_all_players(ctx: SlashContext):
     await process_return_fields(ctx, return_fields)
 
 
-@base_admin_command.subcommand(sub_cmd_name="lock_state",
-                               sub_cmd_description="Lock a state file for editing.")
+@bot.subcommand(sub_cmd_name="lock_state",
+                sub_cmd_description="Lock a state file for editing.")
 @slash_option(name="state_file", description="Which file should be locked?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
-@check(is_admin())
+@check(is_developer())
 @command_handler
 async def lock_state(ctx: SlashContext, state_file: str):
     await ctx.defer(ephemeral=True)
@@ -1727,11 +1743,11 @@ async def lock_state(ctx: SlashContext, state_file: str):
     await process_return_fields(ctx, return_fields)
 
 
-@base_admin_command.subcommand(sub_cmd_name="unlock_state",
-                               sub_cmd_description="Unlock a state file.")
+@bot.subcommand(sub_cmd_name="unlock_state",
+                sub_cmd_description="Unlock a state file.")
 @slash_option(name="state_file", description="Which player should be unlocked?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
-@check(is_admin())
+@check(is_developer())
 @command_handler
 async def unlock_state(ctx: SlashContext, state_file: str):
     await ctx.defer(ephemeral=True)
@@ -1741,9 +1757,9 @@ async def unlock_state(ctx: SlashContext, state_file: str):
     await process_return_fields(ctx, return_fields)
 
 
-@base_admin_command.subcommand(sub_cmd_name="lock_all_caches",
-                               sub_cmd_description="Lock all caches for editing, so nobody can take any actions.")
-@check(is_admin())
+@bot.subcommand(sub_cmd_name="lock_all_caches",
+                sub_cmd_description="Lock all caches for editing, so nobody can take any actions.")
+@check(is_developer())
 @command_handler
 async def lock_all_caches(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
@@ -1753,9 +1769,9 @@ async def lock_all_caches(ctx: SlashContext):
     await process_return_fields(ctx, return_fields)
 
 
-@base_admin_command.subcommand(sub_cmd_name="unlock_all_caches",
-                               sub_cmd_description="Unlock all caches for editing, so players can take actions again.")
-@check(is_admin())
+@bot.subcommand(sub_cmd_name="unlock_all_caches",
+                sub_cmd_description="Unlock all caches for editing, so players can take actions again.")
+@check(is_developer())
 @command_handler
 async def unlock_all_caches(ctx: SlashContext):
     await ctx.defer(ephemeral=True)

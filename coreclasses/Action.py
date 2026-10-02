@@ -1683,9 +1683,9 @@ class StudyAction(PlayerAction):
         player.recentlyStudied[self.turn] = self.opponent_name
 
         # Add levels
-        if player.level > player.pokemonLevel:
+        if player.level < player.pokemonLevel:
             player.level += 2
-        elif player.level < player.pokemonLevel:
+        elif player.level > player.pokemonLevel:
             player.addPokemonLevel()
             player.addPokemonLevel()
         elif player.level == player.pokemonLevel:

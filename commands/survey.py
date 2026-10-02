@@ -6,7 +6,7 @@ from coreclasses.Action import InvestigateAction, SearchAction, SurveyAction
 from coreclasses.GameState import GameState
 from coreclasses.Player import BasePlayer, CurrentPlayer
 from coreclasses.Pokemon import SpeciesMap
-from coreclasses.Tile import Tile
+from coreclasses.Tile import Tile, WorldMap
 from enums.messages import CardType, ReturnField
 from enums.world import Terrain
 from info.state_files import GAME_STATE_FILE
@@ -40,6 +40,10 @@ def fishing_checks(userid: str, fishingCoords: str):
     ok, err = execute_single_player_checks(userid, checks)
     if not ok:
         return ok, err
+
+    if fishingCoords not in WorldMap:
+        return False, ("We have no idea where you're trying to fish. "
+                       "Are you on another planet or something?")
 
     fishingTile = Tile.fromCoords(fishingCoords)
     fishingBiome = fishingTile.terrain
