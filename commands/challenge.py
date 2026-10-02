@@ -20,7 +20,9 @@ def challenge_backend(userid):
     currentPlayer = CurrentPlayer.load(userid)
     gamestate = GameState.load()
 
-    ok, err = execute_single_player_checks(userid, [ActionGuard.ProfessionActionsRemaining])
+    ok, err = execute_single_player_checks(userid, [ActionGuard.ProfessionActionsRemaining,
+                                                    ActionGuard.ActionsRemaining,
+                                                    ActionGuard.MidAction()])
     if not ok:
         return error_embed(err)
     
