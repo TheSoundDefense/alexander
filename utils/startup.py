@@ -168,7 +168,7 @@ def loadTMCatalog():
         with open(TMsFile, "r") as f:
             tms = json.load(f)
     for moveName, tmData in tms.items():
-        MoveNameMap[moveName] = tmData
+        TMCatalog[moveName] = tmData
 
 def loadCrafts():
     craftFile = Path("gamedata") / "crafting_recipes.json"
@@ -177,13 +177,12 @@ def loadCrafts():
             craftList = json.load(f)
     for recipe_name, recipe_data in craftList.items():
         if ItemType.TMCrafting in ItemCatalog[recipe_name].types:
-            tier = [int(c) for c in recipe_name if c.isdigit()]
+            tier = [int(c) for c in recipe_name if c.isdigit()][0]
             for moveName, TMspecs in TMCatalog.items():
-                if TMspecs.tier == tier:
+                if TMspecs['tier'] == tier:
                     recipe_data['move'] = moveName
-                    recipe_data['name'] = TMspecs.name
-                    recipe_data['ingredients'].remove('type-shard')
-                    recipe_data['ingredients'].append(TMspecs.type.lower() + '-shard')
-                    CraftsCatalog[recipe_name] = Craft.fromJson(recipe_data)
+                    recipe_data['name'] = TMspecs['name']
+                    recipe_data['ingredients'] = [f"t{tier}-tm-disc", TMspecs['type'].lower() + '-shard']
+                    CraftsCatalog[TMspecs['name']] = Craft.fromJson(recipe_data)
         else:
             CraftsCatalog[recipe_name] = Craft.fromJson(recipe_data)
