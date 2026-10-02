@@ -516,6 +516,17 @@ class BasePlayer:
                 return ownedItem
         return None
 
+    # Retrieves a trading card from the Player's inventory.
+    # If the Player doesn't have any, None is returned.
+    # The provided ID is the ID of the card, the last segment of the
+    # card info (after the | separator.)
+    def getCard(self, cardId: str) -> Item | None:
+        for ownedItem in self.inventory:
+            if (ownedItem.name == "trading-card" and
+                cardId in ownedItem.card.split("|")[1]):
+                return ownedItem
+        return None
+
     def addItem(self, item: Item):
         if item.quantity <= 0:
             raise NegativeNumberException("Tried to add a number 0 or less")

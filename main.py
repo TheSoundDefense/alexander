@@ -33,7 +33,8 @@ from commands.tasks import (turn_in_task_backend, create_survey_search_task_back
 from commands.team_break import open_pack_backend
 from commands.trade import (trade_item_backend, trade_item_confirmed, trade_money_backend, trade_money_confirmed, trade_pokemon_backend,
                             trade_pokemon_confirmed, receive_pokemon_backend, receive_pokemon_confirmed, receive_pokemon_rejected,
-                            tradeableitems4autocomplete)
+                            tradeableitems4autocomplete, trade_card_backend, trade_card_confirmed, tradeablecards4autocomplete,
+                            receivedtrades4autocomplete)
 from commands.transit import transit_backend, transit_destinations4autocomplete
 from commands.turnend import endturn_backend
 from commands.undo import undo_backend, undo_confirmed
@@ -1250,6 +1251,40 @@ async def trade_item_callback(ctx: ComponentContext, recipientId: str, normalize
     await process_return_fields(ctx, return_fields)
 
 
+@trade.subcommand(sub_cmd_name="card",
+                  sub_cmd_description="Send a trading to another player.")
+@slash_option(name="recipient", description="Which player are you sending this card to?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="card", description="Which card are you sending?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="quantity", description="How many are you sending?",
+              opt_type=OptionType.INTEGER, required=True)
+@command_handler
+async def trade_card_command(ctx: SlashContext, recipient: str, card: str, quantity: int):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = trade_card_backend(userid=str(ctx.author_id),
+                                       recipientId=recipient,
+                                       cardId=card,
+                                       quantity=quantity)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("cardtradeconfirmation")
+async def trade_card_callback(ctx: ComponentContext, recipientId: str, normalizedCardId: str, quantity: str):
+    await ctx.defer(edit_origin=True)
+
+    cardId = normalizedCardId.replace("_","-")
+    quantity = int(quantity)
+    return_fields = trade_card_confirmed(userid=str(ctx.author_id),
+                                         recipientId=recipientId,
+                                         cardId=cardId,
+                                         quantity=quantity)
+
+    await process_return_fields(ctx, return_fields)
+
+
 @trade.subcommand(sub_cmd_name="money",
                   sub_cmd_description="Send LP to another player.")
 @slash_option(name="recipient", description="Which player are you sending LP to?",
@@ -1717,6 +1752,7 @@ def autocomplete_locked_players(ctx: AutocompleteContext):
 
 @autocomplete_field(trade_item_command, "recipient")
 @autocomplete_field(trade_money_command, "recipient")
+@autocomplete_field(trade_card_command, "recipient")
 @autocomplete_handler()
 def autocomplete_other_players(ctx: AutocompleteContext):
     """Fetch a list of all players other than the caller."""
@@ -2037,6 +2073,15 @@ def autocomplete_mats_listed_for_use(ctx: AutocompleteContext):
 
     return pokemon
 
+
+@autocomplete_field(trade_card_command, "card")
+@autocomplete_handler()
+def autocomplete_tradeable_cards(ctx: AutocompleteContext):
+    """Fetch a list of all cards the player can trade."""
+
+    cards = tradeablecards4autocomplete(str(ctx.author_id))
+
+    return cards
 
 # -------------------------------------------------------------------------------------------------------------------- #
 
