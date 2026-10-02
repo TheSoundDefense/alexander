@@ -187,6 +187,7 @@ def getBonusPoints(userid: str):
 def investigate_checks(userid: str):
     checks = [
         ActionGuard.ProfessionActionsRemaining,
+        ActionGuard.ActionsRemaining,
         ActionGuard.MidAction(exceptFor=ActionType.Investigate)
     ]
     ok, err = execute_single_player_checks(userid, checks)

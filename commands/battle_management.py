@@ -45,7 +45,8 @@ def battle_backend(battleType: BattleType, senderId: str, opponentId: str = None
     # Perform basic checks.
     checks = [ActionGuard.MidAction()]
     if battleType == BattleType.Rated or battleType == BattleType.Duel:
-        checks.append(ActionGuard.ProfessionActionsRemaining)
+        checks += [ActionGuard.ProfessionActionsRemaining,
+                   ActionGuard.ActionsRemaining]
     ok, err = execute_single_player_checks(senderId, checks)
     if not ok:
         return error_embed(err)

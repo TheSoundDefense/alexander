@@ -66,10 +66,12 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
     mats = []
     for craft in crafts:
         try:
-            mats += craft.finalIngredients(mats_spent=mats, player=currentPlayer, moveKnown=craft.name in donatedMoves,
+            addedMats = craft.finalIngredients(mats_spent=mats, player=currentPlayer, moveKnown=craft.name in donatedMoves,
                                            supportShardsPreferred=supportShardsPreferred)
         except InsufficientMaterialsException as e:
             return error_embed(str(e))
+        for mat in addedMats:
+            mats = addItem2List(mats, mat)
 
         # if ItemType.TMCrafting in craft.specs.types:
         #     # If the move is known, no type shard is needed
@@ -116,7 +118,11 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
 
     # Make sure the player actually owns all these mats
     for mat in mats:
-        if currentPlayer.getItem(mat.name).quantity < mat.quantity:
+        producedMat = sum(1 for craft in crafts if craft.name == mat.name)
+        usedMat = mat.quantity - producedMat
+        ownedMat = currentPlayer.getItem(mat.name)
+        ownedMat = ownedMat.quantity if ownedMat else 0
+        if ownedMat - usedMat < 0:
             return error_embed(f"You don't have enough {mat.displayName} to craft this.")
 
     # If there's a mat refund request, make sure the player has a high enough lab level for mat refunds
@@ -135,7 +141,7 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
         # a type shard can be subbed out for a support shard
         if refunded_mat == 'support-shard' and 'support-shard' not in [mat.name for mat in mats]:
             supportTMs = [craft for craft in crafts
-                          if ItemType.TMCrafting in craft.specs.types and craft.TMspecs.support]
+                          if ItemType.TM in craft.specs.types and craft.TMspecs.support]
             if not supportTMs:
                 return error_embed(f"You asked for a Support Shard to be refunded, but none of the items you're "
                                    f"trying to make can be made using Support Shards.")
@@ -163,7 +169,7 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
     refund = 0
     if 5 <= currentPlayer.labAssistantLevel < 7:
         for mat in mats:
-            if matchFound(ItemCatalog[mat].types, [ItemType.PokeBall, ItemType.TMCrafting]):
+            if matchFound(mat.types, [ItemType.PokeBall, ItemType.TMCrafting]):
                 refund += mat.lpCost//2
     elif currentPlayer.labAssistantLevel >= 7:
         for mat in mats:
@@ -187,11 +193,21 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
     player.save()
 
     # Create an embed to report back to the player
+    cost_string = ''
+    if not refund:
+        cost_string = f"This cost you {cost} LP.\n"
+    elif cost and refund:
+        if cost-refund >= 0:
+            cost_string = f"This cost you {cost-refund} LP (after a {refund} LP refund).\n"
+        else:
+            cost_string = f"You got a {refund-cost} LP refund (after paying {cost} LP in crafting fees).\n"
+    elif refund and not cost:
+        cost_string = f"You got a {refund} LP refund!\n"
     resembed = Embed(title="It's like magic! But actually, it's very complicated science",
                      description=f"You put your crafting skills to the test, and it turns out your labmates taught "
                                  f"you well. You managed to craft:\n\n"
                                  f"{'\n'.join([craft.displayName for craft in crafts])}\n\n"
-                                 f"This cost you {cost-refund} LP.\n"
+                                 f"{cost_string}"
                                  f"The following materials have been removed from your inventory:\n\n"
                                  f"{items2string(mats)}",
                      color=CardType.Trainer)
@@ -208,7 +224,7 @@ def available_crafts4autocomplete(userid, args) -> list[dict]:
     player = CurrentPlayer.load(userid)
     options = [{'name': "None",
                    'value': '',
-                   'match_words': "None"}]
+                   'match_words': ["None"]}]
     for name, recipe in CraftsCatalog.items():
         if player.labAssistantLevel < recipe.minLabLevel:
             continue
@@ -219,6 +235,7 @@ def available_crafts4autocomplete(userid, args) -> list[dict]:
                 previousMats = CraftsCatalog[arg].finalIngredients(mats_spent=mats_spent, player=player)
                 for ingredient in previousMats:
                     mats_spent = addItem2List(mats_spent, ingredient)
+                mats_spent = addItem2List(mats_spent, Item(name=arg, quantity=-1))
         for ingredient in recipe.finalIngredients(mats_spent=mats_spent, player=player):
             quantitySpent = [mat for mat in mats_spent if mat.name == ingredient.name]
             quantitySpent = quantitySpent[0].quantity if quantitySpent else 0
@@ -228,7 +245,7 @@ def available_crafts4autocomplete(userid, args) -> list[dict]:
                                                   'needed': ingredient.quantity}
         craftable_str = ''
         if all(ingredient['owned'] >= ingredient['needed'] for ingredient in quantities.values()):
-            craftable_str = ' CRAFTABLE'
+            craftable_str = ' - CRAFTABLE'
         ingredients_str = ', '.join([f"{q['owned']}/{q['needed']} {ingredient}"
                                      for ingredient, q in quantities.items()])
         option = {'name': f"{recipe.displayName + craftable_str} - {ingredients_str}"[:99],
@@ -257,7 +274,7 @@ def mats_in_this_craft4autocomplete(userid: str, args: list[str]) -> list[dict]:
                 'value': mat.name,
                 'match_words': clean_and_split(f"{mat.displayName} {mat.quantity})")} for mat in mats]
     # Make sure there's a support shard in there as an option if relevant
-    if (any(ItemType.TMCrafting in recipe.specs.types and recipe.TMspecs.support for recipe in recipes)
+    if (any(ItemType.TM in recipe.specs.types and recipe.TMspecs.support for recipe in recipes)
             and not any(option['value'] == 'support-shard' for option in options)):
         options.append({'name': "Support Shard",
                         'value': "support-shard",

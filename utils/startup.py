@@ -5,7 +5,7 @@ from pathlib import Path
 
 from coreclasses.Craft import CraftsCatalog, Craft
 from coreclasses.GameState import GameState
-from coreclasses.Item import ItemCatalog, ItemSpecs, TMCatalog
+from coreclasses.Item import ItemCatalog, ItemSpecs, TMCatalog, TMSpecs
 from coreclasses.Player import BasePlayer, BasePlayerCache, CurrentPlayerCache
 from coreclasses.Pokemon import Species, SpeciesMap
 from coreclasses.Tile import Tile, WorldMap
@@ -88,6 +88,7 @@ def loadItemCatalog():
             itemCatalog = json.load(f)
 
     for itemName, itemData in itemCatalog.items():
+        itemData['lpCost'] = int(itemData['lpCost'])
         ItemCatalog[itemName] = ItemSpecs.fromJson(itemData)
 
 def loadSurveyData():
@@ -168,7 +169,7 @@ def loadTMCatalog():
         with open(TMsFile, "r") as f:
             tms = json.load(f)
     for moveName, tmData in tms.items():
-        MoveNameMap[moveName] = tmData
+        TMCatalog[moveName] = TMSpecs.fromJson(tmData)
 
 def loadCrafts():
     craftFile = Path("gamedata") / "crafting_recipes.json"
@@ -177,13 +178,12 @@ def loadCrafts():
             craftList = json.load(f)
     for recipe_name, recipe_data in craftList.items():
         if ItemType.TMCrafting in ItemCatalog[recipe_name].types:
-            tier = [int(c) for c in recipe_name if c.isdigit()]
+            tier = [int(c) for c in recipe_name if c.isdigit()][0]
             for moveName, TMspecs in TMCatalog.items():
                 if TMspecs.tier == tier:
                     recipe_data['move'] = moveName
                     recipe_data['name'] = TMspecs.name
-                    recipe_data['ingredients'].remove('type-shard')
-                    recipe_data['ingredients'].append(TMspecs.type.lower() + '-shard')
-                    CraftsCatalog[recipe_name] = Craft.fromJson(recipe_data)
+                    recipe_data['ingredients'] = [f"t{tier}-tm-disc", TMspecs.type.lower() + '-shard']
+                    CraftsCatalog[TMspecs.name] = Craft.fromJson(recipe_data)
         else:
             CraftsCatalog[recipe_name] = Craft.fromJson(recipe_data)
