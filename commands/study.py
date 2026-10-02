@@ -15,7 +15,7 @@ def study_backend(userid, opponent):
     gamestate = GameState.load()
 
     # Perform basic checks.
-    ok, err = execute_single_player_checks(userid, [ActionGuard.ProfessionActionsRemaining,
+    ok, err = execute_single_player_checks(userid, [ActionGuard.ActionsRemaining,
                                                     ActionGuard.MidAction()])
     if not ok:
         return error_embed(err)
