@@ -22,6 +22,9 @@ class GameState:
         self.hiddenDiscoveries = {}
         if "hiddenDiscoveries" in jsonObj:
             self.hiddenDiscoveries = jsonObj["hiddenDiscoveries"]
+        self.starterDecksFixed = False
+        if "starterDecksFixed" in jsonObj:
+            self.starterDecksFixed = jsonObj["starterDecksFixed"]
 
     def getTurn(self) -> int:
         return self.turn
@@ -95,6 +98,7 @@ class GameState:
         jsonObj["queuedPokedex"] = {p: [b.value for b in bl] for p, bl in self.queuedPokedex.items()}
         jsonObj["bugContestComplete"] = self.bugContestComplete
         jsonObj["hiddenDiscoveries"] = self.hiddenDiscoveries.copy()
+        jsonObj["starterDecksFixed"] = self.starterDecksFixed
         return jsonObj
     
     def save(self):
