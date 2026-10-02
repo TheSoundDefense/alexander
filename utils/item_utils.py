@@ -8,9 +8,10 @@ def addItem2List(itemList: list[Item], item: Item):
         if ownedItem.name == item.name and ownedItem.card == item.card:
             ownedItem.quantity += item.quantity
             ownedItem.untradeableQuantity += item.untradeableQuantity
-            return
+            return items
     item = Item.fromJson(item.toJson())
     items.append(item)
+    return items
 
 
 def itemizeCards(draft_code):

@@ -26,7 +26,7 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
 
     # Make sure it's a real pokemon
     if not pokemon in SpeciesMap:
-        return error_embed(f"{pokemon} is not a real Pokemon. Please select from the dropdown")
+        return error_embed(f"{pokemon} is not a real Pokemon. Please select from the dropdown.")
 
     # Make sure they earned their third badge this turn
     if not len(currentPlayer.badges) == 3:
@@ -40,7 +40,7 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
     if not wantsInfo:
         possible_prizes = [badge3_reward_pkmn[t] for t in eligibleTypes]
         for prize_type in possible_prizes:
-            if 'oricorio' in possible_prizes:
+            if 'oricorio' in prize_type:
                 prize_type.remove('oricorio')
                 prize_type += ['oricorio-baile', 'oricorio-pom-pom', 'oricorio-pau', 'oricorio-sensu']
         possible_prizes = [pkmn for t in possible_prizes for pkmn in t]  # flatten list of lists
@@ -159,6 +159,10 @@ def professionLv2_reward_backend(userid: str, pokemon:str):
     if player.profession2RewardReceived:
         return error_embed("You already got this reward!")
 
+    # Make sure it's a real pokemon
+    if not pokemon in SpeciesMap:
+        return error_embed(f"{pokemon} is not a real Pokemon. Please select from the dropdown.")
+
     # Make sure they earned their first ever level 2 profession this turn
     if not any([level >= 2 for level in [currentPlayer.labAssistantLevel, currentPlayer.gymTrainerLevel,
                                          currentPlayer.aceTrainerLevel, currentPlayer.explorerLevel,
@@ -188,7 +192,7 @@ def professionLv2_reward_backend(userid: str, pokemon:str):
     # Create the action. If the player already got this prize this turn, edit the action instead
     oldAction = [a for a in player.queuedActions if a.actionType == ActionType.RewardPokemon and a.professionPrize == True]
     if oldAction:
-        if not oldAction == player.queuedActions[-1]:
+        if not oldAction[0] == player.queuedActions[-1]:
             return error_embed("You've gone too far forward in time! If you want to change your prize, please undo "
                                "all the actions you've taken since you got your prize pokemon.")
         oldAction[0].pokemon = pokemonObj
