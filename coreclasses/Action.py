@@ -2338,12 +2338,12 @@ class CraftAction(PlayerAction):
                  turn: int,
                  created: list[str],
                  used: list[Item],
-                 refund: int,
+                 cost: int,
                  actionId: str = None):
         super().__init__(turn, actionId)
         self.created = created
         self.used = used
-        self.refund = refund
+        self.cost = cost
         self.actionType = ActionType.Craft
 
     @property
@@ -2379,8 +2379,8 @@ class CraftAction(PlayerAction):
         for itemObj in self.used:
             player.removeItem(itemObj)
 
-        # Give the player their refund
-        player.currency[Currency.LeaguePoints] += self.refund
+        # Subtract the cost (and give the refund if applicable)
+        player.currency[Currency.LeaguePoints] -= self.cost
 
     def toJson(self) -> dict:
         return {
@@ -2389,7 +2389,7 @@ class CraftAction(PlayerAction):
             "turn": self.turn,
             "created": self.created,
             "used": [mat.toJson() for mat in self.used],
-            "refund": self.refund}
+            "cost": self.cost}
 
     @classmethod
     def fromJson(cls, jsonObj: dict):
@@ -2397,9 +2397,9 @@ class CraftAction(PlayerAction):
         turn = jsonObj["turn"]
         created = jsonObj["created"]
         used = [Item.fromJson(mat) for mat in jsonObj["used"]]
-        refund = jsonObj["refund"]
+        cost = jsonObj["cost"]
         return cls(actionId=actionId,
                    turn=turn,
                    created=created,
                    used=used,
-                   refund=refund)
+                   cost=cost)

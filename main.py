@@ -93,6 +93,10 @@ trade = SlashCommand(
     name="dtdtrade",
     description="Commands for trading.")
 
+shop = SlashCommand(
+    name="dtdshop",
+    description="Commands for shopping.")
+
 base_admin_command = SlashCommand(
     name="dtdadmin",
     description="Admin commands for interacting with the DTD bot.")
@@ -1048,7 +1052,7 @@ async def fishing_callback(ctx: ComponentContext, normalizedCoords: str):
 @slash_option(name="item3", description="What item would you like to craft?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @slash_option(name="item4", description="What item would you like to craft?",
-              opt_type=OptionType.STRING, required=True, autocomplete=True)
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
 @slash_option(name="refunded_resource", description="If you're a Researcher (or higher), "
                                                     "you can get one resource refunded",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
@@ -1058,7 +1062,7 @@ async def fishing_callback(ctx: ComponentContext, normalizedCoords: str):
               choices=[SlashCommandChoice(name="Yes, please use Support Shard where possible", value="True"),
                        SlashCommandChoice(name="No, I'd rather use Type Shards", value="False")])
 @command_handler
-async def craft(ctx: SlashContext, item1: str, item2: str, item3: str, item4: str,
+async def craft(ctx: SlashContext, item1: str, item2: str, item3: str, item4: str = None,
                           refunded_resource: str = None, prefer_support_shards: str = "False"):
     await ctx.defer(ephemeral=True)
 
@@ -2017,7 +2021,7 @@ def autocomplete_tradeable_items(ctx: AutocompleteContext):
 @autocomplete_field(craft, "item3")
 @autocomplete_field(craft, "item4")
 @autocomplete_handler()
-def autocomplete_boxed_pokemon(ctx: AutocompleteContext):
+def autocomplete_available_crafts(ctx: AutocompleteContext):
     """Fetch a list of all the crafts a player can make and their resource costs."""
 
     pokemon = available_crafts4autocomplete(str(ctx.author_id), ctx.args)
@@ -2026,7 +2030,7 @@ def autocomplete_boxed_pokemon(ctx: AutocompleteContext):
 
 @autocomplete_field(craft, "refunded_resource")
 @autocomplete_handler()
-def autocomplete_boxed_pokemon(ctx: AutocompleteContext):
+def autocomplete_mats_listed_for_use(ctx: AutocompleteContext):
     """Fetch a list of all the materials used in this craft command that can be refunded."""
 
     pokemon = mats_in_this_craft4autocomplete(str(ctx.author_id), ctx.args)

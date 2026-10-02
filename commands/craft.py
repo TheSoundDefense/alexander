@@ -7,6 +7,8 @@ from coreclasses.Item import Item, ItemCatalog
 from coreclasses.Player import BasePlayer, CurrentPlayer
 from enums.items import ItemType
 from enums.messages import ReturnField, CardType
+from enums.player import Currency
+from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.compare import matchFound
 from utils.item_utils import addItem2List
 from utils.message_utils import clean_and_split, error_embed, items2string
@@ -18,11 +20,23 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
     currentPlayer = CurrentPlayer.load(userid)
     gamestate = GameState.load()
 
+    checks = [
+        ActionGuard.ActionsRemaining,
+        ActionGuard.MidAction()
+    ]
+    ok, err = execute_single_player_checks(userid, checks)
+    if not ok:
+        return error_embed(err)
+
     # Make sure all the crafts indicated are actually valid crafts
     crafts = [craft for craft in [item1, item2, item3, item4] if craft]
     for craft in crafts:
         if craft not in CraftsCatalog:
             return error_embed(f"{craft} is not a valid craftable item. Please make sure to select from the dropdown.")
+
+    # Make sure they actually chose to craft something
+    if not crafts:
+        return error_embed("What, so you're not even gonna craft anything...?")
 
     # Get craft objects for each craft
     crafts = [Craft.load(craft) for craft in crafts if craft]
@@ -109,7 +123,7 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
     if refunded_mat:
         if currentPlayer.labAssistantLevel < 5:
             return error_embed("You must be lab assistant level 5 or higher to have "
-                               "one of your crafting material refunded.")
+                               "one of your crafting materials refunded.")
 
 
         # Make sure the refunded mat is a real mat
@@ -154,13 +168,21 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
     elif currentPlayer.labAssistantLevel >= 7:
         for mat in mats:
             if mat.name == 'ultra-ball':
-                refund += mat.lpCost//2
+                refund -= mat.lpCost//2
+
+    # Figure out how much it costs to craft this (for pokeballs)
+    cost = sum(craft.lpCost for craft in crafts)
+
+    # Make sure they have enough money for all this
+    if currentPlayer.currency[Currency.LeaguePoints] < cost - refund:
+        return error_embed(f"All this crafting would cost you {cost-refund} LP in total, and you only have "
+                           f"{currentPlayer.currency[Currency.LeaguePoints]} LP.")
 
     # Create the action
     action = CraftAction(turn=gamestate.turn,
                          created=[craft.name for craft in crafts],
                          used=mats,
-                         refund=refund)
+                         cost=cost-refund)
     player.queueAction(action)
     player.save()
 
@@ -169,6 +191,7 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
                      description=f"You put your crafting skills to the test, and it turns out your labmates taught "
                                  f"you well. You managed to craft:\n\n"
                                  f"{'\n'.join([craft.displayName for craft in crafts])}\n\n"
+                                 f"This cost you {cost-refund} LP.\n"
                                  f"The following materials have been removed from your inventory:\n\n"
                                  f"{items2string(mats)}",
                      color=CardType.Trainer)
@@ -192,12 +215,16 @@ def available_crafts4autocomplete(userid, args) -> list[dict]:
         quantities = {}
         mats_spent = []
         for arg in args:
-            if arg in CraftsCatalog:
+            if arg and arg in CraftsCatalog:
                 previousMats = CraftsCatalog[arg].finalIngredients(mats_spent=mats_spent, player=player)
                 for ingredient in previousMats:
                     mats_spent = addItem2List(mats_spent, ingredient)
-        for ingredient in recipe.finalIngredients(mats_spent=[], player=player):
-            quantities[ingredient.displayName] = {'owned': player.getItem(ingredient.name).quantity,
+        for ingredient in recipe.finalIngredients(mats_spent=mats_spent, player=player):
+            quantitySpent = [mat for mat in mats_spent if mat.name == ingredient.name]
+            quantitySpent = quantitySpent[0].quantity if quantitySpent else 0
+            quantityOwned = player.getItem(ingredient.name)
+            quantityOwned = quantityOwned.quantity if quantityOwned else 0
+            quantities[ingredient.displayName] = {'owned': quantityOwned - quantitySpent,
                                                   'needed': ingredient.quantity}
         craftable_str = ''
         if all(ingredient['owned'] >= ingredient['needed'] for ingredient in quantities.values()):
