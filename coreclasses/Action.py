@@ -2388,7 +2388,7 @@ class CraftAction(PlayerAction):
             "actionId": self.actionId,
             "turn": self.turn,
             "created": self.created,
-            "used": [mat.toJson for mat in self.used],
+            "used": [mat.toJson() for mat in self.used],
             "refund": self.refund}
 
     @classmethod
