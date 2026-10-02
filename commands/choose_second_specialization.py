@@ -3,6 +3,7 @@ from coreclasses.Player import CurrentPlayer, BasePlayer
 from coreclasses.GameState import GameState
 
 from utils.message_utils import error_embed
+from enums.actions import ActionType
 from enums.messages import CardType, ReturnField
 from enums.pokemon import EnergyType
 from utils.action_guards import ActionGuard, execute_single_player_checks
@@ -10,7 +11,10 @@ from commands.user_updates import game_end_check
 from interactions import Embed
 
 def choose_second_specialization(userid, second_type):
-    ok, err = execute_single_player_checks(userid, checks=[ActionGuard.MidAction()])  
+    checks = [
+        ActionGuard.MidAction(exceptFor=ActionType.TradeReceive)
+    ]
+    ok, err = execute_single_player_checks(userid, checks)  
     if not ok: 
         return error_embed(err)
     ok, err = game_end_check()
