@@ -193,11 +193,15 @@ def investigate_checks(userid: str):
     if not ok:
         return False, err
 
-    currentBiome = CurrentPlayer.load(userid).currentTile.terrain
+    currentPlayer = CurrentPlayer.load(userid)
+    if currentPlayer.explorerLevel < 1:
+        return False, "You must be at least explorer level 1 to Investigate!"
+
+    currentBiome = currentPlayer.currentTile.terrain
     isWater = currentBiome in (Terrain.Coastal, Terrain.Ocean)
     if isWater and not GameState.load().getPokedexCount() >= 40:
-            return False, ("You can't investigate in water until you get access to a fishing rod! "
-                           "You and your compatriots will need to discover more Pokemon.")
+        return False, ("You can't investigate in water until you get access to a fishing rod! "
+                        "You and your compatriots will need to discover more Pokemon.")
 
     return True, ''
 

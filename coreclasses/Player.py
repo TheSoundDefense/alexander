@@ -98,8 +98,8 @@ class BasePlayer:
                  studyableTrainers: dict[int, list[str]] = None,
                  recentlyStudied: dict[int, str] = None,
                  consumedItems: dict[int, list[Item]] = None,
-                 profession2RewardReceived: bool = False
-                 ):
+                 profession2RewardReceived: bool = False,
+                 releaseCount: int = 0):
         if currency is None:
             currency = {
                 Currency.LeaguePoints: 0,
@@ -193,6 +193,7 @@ class BasePlayer:
         self.recentlyStudied = recentlyStudied
         self.consumedItems = consumedItems
         self.profession2RewardReceived = profession2RewardReceived
+        self.releaseCount = releaseCount
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):
@@ -512,6 +513,17 @@ class BasePlayer:
     def getItem(self, itemName: str) -> Item | None:
         for ownedItem in self.inventory:
             if ownedItem.name == itemName:
+                return ownedItem
+        return None
+
+    # Retrieves a trading card from the Player's inventory.
+    # If the Player doesn't have any, None is returned.
+    # The provided ID is the ID of the card, the last segment of the
+    # card info (after the | separator.)
+    def getCard(self, cardId: str) -> Item | None:
+        for ownedItem in self.inventory:
+            if (ownedItem.name == "trading-card" and
+                cardId in ownedItem.card.split("|")[1]):
                 return ownedItem
         return None
 
@@ -985,6 +997,7 @@ class BasePlayer:
             jsonObj["consumedItems"] = self.consumedItems.copy()
         if self.profession2RewardReceived:
             jsonObj["profession2RewardReceived"] = self.profession2RewardReceived
+        jsonObj["releaseCount"] = self.releaseCount
         return jsonObj
     
     @classmethod
@@ -1128,6 +1141,9 @@ class BasePlayer:
         profession2RewardReceived = False
         if 'profession2RewardReceived' in jsonObj:
             profession2RewardReceived = jsonObj["profession2RewardReceived"]
+        releaseCount = 0
+        if 'releaseCount' in jsonObj:
+            releaseCount = jsonObj["releaseCount"]
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
@@ -1176,7 +1192,8 @@ class BasePlayer:
                    studyableTrainers=studyableTrainers,
                    recentlyStudied=recentlyStudied,
                    consumedItems=consumedItems,
-                   profession2RewardReceived=profession2RewardReceived)
+                   profession2RewardReceived=profession2RewardReceived,
+                   releaseCount=releaseCount)
 
 
 class CurrentPlayer(BasePlayer):

@@ -30,6 +30,10 @@ from commands.tasks import (turn_in_task_backend, create_survey_search_task_back
                             create_craft_task_backend, availableTasks4autocomplete, allOwnedPokemon4autocomplete,
                             allItems4autocomplete, allTiles4autocomplete, allTerrains4autocomplete)
 from commands.team_break import open_pack_backend
+from commands.trade import (trade_item_backend, trade_item_confirmed, trade_money_backend, trade_money_confirmed, trade_pokemon_backend,
+                            trade_pokemon_confirmed, receive_pokemon_backend, receive_pokemon_confirmed, receive_pokemon_rejected,
+                            tradeableitems4autocomplete, trade_card_backend, trade_card_confirmed, tradeablecards4autocomplete,
+                            receivedtrades4autocomplete)
 from commands.transit import transit_backend, transit_destinations4autocomplete
 from commands.turnend import endturn_backend
 from commands.undo import undo_backend, undo_confirmed
@@ -84,6 +88,10 @@ move = SlashCommand(
 explore = SlashCommand(
     name="dtdexplore",
     description="Commands for exploring.")
+
+trade = SlashCommand(
+    name="dtdtrade",
+    description="Commands for trading.")
 
 base_admin_command = SlashCommand(
     name="dtdadmin",
@@ -1157,6 +1165,107 @@ async def release_callback(ctx: ComponentContext, normalizedId: str):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""trade"""
+
+
+@trade.subcommand(sub_cmd_name="item",
+                  sub_cmd_description="Send an item to another player.")
+@slash_option(name="recipient", description="Which player are you sending this item to?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="item", description="Which item are you sending?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="quantity", description="How many are you sending?",
+              opt_type=OptionType.INTEGER, required=True)
+@command_handler
+async def trade_item_command(ctx: SlashContext, recipient: str, item: str, quantity: int):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = trade_item_backend(userid=str(ctx.author_id),
+                                       recipientId=recipient,
+                                       itemName=item,
+                                       quantity=quantity)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("itemtradeconfirmation")
+async def trade_item_callback(ctx: ComponentContext, recipientId: str, normalizedItemName: str, quantity: str):
+    await ctx.defer(edit_origin=True)
+
+    itemName = normalizedItemName.replace("_","-")
+    quantity = int(quantity)
+    return_fields = trade_item_confirmed(userid=str(ctx.author_id),
+                                         recipientId=recipientId,
+                                         itemName=itemName,
+                                         quantity=quantity)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@trade.subcommand(sub_cmd_name="card",
+                  sub_cmd_description="Send a trading to another player.")
+@slash_option(name="recipient", description="Which player are you sending this card to?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="card", description="Which card are you sending?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="quantity", description="How many are you sending?",
+              opt_type=OptionType.INTEGER, required=True)
+@command_handler
+async def trade_card_command(ctx: SlashContext, recipient: str, card: str, quantity: int):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = trade_card_backend(userid=str(ctx.author_id),
+                                       recipientId=recipient,
+                                       cardId=card,
+                                       quantity=quantity)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("cardtradeconfirmation")
+async def trade_card_callback(ctx: ComponentContext, recipientId: str, normalizedCardId: str, quantity: str):
+    await ctx.defer(edit_origin=True)
+
+    cardId = normalizedCardId.replace("_","-")
+    quantity = int(quantity)
+    return_fields = trade_card_confirmed(userid=str(ctx.author_id),
+                                         recipientId=recipientId,
+                                         cardId=cardId,
+                                         quantity=quantity)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@trade.subcommand(sub_cmd_name="money",
+                  sub_cmd_description="Send LP to another player.")
+@slash_option(name="recipient", description="Which player are you sending LP to?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="amount", description="How much are you sending?",
+              opt_type=OptionType.INTEGER, required=True)
+@command_handler
+async def trade_money_command(ctx: SlashContext, recipient: str, amount: int):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = trade_money_backend(userid=str(ctx.author_id),
+                                       recipientId=recipient,
+                                       lp=amount)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("moneytradeconfirmation")
+async def trade_money_callback(ctx: ComponentContext, recipientId: str, amount: str):
+    await ctx.defer(edit_origin=True)
+
+    amount = int(amount)
+    return_fields = trade_money_confirmed(userid=str(ctx.author_id),
+                                          recipientId=recipientId,
+                                          lp=amount)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """turn_in_task"""
 
 
@@ -1592,6 +1701,30 @@ def autocomplete_locked_players(ctx: AutocompleteContext):
     return lockedplayers4autocomplete()
 
 
+@autocomplete_field(trade_item_command, "recipient")
+@autocomplete_field(trade_money_command, "recipient")
+@autocomplete_field(trade_card_command, "recipient")
+@autocomplete_handler()
+def autocomplete_other_players(ctx: AutocompleteContext):
+    """Fetch a list of all players other than the caller."""
+    playerRegistry = PlayerRegistry.load()
+    options = []
+    for discordId, registryEntry in playerRegistry:
+        if discordId == str(ctx.author_id):
+            continue
+        name = f"{registryEntry.playerName} ({registryEntry.discordName})"
+        value = discordId
+        match_words = ([registryEntry.playerName, registryEntry.discordName] +
+                       registryEntry.playerName.split(" ") +
+                       registryEntry.discordName.split(" "))
+        options.append({
+            "name": name,
+            "value": value,
+            "match_words": match_words
+        })
+    return options
+
+
 @autocomplete_field(travel_command, "destination")
 @autocomplete_handler(use_cache=False)
 def autocomplete_travel_destinations(ctx: AutocompleteContext):
@@ -1860,6 +1993,24 @@ def autocomplete_boxed_pokemon(ctx: AutocompleteContext):
     pokemon = boxedpokemon4autocomplete(str(ctx.author_id))
 
     return pokemon
+
+@autocomplete_field(trade_item_command, "item")
+@autocomplete_handler()
+def autocomplete_tradeable_items(ctx: AutocompleteContext):
+    """Fetch a list of all items the player can trade."""
+
+    items = tradeableitems4autocomplete(str(ctx.author_id))
+
+    return items
+
+@autocomplete_field(trade_card_command, "card")
+@autocomplete_handler()
+def autocomplete_tradeable_cards(ctx: AutocompleteContext):
+    """Fetch a list of all cards the player can trade."""
+
+    cards = tradeablecards4autocomplete(str(ctx.author_id))
+
+    return cards
 
 # -------------------------------------------------------------------------------------------------------------------- #
 

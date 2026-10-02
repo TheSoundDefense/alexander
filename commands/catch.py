@@ -85,6 +85,7 @@ def getPokemonLevel(currentPlayer: CurrentPlayer, ball: str) -> int:
 
 def catch_checks(userid: str, pokemon: str, ball: str):
     checks = [
+        ActionGuard.ActionsRemaining,
         ActionGuard.MidAction(exceptFor=ActionType.Catch)
     ]
     ok, err = execute_single_player_checks(userid, checks)

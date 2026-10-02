@@ -80,6 +80,13 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
                 return error_embed(f"{pokemon.displayName} isn't any of the accepted types! Please submit "
                                    f"only pokemon of the following types: {format_list_with_and(task.types)}")
 
+        # Make sure the player doesn't give away every Pokemon in their party.
+        remainingMons = [p for p in currentPlayer.battleParty
+                         if p.id not in pokemonList]
+        if len(remainingMons) == 0:
+            return error_embed("You can't hand in your entire battle party for a task! "
+                               "You need to leave yourself with at least one Pokemon on hand.")
+
     # Create a TaskAction and add it to the player's queue
     action = TaskAction(taskType=task.taskType,
                         taskId=task.taskId,
