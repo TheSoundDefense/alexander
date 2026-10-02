@@ -98,7 +98,7 @@ shop = SlashCommand(
     name="dtdshop",
     description="Commands for shopping.")
 
-bot = SlashCommand(
+botcmd = SlashCommand(
     name="dtdbot",
     description="Commands for bot management.")
 
@@ -1679,7 +1679,7 @@ async def undo_callback(ctx: ComponentContext, normalizedId: str):
 """lock_player"""
 
 
-@bot.subcommand(sub_cmd_name="lock_player",
+@botcmd.subcommand(sub_cmd_name="lock_player",
                 sub_cmd_description="Lock a player for editing, so they cannot take any actions.")
 @slash_option(name="player", description="Which player should be locked?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
@@ -1693,7 +1693,7 @@ async def lock_player(ctx: SlashContext, player: str):
     await process_return_fields(ctx, return_fields)
 
 
-@bot.subcommand(sub_cmd_name="unlock_player",
+@botcmd.subcommand(sub_cmd_name="unlock_player",
                 sub_cmd_description="Unlock a player so they can take actions again.")
 @slash_option(name="player", description="Which player should be unlocked?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
@@ -1707,7 +1707,7 @@ async def unlock_player(ctx: SlashContext, player: str):
     await process_return_fields(ctx, return_fields)
 
 
-@bot.subcommand(sub_cmd_name="lock_all_players",
+@botcmd.subcommand(sub_cmd_name="lock_all_players",
                 sub_cmd_description="Lock all player for editing, so they cannot take any actions.")
 @check(is_developer())
 async def lock_all_players(ctx: SlashContext):
@@ -1718,7 +1718,7 @@ async def lock_all_players(ctx: SlashContext):
     await process_return_fields(ctx, return_fields)
 
 
-@bot.subcommand(sub_cmd_name="unlock_all_players",
+@botcmd.subcommand(sub_cmd_name="unlock_all_players",
                 sub_cmd_description="Unlock all player for editing, so they can take actions again.")
 @check(is_developer())
 async def unlock_all_players(ctx: SlashContext):
@@ -1729,7 +1729,7 @@ async def unlock_all_players(ctx: SlashContext):
     await process_return_fields(ctx, return_fields)
 
 
-@bot.subcommand(sub_cmd_name="lock_state",
+@botcmd.subcommand(sub_cmd_name="lock_state",
                 sub_cmd_description="Lock a state file for editing.")
 @slash_option(name="state_file", description="Which file should be locked?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
@@ -1743,7 +1743,7 @@ async def lock_state(ctx: SlashContext, state_file: str):
     await process_return_fields(ctx, return_fields)
 
 
-@bot.subcommand(sub_cmd_name="unlock_state",
+@botcmd.subcommand(sub_cmd_name="unlock_state",
                 sub_cmd_description="Unlock a state file.")
 @slash_option(name="state_file", description="Which player should be unlocked?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
@@ -1757,7 +1757,7 @@ async def unlock_state(ctx: SlashContext, state_file: str):
     await process_return_fields(ctx, return_fields)
 
 
-@bot.subcommand(sub_cmd_name="lock_all_caches",
+@botcmd.subcommand(sub_cmd_name="lock_all_caches",
                 sub_cmd_description="Lock all caches for editing, so nobody can take any actions.")
 @check(is_developer())
 @command_handler
@@ -1769,7 +1769,7 @@ async def lock_all_caches(ctx: SlashContext):
     await process_return_fields(ctx, return_fields)
 
 
-@bot.subcommand(sub_cmd_name="unlock_all_caches",
+@botcmd.subcommand(sub_cmd_name="unlock_all_caches",
                 sub_cmd_description="Unlock all caches for editing, so players can take actions again.")
 @check(is_developer())
 @command_handler

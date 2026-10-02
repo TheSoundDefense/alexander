@@ -102,8 +102,8 @@ def move_backend(userid: str, directionInt: int):
     basePlayer.save()
 
     # Create the response embed.
-    remainingMovement = currentPlayer.movement
-    remainingRouteMovement = currentPlayer.routeMovement
+    remainingMovement = currentPlayer.movement - movementUsed
+    remainingRouteMovement = currentPlayer.routeMovement - routeMovementUsed
     trekMessage = ""
     if movementCost <= 1:
         trekMessage = "After a leisurely stroll"
