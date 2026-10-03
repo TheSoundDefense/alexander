@@ -27,3 +27,4 @@ class ActionType(StrEnum):
     Trade = "Trade"
     TradeReceive = "TradeReceive"
     Craft = "Craft"
+    Shop = "Shop"

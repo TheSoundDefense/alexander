@@ -12,6 +12,7 @@ from coreclasses.Pokemon import Species, SpeciesMap
 from coreclasses.Tile import Tile, WorldMap
 from enums.items import ItemType
 from enums.world import Terrain
+from info.shops import item_shop, item_shop_list, wilds_shop, wilds_shop_list
 from info.state_files import ALL_STATE_FILES
 from info.world import AltCatchRates, AltSurveyChances, CatchRates, EventFishingChances, FishingChances, MoveNameMap, SearchTable, SurveyChances
 from utils.locks import GetFileLock
@@ -92,6 +93,7 @@ def loadItemCatalog():
 
     for itemName, itemData in itemCatalog.items():
         itemData['lpCost'] = int(itemData['lpCost'])
+        itemData['wildPointCost'] = int(itemData['wildPointCost'])
         ItemCatalog[itemName] = ItemSpecs.fromJson(itemData)
 
 def loadSurveyData():
@@ -190,3 +192,12 @@ def loadCrafts():
                     CraftsCatalog[TMspecs.name] = Craft.fromJson(recipe_data)
         else:
             CraftsCatalog[recipe_name] = Craft.fromJson(recipe_data)
+
+def populateShops():
+    for item in item_shop_list:
+        item_shop[item] = ItemCatalog[item].lpCost
+    for item in wilds_shop_list:
+        if '-shard' in item:
+            wilds_shop[item] = 5
+        else:
+            wilds_shop[item] = ItemCatalog[item].wildPointCost

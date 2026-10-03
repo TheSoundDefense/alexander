@@ -70,3 +70,11 @@ class Plushie(StrEnum):
     Sprigatito = "Sprigatito Plushie"
     Quaxly = "Quaxly Plushie"
     Fuecoco = "Fuecoco Plushie"
+
+class Shop(StrEnum):
+    Item = "Item Market"
+    Wilds = "Wilds Shop"
+    Card = "Card Market"
+    Fishing = "Fishing Event Shop"
+    Bug = "Bug Catching Event Shop"
+    Fossil = "Fossil Hunt Event Shop"

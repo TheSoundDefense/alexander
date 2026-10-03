@@ -6,6 +6,7 @@ from interactions.client.errors import HTTPException
 
 from commands.register import register_backend, finalize_registration, cancel_registration, starters4autocomplete
 from commands.card import trainer_card_backend
+from commands.shopping import shop_backend, shopInventory4autocomplete
 from commands.user_updates import (nickname_backend, sprite_override_backend, my_actions_backend, players_backend,
                                    change_portrait_backend, party4autocomplete, currentparty4autocomplete, currentpokemon4autocomplete)
 from commands.battle_management import (battle_backend, respond_backend, cancel_backend, cancel_rated_backend,
@@ -46,7 +47,7 @@ from data_private import (gm_userid, cogm_userids, private_bot_token, leader_ale
                           gm_alerts_channel, announcements_channel, lab_assistant_alerts_channel, players_role,
                           backup_admin_userids, developer_ids)
 from enums.battle import BattleType
-from enums.items import Badge, Plushie
+from enums.items import Badge, Plushie, Shop
 from enums.messages import CardType, ReturnField
 from enums.player import Start
 from enums.pokemon import EnergyType
@@ -61,8 +62,7 @@ from utils.easy_button import easy_button_callback
 from utils.ez_modal import easy_modal_callback
 from utils.message_utils import send_message
 from utils.registry import PlayerRegistry
-from utils.startup import initialize_caches, startup_cleanup, loadWorldData
-
+from utils.startup import initialize_caches, startup_cleanup, loadWorldData, populateShops
 
 bot = Client(intents=Intents.DEFAULT)
 
@@ -1096,6 +1096,44 @@ async def craft(ctx: SlashContext, item1: str, item2: str, item3: str, item4: st
                                   item4=item4,
                                   refunded_mat=refunded_resource,
                                   supportShardsPreferred=prefer_support_shards)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""wilds_shop"""
+
+
+@dtd.subcommand(sub_cmd_name="wilds_shop",
+                sub_cmd_description="Go shop at the Wilds Shop")
+@slash_option(name="item", description="What would you like to buy today?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="quantity", description="Buying in bulk? How many would you like to buy?",
+              opt_type=OptionType.INTEGER, required=False)
+@command_handler
+async def wilds_shop(ctx: SlashContext, item: str, quantity: int = 1):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = shop_backend(userid=str(ctx.author_id), shop=Shop.Wilds, item=item, quantity=quantity)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""item_market"""
+
+
+@dtd.subcommand(sub_cmd_name="item_market",
+                sub_cmd_description="Go shop at the Item Market")
+@slash_option(name="item", description="What would you like to buy today?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="quantity", description="Buying in bulk? How many would you like to buy?",
+              opt_type=OptionType.INTEGER, required=False)
+@command_handler
+async def item_market(ctx: SlashContext, item: str, quantity: int = 1):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = shop_backend(userid=str(ctx.author_id), shop=Shop.Item, item=item, quantity=quantity)
 
     await process_return_fields(ctx, return_fields)
 
@@ -2192,11 +2230,30 @@ def autocomplete_received_pkmn_trades(ctx: AutocompleteContext):
 
     return tradeactions
 
+@autocomplete_field(item_market, "item")
+@autocomplete_handler()
+def autocomplete_item_market_inventory(ctx: AutocompleteContext):
+    """Fetch a list of all the things one can buy from the Item Market."""
+
+    items = shopInventory4autocomplete(shop=Shop.Item)
+
+    return items
+
+@autocomplete_field(wilds_shop, "item")
+@autocomplete_handler()
+def autocomplete_wilds_shop_inventory(ctx: AutocompleteContext):
+    """Fetch a list of all the things one can buy from the Wilds Shop."""
+
+    items = shopInventory4autocomplete(shop=Shop.Wilds)
+
+    return items
+
 # -------------------------------------------------------------------------------------------------------------------- #
 
 
 # Load anything we need from /gamedata.
 loadWorldData()
+populateShops()
 
 # Initialize the player and state caches.
 initialize_caches()

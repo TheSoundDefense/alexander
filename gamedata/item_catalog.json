@@ -2936,9 +2936,9 @@
             "Untradeable"
         ]
     },
-    "competitive-item-voucher": {
-        "name": "competitive-item-voucher",
-        "displayName": "Competitive Item Voucher",
+    "EX-voucher": {
+        "name": "EX-voucher",
+        "displayName": "EX Voucher",
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
