@@ -198,12 +198,12 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
         cost_string = f"This cost you {cost} LP.\n"
     elif cost and refund:
         if cost-refund >= 0:
-            cost_string = f"This cost you {cost-refund} LP (after a {refund} LP refund).\n"
+            cost_string = f"This cost you {cost-refund} LP net (after a {refund} LP refund).\n"
         else:
-            cost_string = f"You got a {refund-cost} LP refund (after paying {cost} LP in crafting fees).\n"
+            cost_string = f"You got a {refund-cost} LP net refund (after paying {cost} LP in crafting fees).\n"
     elif refund and not cost:
         cost_string = f"You got a {refund} LP refund!\n"
-    resembed = Embed(title="It's like magic! But actually, it's very complicated science",
+    resembed = Embed(title="It's like magic! But actually, it's complicated science",
                      description=f"You put your crafting skills to the test, and it turns out your labmates taught "
                                  f"you well. You managed to craft:\n\n"
                                  f"{'\n'.join([craft.displayName for craft in crafts])}\n\n"
