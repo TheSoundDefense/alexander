@@ -688,15 +688,15 @@ class BasePlayer:
         if basic >= max(labBasicTasks2Level) or labLevel+1 not in labBasicTasks2Level.values():
             basics2nextRank = ''
         else:
-            basics2nextRank = '/' + str(next(k for k, v in labBasicTasks2Level.items() if v == labLevel+1))
+            basics2nextRank = '/' + str([k for k, v in labBasicTasks2Level.items() if v == labLevel+1][0])
         if med >= max(labIntermediateTasks2Level) or labLevel+1 not in labIntermediateTasks2Level.values():
             meds2nextRank = ''
         else:
-            meds2nextRank = '/' + str(next(k for k, v in aceBattles2Level.items() if v == labLevel+1))
+            meds2nextRank = '/' + str([k for k, v in labIntermediateTasks2Level.items() if v == labLevel+1][0])
         if advanced >= max(labAdvancedTasks2Level) or labLevel+1 not in labAdvancedTasks2Level.values():
             advanceds2nextRank = ''
         else:
-            advanceds2nextRank = '/' + str(next(k for k, v in aceBattles2Level.items() if v == labLevel+1))
+            advanceds2nextRank = '/' + str([k for k, v in labAdvancedTasks2Level.items() if v == labLevel+1][0])
         labAssistant_string = (f"Rank {labLevel} - {lab}\n"
                                f"Basic tasks: {basic}{basics2nextRank}\n"
                                f"Intermediate tasks: {med}{meds2nextRank}\n"
@@ -715,11 +715,11 @@ class BasePlayer:
         if battles >= max(aceBattles2Level) or aceLevel+1 not in aceBattles2Level.values():
             battles2nextRank = ''
         else:
-            battles2nextRank = '/' + str(next(k for k, v in aceBattles2Level.items() if v == aceLevel+1))
+            battles2nextRank = '/' + str([k for k, v in aceBattles2Level.items() if v == aceLevel+1][0])
         if wins >= max(aceWins2Level) or aceLevel+1 not in aceWins2Level.values():
             wins2nextRank = ''
         else:
-            wins2nextRank = '/' + str(next(k for k, v in aceWins2Level.items() if v == aceLevel+1))
+            wins2nextRank = '/' + str([k for k, v in aceWins2Level.items() if v == aceLevel+1][0])
         aceTrainer_string = (f"Rank {aceLevel} - {ace}\n"
                              f"Battles fought: {battles}{battles2nextRank}\n"
                              f"Battles won: {wins}{wins2nextRank}"
@@ -730,9 +730,9 @@ class BasePlayer:
             explorations2nextRank = ''
         else:
             if self.start == Start.Inexperienced:
-                explorations2nextRank = '/' + str(next(k for k, v in exploreActions2Level.items() if v == explorerLevel+1)+3)
+                explorations2nextRank = '/' + str([k for k, v in exploreActions2Level.items() if v == explorerLevel+1][0]+3)
             else:
-                explorations2nextRank = '/' + str(next(k for k, v in exploreActions2Level.items() if v == explorerLevel+1))
+                explorations2nextRank = '/' + str([k for k, v in exploreActions2Level.items() if v == explorerLevel+1][0])
         explorer_string = (f"Rank {explorerLevel} - {explorer}\n"
                            f"Explorations: {self.exploreCount}{explorations2nextRank}\n"
                            f"Investigations: {self.investigateCount}")
