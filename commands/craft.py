@@ -170,7 +170,7 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
     if 5 <= currentPlayer.labAssistantLevel < 7:
         for mat in mats:
             if matchFound(mat.types, [ItemType.PokeBall, ItemType.TMCrafting]):
-                refund += mat.lpCost//2
+                refund += mat.quantity * mat.lpCost//2
     elif currentPlayer.labAssistantLevel >= 7:
         for mat in mats:
             if mat.name == 'ultra-ball':
@@ -270,9 +270,13 @@ def mats_in_this_craft4autocomplete(userid: str, args: list[str]) -> list[dict]:
                      if not matchFound(mat.types, [ItemType.TMCrafting, ItemType.PokeBall])]
         except InsufficientMaterialsException:
             pass
-    options += [{'name': f"{mat.displayName} (1 of {currentPlayer.getItem(mat.name).quantity}/{mat.quantity})"[:99],
-                'value': mat.name,
-                'match_words': clean_and_split(f"{mat.displayName} {mat.quantity})")} for mat in mats]
+    for mat in mats:
+        ownedMat = currentPlayer.getItem(mat.name)
+        ownedMat = ownedMat.quantity if ownedMat else 0
+        option = {'name': f"{mat.displayName} (1 of {ownedMat}/{mat.quantity})"[:99],
+                  'value': mat.name,
+                  'match_words': clean_and_split(f"{mat.displayName} {mat.quantity}")}
+        options.append(option)
     # Make sure there's a support shard in there as an option if relevant
     if (any(ItemType.TM in recipe.specs.types and recipe.TMspecs.support for recipe in recipes)
             and not any(option['value'] == 'support-shard' for option in options)):
