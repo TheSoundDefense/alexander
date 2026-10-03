@@ -78,7 +78,7 @@ class GameState:
 
     def pokemonBiomes(self, pokemonName: str) -> list[Terrain] | None:
         if pokemonName not in self.pokedex:
-            return None
+            return []
         return [b for b in self.pokedex[pokemonName]]
 
     def getPokemonInBiome(self, biome: Terrain) -> list[str]:

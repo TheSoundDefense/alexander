@@ -36,6 +36,21 @@ class EvolutionData:
                       else "")
         return f"Evolves into {speciesName}{levelString}{itemString}{turnsString}{ivanString}"
 
+    def getShortDisplayString(self):
+        if self.evolution_type == EvolutionMethod.OpenSlot:
+            return "???"
+        infoStrings = []
+        if self.evolution_level:
+            infoStrings.append(f"Lv. {self.evolution_level}")
+        if self.evolution_item:
+            infoStrings.append(f"with {ItemCatalog[self.evolution_item].displayName}")
+        if self.evolution_turns:
+            infoStrings.append(f"after {self.evolution_turns} turns on team")
+        if self.evolution_type == EvolutionMethod.IvanEvent:
+            infoStrings.append("after Ivan's event")
+        fullString = " ".join(infoStrings)
+        return fullString[0].upper() + fullString[1:]
+
     def toJson(self):
         jsonObj = {}
         jsonObj["evolves_into"] = self.evolves_into

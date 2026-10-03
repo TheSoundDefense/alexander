@@ -12,7 +12,7 @@ from enums.actions import ActionType
 from enums.messages import CardType, ReturnField
 from enums.world import Terrain
 from info.state_files import GAME_STATE_FILE
-from info.world import AltSurveyChances, SearchTable, SurveyChances
+from info.world import AltCatchRates, AltSurveyChances, CatchRates, SearchTable, SurveyChances
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.confirmation import createConfirmationMessage
 from utils.easy_button import build_easy_button
@@ -43,6 +43,11 @@ typeShardTable = [
     {"item": "fairy-shard", "findRate": 0.05},
     {"item": "support-shard", "findRate": 0.1},
 ]
+
+def getCatchRate(species: str, biome: Terrain) -> int:
+    if GameState.load().bugContestComplete:
+        return AltCatchRates[biome][species]
+    return CatchRates[biome][species]
 
 # This function performs a single survey roll and returns a Pokemon or None.
 def rollSurveyResult(terrain: Terrain, chances: list[dict], forceNew: bool = False) -> str | None:
@@ -402,6 +407,7 @@ def investigate_finalize(userid: str,
     searchResultString = "\n".join(searchResults)
 
     surveyResults = []
+    surveyBiome = investigateTile.terrain
     with GetStateLock(GAME_STATE_FILE):
         gameState = GameState.load()
         # If we're in the desert, do some filtering.
@@ -414,7 +420,8 @@ def investigate_finalize(userid: str,
             if not pokemon:
                 surveyResults.append("Nothing. It's hard finding Pokemon in an empty desert.")
             else:
-                surveyResult = SpeciesMap[pokemon].displayName
+                surveyResult = (f"{SpeciesMap[pokemon].displayName} "
+                                f" (Catch Rate: {getCatchRate(pokemon, surveyBiome)})")
                 discoveryString = ""
                 if gameState.isNewPokemon(pokemon):
                     discoveryString = " (new species!)"
