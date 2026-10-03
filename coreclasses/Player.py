@@ -569,6 +569,8 @@ class BasePlayer:
     def generateTrainerCard(self) -> Embed:
         basePlayer = BasePlayer.load(self.discordId)
         location = self.currentTile.getDisplayString()
+        specs = ", ".join([t.value for t in self.types])
+        spec_string = f"Specializations: {specs}"
         movement_string = f"Movement(Route): **{self.movement}**({self.routeMovement}) / **{self.baseMovement}**({self.baseRouteMovement})"
         if self.ride:
             movement_string += " (adjusted for ride pokemon)"
@@ -576,6 +578,7 @@ class BasePlayer:
                           f" / **{self.baseActions + self.baseProfessionActions}**({self.baseProfessionActions})")
 
         descriptionString = (f"Bond Level {self.pokemonLevel}\n"
+                             f"{spec_string}\n\n"
                              f"{location} - Win/Loss: {self.totalWins}/{self.totalLosses}\n"
                              f"{movement_string}\n"
                              f"{actions_string}")
