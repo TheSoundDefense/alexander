@@ -163,10 +163,10 @@ def evolve_chosen_evolution(userid: str, pkmnId: str, newSpecies: str):
                 if evoData.evolution_type == EvolutionMethod.UseItem
                 else "")
 
-    # Look for evolution-learned moves.
+    # Look for evolution-learned moves. (Form Change moves count.)
     newMoves = []
     for move in SpeciesMap[newSpecies].moves:
-        if move.move_learn_method == MoveSource.Evolution:
+        if move.move_learn_method in [MoveSource.Evolution, MoveSource.FormChange]:
             newMoves.append(move.name)
     shedinja = None
     if pkmn.species == "nincada":

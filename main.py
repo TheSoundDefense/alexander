@@ -22,6 +22,7 @@ from commands.move import move_backend, movedestinations4autocomplete
 from commands.inventory import inventory_display, mycards_backend
 from commands.investigate import investigate_backend, investigate_confirmed, investigate_remove_item
 from commands.party_management import box_backend, boxedpokemon4autocomplete, release_backend, release_confirmed, unboxedpokemon4autocomplete
+from commands.pokedex import allpokemon4autocomplete, pokedex_backend
 from commands.reward import (professionLv2_reward_backend, thirdBadge_reward_backend, first_stages4autocomplete,
                              profession2_prizes4autocomplete)
 from commands.search import search_backend, search_confirmed, search_remove_item
@@ -43,7 +44,7 @@ from commands.choose_second_specialization import choose_second_specialization
 from coreclasses.Tile import WorldMap
 from data_private import (gm_userid, cogm_userids, private_bot_token, leader_alerts_channel, leader_userids_dict,
                           gm_alerts_channel, announcements_channel, lab_assistant_alerts_channel, players_role,
-                          backup_admin_userids, gym_leader_userids, developer_ids)
+                          backup_admin_userids, developer_ids)
 from enums.battle import BattleType
 from enums.items import Badge, Plushie
 from enums.messages import CardType, ReturnField
@@ -122,7 +123,7 @@ def is_gym_leader():
     """This command may only be ran by an admin or Gym Leader."""
 
     async def check(ctx: BaseContext) -> bool:
-        return (ctx.author_id in gym_leader_userids or
+        return (ctx.author_id in list(leader_userids_dict.values()) or
                 ctx.author_id in cogm_userids or
                 ctx.author_id in backup_admin_userids or
                 ctx.author_id == gm_userid)
@@ -1785,21 +1786,17 @@ async def unlock_all_caches(ctx: SlashContext):
 """pokedex"""
 
 
-# @dtd.subcommand(sub_cmd_name="pokedex",
-#                 sub_cmd_description="Get detailed information about a pokemon -- about yourself, by default.")
-# @slash_option(name="pokemon", description="Which pokemon would you like to look up?",
-#               opt_type=OptionType.STRING, required=False, autocomplete=True)
-# @command_handler
-# async def pokedex(ctx: SlashContext, pokemon: str=None):
-#     await ctx.defer(ephemeral=True)
+@dtd.subcommand(sub_cmd_name="pokedex",
+                sub_cmd_description="Get detailed information about a Pokemon.")
+@slash_option(name="pokemon", description="Which Pokemon would you like to look up?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def pokedex_command(ctx: SlashContext, pokemon: str=None):
+    await ctx.defer(ephemeral=True)
 
-#     return_fields = pokedex_backend(userid=str(ctx.author_id),
-#                                     pokemonInput=pokemon)
+    return_fields = pokedex_backend(species=pokemon)
 
-#     await process_return_fields(ctx, return_fields, ephemeral=True)
-
-
-### LIST OF COMMANDS TO BE IMPLEMENTED (TBD)
+    await process_return_fields(ctx, return_fields, ephemeral=True)
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -1856,6 +1853,16 @@ def autocomplete_other_players(ctx: AutocompleteContext):
             "match_words": match_words
         })
     return options
+
+
+@autocomplete_field(pokedex_command, "pokemon")
+@autocomplete_handler(use_cache=False)
+def autocomplete_all_pokemon(ctx: AutocompleteContext):
+    """Fetch a list of all Pokemon."""
+
+    pokemon = allpokemon4autocomplete(str(ctx.author_id))
+
+    return pokemon
 
 
 @autocomplete_field(travel_command, "destination")
