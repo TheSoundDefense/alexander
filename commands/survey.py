@@ -10,11 +10,16 @@ from coreclasses.Tile import Tile, WorldMap
 from enums.messages import CardType, ReturnField
 from enums.world import Terrain
 from info.state_files import GAME_STATE_FILE
-from info.world import AltSurveyChances, EventFishingChances, FishingChances, SurveyChances
+from info.world import AltCatchRates, AltSurveyChances, CatchRates, EventFishingChances, FishingChances, SurveyChances
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.confirmation import createConfirmationMessage
 from utils.locks import GetStateLock
 from utils.message_utils import error_embed
+
+def getCatchRate(species: str, biome: Terrain) -> int:
+    if GameState.load().bugContestComplete:
+        return AltCatchRates[biome][species]
+    return CatchRates[biome][species]
 
 def survey_checks(userid: str):
     checks = [
@@ -223,6 +228,7 @@ def survey_confirmed(userid: str, coords: str):
     basePlayer.save()
 
     surveyResults = []
+    surveyBiome = surveyTile.terrain
     with GetStateLock(GAME_STATE_FILE):
         gameState = GameState.load()
         # If we're in the desert, do some filtering.
@@ -235,7 +241,8 @@ def survey_confirmed(userid: str, coords: str):
             if not pokemon:
                 surveyResults.append("Nothing. It's hard finding Pokemon in an empty desert.")
             else:
-                surveyResult = SpeciesMap[pokemon].displayName
+                surveyResult = (f"{SpeciesMap[pokemon].displayName} "
+                                f" (Catch Rate: {getCatchRate(pokemon, surveyBiome)})")
                 discoveryString = ""
                 if gameState.isNewPokemon(pokemon):
                     discoveryString = " (new species!)"
@@ -320,10 +327,12 @@ def fishing_confirmed(userid: str, coords: str):
     basePlayer.save()
 
     surveyResults = []
+    surveyBiome = fishingTile.terrain
     with GetStateLock(GAME_STATE_FILE):
         gameState = GameState.load()
         for pokemon in surveyedPokemon:
-            surveyResult = SpeciesMap[pokemon].displayName
+            surveyResult = (f"{SpeciesMap[pokemon].displayName} "
+                            f" (Catch Rate: {getCatchRate(pokemon, surveyBiome)})")
             discoveryString = ""
             if gameState.isNewPokemon(pokemon):
                 discoveryString = " (new species!)"

@@ -354,7 +354,24 @@ def trade_money_confirmed(userid: str, recipientId: str, lp: int):
         ReturnField.OtherPlayerMessages: [recMessage]
     }
 
+def receive_pokemon_checks(userid: str, actionId: str):
+    basePlayer = BasePlayer.load(userid)
+    try:
+        receiveAction: TradeReceiveAction = [a for a in basePlayer.queuedActions
+                                             if a.actionId == actionId][0]
+    except IndexError:
+        return False, (f"Trade with action ID {actionId} not found.")
+    if receiveAction.resolved:
+        return False, ("This trade is no longer active. You may have "
+                       "already accepted or rejected it.")
+    return True, ''
+
+
 def receive_pokemon_backend(userid: str, actionId: str):
+    ok, err = receive_pokemon_checks(userid, actionId)
+    if not ok:
+        return error_embed(err)
+
     basePlayer = BasePlayer.load(userid)
     currentPlayer = CurrentPlayer.load(userid)
     receiveAction: TradeReceiveAction = [a for a in basePlayer.queuedActions
@@ -375,7 +392,8 @@ def receive_pokemon_backend(userid: str, actionId: str):
         if len(playerTypes) == 1:
             addTypeString = (" If you want to accept it as a Battle "
                              "Pokemon, declare your second specialization "
-                             "with the `add_second_specialization` command.")
+                             "with the `add_second_specialization` command, then "
+                             "ask the sender to send this Pokemon again.")
         typeString = ("Because you do not share any types with this "
                       "Pokemon, you can only accept it as a Utility "
                       f"Pokemon.{addTypeString}\n\n")
@@ -403,8 +421,11 @@ def receive_pokemon_backend(userid: str, actionId: str):
     }
 
 def receive_pokemon_confirmed(userid: str, actionId: str, regStatus: str):
+    ok, err = receive_pokemon_checks(userid, actionId)
+    if not ok:
+        return error_embed(err)
+    
     basePlayer = BasePlayer.load(userid)
-    currentPlayer = CurrentPlayer.load(userid)
     receiveAction: TradeReceiveAction = [a for a in basePlayer.queuedActions
                                          if a.actionId == actionId][0]
     regStatus = PkmnRegStatus(regStatus)
@@ -424,11 +445,13 @@ def receive_pokemon_confirmed(userid: str, actionId: str, regStatus: str):
     return {ReturnField.Embeds: [embed]}
 
 def receive_pokemon_rejected(userid: str, actionId: str):
+    ok, err = receive_pokemon_checks(userid, actionId)
+    if not ok:
+        return error_embed(err)
+
     basePlayer = BasePlayer.load(userid)
-    currentPlayer = CurrentPlayer.load(userid)
     receiveAction: TradeReceiveAction = [a for a in basePlayer.queuedActions
                                          if a.actionId == actionId][0]
-    senderName = receiveAction.senderName
     senderId = receiveAction.senderId
     pkmn = receiveAction.pokemon
 

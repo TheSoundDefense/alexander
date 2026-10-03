@@ -264,6 +264,8 @@ def catch_select_slot(userid: str, regStatus: str):
         if isinstance(action, CatchAction) and not action.resolved:
             lastCatchAction = action
             break
+    if not lastCatchAction:
+        return error_embed("You have no unresolved catch actions.")
     pokemon = lastCatchAction.species
     ball = lastCatchAction.ball
     
@@ -336,9 +338,10 @@ def catch_select_specialization(userid: str, selection: str):
         if isinstance(action, CatchAction) and not action.resolved:
             lastCatchAction = action
             break
+    if not lastCatchAction:
+        return error_embed("You have no unresolved catch actions.")
     pokemon = lastCatchAction.species
     ball = lastCatchAction.ball
-    regStatus = lastCatchAction.caughtPokemon.registration
 
     ok, err = catch_checks(userid, pokemon, ball)
     if not ok:

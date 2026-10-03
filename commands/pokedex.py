@@ -4,9 +4,16 @@ from coreclasses.GameState import GameState
 from coreclasses.Pokemon import SpeciesMap
 from enums.messages import ReturnField
 from enums.pokemon import MoveSource
-from info.world import MoveNameMap
+from enums.world import Terrain
+from info.world import AltCatchRates, CatchRates, MoveNameMap
 from utils.message_utils import clean_and_split, error_embed
 from utils.user import isAdmin
+
+def getCatchRate(species: str, biome: Terrain) -> int:
+    gameState = GameState.load()
+    if gameState.bugContestComplete:
+        return AltCatchRates[biome][species]
+    return CatchRates[biome][species]
 
 def pokedex_backend(species: str):
     if species not in SpeciesMap:
@@ -19,7 +26,11 @@ def pokedex_backend(species: str):
                      description=f"{typeString} Pokemon")
     dexEmbed.set_thumbnail(speciesData.defaultSprite)
 
-    biomeString = ("\n".join([b.value for b in speciesBiomes])
+    biomeInfo = []
+    for biome in speciesBiomes:
+        catchRate = getCatchRate(species, biome)
+        biomeInfo.append(f"{biome.value} (Catch Rate: {catchRate})")
+    biomeString = ("\n".join(biomeInfo)
                    if speciesBiomes
                    else "No locations reported")
     dexEmbed.add_field("Known Locations", biomeString)
@@ -28,7 +39,8 @@ def pokedex_backend(species: str):
         dexEmbed.add_field("Evolves From",
                            SpeciesMap[speciesData.evolvesFrom].displayName)
     if speciesData.evolutions:
-        evoStr = ", ".join([SpeciesMap[e.evolves_into].displayName
+        evoStr = "\n".join([(f"{SpeciesMap[e.evolves_into].displayName} "
+                             f"({e.getShortDisplayString()})")
                             for e in speciesData.evolutions])
         dexEmbed.add_field("Evolves Into", evoStr)
 
