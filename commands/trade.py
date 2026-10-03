@@ -9,6 +9,7 @@ from enums.actions import ActionType
 from enums.messages import CardType, ReturnField
 from enums.player import Currency
 from enums.pokemon import PkmnRegStatus
+from enums.world import Terrain
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.confirmation import createConfirmationMessage
 from utils.easy_button import build_easy_button
@@ -31,6 +32,9 @@ def trade_pokemon_checks(userid: str, recipientId: str, pkmnId: str):
         pkmn = currentPlayer.getPokemon(pkmnId)
     except PokemonNotFoundException:
         return False, f"No Pokemon found with ID {pkmnId}."
+    if currentPlayer.currentTile.terrain not in (Terrain.City, Terrain.Town):
+        return False, ("You can only trade Pokemon if you are in "
+                       "a city or town!")
 
     if pkmn.registration != PkmnRegStatus.Trade:
         return False, "This Pokemon has not been marked as a Trade Pokemon!"
@@ -38,6 +42,11 @@ def trade_pokemon_checks(userid: str, recipientId: str, pkmnId: str):
     baseRecipient = BasePlayer.load(recipientId)
     if pkmn.originalTrainer == baseRecipient.playerName:
         return False, "A Pokemon cannot be traded back to its original trainer!"
+
+    currentRecipient = CurrentPlayer.load(recipientId)
+    if currentRecipient.currentTile.terrain not in (Terrain.City, Terrain.Town):
+        return False, ("You can only trade Pokemon with people who are in "
+                       "a city or town!")
     return True, ''
 
 def trade_pokemon_backend(userid: str, recipientId: str, pkmnId: str):
