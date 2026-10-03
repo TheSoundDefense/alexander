@@ -174,6 +174,8 @@ def search_confirmed(userid: str, coords: str):
             if roll < 0.5:
                 # The player failed the roll, so unset the hiddenCoords.
                 hiddenCoords = ""
+        else:
+            hiddenCoords = ""
     else:
         hiddenCoords = ""
 
