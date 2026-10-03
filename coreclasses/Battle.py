@@ -797,8 +797,11 @@ class RatedPool:
                     matchups[otherMatchIndex] = match1
                     matchups.append(match2)
                     break
-            if len(orderedPool) == 4 and len(set(orderedPool)) == 2:
-                final4 = list(set(orderedPool))
+            if len(orderedPool) == 4 and len(set([battler['userid'] for battler in orderedPool])) == 2:
+                final4 = []
+                for battler in orderedPool:
+                    if battler not in final4:
+                        final4.append(battler)
                 if matchups:
                     match3 = (final4[1], final4[0])
                     match2 = (self.matchups[-1][1], final4[0])
