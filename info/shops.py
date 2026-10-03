@@ -134,7 +134,12 @@ wilds_shop_list = [
     'smothering-balm',
     'ephemeral-balm',
     'freezing-balm',
-    'advanced-balm']
+    'advanced-balm',
+    't1-tm-disc',
+    't2-tm-disc',
+    't3-tm-disc',
+    't4-tm-disc',
+    't5-tm-disc',]
 
 item_shop = {}
 
