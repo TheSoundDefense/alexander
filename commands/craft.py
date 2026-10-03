@@ -174,7 +174,7 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
     elif currentPlayer.labAssistantLevel >= 7:
         for mat in mats:
             if mat.name == 'ultra-ball':
-                refund -= mat.lpCost//2
+                refund += mat.quantity * mat.lpCost//2
 
     # Figure out how much it costs to craft this (for pokeballs)
     cost = sum(craft.lpCost for craft in crafts)
