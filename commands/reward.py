@@ -153,7 +153,6 @@ def professionLv2_reward_backend(userid: str, pokemon:str):
     player = BasePlayer.load(userid)
     currentPlayer = CurrentPlayer.load(userid)
     gamestate = GameState.load()
-    pokemonName = SpeciesMap[pokemon].displayName
 
     # Make sure they haven't gotten this reward already
     if player.profession2RewardReceived:
@@ -162,6 +161,9 @@ def professionLv2_reward_backend(userid: str, pokemon:str):
     # Make sure it's a real pokemon
     if not pokemon in SpeciesMap:
         return error_embed(f"{pokemon} is not a real Pokemon. Please select from the dropdown.")
+
+    # Get the pokemon's name
+    pokemonName = SpeciesMap[pokemon].displayName
 
     # Make sure they earned their first ever level 2 profession this turn
     if not any([level >= 2 for level in [currentPlayer.labAssistantLevel, currentPlayer.gymTrainerLevel,

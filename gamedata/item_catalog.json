@@ -2781,7 +2781,7 @@
     "great-ball": {
         "name": "great-ball",
         "displayName": "Great Ball",
-        "lpCost": "900",
+        "lpCost": "500",
         "wildPointCost": 0,
         "types": [
             "PokeBall",
@@ -2841,7 +2841,7 @@
     "ultra-ball": {
         "name": "ultra-ball",
         "displayName": "Ultra Ball",
-        "lpCost": "1500",
+        "lpCost": "600",
         "wildPointCost": 0,
         "types": [
             "PokeBall",

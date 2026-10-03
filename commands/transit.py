@@ -60,7 +60,7 @@ def transit_backend(userid: str, destination: str):
                            f"{currentPlayer.currency[Currency.LeaguePoints]} LP.")
 
     # Make sure the player has enough movement
-    if currentPlayer.movement < 1:
+    if currentPlayer.movement < 1 and currentPlayer.routeMovement < 1:
         return error_embed("You don't have any movement left! Maybe you should rest for the turn...")
 
     # Create and queue the action

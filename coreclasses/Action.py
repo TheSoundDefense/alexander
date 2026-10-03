@@ -1769,7 +1769,10 @@ class TransitAction(PlayerAction):
             player.currency[Currency.LeaguePoints] -= 400
 
         # Take away their movement
-        player.movement -= 1
+        if player.movement > 0:
+            player.movement -= 1
+        else:
+            player.routeMovement -= 1
 
         # If it's a taxi, record the ride in the player's file
         if self.taxi:
