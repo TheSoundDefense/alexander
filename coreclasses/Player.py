@@ -2,7 +2,7 @@ from interactions import Embed
 import json
 import os
 from pathlib import Path
-from random import choice
+from random import choices
 from coreclasses.Item import Item, InsufficientItemException, NegativeNumberException
 from coreclasses.Pokemon import Pokemon, SpeciesMap
 from coreclasses.Action import PlayerAction, RatedBattleAction, ChallengeAction, CompletedChallengeAction
@@ -682,7 +682,8 @@ class BasePlayer:
         ace = aceTitle[aceLevel]
         explorer = explorerTitle[explorerLevel]
         teambreak = breakTitle[breakLevel]
-        title = choice([lab, gym, ace, explorer, teambreak])
+        title = choices([lab, gym, ace, explorer, teambreak], k=1,
+                        weights=(labLevel, gymLevel, aceLevel, explorerLevel, breakLevel))[0]
 
         # Create string for Lab Assistant info
         basic = len(self.basicTasksCompleted)

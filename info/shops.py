@@ -1,9 +1,10 @@
 from coreclasses.Item import ItemCatalog
-
+from enums.items import Shop
+from enums.player import Currency
 
 card_shop = {
-    "BREAK Card": 2000,
-    "EX Card": 3000
+    "BREAK Voucher": 2000,
+    "EX Voucher": 3000
 }
 
 item_shop_list = [
@@ -102,8 +103,8 @@ wilds_shop_list = [
     'black-augurite',
     'galarica-cuff',
     'galarica-wreath',
-    'deepsea-scale',
-    'deepsea-tooth',
+    'deep-sea-scale',
+    'deep-sea-tooth',
     'dubious-disc',
     'kings-rock',
     'metal-alloy',
@@ -135,6 +136,24 @@ wilds_shop_list = [
     'freezing-balm',
     'advanced-balm']
 
-item_shop = {item: ItemCatalog[item].lpCost for item in item_shop_list}
+item_shop = {}
 
-wilds_shop = {item: (ItemCatalog[item].wildPointCost if not '-shard' in item else 5) for item in item_shop_list}
+wilds_shop = {}
+
+shopInventory = {
+    Shop.Item: item_shop,
+    Shop.Wilds: wilds_shop,
+    Shop.Card: card_shop,
+    Shop.Fishing: None,
+    Shop.Bug: None,
+    Shop.Fossil: None
+}
+
+shopCurrency = {
+    Shop.Item: Currency.LeaguePoints,
+    Shop.Wilds: Currency.WildsPoints,
+    Shop.Card: Currency.LeaguePoints,
+    Shop.Fishing: Currency.AnglerCoins,
+    Shop.Bug: Currency.BugCatcherPoints,
+    Shop.Fossil: Currency.ArchaeologicalCredit
+}

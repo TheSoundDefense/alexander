@@ -5,16 +5,16 @@ from uuid import uuid1
 
 from coreclasses.Item import Item, ItemCatalog
 from coreclasses.Pokemon import Pokemon, SpeciesMap
-from coreclasses.Task import Task
 from coreclasses.Tile import Tile
 from enums.actions import ActionType
 from enums.battle import ResultReport
-from enums.items import Badge, Plushie
+from enums.items import Badge, Plushie, Shop
 from enums.pokemon import EnergyType, PkmnRegStatus
 from enums.player import Currency
 from enums.task import TaskType, TaskDifficulty
 from enums.world import Terrain
 from info.gyms import badge_info
+from info.shops import shopInventory, shopCurrency
 from info.world import MoveNameMap
 from utils.message_utils import format_list_with_and, unreachableCodeException
 
@@ -121,6 +121,8 @@ class PlayerAction(ABC):
             return TradeReceiveAction.fromJson(jsonObj)
         if actionType == ActionType.Craft:
             return CraftAction.fromJson(jsonObj)
+        if actionType == ActionType.Shop:
+            return ShopAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -2418,3 +2420,72 @@ class CraftAction(PlayerAction):
                    created=created,
                    used=used,
                    cost=cost)
+
+
+# Shop
+
+class ShopAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 item: Item,
+                 shop: Shop,
+                 discount: int,  # as in <discount>% off
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.item = item
+        self.shop = shop
+        self.discount = discount
+        self.actionType = ActionType.Shop
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        return (f"Bought {self.item.quantity} {self.item.displayName}{'s' if self.item.quantity > 1 else ''} "
+                f"from the {self.shop.value} for "
+                f"{int(self.item.quantity * shopInventory[self.shop][self.item.name] * (100 - self.discount)/100)} "
+                f"{shopCurrency[self.shop].value}")
+
+    def updatePlayer(self, player):
+        # Put the bought items into the trainer's inventory
+        player.addItem(self.item)
+
+        # Take the paid currency from the trainer's wallet
+        player.currency[shopCurrency[self.shop]] -= int(self.item.quantity * shopInventory[self.shop][self.item.name]
+                                                        * (100 - self.discount)/100)
+
+    def toJson(self) -> dict:
+        return {
+            "actionType": self.actionType,
+            "actionId": self.actionId,
+            "turn": self.turn,
+            "item": self.item.toJson(),
+            "shop": self.shop.value,
+            "discount": self.discount}
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        item = Item.fromJson(jsonObj["item"])
+        shop = Shop(jsonObj["shop"])
+        discount = jsonObj["discount"]
+        return cls(actionId=actionId,
+                   turn=turn,
+                   item=item,
+                   shop=shop,
+                   discount=discount)

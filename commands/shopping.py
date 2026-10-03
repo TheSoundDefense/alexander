@@ -1,0 +1,104 @@
+from interactions import Embed
+
+from coreclasses.Action import ShopAction
+from coreclasses.GameState import GameState
+from coreclasses.Item import Item, ItemCatalog
+from coreclasses.Player import BasePlayer, CurrentPlayer
+from enums.items import Shop
+from enums.messages import CardType
+from info.shops import shopInventory, shopCurrency
+from info.world import Cities
+from utils.action_guards import execute_single_player_checks, ActionGuard
+from utils.message_utils import error_embed, ReturnField, PlayerMessage, format_list_with_and, unreachable_code_embed, \
+    clean_and_split
+
+
+def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
+    player = BasePlayer.load(userid)
+    currentPlayer = CurrentPlayer.load(userid)
+    gamestate = GameState.load()
+    inventory = shopInventory[shop]
+    currency = shopCurrency[shop]
+
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction()])
+    if not ok:
+        return error_embed(err)
+
+    # If it's the Item Market, make sure the player is in a city
+    if shop in [Shop.Item, Shop.Card] and currentPlayer.currentTile.getCoordsString() not in Cities:
+        return error_embed("There's no store here! You need to be in a city to buy from the Item Market.")
+
+    # Make sure the selected item is a real item
+    if item not in ItemCatalog:
+        return error_embed(f"We could not find an item with the ID {item}. Please select from the dropdown.")
+
+    # Get the item's specs
+    specs = ItemCatalog[item]
+
+    # Make sure the selected item is actually sold at the selected shop
+    if item not in inventory:
+        return error_embed(f"The {shop.value} does not sell {specs.displayName}. Please select from the dropdown.")
+
+    # Make sure the player has access to the selected shop
+    if shop == Shop.Item and currentPlayer.labAssistantLevel < 2:
+        return error_embed("You must have a lab assistant level of 2 or above to access the Item Market.")
+    if shop == Shop.Card and currentPlayer.teamBreakLevel < 2:
+        return error_embed("You must have a Team Break level of 2 or above to access the Card Market.")
+
+    # If the player bought an EX card, make sure they're a high enough break level
+    if item == "EX Voucher" and player.teamBreakLevel < 4:
+        return error_embed(f"You must be at least Team Break level 4 to purchase EX Vouchers.")
+
+    # Figure out the cost
+    cost = quantity * inventory[item]
+
+    # Figure out the discount (MAKE SURE TO LOOK THROUGH THE PROFESSION PROGRESSION TABLE FOR BONUSES)
+    discount = 0
+    # Gym 5
+    # Ace 6
+    # Lab 7
+    discountedCost = int(cost * (100 - discount)/100)
+
+    # Make sure the player has enough of the shop-dependent currency to buy the selected item(s)
+    if discountedCost > currentPlayer.currency[currency]:
+        return error_embed(f"You don't have enough money! {quantity} {specs.displayName}{'s' if quantity > 1 else ''} "
+                           f"cost{'s' if quantity > 1 else ''} {cost} {currency.value} "
+                           f"{'(' + discountedCost + ' ' + currency  + ') ' if discount else ''}"
+                           f"at the {shop.value}. You have {player.currency[currency]} {currency.value}.")
+
+    # Create the item being bought
+    itemObj = Item(name=item, quantity=quantity)
+    if discount:
+        itemObj.untradeableQuantity = quantity
+
+    # Create a ShopAction and add it to the player's queue
+    action = ShopAction(item=itemObj,
+                        shop=shop,
+                        discount=discount,
+                        turn=gamestate.turn)
+    player.queueAction(action)
+    player.save()
+
+    # Create an embed to send back to the user
+    resembed = Embed(title="Thank you, please come again",
+                     description=f"You're an independent trainer. A big, grown-up *independent* trainer who "
+                                 f"does big, grown-up independent trainer things. Like going shopping and not "
+                                 f"getting nervous in front of the check out counter.\n\n"
+                                 f"That's what you'll say. Is it true?\n\n"
+                                 f"You bought {quantity} {specs.displayName}{'s' if quantity > 1 else ''} "
+                                 f"for {discountedCost} {currency.value}.",
+                     color=CardType.Trainer)
+    resembed.set_thumbnail("https://media.discordapp.net/attachments/1457436938456928431/1555968058202263634/"
+                           "image.psd36.png?backend=b2&ex=6ac273ad&is=6ac1222d&hm=4c6a908063b7819f90c2a500036"
+                           "dbdcfa9e9c3f98237d67389847c5b67dfabcc&=&format=webp&quality=lossless")
+
+    return_fields = {ReturnField.Embeds: resembed}
+    return return_fields
+
+
+def shopInventory4autocomplete(shop: Shop):
+    options = [{'name': f"{ItemCatalog[item].displayName}: {price} {shopCurrency[shop].value}",
+                'value': item,
+                'match_words': clean_and_split(ItemCatalog[item].displayName + ' ' +  str(price))}
+               for item, price in shopInventory[shop].items()]
+    return options
