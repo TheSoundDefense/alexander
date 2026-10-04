@@ -114,22 +114,26 @@ UniqueCatches = {
                    "The canine eventually gives you a curt nod, and bounds off, looking back to see if you follow.\n\n"
                    "You don't know what test you were just given, but somehow, you passed. You have been giving the blessing of this creature, and everything it represents.\n\n"
                    "You, and you alone, may `/catch` Zygarde."),
-    "nihilego": ("As you search the Hollow World, a strange, white creature floats across the edge of your vision.\n\n"
+    "nihilego": ("As you search the Mirror Zone, a strange, white creature floats across the edge of your vision.\n\n"
                  "Taking a closer look, you spot something resembling a flying jellyfish, with stars adorning its translucent cranium. The creature seems vaguely dangerous, somewhat curious - but more than anything else, it feels _wrong_.\n\n"
                  "Something about this creature, though you aren't sure what, tells you that it is not of this world.\n\n"
-                 "You don't have long to study it before it begins spinning in place, and in a flash of light, the creature vanishes - though not entirely. As your eyes adjust to the darkness again, you can see a faint trail of energy in the air. Should you dare to follow it, you know what awaits you at the end.\n\n"
+                 "You don't have long to study it before it begins spinning in place, and in a flash of light, the creature vanishes - though not entirely. As your eyes adjust to the Refractions, you can see a faint trail of energy in the air. Should you dare to follow it, you know what awaits you at the end.\n\n"
                  "You, and you alone, may `/catch` Nihilego."),
     "brute-bonnet": ("As you venture deeper into the Hollow World, the walls slowly turn green with thick, heavy moss. You reach out to touch it, but the feel of it under your fingers causes your hand to recoil. It's almost as if the moss was feeling you in return.\n\n"
                      "Soon, the moss spreads to cover the ceiling, and after that, the floor. As you step carefully, feeling the moss squish under your feet, the cave opens up into a large, green chamber. Moss covers every surface, with plentiful mushrooms dotting the points where the floor and wall meet.\n\n"
                      "In the center sits a Pokemon, looking like a more monstrous version of an Amoongus. The symbol on its parasol-like head, and its shield-like hands, clearly resembles a Poke Ball. You don't have time to appreciate the moss hanging from its head before it spots you, diving into the moss and out of sight.\n\n"
-                     "The creature may think itself hidden, but you've never been more focused in your life. You can see the way it travels through the moss, with the minute movements of the eerie green substance. The game is afoot. The chase is on.\n\n"
+                     "The creature may think itself hidden, but you've never been more focused in your life. You've seen the subtle difference between the normal moss and this Pokemon's moss. You could pick it out anytime you wanted. The game is afoot. The chase is on.\n\n"
                      "You, and you alone, may `/catch` Brute Bonnet."),
     "slither-wing": ("As you search the Hollow World, you come across a large, circular chamber, with a fuzzy, orange-and-white lump in the center. Taking a step forward, you hear and feel crunching under your feet. Looking down, then around, you realize that you are standing in the center of a giant nest.\n\n"
                      "As the orange-and-white lump rises onto two legs, it occurs to you just whose nest you have disturbed.\n\n"
                      "Six large, orange wings unfurl before beating once in your direction. A powerful gust of wind knocks you off of your feet and onto your back, and it takes you a moment to get back up. As you rise, you find the creature is nowhere to be seen - likely fled into one of the five corridors behind the nest.\n\n"
-                     "The creature may have thought it was making a stealthy retreat, but in its haste it has made a critical mistake. Of the five paths before you, only one has a trail of twigs and leaves behind it. The creature is yours to find, should you choose to pursue it.\n\n"
-                     "You, and you aline, may `/catch` Slither Wing."),
-    "sandy-shocks": ("As you explore the Hollow World, the brown, rocky walls give way to black. You reach out to touch it, but you recoil as it reaches right back.")
+                     "The creature may have thought it was making a stealthy retreat, but in its haste it has made a critical mistake. Of the five paths before you, only one has a nearly-invisible trail of down on the floor and walls. The creature is yours to find, should you choose to pursue it.\n\n"
+                     "You, and you alone, may `/catch` Slither Wing."),
+    "sandy-shocks": ("As you explore the Hollow World, the brown, rocky walls give way to black. You reach out to touch it, but you recoil as it reaches right back. The wall is hard, cold, and unusually smooth under your skin - almost metallic.\n\n"
+                     "Further in, you discover a large chamber coated in the black iron ore, with three large lumps in the center. You take a few nervous steps closer, only for the lumps to emit an ear-splitting shriek.\n\n"
+                     "You cover your ears to block out the noise as the lumps rise, shedding most of the iron ore to reveal a creature that looks somewhat like a Magneton, but different. Rougher. Almost primeval, with iron ore marking up its eyes and forming what looks like wild tufts of hair on its body.\n\n"
+                     "The creature flings the ore at you, and you quickly dodge to the side. When you look back, the being is gone. With a sigh, you open up your explorer kit, only to find your compass no longer pointing north, but further into the Hollow World - almost certainly at the creature.\n\n"
+                     "You, and you alone, may `/catch` Sandy Shocks.")
 }
 
 SurveyChances = {}

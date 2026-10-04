@@ -9,23 +9,26 @@ class GameState:
     # This class can only be instantiated from JSON.
     def __init__(self, jsonObj):
         self.turn: int = jsonObj["turn"] if 'turn' in jsonObj else 1
-        self.pokedex = {}
+        self.pokedex: dict[str, set[Terrain]] = {}
         if "pokedex" in jsonObj:
             self.pokedex = {p: {Terrain(b) for b in bl} for p, bl in jsonObj["pokedex"].items()}
-        self.queuedPokedex = {}
+        self.queuedPokedex: dict[str, set[Terrain]] = {}
         if "queuedPokedex" in jsonObj:
             self.queuedPokedex = {p: {Terrain(b) for b in bl} for p, bl in jsonObj["queuedPokedex"].items()}
         self.bugContestComplete = False
         if "bugContestComplete" in jsonObj:
             self.bugContestComplete = jsonObj["bugContestComplete"]
         # This maps coordinates to the Discord ID of the discoverer.
-        self.hiddenDiscoveries = {}
+        self.hiddenDiscoveries: dict[str, str] = {}
         if "hiddenDiscoveries" in jsonObj:
             self.hiddenDiscoveries = jsonObj["hiddenDiscoveries"]
         # This maps species to the Discord ID of the discoverer.
-        self.uniqueCatchesFound = {}
+        self.uniqueCatchesFound: dict[str, str] = {}
         if "uniqueCatchesFound" in jsonObj:
             self.uniqueCatchesFound = jsonObj["uniqueCatchesFound"]
+        self.uniqueCatchesCaught: list[str] = []
+        if "uniqueCatchesCaught" in jsonObj:
+            self.uniqueCatchesCaught = jsonObj["uniqueCatchesCaught"]
         self.oricorioFixed = False
         if "oricorioFixed" in jsonObj:
             self.oricorioFixed = jsonObj["oricorioFixed"]
@@ -75,6 +78,12 @@ class GameState:
             return None
         return self.uniqueCatchesFound[species]
 
+    def hasPlayerDiscoveredUniqueCatch(self, userid: str) -> bool:
+        return userid in list(self.uniqueCatchesFound.values())
+
+    def catchUniquePokemon(self, species: str):
+        self.uniqueCatchesCaught.append(species)
+
     def queueDiscoveredPokemon(self, pokemonName: str, biome: Terrain):
         if pokemonName not in self.queuedPokedex:
             self.queuedPokedex[pokemonName] = set()
@@ -85,6 +94,8 @@ class GameState:
                 pokemonName not in self.queuedPokedex)
 
     def isNewPokemonForBiome(self, pokemonName: str, biome: Terrain) -> bool:
+        if biome == Terrain.SafariPark:
+            return False
         if pokemonName in self.pokedex:
             if biome in self.pokedex[pokemonName]:
                 return False
@@ -116,6 +127,7 @@ class GameState:
         jsonObj["bugContestComplete"] = self.bugContestComplete
         jsonObj["hiddenDiscoveries"] = self.hiddenDiscoveries.copy()
         jsonObj["uniqueCatchesFound"] = self.uniqueCatchesFound.copy()
+        jsonObj["uniqueCatchesCaught"] = self.uniqueCatchesCaught.copy()
         jsonObj["oricorioFixed"] = self.oricorioFixed
         return jsonObj
     

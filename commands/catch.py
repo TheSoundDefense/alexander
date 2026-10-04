@@ -412,8 +412,20 @@ def catchablepokemon4autocomplete(userid: str) -> list[dict]:
         if currentBiome in biomes:
             if pokemon not in catchablePokemon:
                 catchablePokemon.append(pokemon)
+    gameState = GameState.load()
     options = []
     for pokemon in catchablePokemon:
+        # If this Pokemon is a unique catch, only show it under
+        # certain circumstances.
+        if SpeciesMap[pokemon].uniqueCatch:
+            # Only show it if this player has discovered it, but
+            # has not yet caught it.
+            if pokemon not in gameState.uniqueCatchesFound:
+                continue
+            if gameState.getUniqueCatchDiscoverer[pokemon] != userid:
+                continue
+            if pokemon in gameState.uniqueCatchesCaught:
+                continue
         pokemonName = SpeciesMap[pokemon].displayName
         catchesLeft = getRemainingCatches(currentPlayer, pokemon)
         name = f"{pokemonName} (catches remaining: {catchesLeft})"

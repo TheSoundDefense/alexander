@@ -142,12 +142,36 @@ def getBonuses(userid: str):
 
     return (bonusPoints, freeAction)
 
+# The Safari Park is handled differently.
+def getSafariChances():
+    # Combine all discovered CR6 Pokemon into equal chances.
+    gameState = GameState.load()
+    safariChances = []
+    catchRates = AltCatchRates if gameState.bugContestComplete else CatchRates
+    for pokemon in gameState.pokedex:
+        pokemonFound = False
+        for rates in catchRates.values():
+            if pokemon in rates and rates[pokemon] == 6:
+                pokemonFound = True
+                break
+        if pokemonFound:
+            safariChances.append({
+                "pokemon": pokemon,
+                "chance": 1
+            })
+            break
+    return safariChances
+
 # This function works with both surveys and fishing. It obtains the full
 # survey result and returns all the data needed for an Action.
 def getSurveyResult(terrain: Terrain,
                     chances: list[dict],
                     userid: str,
                     forceNew: bool = False):
+    # If the player has discovered a unique catch, remove all unique
+    # catches from the survey chances.
+    gameState = GameState.load()
+    removeUniqueCatches = gameState.hasPlayerDiscoveredUniqueCatch(userid)
     # The number of rolls depends on the player's explorer rank.
     surveyedPokemon = []
     rolls = 1
@@ -158,18 +182,21 @@ def getSurveyResult(terrain: Terrain,
     elif explorerLevel >= 2:
         rolls = 2
     for _ in range(rolls):
+        if removeUniqueCatches:
+            chances = [c for c in chances if not SpeciesMap[c["pokemon"]].uniqueCatch]
         pokemon = rollSurveyResult(terrain=terrain,
                                    chances=chances,
                                    forceNew=forceNew)
         surveyedPokemon.append(pokemon)
         # Only the first roll can be guaranteed.
         forceNew = False
+        # If the player just found a unique catch, filter out any
+        # remaining unique catches.
+        if SpeciesMap[pokemon].uniqueCatch:
+            removeUniqueCatches = True
     wildPoints = randint(1, 6)
 
     return (surveyedPokemon, wildPoints)
-
-# This function works specifically in the Hollow World. It ensures the
-# player can only find one unique catch at most.
 
 def survey_backend(userid: str):
     ok, err = survey_checks(userid)
@@ -204,6 +231,10 @@ def survey_confirmed(userid: str, coords: str):
     gameState = GameState.load()
     if gameState.bugContestComplete:
         surveyChances = AltSurveyChances[surveyTile.terrain]
+    # If the user is in the Safari Zone, the chances are acquired
+    # differently.
+    if surveyTile.terrain == Terrain.SafariPark:
+        surveyChances = getSafariChances()
     # If the user is explorer rank 5 or higher, their first survey is
     # guaranteed to return a new Pokemon if one exists in this biome.
     basePlayer = BasePlayer.load(userid)

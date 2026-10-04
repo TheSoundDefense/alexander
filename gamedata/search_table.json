@@ -7,15 +7,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.16
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.16
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.05
+            "findRate": 0.03
         },
         {
             "item": "sky-chunk",
@@ -57,15 +57,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.16
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.16
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.05
+            "findRate": 0.03
         },
         {
             "item": "shiny-stone",
@@ -99,15 +99,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.05
+            "findRate": 0.03
         },
         {
             "item": "water-stone",
@@ -131,7 +131,7 @@
         },
         {
             "item": "sweet-heart",
-            "findRate": 0.05
+            "findRate": 0.03
         },
         {
             "item": "deep-sea-scale",
@@ -145,19 +145,19 @@
     "Deep Desert": [
         {
             "item": "apricorn",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.19
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.19
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "sun-stone",
@@ -181,7 +181,7 @@
         },
         {
             "item": "rock-incense",
-            "findRate": 0.07
+            "findRate": 0.01
         }
     ],
     "Desert Route": [
@@ -191,15 +191,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.18
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.18
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.06
+            "findRate": 0.03
         },
         {
             "item": "fire-stone",
@@ -227,7 +227,7 @@
         },
         {
             "item": "thick-club",
-            "findRate": 0.07
+            "findRate": 0.04
         }
     ],
     "Desiccated Mountains": [
@@ -237,15 +237,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.175
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.175
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.05
+            "findRate": 0.03
         },
         {
             "item": "dusk-stone",
@@ -277,7 +277,7 @@
         },
         {
             "item": "leek",
-            "findRate": 0.07
+            "findRate": 0.04
         }
     ],
     "Foothills": [
@@ -287,15 +287,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "thunder-stone",
@@ -322,22 +322,22 @@
             "findRate": 0.1
         }
     ],
-    "Forest Hills": [
+    "Forest hills": [
         {
             "item": "apricorn",
             "findRate": 0.16
         },
         {
             "item": "tumblestone",
-            "findRate": 0.16
+            "findRate": 0.185
         },
         {
             "item": "oran-berry",
-            "findRate": 0.16
+            "findRate": 0.185
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.08
+            "findRate": 0.03
         },
         {
             "item": "leaf-stone",
@@ -367,19 +367,19 @@
     "Green Mountains": [
         {
             "item": "apricorn",
-            "findRate": 0.15
+            "findRate": 0.19
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.19
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.19
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.06
+            "findRate": 0.03
         },
         {
             "item": "leaf-stone",
@@ -399,29 +399,29 @@
         },
         {
             "item": "sweet-heart",
-            "findRate": 0.06
+            "findRate": 0.03
         },
         {
             "item": "rose-incense",
-            "findRate": 0.07
+            "findRate": 0.01
         }
     ],
     "Lush Hills": [
         {
             "item": "apricorn",
-            "findRate": 0.16
+            "findRate": 0.18
         },
         {
             "item": "tumblestone",
-            "findRate": 0.16
+            "findRate": 0.19
         },
         {
             "item": "oran-berry",
-            "findRate": 0.16
+            "findRate": 0.19
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "shiny-stone",
@@ -441,7 +441,7 @@
         },
         {
             "item": "sweet-heart",
-            "findRate": 0.07
+            "findRate": 0.03
         }
     ],
     "Marshlands": [
@@ -451,15 +451,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "water-stone",
@@ -489,19 +489,19 @@
     "Dried Forest": [
         {
             "item": "apricorn",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.19
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.19
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "thunder-stone",
@@ -525,7 +525,7 @@
         },
         {
             "item": "odd-incense",
-            "findRate": 0.07
+            "findRate": 0.01
         }
     ],
     "Desiccated Forest": [
@@ -535,15 +535,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.165
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.165
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.06
+            "findRate": 0.03
         },
         {
             "item": "leaf-stone",
@@ -570,22 +570,22 @@
             "findRate": 0.07
         }
     ],
-    "Pine Forest": [
+    "Pine forest": [
         {
             "item": "apricorn",
             "findRate": 0.15
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.165
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.165
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.06
+            "findRate": 0.03
         },
         {
             "item": "leaf-stone",
@@ -619,15 +619,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.17
+            "findRate": 0.19
         },
         {
             "item": "oran-berry",
-            "findRate": 0.17
+            "findRate": 0.19
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "dusk-stone",
@@ -653,19 +653,19 @@
     "Dense Rainforest": [
         {
             "item": "apricorn",
-            "findRate": 0.15
+            "findRate": 0.16
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.19
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.19
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "water-stone",
@@ -689,25 +689,25 @@
         },
         {
             "item": "ability-shield",
-            "findRate": 0.07
+            "findRate": 0.02
         }
     ],
     "Rocky Shores": [
         {
             "item": "apricorn",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.19
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.19
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "sun-stone",
@@ -731,25 +731,25 @@
         },
         {
             "item": "wave-incense",
-            "findRate": 0.07
+            "findRate": 0.01
         }
     ],
     "Safari Park": [
         {
             "item": "apricorn",
-            "findRate": 0.18
+            "findRate": 0.19
         },
         {
             "item": "tumblestone",
-            "findRate": 0.18
+            "findRate": 0.195
         },
         {
             "item": "oran-berry",
-            "findRate": 0.18
+            "findRate": 0.195
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "shiny-stone",
@@ -775,11 +775,11 @@
     "Sand Dunes": [
         {
             "item": "apricorn",
-            "findRate": 0.15
+            "findRate": 0.16
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.16
         },
         {
             "item": "oran-berry",
@@ -787,7 +787,7 @@
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.05
+            "findRate": 0.03
         },
         {
             "item": "dusk-stone",
@@ -821,15 +821,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "fire-stone",
@@ -863,15 +863,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "thunder-stone",
@@ -905,15 +905,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "ice-stone",
@@ -951,15 +951,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "fire-stone",
@@ -993,15 +993,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.175
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.175
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.08
+            "findRate": 0.03
         },
         {
             "item": "water-stone",
@@ -1031,19 +1031,19 @@
     "Docile Grasslands": [
         {
             "item": "apricorn",
-            "findRate": 0.15
+            "findRate": 0.16
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.185
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.185
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.08
+            "findRate": 0.03
         },
         {
             "item": "leaf-stone",
@@ -1067,25 +1067,25 @@
         },
         {
             "item": "shell-bell",
-            "findRate": 0.07
+            "findRate": 0.04
         }
     ],
     "Tamed Grasslands": [
         {
             "item": "apricorn",
-            "findRate": 0.15
+            "findRate": 0.16
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.185
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.185
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.08
+            "findRate": 0.03
         },
         {
             "item": "fire-stone",
@@ -1109,7 +1109,7 @@
         },
         {
             "item": "leek",
-            "findRate": 0.07
+            "findRate": 0.04
         }
     ],
     "Temperate Rainforest": [
@@ -1119,15 +1119,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.16
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.16
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.05
+            "findRate": 0.03
         },
         {
             "item": "dusk-stone",
@@ -1161,15 +1161,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "thunder-stone",
@@ -1207,15 +1207,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.16
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.16
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.05
+            "findRate": 0.03
         },
         {
             "item": "water-stone",
@@ -1249,15 +1249,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "ice-stone",
@@ -1291,15 +1291,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "ice-stone",
@@ -1333,15 +1333,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.165
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.165
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.06
+            "findRate": 0.03
         },
         {
             "item": "water-stone",
@@ -1379,15 +1379,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.175
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.175
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.08
+            "findRate": 0.03
         },
         {
             "item": "moon-stone",
@@ -1421,15 +1421,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.175
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.175
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.05
+            "findRate": 0.03
         },
         {
             "item": "shiny-stone",
@@ -1445,7 +1445,7 @@
         },
         {
             "item": "sweet-heart",
-            "findRate": 0.06
+            "findRate": 0.03
         },
         {
             "item": "thorns",
@@ -1463,15 +1463,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.16
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.16
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.05
+            "findRate": 0.03
         },
         {
             "item": "dusk-stone",
@@ -1505,15 +1505,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "water-stone",
@@ -1547,19 +1547,19 @@
     "Coastal": [
         {
             "item": "apricorn",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.19
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.19
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "water-stone",
@@ -1583,7 +1583,7 @@
         },
         {
             "item": "sea-incense",
-            "findRate": 0.07
+            "findRate": 0.01
         }
     ],
     "Hollow World": [
@@ -1593,15 +1593,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "ice-stone",
@@ -1631,15 +1631,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.16
+            "findRate": 0.18
         },
         {
             "item": "oran-berry",
-            "findRate": 0.16
+            "findRate": 0.18
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "dawn-stone",
@@ -1665,19 +1665,19 @@
     "Tangled Nest": [
         {
             "item": "apricorn",
-            "findRate": 0.18
+            "findRate": 0.19
         },
         {
             "item": "tumblestone",
-            "findRate": 0.18
+            "findRate": 0.2
         },
         {
             "item": "oran-berry",
-            "findRate": 0.18
+            "findRate": 0.2
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.08
+            "findRate": 0.03
         },
         {
             "item": "thunder-stone",
@@ -1703,15 +1703,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.175
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.175
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.08
+            "findRate": 0.03
         },
         {
             "item": "dusk-stone",
@@ -1741,15 +1741,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.175
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.175
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.08
+            "findRate": 0.03
         },
         {
             "item": "moon-stone",
@@ -1779,15 +1779,15 @@
         },
         {
             "item": "tumblestone",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "oran-berry",
-            "findRate": 0.15
+            "findRate": 0.17
         },
         {
             "item": "black-tumblestone",
-            "findRate": 0.07
+            "findRate": 0.03
         },
         {
             "item": "moon-stone",
