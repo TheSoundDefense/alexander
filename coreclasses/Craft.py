@@ -3,10 +3,6 @@ from enums.items import ItemType
 from utils.item_utils import addItem2List
 
 
-class InsufficientMaterialsException(Exception):
-    pass
-
-
 class Craft:
     def __init__(self,
                  name: str,
@@ -74,10 +70,6 @@ class Craft:
                 # Do the aforementioned shard substitutions
                 if supportShardsPreferred:
                     if SptShards <= 0:
-                        if TypeShards <= 0:
-                            raise InsufficientMaterialsException(f"You've run out of both Support Shards and "
-                                                                 f"{mat.displayName}s and cannot craft "
-                                                                 f"{self.displayName}.")
                         mats_spent = addItem2List(mats_spent, mat)
                         mats = addItem2List(mats, mat)
                     else:
@@ -85,10 +77,6 @@ class Craft:
                         mats = addItem2List(mats, Item(name='support-shard', quantity=1))
                 else:
                     if TypeShards <= 0:
-                        if SptShards <= 0:
-                            raise InsufficientMaterialsException(f"You've run out of both {mat.displayName}s "
-                                                                 f"and Support Shards and cannot craft "
-                                                                 f"{self.displayName}.")
                         mats_spent = addItem2List(mats_spent, Item(name='support-shard', quantity=1))
                         mats = addItem2List(mats, Item(name='support-shard', quantity=1))
                     else:
