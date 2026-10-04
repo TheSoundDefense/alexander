@@ -22,6 +22,10 @@ class GameState:
         self.hiddenDiscoveries = {}
         if "hiddenDiscoveries" in jsonObj:
             self.hiddenDiscoveries = jsonObj["hiddenDiscoveries"]
+        # This maps species to the Discord ID of the discoverer.
+        self.uniqueCatchesFound = {}
+        if "uniqueCatchesFound" in jsonObj:
+            self.uniqueCatchesFound = jsonObj["uniqueCatchesFound"]
         self.oricorioFixed = False
         if "oricorioFixed" in jsonObj:
             self.oricorioFixed = jsonObj["oricorioFixed"]
@@ -57,6 +61,19 @@ class GameState:
         if hiddenCoords not in self.hiddenDiscoveries:
             return None
         return self.hiddenDiscoveries[hiddenCoords]
+
+    def isUniqueCatchDiscovered(self, species: str) -> bool:
+        return species in self.uniqueCatchesFound
+
+    def discoverUniqueCatch(self, species: str, userid: str):
+        if species in self.uniqueCatchesFound:
+            raise ValueError("This species has already been discovered.")
+        self.uniqueCatchesFound[species] = userid
+
+    def getUniqueCatchDiscoverer(self, species: str) -> str | None:
+        if species not in self.uniqueCatchesFound:
+            return None
+        return self.uniqueCatchesFound[species]
 
     def queueDiscoveredPokemon(self, pokemonName: str, biome: Terrain):
         if pokemonName not in self.queuedPokedex:
@@ -98,6 +115,7 @@ class GameState:
         jsonObj["queuedPokedex"] = {p: [b.value for b in bl] for p, bl in self.queuedPokedex.items()}
         jsonObj["bugContestComplete"] = self.bugContestComplete
         jsonObj["hiddenDiscoveries"] = self.hiddenDiscoveries.copy()
+        jsonObj["uniqueCatchesFound"] = self.uniqueCatchesFound.copy()
         jsonObj["oricorioFixed"] = self.oricorioFixed
         return jsonObj
     

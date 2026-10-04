@@ -523,7 +523,7 @@ class BasePlayer:
     def getCard(self, cardId: str) -> Item | None:
         for ownedItem in self.inventory:
             if (ownedItem.name == "trading-card" and
-                cardId in ownedItem.card.split("|")[1]):
+                cardId == ownedItem.card.split(" | ")[1]):
                 return ownedItem
         return None
 
@@ -998,7 +998,7 @@ class BasePlayer:
         if self.recentlyStudied:
             jsonObj["recentlyStudied"] = self.recentlyStudied.copy()
         if self.consumedItems:
-            jsonObj["consumedItems"] = self.consumedItems.copy()
+            jsonObj["consumedItems"] = {t: [i.toJson() for i in il] for t, il in self.consumedItems.items()}
         if self.profession2RewardReceived:
             jsonObj["profession2RewardReceived"] = self.profession2RewardReceived
         jsonObj["releaseCount"] = self.releaseCount
@@ -1141,7 +1141,7 @@ class BasePlayer:
             recentlyStudied = {int(k): v for k, v in jsonObj["recentlyStudied"].items()}
         consumedItems = None
         if 'consumedItems' in jsonObj:
-            consumedItems = {int(k): v for k, v in jsonObj["consumedItems"].items()}
+            consumedItems = {int(k): [Item.fromJson(v) for v in vl] for k, vl in jsonObj["consumedItems"].items()}
         profession2RewardReceived = False
         if 'profession2RewardReceived' in jsonObj:
             profession2RewardReceived = jsonObj["profession2RewardReceived"]

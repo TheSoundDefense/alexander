@@ -5733,6 +5733,15 @@
             "TM"
         ]
     },
+    "tera-blast-tm": {
+        "name": "tera-blast-tm",
+        "displayName": "Tera Blast (TM)",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "TM"
+        ]
+    },
     "tier-1-tm": {
         "name": "tier-1-tm",
         "displayName": "Tier 1 TM",

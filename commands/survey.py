@@ -168,6 +168,9 @@ def getSurveyResult(terrain: Terrain,
 
     return (surveyedPokemon, wildPoints)
 
+# This function works specifically in the Hollow World. It ensures the
+# player can only find one unique catch at most.
+
 def survey_backend(userid: str):
     ok, err = survey_checks(userid)
     if not ok:

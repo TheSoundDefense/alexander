@@ -123,6 +123,10 @@ class PlayerAction(ABC):
             return CraftAction.fromJson(jsonObj)
         if actionType == ActionType.Shop:
             return ShopAction.fromJson(jsonObj)
+        if actionType == ActionType.UseTM:
+            return UseTMAction.fromJson(jsonObj)
+        if actionType == ActionType.UseConsumable:
+            return UseConsumableAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -2489,3 +2493,121 @@ class ShopAction(PlayerAction):
                    item=item,
                    shop=shop,
                    discount=discount)
+
+# Use TM
+
+class UseTMAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 tm: Item,
+                 pkmnId: str,
+                 pkmnName: str,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.tm = tm
+        self.pkmnId = pkmnId
+        self.pkmnName = pkmnName
+        self.actionType = ActionType.UseTM
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        return f"Used {self.tm.displayName} on {self.pkmnName}"
+
+    def updatePlayer(self, player):
+        pkmn: Pokemon = player.getPokemon(self.pkmnId)
+        moveName = self.tm.name.replace("-tm","")
+        pkmn.moves.append(moveName)
+        player.removeItem(self.tm)
+
+    def toJson(self) -> dict:
+        return {
+            "actionType": self.actionType,
+            "actionId": self.actionId,
+            "turn": self.turn,
+            "tm": self.tm.toJson(),
+            "pkmnId": self.pkmnId,
+            "pkmnName": self.pkmnName
+        }
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        tm = Item.fromJson(jsonObj["tm"])
+        pkmnId = jsonObj["pkmnId"]
+        pkmnName = jsonObj["pkmnName"]
+        return cls(actionId=actionId,
+                   turn=turn,
+                   tm=tm,
+                   pkmnId=pkmnId,
+                   pkmnName=pkmnName)
+
+# Use Consumable
+
+class UseConsumableAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 consumable: Item,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.consumable = consumable
+        self.actionType = ActionType.UseConsumable
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        return f"Consumed {self.consumable.displayName}"
+
+    def updatePlayer(self, player):
+        if self.turn not in player.consumedItems:
+            player.consumedItems[self.turn] = []
+        player.consumedItems[self.turn].append(self.consumable)
+        player.removeItem(self.consumable)
+
+    def toJson(self) -> dict:
+        return {
+            "actionType": self.actionType,
+            "actionId": self.actionId,
+            "turn": self.turn,
+            "consumable": self.consumable.toJson()
+        }
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        consumable = Item.fromJson(jsonObj["consumable"])
+        return cls(actionId=actionId,
+                   turn=turn,
+                   consumable=consumable)

@@ -40,6 +40,7 @@ from commands.trade import (trade_item_backend, trade_item_confirmed, trade_mone
 from commands.transit import transit_backend, transit_destinations4autocomplete
 from commands.turnend import endturn_backend, endturn_confirmed
 from commands.undo import undo_backend, undo_confirmed
+from commands.use_item import consumables4autocomplete, tms4autocomplete, use_consumable_backend, use_tm_backend
 from commands.wallet import wallet_display
 from commands.choose_second_specialization import choose_second_specialization
 from coreclasses.Tile import WorldMap
@@ -1211,6 +1212,45 @@ async def mycards(ctx: SlashContext):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""use_tm"""
+
+
+@dtd.subcommand(sub_cmd_name="use_tm",
+                sub_cmd_description="Use a TM to teach one of your Pokemon a move.")
+@slash_option(name="tm", description="Which TM will you use?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="pokemon", description="Which Pokemon will you teach this move to?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def use_tm_command(ctx: SlashContext, tm: str, pokemon: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = use_tm_backend(userid=str(ctx.author_id),
+                                   tmName=tm,
+                                   pkmnId=pokemon)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""use_consumable"""
+
+
+@dtd.subcommand(sub_cmd_name="use_consumable",
+                sub_cmd_description="Use a consumable item and feel its effects for the next two turns.")
+@slash_option(name="item", description="Which item will you use?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def use_consumable_command(ctx: SlashContext, item: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = use_consumable_backend(userid=str(ctx.author_id),
+                                           consumable=item)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """store/retrieve/release"""
 
 
@@ -1679,7 +1719,7 @@ async def create_craft_task(ctx: SlashContext, task_id: str, turn_available: int
 @base_admin_command.subcommand(sub_cmd_name="endturn",
                    sub_cmd_description="Move to the next turn")
 @command_handler
-@check(is_admin())
+#@check(is_admin())
 async def endturn(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
 
@@ -1975,6 +2015,15 @@ def autocomplete_party(ctx: AutocompleteContext):
 
     return party
 
+@autocomplete_field(use_tm_command, "pokemon")
+@autocomplete_handler()
+def autocomplete_current_battle_pokemon(ctx: AutocompleteContext):
+    """Fetch a list of all battling Pokemon in the player's party."""
+
+    party = currentparty4autocomplete(str(ctx.author_id), battleOnly=True)
+
+    return party
+
 @autocomplete_field(complete_gym_challenge, "plushie1")
 @autocomplete_field(complete_gym_challenge, "plushie2")
 @autocomplete_field(complete_gym_challenge, "plushie3")
@@ -2256,6 +2305,24 @@ def autocomplete_wilds_shop_inventory(ctx: AutocompleteContext):
     items = shopInventory4autocomplete(shop=Shop.Wilds)
 
     return items
+
+@autocomplete_field(use_tm_command, "tm")
+@autocomplete_handler()
+def autocomplete_tms(ctx: AutocompleteContext):
+    """Fetch a list of all the player's TMs."""
+
+    tms = tms4autocomplete(str(ctx.author_id))
+
+    return tms
+
+@autocomplete_field(use_consumable_command, "item")
+@autocomplete_handler()
+def autocomplete_consumables(ctx: AutocompleteContext):
+    """Fetch a list of all the player's consumable items."""
+
+    consumables = consumables4autocomplete(str(ctx.author_id))
+
+    return consumables
 
 # -------------------------------------------------------------------------------------------------------------------- #
 

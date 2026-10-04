@@ -28,3 +28,5 @@ class ActionType(StrEnum):
     TradeReceive = "TradeReceive"
     Craft = "Craft"
     Shop = "Shop"
+    UseTM = "Use TM"
+    UseConsumable = "Use Consumable"
