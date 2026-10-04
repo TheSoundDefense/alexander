@@ -38,7 +38,7 @@ from commands.trade import (trade_item_backend, trade_item_confirmed, trade_mone
                             tradeableitems4autocomplete, trade_card_backend, trade_card_confirmed, tradeablecards4autocomplete,
                             receivedtrades4autocomplete, tradeablepkmn4autocomplete)
 from commands.transit import transit_backend, transit_destinations4autocomplete
-from commands.turnend import endturn_backend
+from commands.turnend import endturn_backend, endturn_confirmed
 from commands.undo import undo_backend, undo_confirmed
 from commands.wallet import wallet_display
 from commands.choose_second_specialization import choose_second_specialization
@@ -1684,6 +1684,15 @@ async def endturn(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
 
     return_fields = endturn_backend()
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("endturnconfirmation")
+async def endturn_callback(ctx: ComponentContext):
+    await ctx.defer(edit_origin=True)
+
+    return_fields = endturn_confirmed()
 
     await process_return_fields(ctx, return_fields)
 

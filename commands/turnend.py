@@ -15,6 +15,7 @@ from enums.player import Currency
 from info.rewards import dexCompletionGoals, dexRewardMessages
 from info.state_files import ALL_STATE_FILES, REGISTRY_FILE, ACTIVE_BATTLES_STATE_FILE
 from info.state_files import ALL_STATE_FILES, REGISTRY_FILE
+from utils.confirmation import createConfirmationMessage
 from utils.locks import GetStateLock
 from utils.registry import PlayerRegistry
 from utils.message_utils import PlayerMessage
@@ -22,6 +23,16 @@ from utils.state_io import read_state_json, write_state_json, write_backup_state
 from interactions import Embed
 
 def endturn_backend():
+    turn = GameState.load().turn
+    confText = (f"You are about to end turn {turn} and move the game to "
+                f"turn {turn+1}.\n\n"
+                "This cannot be undone, and if you do it at the wrong "
+                "time, fixing it will be **extremely difficult.**\n\n"
+                "Are you sure you want to end the turn?")
+    message = createConfirmationMessage("endturnconfirmation", confText)
+    return message
+
+def endturn_confirmed():
     registry = PlayerRegistry.load()
     gamestate = GameState.load()
 

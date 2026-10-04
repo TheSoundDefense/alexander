@@ -32,6 +32,8 @@ def createConfirmationMessage(id: str,
             passed to processReturnFields.
     """
     argValues = [a if a else NO_VALUE for a in args]
+    if len(args) == 0:
+        argValues = [NO_VALUE]
     validationRegex = re.compile(r"^\w+$")
     for arg in argValues:
         if not validationRegex.match(arg):
@@ -77,7 +79,9 @@ def confirmation_message_callback(id: str):
                 return
             # If the confirm button was hit, run the callback function.
             argString = match.group(2)
-            args = argString.split(DELIMETER)
+            args = (argString.split(DELIMETER)
+                    if argString != NO_VALUE
+                    else [])
             await callbackFn(ctx, *args)
         return wrapper
     return decorator
