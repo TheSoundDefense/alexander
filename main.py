@@ -1719,7 +1719,7 @@ async def create_craft_task(ctx: SlashContext, task_id: str, turn_available: int
 @base_admin_command.subcommand(sub_cmd_name="endturn",
                    sub_cmd_description="Move to the next turn")
 @command_handler
-#@check(is_admin())
+@check(is_admin())
 async def endturn(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
 
