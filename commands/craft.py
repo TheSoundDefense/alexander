@@ -1,7 +1,7 @@
 from interactions import Embed
 
 from coreclasses.Action import CraftAction
-from coreclasses.Craft import Craft, CraftsCatalog, InsufficientMaterialsException
+from coreclasses.Craft import Craft, CraftsCatalog
 from coreclasses.GameState import GameState
 from coreclasses.Item import Item, ItemCatalog
 from coreclasses.Player import BasePlayer, CurrentPlayer
@@ -65,11 +65,8 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
     # Gather all the required mats
     mats = []
     for craft in crafts:
-        try:
-            addedMats = craft.finalIngredients(mats_spent=mats, player=currentPlayer, moveKnown=craft.name in donatedMoves,
+        addedMats = craft.finalIngredients(mats_spent=mats, player=currentPlayer, moveKnown=craft.name in donatedMoves,
                                            supportShardsPreferred=supportShardsPreferred)
-        except InsufficientMaterialsException as e:
-            return error_embed(str(e))
         for mat in addedMats:
             mats = addItem2List(mats, mat)
 
@@ -264,12 +261,10 @@ def mats_in_this_craft4autocomplete(userid: str, args: list[str]) -> list[dict]:
                 'match_words': "None"}]
     mats = []
     for recipe in recipes:
-        try:
-            mats += [mat for mat in recipe.finalIngredients(mats_spent=mats, player=currentPlayer,
-                                                            supportShardsPreferred=supportShardsPreferred)
-                     if not matchFound(mat.types, [ItemType.TMCrafting, ItemType.PokeBall])]
-        except InsufficientMaterialsException:
-            pass
+        mats += [mat for mat in recipe.finalIngredients(mats_spent=mats, player=currentPlayer,
+                                                        supportShardsPreferred=supportShardsPreferred)
+                 if not matchFound(mat.types, [ItemType.TMCrafting, ItemType.PokeBall])]
+
     for mat in mats:
         ownedMat = currentPlayer.getItem(mat.name)
         ownedMat = ownedMat.quantity if ownedMat else 0
