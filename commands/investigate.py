@@ -12,7 +12,7 @@ from enums.actions import ActionType
 from enums.messages import CardType, ReturnField
 from enums.world import Terrain
 from info.state_files import GAME_STATE_FILE
-from info.world import AltCatchRates, AltSurveyChances, CatchRates, SearchTable, SurveyChances, UniqueCatches
+from info.world import AltCatchRates, AltSurveyChances, CatchRates, FishingChances, SearchTable, SurveyChances, UniqueCatches
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.confirmation import createConfirmationMessage
 from utils.easy_button import build_easy_button
@@ -390,7 +390,11 @@ def investigate_add_survey_results(userid: str,
     typeShard = investigateAction.typeShard
     wildPoints = investigateAction.wildPoints
 
-    surveyChances = SurveyChances[investigateTile.terrain]
+    # Fishing tiles pull from the fishing list.
+    if investigateTile.terrain in [Terrain.Coastal, Terrain.Ocean]:
+        surveyChances = FishingChances[investigateTile.terrain]
+    else:
+        surveyChances = SurveyChances[investigateTile.terrain]
     # The survey chances for Tangled Nest change after the bug catching
     # competition.
     gameState = GameState.load()
