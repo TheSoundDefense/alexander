@@ -19,15 +19,13 @@ from utils.locks import GetFileLock
 from utils.registry import PlayerRegistry
 from utils.state_io import read_state_json, StateCache
 
-def fixOricorio():
+def fixBikeRod():
     registry = PlayerRegistry.load()
     for userid, _ in registry:
         player = BasePlayer.load(userid)
-        for action in player.queuedActions:
-            if isinstance(action, SurveyAction) or isinstance(action, InvestigateAction):
-                for i, species in enumerate(action.surveyResults):
-                    if species == "oricorio":
-                        action.surveyResults[i] = "oricorio-baile"
+        for item in player.inventory:
+            if item.name in ["old-rod", "bike"]:
+                item.untradeableQuantity = item.quantity
         player.save()
 
 def startup_cleanup():
@@ -35,9 +33,9 @@ def startup_cleanup():
     done on startup.
     """
     gameState = GameState.load()
-    if not gameState.oricorioFixed:
-        fixOricorio()
-        gameState.oricorioFixed = True
+    if not gameState.bikeRodFixed:
+        fixBikeRod()
+        gameState.bikeRodFixed = True
         gameState.save()
 
 def initialize_caches():
