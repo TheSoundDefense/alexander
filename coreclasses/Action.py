@@ -399,10 +399,12 @@ class RatedBattleAction(PlayerAction):
     @property
     def displayString(self) -> str:
         if self.result == ResultReport.Unreported:
-            return f"Matched up against {self.opponent_name} to a rated battle"
-        elif self.result == ResultReport.Win:
+            if not self.opponent_name:
+                return f"Signed up for a rated battle"
+            return f"Matched up against {self.opponent_name} for a rated battle"
+        if self.result == ResultReport.Win:
             return f"Beat {self.opponent_name} in a rated battle"
-        elif self.result == ResultReport.Loss:
+        if self.result == ResultReport.Loss:
             return f"Lost to {self.opponent_name} in a rated battle"
 
     def updatePlayer(self, player):
