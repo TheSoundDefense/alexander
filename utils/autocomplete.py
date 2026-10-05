@@ -146,13 +146,18 @@ def autocomplete_filter(option_list: list[dict], user_input: str) -> list[dict]:
     return filtered_options
 
 def autocomplete_limit(option_list: list[dict]) -> list[dict]:
-    """Function to truncate a list of autocomplete options to 25, the Discord limit."""
+    """Function to truncate a list of autocomplete options to 25, the Discord limit.
+    Also limits the length of each item to 100 characters.
+    """
     if len(option_list) > 25:
         option_list = option_list[:24]
         option_list.append({
             "name": "Some options not shown. Try typing to refine your search.",
             "value": ""
         })
+    for option in option_list:
+        if len(option["name"]) > 100:
+            option["name"] = option["name"][:97] + "..."
     return option_list
 
 def validate_autocomplete(selected_value: str, all_options: list[dict]) -> str:

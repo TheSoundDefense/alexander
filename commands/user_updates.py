@@ -12,6 +12,7 @@ from utils.registry import PlayerRegistry
 from utils.message_utils import error_embed
 from utils.autocomplete import autocomplete_filter
 from enums.messages import CardType, ReturnField
+from enums.pokemon import PkmnRegStatus
 from coreclasses.GameState import GameState
 
 
@@ -125,10 +126,12 @@ def party4autocomplete(userid):
     return party_autocomplete
 
 
-def currentparty4autocomplete(userid):
+def currentparty4autocomplete(userid, battleOnly=False):
     player = CurrentPlayer.load(userid)
     party_autocomplete = []
     for Pkmn in player.team:
+        if battleOnly and Pkmn.registration != PkmnRegStatus.Battle:
+            continue
         nickname = Pkmn.name if Pkmn.name else "no nickname"
         species_name = Pkmn.speciesName
         autocomplete_name = f"{species_name} ({nickname})"

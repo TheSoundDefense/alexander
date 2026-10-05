@@ -120,6 +120,7 @@ class Species:
     starterTypes: list[StarterType] = field(default_factory=list)
     coastal: bool = False
     unsearchable: bool = False
+    uniqueCatch: bool = False
 
     @property
     def speciesImageUrl(self) -> str:
@@ -153,10 +154,11 @@ class Species:
             out = self.types
         return out
 
-    def canLearn(self, move: str) -> dict | None:
-        """Returns true if this species can learn the given move."""
-        if move in self.moves:
-            return self.moves[move]
+    def canLearn(self, moveName: str) -> Move | None:
+        """Returns move data if this species can learn the given move."""
+        for move in self.moves:
+            if move.name == moveName:
+                return move
         return None
     
     def getSortedMoveList(self) -> dict[MoveSource, list]:
@@ -189,6 +191,8 @@ class Species:
             jsonObj["coastal"] = self.coastal
         if self.unsearchable:
             jsonObj["unsearchable"] = self.unsearchable
+        if self.uniqueCatch:
+            jsonObj["uniqueCatch"] = self.uniqueCatch
         return jsonObj
         
 
@@ -222,6 +226,9 @@ class Species:
         unsearchable = False
         if "unsearchable" in jsonObj:
             unsearchable = jsonObj["unsearchable"]
+        uniqueCatch = False
+        if "uniqueCatch" in jsonObj:
+            uniqueCatch = jsonObj["uniqueCatch"]
         return cls(name=name,
                    displayName=displayName,
                    defaultSprite=defaultSprite,
@@ -234,7 +241,8 @@ class Species:
                    rideTypes=rideTypes,
                    starterTypes=starterTypes,
                    coastal=coastal,
-                   unsearchable=unsearchable)
+                   unsearchable=unsearchable,
+                   uniqueCatch=uniqueCatch)
 
 # A large dictionary mapping Pokemon names to their Species data.
 SpeciesMap: dict[str, Species] = {}
@@ -332,15 +340,19 @@ class Pokemon:
     def surf(self) -> bool:
         return RideType.Surf in SpeciesMap[self.species].rideTypes
 
+    @property
+    def uniqueCatch(self) -> bool:
+        return SpeciesMap[self.species].uniqueCatch
+
     def getAllTypes(self) -> list[EnergyType]:
         return SpeciesMap[self.species].getAllTypes()
 
     def getFinalEvoTypes(self) -> list[EnergyType]:
         return SpeciesMap[self.species].getFinalEvoTypes()
 
-    def canLearn(self, move: str) -> dict | None:
-        """Returns true if this species can learn the given move."""
-        return SpeciesMap[self.species].canLearn(move)
+    def canLearn(self, moveName: str) -> Move | None:
+        """Returns move data if this species can learn the given move."""
+        return SpeciesMap[self.species].canLearn(moveName)
 
     def getBaseSpecies(self) -> Species:
         return SpeciesMap[self.species].getBaseForm()

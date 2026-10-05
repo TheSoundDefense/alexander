@@ -36,7 +36,7 @@ def endturn_confirmed():
     registry = PlayerRegistry.load()
     gamestate = GameState.load()
 
-    dexProgress = gamestate.getPokedexCount()
+    dexProgress = gamestate.getFullPokedexCount()
     # Check whether any pokedex completion rewards have been achieved
     rewards = []
     for goal in dexCompletionGoals:
@@ -77,14 +77,6 @@ def endturn_confirmed():
         endPlayer.currency[Currency.LeaguePoints] += 60 * endPlayer.aceHotshotWins
         endPlayer.currency[Currency.LeaguePoints] += 50 * endPlayer.aceNewStarCount
 
-        # Reset stipend status
-        endPlayer.stipend = False
-
-        # Reset movement
-        endPlayer.movement = endPlayer.baseMovement
-        endPlayer.routeMovement = endPlayer.baseRouteMovement
-        endPlayer.taxisRidden = 0
-
         endPlayers[userid] = endPlayer
 
     # Back up gamestate files
@@ -106,6 +98,16 @@ def endturn_confirmed():
 
     # Update the gamestate turn
     gamestate.advanceTurn()
+
+    # Update player movement.
+    for endPlayer in endPlayers.values():
+        # Reset stipend status
+        endPlayer.stipend = False
+
+        # Reset movement
+        endPlayer.movement = endPlayer.getBaseMovement(gamestate)
+        endPlayer.routeMovement = endPlayer.baseRouteMovement
+        endPlayer.taxisRidden = 0
 
     # Save everything
     for endPlayer in endPlayers.values():

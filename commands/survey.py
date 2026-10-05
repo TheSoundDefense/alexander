@@ -10,7 +10,7 @@ from coreclasses.Tile import Tile, WorldMap
 from enums.messages import CardType, ReturnField
 from enums.world import Terrain
 from info.state_files import GAME_STATE_FILE
-from info.world import AltCatchRates, AltSurveyChances, CatchRates, EventFishingChances, FishingChances, SurveyChances
+from info.world import AltCatchRates, AltSurveyChances, CatchRates, EventFishingChances, FishingChances, SurveyChances, UniqueCatches
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.confirmation import createConfirmationMessage
 from utils.locks import GetStateLock
@@ -142,12 +142,40 @@ def getBonuses(userid: str):
 
     return (bonusPoints, freeAction)
 
+# The Safari Park is handled differently.
+def getSafariChances():
+    # Combine all discovered CR6 Pokemon into equal chances.
+    gameState = GameState.load()
+    safariChances = []
+    catchRates = AltCatchRates if gameState.bugContestComplete else CatchRates
+    for pokemon in gameState.pokedex:
+        pokemonFound = False
+        for rates in catchRates.values():
+            if pokemon in rates and rates[pokemon] == 6:
+                pokemonFound = True
+                break
+        if pokemonFound:
+            safariChances.append({
+                "pokemon": pokemon,
+                "chance": 1
+            })
+            break
+    return safariChances
+
 # This function works with both surveys and fishing. It obtains the full
 # survey result and returns all the data needed for an Action.
 def getSurveyResult(terrain: Terrain,
                     chances: list[dict],
                     userid: str,
                     forceNew: bool = False):
+    # If the player has discovered a unique catch, remove all unique
+    # catches from the survey chances.
+    gameState = GameState.load()
+    removeUniqueCatches = gameState.hasPlayerDiscoveredUniqueCatch(userid)
+    # If someone else has discovered a unique catch, ensure nobody else
+    # can discover it.
+    foundUniqueCatches = list(gameState.uniqueCatchesFound.keys())
+    chances = [c for c in chances if c["pokemon"] not in foundUniqueCatches]
     # The number of rolls depends on the player's explorer rank.
     surveyedPokemon = []
     rolls = 1
@@ -158,12 +186,18 @@ def getSurveyResult(terrain: Terrain,
     elif explorerLevel >= 2:
         rolls = 2
     for _ in range(rolls):
+        if removeUniqueCatches:
+            chances = [c for c in chances if not SpeciesMap[c["pokemon"]].uniqueCatch]
         pokemon = rollSurveyResult(terrain=terrain,
                                    chances=chances,
                                    forceNew=forceNew)
         surveyedPokemon.append(pokemon)
         # Only the first roll can be guaranteed.
         forceNew = False
+        # If the player just found a unique catch, filter out any
+        # remaining unique catches.
+        if SpeciesMap[pokemon].uniqueCatch:
+            removeUniqueCatches = True
     wildPoints = randint(1, 6)
 
     return (surveyedPokemon, wildPoints)
@@ -201,6 +235,10 @@ def survey_confirmed(userid: str, coords: str):
     gameState = GameState.load()
     if gameState.bugContestComplete:
         surveyChances = AltSurveyChances[surveyTile.terrain]
+    # If the user is in the Safari Zone, the chances are acquired
+    # differently.
+    if surveyTile.terrain == Terrain.SafariPark:
+        surveyChances = getSafariChances()
     # If the user is explorer rank 5 or higher, their first survey is
     # guaranteed to return a new Pokemon if one exists in this biome.
     basePlayer = BasePlayer.load(userid)
@@ -229,6 +267,17 @@ def survey_confirmed(userid: str, coords: str):
 
     surveyResults = []
     surveyBiome = surveyTile.terrain
+    # Filter out the unique catch, if there is one. That will be handled
+    # differently.
+    uniqueCatch = None
+    for pokemon in surveyedPokemon:
+        if not pokemon:
+            continue
+        if SpeciesMap[pokemon].uniqueCatch:
+            uniqueCatch = pokemon
+            break
+    if uniqueCatch:
+        surveyedPokemon = [p for p in surveyedPokemon if p != uniqueCatch]
     with GetStateLock(GAME_STATE_FILE):
         gameState = GameState.load()
         # If we're in the desert, do some filtering.
@@ -271,8 +320,22 @@ def survey_confirmed(userid: str, coords: str):
                          description=embedMessage,
                          color=CardType.Explorer)
     successEmbed.set_thumbnail("https://static.wikia.nocookie.net/ultimatepopculture/images/3/37/RG_Pok%C3%A9dex.png")
+    embeds = [successEmbed]
+
+    # If there was a unique catch, add another message.
+    if uniqueCatch:
+        with GetStateLock(GAME_STATE_FILE):
+            gameState = GameState.load()
+            gameState.queueDiscoveredPokemon(uniqueCatch, surveyTile.terrain)
+            gameState.discoverUniqueCatch(uniqueCatch, userid)
+            gameState.save()
+        uniqueMessage = UniqueCatches[uniqueCatch]
+        uniqueEmbed = Embed(title="A mysterious encounter...",
+                            description=uniqueMessage,
+                            color=CardType.Explorer)
+        embeds.append(uniqueEmbed)
     return {
-        ReturnField.Embeds: [successEmbed]
+        ReturnField.Embeds: embeds
     }
 
 def fishing_backend(userid: str, coords: str):

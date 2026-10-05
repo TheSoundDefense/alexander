@@ -225182,7 +225182,8 @@
                 "move_learn_method": "tutor"
             }
         ],
-        "unsearchable": true
+        "unsearchable": true,
+        "uniqueCatch": true
     },
     "rowlet": {
         "name": "rowlet",
@@ -246612,7 +246613,8 @@
                 "move_learn_method": "tutor"
             }
         ],
-        "unsearchable": true
+        "unsearchable": true,
+        "uniqueCatch": true
     },
     "grookey": {
         "name": "grookey",
@@ -272408,7 +272410,8 @@
                 "move_learn_method": "machine"
             }
         ],
-        "unsearchable": true
+        "unsearchable": true,
+        "uniqueCatch": true
     },
     "slither-wing": {
         "name": "slither-wing",
@@ -272754,7 +272757,8 @@
                 "move_learn_method": "machine"
             }
         ],
-        "unsearchable": true
+        "unsearchable": true,
+        "uniqueCatch": true
     },
     "sandy-shocks": {
         "name": "sandy-shocks",
@@ -273090,7 +273094,8 @@
                 "move_learn_method": "machine"
             }
         ],
-        "unsearchable": true
+        "unsearchable": true,
+        "uniqueCatch": true
     },
     "dipplin": {
         "name": "dipplin",
