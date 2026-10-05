@@ -126,10 +126,6 @@ def catch_checks(userid: str, pokemon: str, ball: str):
     return True, ''
 
 def catch_backend(userid: str, pokemon: str, ball: str):
-    ok, err = catch_checks(userid, pokemon, ball)
-    if not ok:
-        return error_embed(err)
-
     basePlayer = BasePlayer.load(userid)
     # Look for an unresolved CatchAction.
     lastCatchAction = None
@@ -150,6 +146,10 @@ def catch_backend(userid: str, pokemon: str, ball: str):
             regStatus = lastCatchAction.caughtPokemon.registration.value
             return catch_select_slot(userid=userid,
                                      regStatus=regStatus)
+
+    ok, err = catch_checks(userid, pokemon, ball)
+    if not ok:
+        return error_embed(err)
 
     currentPlayer = CurrentPlayer.load(userid)
     catchesLeft = getRemainingCatches(currentPlayer, pokemon)
@@ -221,6 +221,14 @@ def catch_confirmed(userid: str, pokemon: str, ball: str):
     basePlayer.queueAction(action)
     basePlayer.save()
 
+    # If this was a unique catch, register in the GameState that it
+    # was caught, so it can never be caught again.
+    if SpeciesMap[pokemon].uniqueCatch:
+        with GetStateLock(GAME_STATE_FILE):
+            gameState = GameState.load()
+            gameState.catchUniquePokemon(pokemon)
+            gameState.save()
+
     return catch_prompt_for_slot(userid, action)
 
 def catch_prompt_for_slot(userid: str, action: CatchAction):
@@ -282,10 +290,6 @@ def catch_select_slot(userid: str, regStatus: str):
         return error_embed("You have no unresolved catch actions.")
     pokemon = lastCatchAction.species
     ball = lastCatchAction.ball
-    
-    ok, err = catch_checks(userid, pokemon, ball)
-    if not ok:
-        return error_embed(err)
 
     currentPlayer = CurrentPlayer.load(userid)
 
@@ -357,10 +361,6 @@ def catch_select_specialization(userid: str, selection: str):
     pokemon = lastCatchAction.species
     ball = lastCatchAction.ball
 
-    ok, err = catch_checks(userid, pokemon, ball)
-    if not ok:
-        return error_embed(err)
-
     if selection == "cancel":
         # Remove this Pokemon and go back to the registration
         # selection stage.
@@ -372,14 +372,6 @@ def catch_select_specialization(userid: str, selection: str):
     lastCatchAction.secondSpecialization = energyType
     lastCatchAction.resolved = True
     basePlayer.save()
-
-    # If this was a unique catch, register in the GameState that it
-    # was caught, so it can never be caught again.
-    if lastCatchAction.caughtPokemon.uniqueCatch:
-        with GetStateLock(GAME_STATE_FILE):
-            gameState = GameState.load()
-            gameState.catchUniquePokemon(pokemon)
-            gameState.save()
 
     return catch_finalize(lastCatchAction)
 
@@ -449,7 +441,7 @@ def catchablepokemon4autocomplete(userid: str) -> list[dict]:
             # has not yet caught it.
             if pokemon not in gameState.uniqueCatchesFound:
                 continue
-            if gameState.getUniqueCatchDiscoverer[pokemon] != userid:
+            if gameState.getUniqueCatchDiscoverer(pokemon) != userid:
                 continue
             if pokemon in gameState.uniqueCatchesCaught:
                 continue

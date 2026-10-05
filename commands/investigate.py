@@ -130,6 +130,10 @@ def getSurveyResult(surveyTile: Tile,
     # catches from the survey chances.
     gameState = GameState.load()
     removeUniqueCatches = gameState.hasPlayerDiscoveredUniqueCatch(userid)
+    # If someone else has discovered a unique catch, ensure nobody else
+    # can discover it.
+    foundUniqueCatches = list(gameState.uniqueCatchesFound.keys())
+    chances = [c for c in chances if c["pokemon"] not in foundUniqueCatches]
     # The number of rolls depends on the player's explorer rank.
     surveyedPokemon = []
     rolls = 1
