@@ -400,13 +400,13 @@ class Pokemon:
 
         # self.moves = [move[0] for move in levelMoves]
 
-    def toEmbed(self, embedColor: int, trainerLevel: int) -> Embed:
+    def toEmbed(self, embedColor: int, trainerLevel: int, bondLevel: int) -> Embed:
         # Find the pokemon's effective level
         pokemon_level = self.level
         moveset_str = f"{pokemon_level}"
         if pokemon_level < 5:
             moveset_str = moveset_str + " (5)"
-        battle_level = min(pokemon_level, trainerLevel)
+        battle_level = min(pokemon_level, trainerLevel, bondLevel)
         battle_level = max(5, battle_level)
 
         level_str = f"Level: {moveset_str}"
