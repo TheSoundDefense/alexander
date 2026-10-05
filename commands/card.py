@@ -43,27 +43,32 @@ def trainer_card_backend(userid, card_type: CardType) -> dict:
         for pkmn in player.team:
             if pkmn.registration == PkmnRegStatus.Battle:
                 embeds_list.append(pkmn.toEmbed(embedColor=card_type,
-                                                trainerLevel=player.level))
+                                                trainerLevel=player.level,
+                                                bondLevel=player.pokemonLevel))
 
         if card_type == CardType.Trainer:
             # If this isn't the battle card, also add non-battle party pokemon
             for pkmn in player.team:
                 if pkmn.registration == PkmnRegStatus.Utility:
                     embeds_list.append(pkmn.toEmbed(embedColor=CardType.Explorer,
-                                            trainerLevel=player.level))
+                                                    trainerLevel=player.level,
+                                                    bondLevel=player.pokemonLevel))
                 if pkmn.registration == PkmnRegStatus.Trade:
                     embeds_list.append(pkmn.toEmbed(embedColor=CardType.Error,
-                                            trainerLevel=player.level))
+                                                    trainerLevel=player.level,
+                                                    bondLevel=player.pokemonLevel))
 
             # If this isn't the battle card, also add any Pokemon that are coming from the box
             for pkmn in player.pendingFromBox:
                 embeds_list.append(pkmn.toEmbed(embedColor=CardType.Pending,
-                                                trainerLevel=player.level))
+                                                trainerLevel=player.level,
+                                                bondLevel=player.pokemonLevel))
 
             # If this isn't the battle card, also add boxed Pokemon
             for pkmn in player.box:
                 embeds_list.append(pkmn.toEmbed(embedColor=CardType.Box,
-                                                trainerLevel=player.level))
+                                                trainerLevel=player.level,
+                                                bondLevel=player.pokemonLevel))
 
     return_fields = {
         ReturnField.Message: message,
