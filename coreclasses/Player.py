@@ -429,7 +429,7 @@ class BasePlayer:
             level = 8
         else:
             level = badges
-        if level > 4 and GameState.load().turn < 10:
+        if level > 4 and GameState.load().turn < 11:
             level = 4
         return level
 
@@ -448,7 +448,7 @@ class BasePlayer:
                 if aceWins2Level[tier] < level:
                     level = aceWins2Level[tier]
                 break
-        if level > 4 and GameState.load().turn < 10:
+        if level > 4 and GameState.load().turn < 11:
             level = 4
         return level
 
@@ -463,6 +463,8 @@ class BasePlayer:
             if actions >= tier:
                 level = exploreActions2Level[tier]
                 break
+        if level > 4 and GameState.load().turn < 11:
+            level = 4
         return level
 
     @property
@@ -475,7 +477,7 @@ class BasePlayer:
         level = 3
         if self.breakPromotion:
             level = self.breakPromotion.value
-        if level > 4 and GameState.load().turn < 10:
+        if level > 4 and GameState.load().turn < 11:
             level = 4
         return level
 
