@@ -58,7 +58,8 @@ def sprite_override_backend(userid, pokemon_id, image_url) -> dict:
     # Generate what the user will receive as a success message
     message = (f"Congratulations! Your {pokemon.speciesName} is looking mighty fresh, indeed.")
     embed = pokemon.toEmbed(embedColor=CardType.Trainer,
-                            trainerLevel=player.level)
+                            trainerLevel=player.level,
+                            bondLevel=player.pokemonLevel)
     return {
         ReturnField.Message: message,
         ReturnField.Embeds: [embed]
