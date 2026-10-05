@@ -56,15 +56,15 @@ def endturn_confirmed():
         if 0 in rewards:
             pass  # +1 movement
         if 1 in rewards:
-            endPlayer.addItem(Item(name='old-rod', quantity=1))
+            endPlayer.addItem(Item(name='old-rod', quantity=1, untradeableQuantity=1))
         if 2 in rewards:
-            endPlayer.addItem(Item(name='bike', quantity=1))
+            endPlayer.addItem(Item(name='bike', quantity=1, untradeableQuantity=1))
         if 3 in rewards:
-            endPlayer.addItem(Item(name='soothe-bell', quantity=1))
+            endPlayer.addItem(Item(name='soothe-bell', quantity=1, untradeableQuantity=1))
         if 4 in rewards:
-            endPlayer.addItem(Item(name='bike-voucher', quantity=1))
+            endPlayer.addItem(Item(name='bike-voucher', quantity=1, untradeableQuantity=1))
         if 5 in rewards:
-            endPlayer.addItem(Item(name='good-rod', quantity=1))
+            endPlayer.addItem(Item(name='good-rod', quantity=1, untradeableQuantity=1))
         if 6 in rewards:
             pass  # +1 craft yield
         if 7 in rewards:
