@@ -88,7 +88,7 @@ def challenge_backend(userid):
     leader_embed = Embed(title="Badge challenge alert",
                          description=f"Heads up <@{leader_id}>, a new challenger approaches!\n"
                                      f"{trainer_string} wants to take you on for their "
-                                     f"{badge_count_string} badge on Turn {gamestate.turn}!\n\n"
+                                     f"{badge_count_string} badge on Turn {gamestate.turn + 1}!\n\n"
                                      f"Player level cap: {badge_level_caps[challenge_level] + handicap}\n"
                                      f"Format: {badge_usable_pokemon[challenge_level]} on {badge_usable_pokemon[challenge_level]}",
                          color=CardType.Battle)
