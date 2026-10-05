@@ -12,10 +12,12 @@ from enums.items import ItemType
 from enums.messages import CardType, ReturnField
 from enums.pokemon import EnergyType, PkmnRegStatus
 from enums.world import Terrain
+from info.state_files import GAME_STATE_FILE
 from info.world import AltCatchRates, CatchRates
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.confirmation import createConfirmationMessage
 from utils.easy_button import build_easy_button
+from utils.locks import GetStateLock
 from utils.message_utils import error_embed, unreachable_code_embed
 
 def getCatchRate(userid: str, ball: str, species: str = "") -> int:
@@ -114,6 +116,13 @@ def catch_checks(userid: str, pokemon: str, ball: str):
         if currentPlayer.movement < currentPlayer.baseMovement:
             return False, ("You can only use a Quick Ball if you have not "
                            "used any regular movement this turn.")
+
+    if SpeciesMap[pokemon].uniqueCatch and gameState.getUniqueCatchDiscoverer(pokemon) != userid:
+        return False, ("Only one trainer may catch this Pokemon, and that "
+                       "trainer is not you.")
+    if pokemon in gameState.uniqueCatchesCaught:
+        return False, ("Only one member of this species has ever been found. "
+                       "You will not be able to catch another.")
     return True, ''
 
 def catch_backend(userid: str, pokemon: str, ball: str):
@@ -248,8 +257,13 @@ def catch_prompt_for_slot(userid: str, action: CatchAction):
                                         "in your specializations, you cannot "
                                         "battle with this Pokemon.\n\n")
     typesMessage = ("battle, utility, or trade" if canBattle else "utility or trade")
+    uniqueMessage = ("" if not SpeciesMap[pokemon].uniqueCatch else
+                     f"Be warned: **this is the only {pokemonName} that will "
+                     "ever be caught.** There is not another waiting for you to "
+                     "catch. Choose wisely what you wish to do with it.\n\n")
     message = (f"You caught a wild {pokemonName} in your {ballName}!\n\n"
                 f"{regMessage}"
+                f"{uniqueMessage}"
                 f"Do you want this to be a {typesMessage} Pokemon?")
     return {
         ReturnField.Message: message,
@@ -359,6 +373,14 @@ def catch_select_specialization(userid: str, selection: str):
     lastCatchAction.resolved = True
     basePlayer.save()
 
+    # If this was a unique catch, register in the GameState that it
+    # was caught, so it can never be caught again.
+    if lastCatchAction.caughtPokemon.uniqueCatch:
+        with GetStateLock(GAME_STATE_FILE):
+            gameState = GameState.load()
+            gameState.catchUniquePokemon(pokemon)
+            gameState.save()
+
     return catch_finalize(lastCatchAction)
 
 def catch_finalize(action: CatchAction):
@@ -371,6 +393,11 @@ def catch_finalize(action: CatchAction):
 
     description = (f"You caught a {caughtPokemon.displayName} in a {ball}! "
                    f"You have designated it as a {regStatus.value} Pokemon.")
+    if caughtPokemon.uniqueCatch:
+        description += ("\n\nThis Pokemon you have caught is rarer than rare, "
+                        "that much you know - possibly even unique. **Nobody, "
+                        "not even you, will ever catch a second Pokemon of this "
+                        "species.**")
     if shiny:
         description += ("\n\nWhat's this?! These colors! You've caught a "
                         "**shiny** Pokemon! What incredible luck!")

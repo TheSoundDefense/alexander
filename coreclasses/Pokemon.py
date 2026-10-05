@@ -340,6 +340,10 @@ class Pokemon:
     def surf(self) -> bool:
         return RideType.Surf in SpeciesMap[self.species].rideTypes
 
+    @property
+    def uniqueCatch(self) -> bool:
+        return SpeciesMap[self.species].uniqueCatch
+
     def getAllTypes(self) -> list[EnergyType]:
         return SpeciesMap[self.species].getAllTypes()
 

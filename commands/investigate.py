@@ -12,7 +12,7 @@ from enums.actions import ActionType
 from enums.messages import CardType, ReturnField
 from enums.world import Terrain
 from info.state_files import GAME_STATE_FILE
-from info.world import AltCatchRates, AltSurveyChances, CatchRates, SearchTable, SurveyChances
+from info.world import AltCatchRates, AltSurveyChances, CatchRates, SearchTable, SurveyChances, UniqueCatches
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.confirmation import createConfirmationMessage
 from utils.easy_button import build_easy_button
@@ -442,6 +442,17 @@ def investigate_finalize(userid: str,
 
     surveyResults = []
     surveyBiome = investigateTile.terrain
+    # Filter out the unique catch, if there is one. That will be handled
+    # differently.
+    uniqueCatch = None
+    for pokemon in surveyedPokemon:
+        if not pokemon:
+            continue
+        if SpeciesMap[pokemon].uniqueCatch:
+            uniqueCatch = pokemon
+            break
+    if uniqueCatch:
+        surveyedPokemon = [p for p in surveyedPokemon if p != uniqueCatch]
     with GetStateLock(GAME_STATE_FILE):
         gameState = GameState.load()
         # If we're in the desert, do some filtering.
@@ -479,6 +490,20 @@ def investigate_finalize(userid: str,
                          description=embedMessage,
                          color=CardType.Explorer)
     successEmbed.set_thumbnail("https://static.wikia.nocookie.net/ultimatepopculture/images/3/37/RG_Pok%C3%A9dex.png")
+    embeds = [successEmbed]
+
+    # If there was a unique catch, add another message.
+    if uniqueCatch:
+        with GetStateLock(GAME_STATE_FILE):
+            gameState = GameState.load()
+            gameState.queueDiscoveredPokemon(uniqueCatch, investigateTile.terrain)
+            gameState.discoverUniqueCatch(uniqueCatch, userid)
+            gameState.save()
+        uniqueMessage = UniqueCatches[uniqueCatch]
+        uniqueEmbed = Embed(title="A mysterious encounter...",
+                            description=uniqueMessage,
+                            color=CardType.Explorer)
+        embeds.append(uniqueEmbed)
     return {
-        ReturnField.Embeds: [successEmbed]
+        ReturnField.Embeds: embeds
     }
