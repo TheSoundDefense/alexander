@@ -112,7 +112,7 @@ UniqueCatches = {
     "zygarde-10": ("As you search the Hollow World, your eyes come across a creature that makes your hair stand on end. A canine being, made of green and black hexagons, is staring at you. Staring _into_ you.\n\n"
                    "You feel the weight of the world, the weight of history, suddenly land on your chest. You've never seen this creature before, but you somehow understand its importance. You freeze in place as the being sizes you up.\n\n"
                    "The canine eventually gives you a curt nod, and bounds off, looking back to see if you follow.\n\n"
-                   "You don't know what test you were just given, but somehow, you passed. You have been giving the blessing of this creature, and everything it represents.\n\n"
+                   "You don't know what test you were just given, but somehow, you passed. You have been given the blessing of this creature, and everything it represents.\n\n"
                    "You, and you alone, may `/catch` Zygarde."),
     "nihilego": ("As you search the Mirror Zone, a strange, white creature floats across the edge of your vision.\n\n"
                  "Taking a closer look, you spot something resembling a flying jellyfish, with stars adorning its translucent cranium. The creature seems vaguely dangerous, somewhat curious - but more than anything else, it feels _wrong_.\n\n"

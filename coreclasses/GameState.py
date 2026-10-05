@@ -119,6 +119,9 @@ class GameState:
     def getPokedexCount(self) -> int:
         return len(self.pokedex)
 
+    def getFullPokedexCount(self) -> int:
+        return len(self.pokedex) + len(self.queuedPokedex)
+
     def toJson(self):
         jsonObj = {}
         jsonObj["turn"] = self.turn

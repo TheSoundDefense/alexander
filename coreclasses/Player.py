@@ -243,10 +243,9 @@ class BasePlayer:
             professionActionsLeft -= action.professionActionCost
         return professionActionsLeft
 
-    @property
-    def baseMovement(self) -> int:
+    def getBaseMovement(self, gameState: GameState) -> int:
         movement = 6
-        if GameState.load().getPokedexCount() >= 40:
+        if gameState.getPokedexCount() >= 40:
             movement += 1
         if self.getItem('bike'):
             movement += 1
@@ -567,11 +566,12 @@ class BasePlayer:
         self.items = [item for item in self.inventory if item.quantity > 0]
 
     def generateTrainerCard(self) -> Embed:
+        gameState = GameState.load()
         basePlayer = BasePlayer.load(self.discordId)
         location = self.currentTile.getDisplayString()
         specs = ", ".join([t.value for t in self.types])
         spec_string = f"Specializations: {specs}"
-        movement_string = f"Movement(Route): **{self.movement}**({self.routeMovement}) / **{self.baseMovement}**({self.baseRouteMovement})"
+        movement_string = f"Movement(Route): **{self.movement}**({self.routeMovement}) / **{self.getBaseMovement(gameState)}**({self.baseRouteMovement})"
         if self.ride:
             movement_string += " (adjusted for ride pokemon)"
         actions_string = (f"Actions(Professional): **{basePlayer.actionsRemaining}**({basePlayer.professionActionsRemaining})"
@@ -636,9 +636,10 @@ class BasePlayer:
 
         # Create a string for listing available held items (including consumables iff they've been consumed)
         items = [item for item in self.inventory if ItemType.HeldItem in item.types and ItemType.Consumable not in item.types]
-        consumables = self.consumedItems.values()
-        for item in consumables:
-            items = addItem2List(items, item)
+        consumedItems = list(self.consumedItems.values())
+        for consumableList in consumedItems:
+            for item in consumableList:
+                items = addItem2List(items, item)
         items_string = '\n'.join([f"{item.quantity} {item.displayName}" for item in items])
 
         # Create a string for listing level caps (verbose iff the trainer has a handicap)
