@@ -449,10 +449,7 @@ class Pokemon:
 
         # Find the url for the image that will serve as the pokemon's sprite
         if not self.spriteOverride:
-            if self.species not in [ "igglybuff", "milcery", "goldeen", "rotom", "rotom-wash", "rotom-frost"]:
-                sprite_url = f'https://img.pokemondb.net/sprites/home/normal/1x/{self.species}.png'
-            else:
-                sprite_url = f'https://img.pokemondb.net/sprites/home/normal/{self.species}.png'
+            sprite_url = self.spriteImageUrl
         else:
             sprite_url = self.spriteOverride
 
