@@ -110,6 +110,7 @@ class Species:
     name: str
     displayName: str
     defaultSprite: str
+    shinySprite: str
     types: list[EnergyType]
     moves: list[Move]
     weight: float
@@ -175,6 +176,7 @@ class Species:
         jsonObj["name"] = self.name
         jsonObj["displayName"] = self.displayName
         jsonObj["defaultSprite"] = self.defaultSprite
+        jsonObj["shinySprite"] = self.shinySprite
         jsonObj["types"] = [e.value for e in self.types]
         if self.evolvesFrom:
             jsonObj["evolvesFrom"] = self.evolvesFrom
@@ -201,6 +203,7 @@ class Species:
         name = jsonObj["name"]
         displayName = jsonObj["displayName"]
         defaultSprite = jsonObj["defaultSprite"]
+        shinySprite = jsonObj["shinySprite"]
         types = [EnergyType(t) for t in jsonObj["types"]]
         moves = [Move.fromJson(m) for m in jsonObj["moves"]]
         weight = jsonObj["weight"]
@@ -232,6 +235,7 @@ class Species:
         return cls(name=name,
                    displayName=displayName,
                    defaultSprite=defaultSprite,
+                   shinySprite=shinySprite,
                    types=types,
                    evolutions=evolutions,
                    moves=moves,
@@ -315,8 +319,14 @@ class Pokemon:
         return SpeciesMap[self.species].speciesImageUrl
 
     @property
+    def shinyImageUrl(self) -> str:
+        return SpeciesMap[self.species].shinySprite
+
+    @property
     def spriteImageUrl(self) -> str:
         if not self.spriteOverride:
+            if self.shiny:
+                return self.shinyImageUrl
             return self.speciesImageUrl
         return self.spriteOverride
 
