@@ -63,6 +63,7 @@ item_shop_list = [
 
 wilds_shop_list = [
     'apricorn',
+    'tumblestone',
     'black-tumblestone',
     'pink-chunk',
     'iron-chunk',
