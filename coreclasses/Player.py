@@ -847,9 +847,9 @@ class BasePlayer:
             updatedPlayer.addPokemonLevel()
 
         # Whirlpool teleport
-        if gamestate.turn == 5 and updatedPlayer.currentTile.getCoordsString() == '13,7':
+        if 5 <= gamestate.turn <= 9 and updatedPlayer.currentTile.getCoordsString() == '13,7':
             updatedPlayer.currentTile = Tile.fromCoords('6,9')
-        if gamestate.turn == 6 and updatedPlayer.currentTile.getCoordsString() == '6,9':
+        if 5 <= gamestate.turn <= 9 and updatedPlayer.currentTile.getCoordsString() == '6,9':
             updatedPlayer.currentTile = Tile.fromCoords('13,7')
 
         # Update 4-turn battle history and study history
