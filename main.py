@@ -61,9 +61,10 @@ from utils.command import command_handler
 from utils.confirmation import confirmation_message_callback
 from utils.easy_button import easy_button_callback
 from utils.ez_modal import easy_modal_callback
+from utils.hooks import handleHookButtonCallback, hookCallbackRegex
 from utils.message_utils import send_message
 from utils.registry import PlayerRegistry
-from utils.startup import initialize_caches, startup_cleanup, loadWorldData, populateShops
+from utils.startup import initialize_caches, startup_cleanup, loadWorldData, populateShops, registerHooks
 
 bot = Client(intents=Intents.DEFAULT)
 
@@ -2325,6 +2326,18 @@ def autocomplete_consumables(ctx: AutocompleteContext):
     return consumables
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""hooks"""
+
+
+@component_callback(hookCallbackRegex)
+async def hook_button_callback(ctx: ComponentContext):
+    await ctx.defer(edit_origin=True)
+    
+    await handleHookButtonCallback(ctx)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+
 
 
 # Load anything we need from /gamedata.
@@ -2333,6 +2346,9 @@ populateShops()
 
 # Initialize the player and state caches.
 initialize_caches()
+
+# Register hooks.
+registerHooks()
 
 # Any special cleanup.
 startup_cleanup()

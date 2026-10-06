@@ -12,9 +12,11 @@ from coreclasses.Pokemon import Species, SpeciesMap
 from coreclasses.Tile import Tile, WorldMap
 from enums.items import ItemType
 from enums.world import Terrain
+from hooks.test_hook import TestHook
 from info.shops import item_shop, item_shop_list, wilds_shop, wilds_shop_list
 from info.state_files import ALL_STATE_FILES
 from info.world import AltCatchRates, AltSurveyChances, CatchRates, EventFishingChances, FishingChances, MoveNameMap, SearchTable, SurveyChances
+from utils.hooks import registerHook
 from utils.locks import GetFileLock
 from utils.registry import PlayerRegistry
 from utils.state_io import read_state_json, StateCache
@@ -53,6 +55,9 @@ def initialize_caches():
     # Create all the state file paths.
     paths = [Path("gamestate") / filename for filename in ALL_STATE_FILES]
     StateCache.initializeKeys(paths)
+
+def registerHooks():
+    pass
 
 def loadWorldData():
     loadPokedex()
