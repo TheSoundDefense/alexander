@@ -4,6 +4,7 @@ from interactions import Button, ButtonStyle, ComponentContext, component_callba
 
 from utils.cache import lock_handler
 from utils.command import general_exception_handler
+from utils.hooks import hook_handler
 
 # How to Use
 #
@@ -65,6 +66,7 @@ def easy_button_callback(buttonName: str):
         @component_callback(buttonRegex)
         @general_exception_handler
         @lock_handler
+        @hook_handler
         async def wrapper(ctx: ComponentContext):
             match = buttonRegex.match(ctx.custom_id)
             if not match:

@@ -9,6 +9,7 @@ from interactions.client.errors import DiscordError, HTTPException
 from data_private import debug
 from utils.autocomplete import autocomplete_verify
 from utils.cache import lock_handler
+from utils.hooks import hook_handler
 from utils.message_utils import send_message
 
 def sanitize_exception(exception_lines: list[str]) -> str:
@@ -58,6 +59,7 @@ def general_exception_handler(func: Callable):
 def command_handler(func: Callable):
     @general_exception_handler
     @lock_handler
+    @hook_handler
     @autocomplete_verify
     @wraps(func)
     async def wrapper(ctx: InteractionContext, *args, **kwargs):
