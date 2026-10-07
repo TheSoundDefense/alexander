@@ -555,7 +555,7 @@ class BasePlayer:
 
         itemFound = False
         for ownedItem in self.inventory:
-            if ownedItem.name == item.name:
+            if ownedItem.name == item.name and ownedItem.card == item.card:
                 itemFound = True
                 if ownedItem.quantity < item.quantity:
                     raise InsufficientItemException(f"Player only has {ownedItem.quantity} {item.displayName}, but needs {item.quantity}.")
