@@ -99,7 +99,8 @@ class BasePlayer:
                  recentlyStudied: dict[int, str] = None,
                  consumedItems: dict[int, list[Item]] = None,
                  profession2RewardReceived: bool = False,
-                 releaseCount: int = 0):
+                 releaseCount: int = 0,
+                 exCardsBought: int = 0):
         if currency is None:
             currency = {
                 Currency.LeaguePoints: 0,
@@ -194,6 +195,7 @@ class BasePlayer:
         self.consumedItems = consumedItems
         self.profession2RewardReceived = profession2RewardReceived
         self.releaseCount = releaseCount
+        self.exCardsBought = exCardsBought
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):
@@ -1005,6 +1007,7 @@ class BasePlayer:
         if self.profession2RewardReceived:
             jsonObj["profession2RewardReceived"] = self.profession2RewardReceived
         jsonObj["releaseCount"] = self.releaseCount
+        jsonObj["exCardsBought"] = self.exCardsBought
         return jsonObj
     
     @classmethod
@@ -1151,6 +1154,9 @@ class BasePlayer:
         releaseCount = 0
         if 'releaseCount' in jsonObj:
             releaseCount = jsonObj["releaseCount"]
+        exCardsBought = 0
+        if 'exCardsBought' in jsonObj:
+            exCardsBought = jsonObj["exCardsBought"]
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
@@ -1200,7 +1206,8 @@ class BasePlayer:
                    recentlyStudied=recentlyStudied,
                    consumedItems=consumedItems,
                    profession2RewardReceived=profession2RewardReceived,
-                   releaseCount=releaseCount)
+                   releaseCount=releaseCount,
+                   exCardsBought=exCardsBought)
 
 
 class CurrentPlayer(BasePlayer):

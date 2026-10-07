@@ -12,7 +12,8 @@ from coreclasses.Pokemon import Species, SpeciesMap
 from coreclasses.Tile import Tile, WorldMap
 from enums.items import ItemType
 from enums.world import Terrain
-from info.shops import item_shop, item_shop_list, wilds_shop, wilds_shop_list
+from info.pokemon import legendaries, subLegendaries, mythicals, ultraBeasts
+from info.shops import item_shop, item_shop_list, wilds_shop, wilds_shop_list, card_shop, basic_ex_cards
 from info.state_files import ALL_STATE_FILES
 from info.world import AltCatchRates, AltSurveyChances, CatchRates, EventFishingChances, FishingChances, MoveNameMap, SearchTable, SurveyChances
 from utils.locks import GetFileLock
@@ -199,3 +200,27 @@ def populateShops():
             wilds_shop[item] = 5
         else:
             wilds_shop[item] = ItemCatalog[item].wildPointCost
+    cardFile = Path("gamedata") / "card_data.json"
+    with GetFileLock(str(cardFile)):
+        with open(cardFile, "r") as f:
+            cardFile = json.load(f)
+    for code, name in cardFile.items():
+        if name.endswith('-EX'):
+            continue
+        if any(pokemon in name for pokemon in legendaries):
+            continue
+        if any(pokemon in name for pokemon in subLegendaries):
+            continue
+        if any(pokemon in name for pokemon in mythicals):
+            continue
+        if any(pokemon in name for pokemon in ultraBeasts):
+            continue
+        if any(card in name for card in basic_ex_cards):
+            continue
+        if 'Mega ' in name:
+            continue
+        if name.endswith(' BREAK'):
+            card_shop[f"{name} | {code}"] = 1000
+        elif name.endswith(' ex'):
+            card_shop[f"{name} | {code}"] = 2500
+

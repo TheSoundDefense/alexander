@@ -4,9 +4,9 @@ from coreclasses.Action import ShopAction
 from coreclasses.GameState import GameState
 from coreclasses.Item import Item, ItemCatalog
 from coreclasses.Player import BasePlayer, CurrentPlayer
-from enums.items import Shop
+from enums.items import Shop, ItemType
 from enums.messages import CardType
-from info.shops import shopInventory, shopCurrency
+from info.shops import shopInventory, shopCurrency, card_shop
 from info.world import Cities
 from utils.action_guards import execute_single_player_checks, ActionGuard
 from utils.message_utils import error_embed, ReturnField, PlayerMessage, format_list_with_and, unreachable_code_embed, \
@@ -28,6 +28,12 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
     if shop in [Shop.Item, Shop.Card] and currentPlayer.currentTile.getCoordsString() not in Cities:
         return error_embed("There's no store here! You need to be in a city to buy from the Item Market.")
 
+    # Convert cards to the correct item
+    card = ''
+    if shop == Shop.Card:
+        card = item
+        item = 'trading-card'
+
     # Make sure the selected item is a real item
     if item not in ItemCatalog:
         return error_embed(f"We could not find an item with the ID {item}. Please select from the dropdown.")
@@ -36,8 +42,8 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
     specs = ItemCatalog[item]
 
     # Make sure the selected item is actually sold at the selected shop
-    if item not in inventory:
-        return error_embed(f"The {shop.value} does not sell {specs.displayName}. Please select from the dropdown.")
+    if not (item in inventory or card in inventory):
+        return error_embed(f"The {shop.value} does not sell {specs.displayName}s. Please select from the dropdown.")
 
     # Make sure the player has access to the selected shop
     if shop == Shop.Item and currentPlayer.labAssistantLevel < 2:
@@ -45,16 +51,21 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
     if shop == Shop.Card and currentPlayer.teamBreakLevel < 2:
         return error_embed("You must have a Team Break level of 2 or above to access the Card Market.")
 
-    # If the player bought an EX card, make sure they're a high enough break level
-    if item == "EX Voucher" and player.teamBreakLevel < 4:
-        return error_embed(f"You must be at least Team Break level 4 to purchase EX Vouchers.")
+    # If the player bought an ex card, make sure they're a high enough break level
+    if card.endswith(' ex') and player.teamBreakLevel < 4:
+        return error_embed(f"You must be at least Team Break level 4 to purchase ex cards.")
 
     # Figure out the cost
-    cost = quantity * inventory[item]
+    if shop == Shop.Card:
+        cost = quantity * inventory[card]
+        if card.split(' | ')[0].endswith(' ex'):
+            cost += 500 * currentPlayer.exCardsBought
+    else:
+        cost = quantity * inventory[item]
+
 
     # Figure out the discount (MAKE SURE TO LOOK THROUGH THE PROFESSION PROGRESSION TABLE FOR BONUSES)
     discount = 0
-    # Gym 5
     # Ace 6
     # Lab 7
     discountedCost = int(cost * (100 - discount)/100)
@@ -63,11 +74,11 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
     if discountedCost > currentPlayer.currency[currency]:
         return error_embed(f"You don't have enough money! {quantity} {specs.displayName}{'s' if quantity > 1 else ''} "
                            f"cost{'s' if quantity > 1 else ''} {cost} {currency.value} "
-                           f"{'(' + discountedCost + ' ' + currency  + ') ' if discount else ''}"
+                           f"{'(' + discountedCost + ' ' + currency  + 'after discounts) ' if discount else ''}"
                            f"at the {shop.value}. You have {player.currency[currency]} {currency.value}.")
 
     # Create the item being bought
-    itemObj = Item(name=item, quantity=quantity)
+    itemObj = Item(name=item, quantity=quantity, card=card)
     if discount:
         itemObj.untradeableQuantity = quantity
 
@@ -80,12 +91,15 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
     player.save()
 
     # Create an embed to send back to the user
+    card_string = ''
+    if shop == Shop.Card:
+        card_string = f" ({card})"
     resembed = Embed(title="Thank you, please come again",
                      description=f"You're an independent trainer. A big, grown-up *independent* trainer who "
                                  f"does big, grown-up independent trainer things. Like going shopping and not "
                                  f"getting nervous in front of the check out counter.\n\n"
                                  f"That's what you'll say. Is it true?\n\n"
-                                 f"You bought {quantity} {specs.displayName}{'s' if quantity > 1 else ''} "
+                                 f"You bought {quantity} {specs.displayName}{'s' if quantity > 1 else ''}{card_string} "
                                  f"for {discountedCost} {currency.value}.",
                      color=CardType.Trainer)
     resembed.set_thumbnail("https://media.discordapp.net/attachments/1457436938456928431/1555968058202263634/"
@@ -96,9 +110,18 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
     return return_fields
 
 
-def shopInventory4autocomplete(shop: Shop):
-    options = [{'name': f"{ItemCatalog[item].displayName}: {price} {shopCurrency[shop].value}",
-                'value': item,
-                'match_words': clean_and_split(ItemCatalog[item].displayName + ' ' +  str(price))}
-               for item, price in shopInventory[shop].items()]
+def shopInventory4autocomplete(shop: Shop, userid: str = None):
+    options = []
+    for item, price in shopInventory[shop].items():
+        if shop == Shop.Card:
+            itemName = item
+            if item.split(' | ')[0].endswith(' ex'):
+                currentPlayer = CurrentPlayer.load(userid)
+                price += 500 * currentPlayer.exCardsBought
+        else:
+            itemName = ItemCatalog[item].displayName
+        option = {'name': f"{itemName}: {price} {shopCurrency[shop].value}",
+                  'value': item,
+                  'match_words': clean_and_split(itemName + ' ' +  str(price))}
+        options.append(option)
     return options
