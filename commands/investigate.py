@@ -262,7 +262,7 @@ def investigate_backend(userid: str):
 
     confText = ("Investigate actions cannot be undone. If you proceed, all of "
                 "your actions up to this point will be locked in.\n\n"
-                "This action will not give you any Explorer progress.\n\n"
+                "**This action will not give you any Explorer progress.**\n\n"
                 "Do you wish to proceed with this investigation?")
     confMessage = createConfirmationMessage("investigateconfirmation",
                                             confText,

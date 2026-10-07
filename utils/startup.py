@@ -12,7 +12,7 @@ from coreclasses.Pokemon import Species, SpeciesMap
 from coreclasses.Tile import Tile, WorldMap
 from enums.items import ItemType
 from enums.world import Terrain
-from hooks.test_hook import TestHook
+from hooks.profession_prize_hook import ProfessionPrizeHook
 from info.shops import item_shop, item_shop_list, wilds_shop, wilds_shop_list
 from info.state_files import ALL_STATE_FILES
 from info.world import AltCatchRates, AltSurveyChances, CatchRates, EventFishingChances, FishingChances, MoveNameMap, SearchTable, SurveyChances
@@ -57,7 +57,7 @@ def initialize_caches():
     StateCache.initializeKeys(paths)
 
 def registerHooks():
-    pass
+    registerHook(ProfessionPrizeHook)
 
 def loadWorldData():
     loadPokedex()

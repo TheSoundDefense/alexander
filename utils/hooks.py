@@ -5,6 +5,7 @@ import re
 
 from interactions import Button, ButtonStyle, ComponentContext, InteractionContext
 
+from enums.hooks import HookPosition
 from enums.messages import ReturnField
 from info.state_files import HOOKS_STATE_FILE
 from utils.locks import GetStateLock
@@ -19,6 +20,13 @@ class Hook(ABC):
                  dismissedUsers: set[str] = None):
         # A set of users for whom this hook has been dismissed.
         self.dismissedUsers = dismissedUsers if dismissedUsers else set()
+
+    # This indicates if a hook will be triggered before a command, after
+    # a command, or both.
+    @property
+    @abstractmethod
+    def positions(self) -> list[HookPosition]:
+        return [HookPosition.PreCommand, HookPosition.PostCommand]
     
     # This function is the "test" function. If the hook should be
     # triggered, it returns True.
@@ -94,9 +102,11 @@ def registerHook(hookClass):
     AllHooks.append(hookClass)
     HookNames[hookClass.__name__] = hookClass
 
-def _check_hooks(userid: str) -> dict | None:
+def _check_hooks(userid: str, position: HookPosition) -> dict | None:
     for hook in AllHooks:
         hookObj: Hook = hook.load()
+        if position not in hookObj.positions:
+            continue
         if hookObj.userDismissed(userid):
             continue
         if hookObj.check(userid):
@@ -118,14 +128,14 @@ def hook_handler(func: Callable):
     @wraps(func)
     async def wrapper(ctx: InteractionContext, *args, **kwargs):
         userid = str(ctx.author_id)
-        hookMessage = _check_hooks(userid)
+        hookMessage = _check_hooks(userid, HookPosition.PreCommand)
         if hookMessage:
             await _send_message(ctx, hookMessage)
             return
         
         await func(ctx, *args, **kwargs)
 
-        hookMessage = _check_hooks(userid)
+        hookMessage = _check_hooks(userid, HookPosition.PostCommand)
         if hookMessage:
             await _send_message(ctx, hookMessage)
     return wrapper

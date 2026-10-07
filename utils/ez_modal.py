@@ -2,8 +2,9 @@ import re
 
 from interactions import Embed, Modal, ModalContext, modal_callback, ParagraphText, ShortText
 
-from utils.cache import CacheItemLockedException
+from utils.cache import CacheItemLockedException, lock_handler
 from utils.command import general_exception_handler
+from utils.hooks import hook_handler
 
 
 class ModalBuilderException(Exception):
@@ -62,6 +63,8 @@ def easy_modal_callback(modalName: str, *args: str):
 
         @modal_callback(modalRegex)
         @general_exception_handler
+        @lock_handler
+        @hook_handler
         async def wrapper(ctx: ModalContext, **responses):
             edit_origin = not not ctx.message
             await ctx.defer(ephemeral=True,edit_origin=edit_origin)
