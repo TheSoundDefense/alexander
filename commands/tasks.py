@@ -334,11 +334,7 @@ def allOwnedPokemon4autocomplete(userid):
     player = CurrentPlayer.load(userid)
     options = []
     for pkmn in player.team + player.box + player.pendingFromBox:
-        visible = f"{pkmn.nameAndSpecies} lv{pkmn.level} [{', '.join([t.name for t in pkmn.types])}]: {pkmn.registration.value} Pokemon"
-        if pkmn.starter:
-            visible += ', starter'
-        if pkmn.ace:
-            visible += ', ace'
+        visible = pkmn.detailsString
         option = {'name': visible,
                   'value': pkmn.id,
                   'match_words': clean_and_split(visible)}

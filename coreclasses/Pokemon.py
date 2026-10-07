@@ -315,6 +315,18 @@ class Pokemon:
         return self.speciesName
 
     @property
+    def detailsString(self) -> str:
+        details = (f"{self.nameAndSpecies} lv{self.level} [{', '.join([t.name for t in self.types])}]: "
+                   f"{self.registration.value} Pokemon")
+        if self.starter:
+            details += ', starter'
+        if self.ace:
+            details += ', ace'
+        if self.shiny:
+            details += ', shiny'
+        return details
+
+    @property
     def speciesImageUrl(self) -> str:
         return SpeciesMap[self.species].speciesImageUrl
 
