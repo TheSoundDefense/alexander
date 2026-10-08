@@ -500,7 +500,8 @@ class Duel(Battle):
         if self.sender == player.discordId:
             packs = 2
             if breakLevel == 3:
-                if not any([True for a in currentPlayer.queuedActions if a.actionType == ActionType.Duel]):
+                if (not any([True for a in currentPlayer.queuedActions if a.actionType == ActionType.Duel])
+                        or self.resultReports[player.discordId] == ResultReport.Win and player.progressDuelWins == 3):
                     packs += 1
             if breakLevel >= 4:
                 packs += 1
@@ -527,7 +528,12 @@ class Duel(Battle):
                            f"{packs_string}{money_string}{level_string}{stipend_string}")
         else:
             money = 125
-            if player.teamBreakLevel >= 4:
+            packs = 1
+            if breakLevel == 3:
+                if not any([True for a in currentPlayer.queuedActions if a.actionType in [ActionType.Duel, ActionType.DuelReceive]]):
+                    packs += 1
+            if breakLevel >= 4:
+                packs += 1
                 money += 125
 
             if action.result == ResultReport.Win:
@@ -536,7 +542,8 @@ class Duel(Battle):
                 winloss_string = "Bummer that you lost the battle. It wasn't too bad, though."
             else:
                 raise unreachableCodeException()
-            packs_string = "\nYou got a booster pack! Open it and see what you get."
+            packs_string = (f"\nYou got a {packs} pack{'s' if packs > 1 else ''}! "
+                            f"Open {'it' if packs == 1 else 'them'} and see what you get.")
             money_string = f"\nYou got {money} LP for participating!"
             level_string = ""
             description = (f"Well, that was sudden. You didn't expect to get caught up with Team Break today, or "
