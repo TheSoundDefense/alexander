@@ -15,7 +15,7 @@ from commands.battle_management import (battle_backend, respond_backend, cancel_
 from commands.catch import (catch_backend, catch_confirmed, catch_select_slot, catch_select_specialization, catch_status_backend,
                             catchablepokemon4autocomplete, catchesinprogress4autocomplete, pokeballs4autocomplete)
 from commands.challenge import (challenge_backend, complete_gym_challenge_backend, gymchallengers4autocomplete,
-                                plushies4autocomplete)
+                                plushies4autocomplete, challenge_confirmed)
 from commands.craft import craft_backend, available_crafts4autocomplete, mats_in_this_craft4autocomplete
 from commands.evolve import evolve_backend, evolve_chosen_evolution
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lock_all_players_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
@@ -779,6 +779,17 @@ async def challenge(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
 
     return_fields = challenge_backend(userid=str(ctx.author_id))
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("challengeconfirmation")
+async def challenge_callback(ctx: ComponentContext, normalizedCoords: str):
+    await ctx.defer(edit_origin=True)
+
+    coords = normalizedCoords.replace("__",",").replace("_","-")
+    return_fields = challenge_confirmed(userid=str(ctx.author_id),
+                                        challengeCoords=coords)
 
     await process_return_fields(ctx, return_fields)
 
