@@ -534,9 +534,10 @@ def tradeablepkmn4autocomplete(userid: str):
     currentPlayer = CurrentPlayer.load(userid)
     options = []
     for pkmn in currentPlayer.tradePokemon:
-        name = pkmn.nameAndSpecies
+        pkmnInfo = pkmn.detailsString
+        name = pkmnInfo
         value = pkmn.id
-        match_words = clean_and_split(pkmn.nameAndSpecies)
+        match_words = clean_and_split(pkmnInfo)
         options.append({
             "name": name,
             "value": value,
