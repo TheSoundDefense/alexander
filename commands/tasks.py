@@ -71,7 +71,7 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
                 return error_embed(f"You submitted too many Pokemon! Please submit exactly {task.quantity} Pokemon.")
 
         # Make sure there's no repeat pokemon
-        if pokemonList and len(pokemonList) > len(set(pokemonList)):
+        if any(pokemonList.count(x) > 1 for x in pokemonList):
             return error_embed(f"You entered the same Pokemon more than one time! Please submit {task.quantity} "
                                f"different individuals.")
 
