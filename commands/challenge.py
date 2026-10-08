@@ -104,6 +104,11 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
                                    plushie1: Plushie = None, plushie2: Plushie = None, plushie3: Plushie = None):
     player = BasePlayer.load(userid)
 
+    # Make sure there aren't duplicate plushies
+    plushies = [p for p in [plushie1, plushie2, plushie3] if p]
+    if any(plushies.count(x) > 1 for x in plushies):
+        return error_embed("You can't give out two copies of the same plushie!")
+
     # Check to make sure the user actually challenged that gym last turn
     challenge = player.challenge
     if not challenge:
@@ -121,7 +126,6 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
 
     # Award Plushies. Create a CompletedChallengeAction and put it into the player's action queue.
     # Allow for resubmissions of this command to edit the CompletedChallengeAction
-    plushies = [p for p in [plushie1, plushie2, plushie3] if p]
     newAction = CompletedChallengeAction(badge=badge,
                                          result=challenge.result,
                                          turn=challenge.turn + 1,

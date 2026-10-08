@@ -1168,7 +1168,7 @@ class CompletedChallengeAction(PlayerAction):
             # Grant any plushies awarded
             if self.plushies:
                 for plushie in self.plushies:
-                    player.plushies.append(plushie)
+                    player.addItem(Item(name=f"{plushie.name.lower()}-plushie", quantity=1))
 
             # Give the player a heart scale
             player.addItem(Item(name='heart-scale', quantity=1))
