@@ -143,7 +143,7 @@ class Voucher (Item):
                  name: str,
                  quantity: int,
                  untradeableQuantity = 0,
-                 redeemablePool: list = None,):
+                 redeemablePool: list = None):
         self.name = 'voucher'
         self.quantity = quantity
         self.untradeableQuantity = untradeableQuantity
