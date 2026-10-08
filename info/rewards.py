@@ -10,7 +10,7 @@ dexRewardMessages = {0: "Running shoes for enhanced mobility (+1 movement per tu
                      1: "A fishing rod for aid in surveying aquatic biomes",
                      2: "A bicycle for enhanced mobility",
                      3: "A Soothe Bell for aid in befriending pokemon",
-                     4: "A one-time-use voucher to upgrade your bicycle to an Acro or Mach model (use `/bike_voucher`)",
+                     4: "A one-time-use voucher to upgrade your bicycle to an Acro or Mach model (use `/voucher`)",
                      5: "An improved fishing rod for aid in further surveying aquatic biomes",
                      6: "A toolkit for aid in crafting (+1 items per crafting action)",
                      7: "An expansion to your basic taxi subsidy voucher (+1 free taxi ride per turn)",
