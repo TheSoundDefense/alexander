@@ -48,14 +48,6 @@ def voucher_backend(userid: str, voucher: str, reward: str):
     player.save()
 
     # Make a nice embed to confirm success
-    if currentPlayer.level > currentPlayer.pokemonLevel:
-        level_string = "You gained two Bond Levels, and your partners gained two Levels each."
-    elif currentPlayer.level < currentPlayer.pokemonLevel:
-        level_string = "You gained two Trainer Levels."
-    elif currentPlayer.level == currentPlayer.pokemonLevel:
-        level_string = "You gained one Trainer Level and one Bond Level, and your partners gained one Level each."
-    else:
-        return unreachable_code_embed()
     resembed = Embed(title="Ah, yes, of course. Your reward is right over here...",
                      description=f"You redeemed a {vouchEnum.name} Voucher for:\n\n"
                                  f"{items2string(voucherObj.redeemablePool[reward])}",
@@ -64,18 +56,6 @@ def voucher_backend(userid: str, voucher: str, reward: str):
     return_fields = {ReturnField.Embeds: resembed}
 
     return return_fields
-
-
-def opponents_this_turn4autocomplete(userid):
-    gamestate = GameState.load()
-    player = CurrentPlayer.load(userid)
-
-    options = [{'name': opponent_name,
-                'value': opponent_name,
-                'match_words': clean_and_split(opponent_name)}
-               for opponent_name in player.studyableTrainers[gamestate.turn]
-               if opponent_name not in player.recentlyStudied.values()]
-    return options
 
 
 def vouchers4autocomplete(userid):
