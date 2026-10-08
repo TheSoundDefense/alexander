@@ -1988,6 +1988,7 @@ class EvolveAction(PlayerAction):
     def updatePlayer(self, player):
         pkmn: Pokemon = player.getPokemon(self.pkmnId)
         pkmn.species = self.newSpecies
+        pkmn.turnsInParty = 0
         if self.item:
             item = Item(self.item, 1)
             player.removeItem(item)
