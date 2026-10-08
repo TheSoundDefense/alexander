@@ -1329,11 +1329,11 @@ class OpenPackAction(PlayerAction):
 
     @property
     def skippable(self) -> bool:
-        return False
+        return True
 
     @property
     def isActionLocked(self) -> bool:
-        return False
+        return True
 
     @property
     def displayString(self) -> str:
