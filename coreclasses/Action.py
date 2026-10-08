@@ -575,8 +575,9 @@ class DuelAction(PlayerAction):
             player.packsToOpen += 2
             if breakLevel == 3:
                 thisActionIndex = player.queuedActions.index(self)
-                if not any([True for action in player.queuedActions[:thisActionIndex]
-                            if isinstance(action, DuelAction)]):
+                if (not any([True for action in player.queuedActions[:thisActionIndex]
+                            if action.actionType in [DuelAction, DuelReceiveAction]])
+                        or self.result == ResultReport.Win and player.progressDuelWins == 3):
                     player.packsToOpen += 1
             if breakLevel >= 4:
                 player.packsToOpen += 1
@@ -675,6 +676,14 @@ class DuelReceiveAction(PlayerAction):
             player.stipend = True
 
             # Goodies
+            breakLevel = player.teamBreakLevel
+            if breakLevel == 3:
+                thisActionIndex = player.queuedActions.index(self)
+                if not any([True for action in player.queuedActions[:thisActionIndex]
+                            if action.actionType in [DuelAction, DuelReceiveAction]]):
+                    player.packsToOpen += 1
+            if breakLevel >= 4:
+                player.packsToOpen += 1
             player.currency[Currency.LeaguePoints] += 125
             if player.teamBreakLevel >= 4:
                 player.currency[Currency.LeaguePoints] += 125
