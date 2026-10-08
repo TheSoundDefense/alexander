@@ -2683,8 +2683,6 @@ class VoucherAction(PlayerAction):
         if self.voucher == 'bike-voucher' and any(item.name == 'mach-bike' for item in self.reward):
             player.movement += 1
             player.routeMovement += 2
-        elif self.voucher == 'bike-voucher' and any(item.name == 'acro-bike' for item in self.reward):
-            player.movement += 0
 
     def toJson(self) -> dict:
         return {
