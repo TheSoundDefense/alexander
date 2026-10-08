@@ -226,6 +226,6 @@ def populateShops():
             continue
         if name.endswith(' BREAK'):
             card_shop[f"{name} | {code}"] = 1000
-        elif name.endswith(' ex'):
+        elif not name.endswith(' BREAK'):
             card_shop[f"{name} | {code}"] = 2500
 

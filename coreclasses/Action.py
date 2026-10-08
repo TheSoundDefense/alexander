@@ -2464,7 +2464,7 @@ class ShopAction(PlayerAction):
         if self.shop == Shop.Card:
             price = int(self.item.quantity * shopInventory[self.shop][self.item.card])
             price *= (100 - self.discount)/100
-            if self.item.cardName.endswith(' ex'):
+            if not self.item.cardName.endswith(' BREAK'):
                 price = "a small fortune in"
             card_string = f"({self.item.card}) "
         else:
@@ -2482,7 +2482,7 @@ class ShopAction(PlayerAction):
         # Take the paid currency from the trainer's wallet
         if self.shop == Shop.Card:
             price = int(self.item.quantity * shopInventory[self.shop][self.item.card])
-            if self.item.cardName.endswith(' ex'):
+            if not self.item.cardName.endswith(' BREAK'):
                 price += 500 * player.exCardsBought
             price = int(price * (100 - self.discount)/100)
             player.currency[shopCurrency[self.shop]] -= price
@@ -2491,7 +2491,7 @@ class ShopAction(PlayerAction):
                                                             * (100 - self.discount)/100)
 
         # If what they bought was an ex card, raise the price of future ex purchases
-        if self.item.card and self.item.cardName.endswith(' ex'):
+        if self.item.card and not self.item.cardName.endswith(' BREAK'):
             player.exCardsBought += 1
 
     def toJson(self) -> dict:
