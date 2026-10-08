@@ -15,6 +15,7 @@ def getMovementCost(player: CurrentPlayer, destTile: Tile) -> tuple[int, int]:
     routeMovementCost = 0
     isRoute = currentTile.isRoute or destTile.isRoute
     isOceanRoute = currentTile.isOceanRoute or destTile.isOceanRoute
+    acroBike = not not player.getItem("acro-bike")
 
     # If the player is moving to or from a hidden counterpart tile,
     # the movement may be free.
@@ -35,6 +36,8 @@ def getMovementCost(player: CurrentPlayer, destTile: Tile) -> tuple[int, int]:
         if isRoute or (isOceanRoute and player.surf):
             routeMovementCost = 1
 
+    if acroBike:
+        movementCost = max(1, movementCost - 1)
     return (movementCost, routeMovementCost)
 
 def move_backend(userid: str, directionInt: int, forceNormal: bool):
