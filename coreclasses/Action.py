@@ -576,7 +576,7 @@ class DuelAction(PlayerAction):
             if breakLevel == 3:
                 thisActionIndex = player.queuedActions.index(self)
                 if (not any([True for action in player.queuedActions[:thisActionIndex]
-                            if action.actionType in [DuelAction, DuelReceiveAction]])
+                            if action.actionType in [ActionType.Duel, ActionType.DuelReceive]])
                         or self.result == ResultReport.Win and player.progressDuelWins == 3):
                     player.packsToOpen += 1
             if breakLevel >= 4:
@@ -680,7 +680,7 @@ class DuelReceiveAction(PlayerAction):
             if breakLevel == 3:
                 thisActionIndex = player.queuedActions.index(self)
                 if not any([True for action in player.queuedActions[:thisActionIndex]
-                            if action.actionType in [DuelAction, DuelReceiveAction]]):
+                            if action.actionType in [ActionType.Duel, ActionType.DuelReceive]]):
                     player.packsToOpen += 1
             if breakLevel >= 4:
                 player.packsToOpen += 1
