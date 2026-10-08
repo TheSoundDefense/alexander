@@ -52,13 +52,13 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
         return error_embed("You must have a Team Break level of 2 or above to access the Card Market.")
 
     # If the player bought an ex card, make sure they're a high enough break level
-    if card.endswith(' ex') and player.teamBreakLevel < 4:
+    if not card.endswith(' BREAK') and player.teamBreakLevel < 4:
         return error_embed(f"You must be at least Team Break level 4 to purchase ex cards.")
 
     # Figure out the cost
     if shop == Shop.Card:
         cost = quantity * inventory[card]
-        if card.split(' | ')[0].endswith(' ex'):
+        if not card.split(' | ')[0].endswith(' BREAK'):
             cost += 500 * currentPlayer.exCardsBought
     else:
         cost = quantity * inventory[item]
@@ -115,7 +115,7 @@ def shopInventory4autocomplete(shop: Shop, userid: str = None):
     for item, price in shopInventory[shop].items():
         if shop == Shop.Card:
             itemName = item
-            if item.split(' | ')[0].endswith(' ex'):
+            if not item.split(' | ')[0].endswith(' BREAK'):
                 currentPlayer = CurrentPlayer.load(userid)
                 price += 500 * currentPlayer.exCardsBought
         else:

@@ -1,3 +1,5 @@
+from coreclasses.Item import BikeVoucher
+from enums.items import VoucherType
 from enums.pokemon import EnergyType
 
 
@@ -56,4 +58,9 @@ profession_lv2_reward_pkmn = {
     EnergyType.Dragon: ['exeggcute-reward', 'swablu', 'noibat'],
     EnergyType.Dark: ['houndour', 'poochyena', 'purrloin'],
     EnergyType.Fairy: ['swirlix', 'milcery', 'mime-jr-reward']
+}
+
+
+vouchers = {
+    VoucherType.Bike: BikeVoucher
 }

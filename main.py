@@ -41,6 +41,7 @@ from commands.transit import transit_backend, transit_destinations4autocomplete
 from commands.turnend import endturn_backend, endturn_confirmed
 from commands.undo import undo_backend, undo_confirmed
 from commands.use_item import consumables4autocomplete, tms4autocomplete, use_consumable_backend, use_tm_backend
+from commands.voucher import voucher_backend, vouchers4autocomplete, voucher_rewards4autocomplete
 from commands.wallet import wallet_display
 from commands.choose_second_specialization import choose_second_specialization
 from coreclasses.Tile import WorldMap
@@ -398,6 +399,47 @@ async def actions(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
 
     return_fields = my_actions_backend(userid=str(ctx.author_id))
+
+    await process_return_fields(ctx, return_fields, ephemeral=True)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""peek"""
+
+
+@botcmd.subcommand(sub_cmd_name="peek",
+                sub_cmd_description="Spy on your subjects")
+@slash_option(name="player", description="Who are we taking a peek at?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="info_type", description="What would you like to see?",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name='Trainer Card', value='trainercard'),
+                       SlashCommandChoice(name='Battle Card', value='battlecard'),
+                       SlashCommandChoice(name='Profession Card', value='professioncard'),
+                       SlashCommandChoice(name='Trading Cards', value='tcg'),
+                       SlashCommandChoice(name='Actions', value='actions'),
+                       SlashCommandChoice(name='Inventory', value='inventory'),
+                       SlashCommandChoice(name='Wallet', value='wallet')])
+@command_handler
+async def peek(ctx: SlashContext, player: str, info_type: str):
+    await ctx.defer(ephemeral=True)
+
+    if info_type == 'trainercard':
+        return_fields = trainer_card_backend(userid=player, card_type=CardType.Trainer)
+    elif info_type == 'battlecard':
+        return_fields = trainer_card_backend(userid=player, card_type=CardType.Battle)
+    elif info_type == 'professioncard':
+        return_fields = trainer_card_backend(userid=player, card_type=CardType.Profession)
+    elif info_type == 'tcg':
+        return_fields = mycards_backend(userid=player)
+    elif info_type == 'actions':
+        return_fields = my_actions_backend(userid=player)
+    elif info_type == 'inventory':
+        return_fields = inventory_display(userid=player)
+    elif info_type == 'wallet':
+        return_fields = wallet_display(userid=player)
+    else:
+        return_fields = {ReturnField.Message: "Something weird has happened. Contact a bot dev"}
 
     await process_return_fields(ctx, return_fields, ephemeral=True)
 
@@ -830,6 +872,26 @@ async def prize_pokemon(ctx: SlashContext, pokemon: str):
     await ctx.defer(ephemeral=True)
 
     return_fields = professionLv2_reward_backend(userid=str(ctx.author_id), pokemon=pokemon)
+
+    await process_return_fields(ctx, return_fields)
+
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""voucher"""
+
+
+@dtd.subcommand(sub_cmd_name="voucher",
+                sub_cmd_description="Redeem a voucher for a reward")
+@slash_option(name="voucher", description="Which of your vouchers would you like to redeem?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="reward", description="Please choose one of the available rewards",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def voucher(ctx: SlashContext, voucher: str, reward: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = voucher_backend(userid=str(ctx.author_id), voucher=voucher, reward=reward)
 
     await process_return_fields(ctx, return_fields)
 
@@ -2091,6 +2153,7 @@ def autocomplete_currentpokemon(ctx: AutocompleteContext):
 @autocomplete_field(unrated_multi, "opponent_two")
 @autocomplete_field(duel, "opponent")
 @autocomplete_field(third_badge_reward, "trainer")
+@autocomplete_field(peek, "player")
 @autocomplete_handler()
 def autocomplete_trainers(ctx: AutocompleteContext):
     """Fetch a list of all trainers playing Destined to Defend"""
@@ -2356,6 +2419,22 @@ def autocomplete_consumables(ctx: AutocompleteContext):
     consumables = consumables4autocomplete(str(ctx.author_id))
 
     return consumables
+
+@autocomplete_field(voucher, "voucher")
+@autocomplete_handler()
+def autocomplete_vouchers(ctx: AutocompleteContext):
+    """Fetch a list of all the vouchers the player has in their inventory."""
+    vouchers = vouchers4autocomplete(str(ctx.author_id))
+
+    return vouchers
+
+@autocomplete_field(voucher, "reward")
+@autocomplete_handler()
+def autocomplete_voucher_rewards(ctx: AutocompleteContext):
+    """Fetch a list of all the vouchers the player has in their inventory."""
+    rewards = voucher_rewards4autocomplete(ctx.args[0])
+
+    return rewards
 
 # -------------------------------------------------------------------------------------------------------------------- #
 """hooks"""

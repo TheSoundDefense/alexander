@@ -30,3 +30,4 @@ class ActionType(StrEnum):
     Shop = "Shop"
     UseTM = "Use TM"
     UseConsumable = "Use Consumable"
+    Voucher = "Voucher"
