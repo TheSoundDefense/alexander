@@ -2461,9 +2461,18 @@ class ShopAction(PlayerAction):
 
     @property
     def displayString(self) -> str:
+        if self.shop == Shop.Card:
+            price = int(self.item.quantity * shopInventory[self.shop][self.item.card])
+            price *= (100 - self.discount)/100
+            if self.item.cardName.endswith(' ex'):
+                price = "a small fortune in"
+            card_string = f"({self.item.card}) "
+        else:
+            price = int(self.item.quantity * shopInventory[self.shop][self.item.name] * (100 - self.discount)/100)
+            card_string = ''
         return (f"Bought {self.item.quantity} {self.item.displayName}{'s' if self.item.quantity > 1 else ''} "
-                f"from the {self.shop.value} for "
-                f"{int(self.item.quantity * shopInventory[self.shop][self.item.name] * (100 - self.discount)/100)} "
+                f"{card_string} from the {self.shop.value} for "
+                f"{price} "
                 f"{shopCurrency[self.shop].value}")
 
     def updatePlayer(self, player):
@@ -2471,8 +2480,19 @@ class ShopAction(PlayerAction):
         player.addItem(self.item)
 
         # Take the paid currency from the trainer's wallet
-        player.currency[shopCurrency[self.shop]] -= int(self.item.quantity * shopInventory[self.shop][self.item.name]
-                                                        * (100 - self.discount)/100)
+        if self.shop == Shop.Card:
+            price = int(self.item.quantity * shopInventory[self.shop][self.item.card])
+            if self.item.cardName.endswith(' ex'):
+                price += 500 * player.exCardsBought
+            price = int(price * (100 - self.discount)/100)
+            player.currency[shopCurrency[self.shop]] -= price
+        else:
+            player.currency[shopCurrency[self.shop]] -= int(self.item.quantity * shopInventory[self.shop][self.item.name]
+                                                            * (100 - self.discount)/100)
+
+        # If what they bought was an ex card, raise the price of future ex purchases
+        if self.item.card and self.item.cardName.endswith(' ex'):
+            player.exCardsBought += 1
 
     def toJson(self) -> dict:
         return {

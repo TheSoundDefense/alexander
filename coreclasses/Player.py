@@ -99,7 +99,8 @@ class BasePlayer:
                  recentlyStudied: dict[int, str] = None,
                  consumedItems: dict[int, list[Item]] = None,
                  profession2RewardReceived: bool = False,
-                 releaseCount: int = 0):
+                 releaseCount: int = 0,
+                 exCardsBought: int = 0):
         if currency is None:
             currency = {
                 Currency.LeaguePoints: 0,
@@ -194,6 +195,7 @@ class BasePlayer:
         self.consumedItems = consumedItems
         self.profession2RewardReceived = profession2RewardReceived
         self.releaseCount = releaseCount
+        self.exCardsBought = exCardsBought
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):
@@ -555,7 +557,7 @@ class BasePlayer:
 
         itemFound = False
         for ownedItem in self.inventory:
-            if ownedItem.name == item.name:
+            if ownedItem.name == item.name and ownedItem.card == item.card:
                 itemFound = True
                 if ownedItem.quantity < item.quantity:
                     raise InsufficientItemException(f"Player only has {ownedItem.quantity} {item.displayName}, but needs {item.quantity}.")
@@ -847,9 +849,9 @@ class BasePlayer:
             updatedPlayer.addPokemonLevel()
 
         # Whirlpool teleport
-        if gamestate.turn == 5 and updatedPlayer.currentTile.getCoordsString() == '13,7':
+        if 5 <= gamestate.turn <= 9 and updatedPlayer.currentTile.getCoordsString() == '13,7':
             updatedPlayer.currentTile = Tile.fromCoords('6,9')
-        if gamestate.turn == 6 and updatedPlayer.currentTile.getCoordsString() == '6,9':
+        if 5 <= gamestate.turn <= 9 and updatedPlayer.currentTile.getCoordsString() == '6,9':
             updatedPlayer.currentTile = Tile.fromCoords('13,7')
 
         # Update 4-turn battle history and study history
@@ -1005,6 +1007,7 @@ class BasePlayer:
         if self.profession2RewardReceived:
             jsonObj["profession2RewardReceived"] = self.profession2RewardReceived
         jsonObj["releaseCount"] = self.releaseCount
+        jsonObj["exCardsBought"] = self.exCardsBought
         return jsonObj
     
     @classmethod
@@ -1151,6 +1154,9 @@ class BasePlayer:
         releaseCount = 0
         if 'releaseCount' in jsonObj:
             releaseCount = jsonObj["releaseCount"]
+        exCardsBought = 0
+        if 'exCardsBought' in jsonObj:
+            exCardsBought = jsonObj["exCardsBought"]
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
@@ -1200,7 +1206,8 @@ class BasePlayer:
                    recentlyStudied=recentlyStudied,
                    consumedItems=consumedItems,
                    profession2RewardReceived=profession2RewardReceived,
-                   releaseCount=releaseCount)
+                   releaseCount=releaseCount,
+                   exCardsBought=exCardsBought)
 
 
 class CurrentPlayer(BasePlayer):

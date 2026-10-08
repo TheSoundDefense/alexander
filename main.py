@@ -1112,7 +1112,7 @@ async def craft(ctx: SlashContext, item1: str, item2: str, item3: str, item4: st
 """wilds_shop"""
 
 
-@dtd.subcommand(sub_cmd_name="wilds_shop",
+@shop.subcommand(sub_cmd_name="wilds_shop",
                 sub_cmd_description="Go shop at the Wilds Shop")
 @slash_option(name="item", description="What would you like to buy today?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
@@ -1131,7 +1131,7 @@ async def wilds_shop(ctx: SlashContext, item: str, quantity: int = 1):
 """item_market"""
 
 
-@dtd.subcommand(sub_cmd_name="item_market",
+@shop.subcommand(sub_cmd_name="item_market",
                 sub_cmd_description="Go shop at the Item Market")
 @slash_option(name="item", description="What would you like to buy today?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
@@ -1142,6 +1142,23 @@ async def item_market(ctx: SlashContext, item: str, quantity: int = 1):
     await ctx.defer(ephemeral=True)
 
     return_fields = shop_backend(userid=str(ctx.author_id), shop=Shop.Item, item=item, quantity=quantity)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""card_market"""
+
+
+@shop.subcommand(sub_cmd_name="card_market",
+                sub_cmd_description="Buy some power-ups for your partners in Team Break shenanigans")
+@slash_option(name="card", description="What friend would you like to boost?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def card_market(ctx: SlashContext, card: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = shop_backend(userid=str(ctx.author_id), shop=Shop.Card, item=card, quantity=1)
 
     await process_return_fields(ctx, return_fields)
 
@@ -2310,6 +2327,15 @@ def autocomplete_wilds_shop_inventory(ctx: AutocompleteContext):
     """Fetch a list of all the things one can buy from the Wilds Shop."""
 
     items = shopInventory4autocomplete(shop=Shop.Wilds)
+
+    return items
+
+@autocomplete_field(card_market, "card")
+@autocomplete_handler()
+def autocomplete_card_market_inventory(ctx: AutocompleteContext):
+    """Fetch a list of all the cards one can buy from the Card Market."""
+
+    items = shopInventory4autocomplete(shop=Shop.Card, userid=str(ctx.author_id))
 
     return items
 

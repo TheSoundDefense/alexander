@@ -2,10 +2,7 @@ from coreclasses.Item import ItemCatalog
 from enums.items import Shop
 from enums.player import Currency
 
-card_shop = {
-    "BREAK Voucher": 2000,
-    "EX Voucher": 3000
-}
+card_shop = {}
 
 item_shop_list = [
     'destiny-knot',
@@ -63,6 +60,7 @@ item_shop_list = [
 
 wilds_shop_list = [
     'apricorn',
+    'tumblestone',
     'black-tumblestone',
     'pink-chunk',
     'iron-chunk',
@@ -162,3 +160,75 @@ shopCurrency = {
     Shop.Bug: Currency.BugCatcherPoints,
     Shop.Fossil: Currency.ArchaeologicalCredit
 }
+
+basic_ex_cards = [
+    'Chansey ex',
+    'Electabuzz ex',
+    'Hitmonchan ex',
+    'Lapras ex',
+    'Magmar ex',
+    'Mewtwo ex',
+    'Scyther ex',
+    'Sneasel ex',
+    'Aggron ex',
+    'Latias ex',
+    'Latios ex',
+    'Rayquaza ex',
+    'Entei ex',
+    'Raikou ex',
+    'Suicune ex',
+    'Groudon ex',
+    'Kyogre ex',
+    'Regirock ex',
+    'Regice ex',
+    'Registeel ex',
+    'Mr. Mime ex',
+    'Snorlax ex',
+    'Absol ex',
+    'Skarmory ex',
+    'Great Tusk ex',
+    'Iron Treads ex',
+    'Pikachu ex',
+    'Dedenne ex',
+    'Squawkabilly ex',
+    'Esicue ex',
+    'Kangaskhan ex',
+    'Jynx ex',
+    'Iron Valiant ex',
+    'Sandy Shocks ex',
+    'Roaring Moon ex',
+    'Bombirdier ex',
+    'Iron Hands ex',
+    'Iron Leaves ex',
+    'Gouging Fire ex',
+    'Walking Wake ex',
+    'Iron Crown ex',
+    'Iron Boulder ex',
+    'Raging Bolt ex',
+    'Iron Thorns ex',
+    'Scream Tail ex',
+    'Bloodmoon Ursaluna ex',
+    'Orthworm ex',
+    'Durant ex',
+    'Tatsugiri ex',
+    'Cyclizar ex',
+    'Flamigo ex',
+    'Eevee ex',
+    'Veluza ex',
+    'Clefairy ex',
+    'Mimikyu ex',
+    'Dondozo ex',
+    'Bouffalant ex',
+    'Pincurchin ex',
+    'Oricorio ex',
+    'Rotom ex',
+    'Voltorb ex',
+    'Stunfisk ex',
+    'Togedemaru ex',
+    'Zangoose ex',
+    'Sprigatito ex',
+    'Meowth ex',
+    'Morpeko ex',
+    'Fuecoco ex',
+    'Wishiwashi ex'
+]
