@@ -403,6 +403,47 @@ async def actions(ctx: SlashContext):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""peek"""
+
+
+@botcmd.subcommand(sub_cmd_name="peek",
+                sub_cmd_description="Spy on your subjects")
+@slash_option(name="player", description="Who are we taking a peek at?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="info_type", description="What would you like to see?",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name='Trainer Card', value='trainercard'),
+                       SlashCommandChoice(name='Battle Card', value='battlecard'),
+                       SlashCommandChoice(name='Profession Card', value='professioncard'),
+                       SlashCommandChoice(name='Trading Cards', value='tcg'),
+                       SlashCommandChoice(name='Actions', value='actions'),
+                       SlashCommandChoice(name='Inventory', value='inventory'),
+                       SlashCommandChoice(name='Wallet', value='wallet')])
+@command_handler
+async def peek(ctx: SlashContext, player: str, info_type: str):
+    await ctx.defer(ephemeral=True)
+
+    if info_type == 'trainercard':
+        return_fields = trainer_card_backend(userid=player, card_type=CardType.Trainer)
+    elif info_type == 'battlecard':
+        return_fields = trainer_card_backend(userid=player, card_type=CardType.Battle)
+    elif info_type == 'professioncard':
+        return_fields = trainer_card_backend(userid=player, card_type=CardType.Profession)
+    elif info_type == 'tcg':
+        return_fields = mycards_backend(userid=player)
+    elif info_type == 'actions':
+        return_fields = my_actions_backend(userid=player)
+    elif info_type == 'inventory':
+        return_fields = inventory_display(userid=player)
+    elif info_type == 'wallet':
+        return_fields = wallet_display(userid=player)
+    else:
+        return_fields = {ReturnField.Message: "Something weird has happened. Contact a bot dev"}
+
+    await process_return_fields(ctx, return_fields, ephemeral=True)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """players"""
 
 
@@ -2085,6 +2126,7 @@ def autocomplete_currentpokemon(ctx: AutocompleteContext):
 @autocomplete_field(unrated_multi, "opponent_two")
 @autocomplete_field(duel, "opponent")
 @autocomplete_field(third_badge_reward, "trainer")
+@autocomplete_field(peek, "player")
 @autocomplete_handler()
 def autocomplete_trainers(ctx: AutocompleteContext):
     """Fetch a list of all trainers playing Destined to Defend"""
