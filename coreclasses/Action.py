@@ -1199,9 +1199,9 @@ class CompletedChallengeAction(PlayerAction):
         # Add to studyable battles
         if self.turn in player.studyableTrainers:
             if badge_info[self.badge]['leader'] not in player.studyableTrainers[self.turn]:
-                player.studyableTrainers[self.turn + 1].append(badge_info[self.badge]['leader'])
+                player.studyableTrainers[self.turn].append(badge_info[self.badge]['leader'])
         else:
-            player.studyableTrainers[self.turn + 1] = [badge_info[self.badge]['leader']]
+            player.studyableTrainers[self.turn] = [badge_info[self.badge]['leader']]
 
     def toJson(self) -> dict:
         jsonObj = {}
