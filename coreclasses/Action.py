@@ -30,6 +30,9 @@ class PlayerAction(ABC):
         else:
             self.actionId = str(uuid1())
 
+    def __eq__(self, value):
+        return self.actionId == value.actionId
+
     # This is 1 for non-profession actions that cost one of the 4 actions.
     @property
     @abstractmethod
