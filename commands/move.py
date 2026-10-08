@@ -9,9 +9,10 @@ from enums.world import Direction, Terrain
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.message_utils import error_embed
 
-def getMovementCost(player: CurrentPlayer, destTile: Tile) -> tuple[int, bool]:
+def getMovementCost(player: CurrentPlayer, destTile: Tile) -> tuple[int, int]:
     currentTile = player.currentTile
     movementCost = destTile.entryCost
+    routeMovementCost = 0
     isRoute = currentTile.isRoute or destTile.isRoute
     isOceanRoute = currentTile.isOceanRoute or destTile.isOceanRoute
 
@@ -28,17 +29,15 @@ def getMovementCost(player: CurrentPlayer, destTile: Tile) -> tuple[int, bool]:
         elif currentTile.isHidden:
             discoverer = GameState.load().getHiddenBiomeDiscoverer(currentTile.getCoordsString())
         if discoverer == player.discordId:
-            return (0, False)
+            movementCost = 0
 
-    useRoute = False
     if player.routeMovement > 0:
         if isRoute or (isOceanRoute and player.surf):
-            useRoute = True
-            movementCost = 1
+            routeMovementCost = 1
 
-    return (movementCost, useRoute)
+    return (movementCost, routeMovementCost)
 
-def move_backend(userid: str, directionInt: int):
+def move_backend(userid: str, directionInt: int, forceNormal: bool):
     ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction()])
     if not ok:
         return error_embed(err)
@@ -58,9 +57,9 @@ def move_backend(userid: str, directionInt: int):
         destTile = (currentTile.getHiddenNeighbor(direction)
                     if isHidden
                     else currentTile.getNeighbor(direction))
-    movementCost, useRoute = getMovementCost(currentPlayer, destTile)
+    movementCost, routeMovementCost = getMovementCost(currentPlayer, destTile)
 
-    if not useRoute and currentPlayer.totalMovement < movementCost:
+    if not routeMovementCost and currentPlayer.totalMovement < movementCost:
         errEmbed = Embed(title="Not enough movement!",
                          description=(f"Moving to this tile requires {movementCost} movement, "
                                       f"but you only have {currentPlayer.totalMovement} movement."),
@@ -73,7 +72,7 @@ def move_backend(userid: str, directionInt: int):
     routeMovementUsed = 0
     # If this is a route movement, all that gets used is the one
     # route movement.
-    if useRoute:
+    if not forceNormal and 0 < routeMovementCost < movementCost:
         routeMovementUsed = 1
     else:
         # Regular movement gets used first, then the ride bonus, then
@@ -104,16 +103,17 @@ def move_backend(userid: str, directionInt: int):
     # Create the response embed.
     remainingMovement = currentPlayer.movement - movementUsed
     remainingRouteMovement = currentPlayer.routeMovement - routeMovementUsed
+    totalMovementUsed = movementUsed + routeMovementUsed
     trekMessage = ""
-    if movementCost <= 1:
+    if totalMovementUsed <= 1:
         trekMessage = "After a leisurely stroll"
-    elif movementCost == 2:
+    elif totalMovementUsed == 2:
         trekMessage = "After a short walk"
-    elif movementCost == 3:
+    elif totalMovementUsed == 3:
         trekMessage = "After a vigorous hike"
-    elif movementCost == 4:
+    elif totalMovementUsed == 4:
         trekMessage = "After a difficult trek"
-    elif movementCost == 5:
+    elif totalMovementUsed == 5:
         trekMessage = "After an arduous journey"
     else:
         trekMessage = "After an exhausting slog"
@@ -136,9 +136,10 @@ def movedestinations4autocomplete(userid: str):
     # move to the counterpart tile.
     counterpart = currentTile.getCounterpart()
     if counterpart:
-        movementCost, useRoute = getMovementCost(currentPlayer, counterpart)
-        routeStr = "route " if useRoute else ""
-        costString = f"{movementCost} {routeStr}movement"
+        movementCost, routeMovementCost = getMovementCost(currentPlayer, counterpart)
+        costString = f"{movementCost} movement"
+        if 0 < routeMovementCost < movementCost:
+            costString += f" / {routeMovementCost} route movement"
         name = f"{counterpart.getDisplayString()} ({costString})"
         # Some arbitrary value.
         value = 25
@@ -151,9 +152,10 @@ def movedestinations4autocomplete(userid: str):
             "match_words": name.split(" ")
         })
     for direction, neighbor in neighbors:
-        movementCost, useRoute = getMovementCost(currentPlayer, neighbor)
-        routeStr = "route " if useRoute else ""
-        costString = f"{movementCost} {routeStr}movement"
+        movementCost, routeMovementCost = getMovementCost(currentPlayer, neighbor)
+        costString = f"{movementCost} movement"
+        if 0 < routeMovementCost < movementCost:
+            costString += f" / {routeMovementCost} route movement"
         name = f"{direction.name}: {neighbor.getDisplayString()} ({costString})"
         value = direction.value
         if neighbor.isHidden:

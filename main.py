@@ -842,12 +842,18 @@ async def prize_pokemon(ctx: SlashContext, pokemon: str):
                  sub_cmd_description="Travel by foot to a new location.")
 @slash_option(name="destination", description="Which tile are you moving to?",
               opt_type=OptionType.INTEGER, required=True, autocomplete=True)
+@slash_option(name="force_normal_movement", description="Would you like to use normal movement, even if route movement is available?",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes", value="True"),
+                       SlashCommandChoice(name="No", value="False")])
 @command_handler
-async def travel_command(ctx: SlashContext, destination: int):
+async def travel_command(ctx: SlashContext, destination: int, force_normal_movement: str = "False"):
     await ctx.defer(ephemeral=True)
 
+    forceNormal = True if force_normal_movement == "True" else False
     return_fields = move_backend(userid=str(ctx.author_id),
-                                 directionInt=destination)
+                                 directionInt=destination,
+                                 forceNormal=forceNormal)
 
     await process_return_fields(ctx, return_fields)
 
