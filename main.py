@@ -41,6 +41,7 @@ from commands.transit import transit_backend, transit_destinations4autocomplete
 from commands.turnend import endturn_backend, endturn_confirmed
 from commands.undo import undo_backend, undo_confirmed
 from commands.use_item import consumables4autocomplete, tms4autocomplete, use_consumable_backend, use_tm_backend
+from commands.voucher import voucher_backend, vouchers4autocomplete, voucher_rewards4autocomplete
 from commands.wallet import wallet_display
 from commands.choose_second_specialization import choose_second_specialization
 from coreclasses.Tile import WorldMap
@@ -871,6 +872,26 @@ async def prize_pokemon(ctx: SlashContext, pokemon: str):
     await ctx.defer(ephemeral=True)
 
     return_fields = professionLv2_reward_backend(userid=str(ctx.author_id), pokemon=pokemon)
+
+    await process_return_fields(ctx, return_fields)
+
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""voucher"""
+
+
+@dtd.subcommand(sub_cmd_name="voucher",
+                sub_cmd_description="Redeem a voucher for a reward")
+@slash_option(name="voucher", description="Which of your vouchers would you like to redeem?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="reward", description="Please choose one of the available rewards",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def voucher(ctx: SlashContext, voucher: str, reward: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = voucher_backend(userid=str(ctx.author_id), voucher=voucher, reward=reward)
 
     await process_return_fields(ctx, return_fields)
 
@@ -2392,6 +2413,22 @@ def autocomplete_consumables(ctx: AutocompleteContext):
     consumables = consumables4autocomplete(str(ctx.author_id))
 
     return consumables
+
+@autocomplete_field(voucher, "voucher")
+@autocomplete_handler()
+def autocomplete_vouchers(ctx: AutocompleteContext):
+    """Fetch a list of all the vouchers the player has in their inventory."""
+    vouchers = vouchers4autocomplete(str(ctx.author_id))
+
+    return vouchers
+
+@autocomplete_field(voucher, "reward")
+@autocomplete_handler()
+def autocomplete_voucher_rewards(ctx: AutocompleteContext):
+    """Fetch a list of all the vouchers the player has in their inventory."""
+    rewards = voucher_rewards4autocomplete(ctx.args[0])
+
+    return rewards
 
 # -------------------------------------------------------------------------------------------------------------------- #
 """hooks"""

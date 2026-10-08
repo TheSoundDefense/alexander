@@ -8,7 +8,7 @@ from coreclasses.Pokemon import Pokemon, SpeciesMap
 from coreclasses.Tile import Tile
 from enums.actions import ActionType
 from enums.battle import ResultReport
-from enums.items import Badge, Plushie, Shop
+from enums.items import Badge, Plushie, Shop, VoucherType
 from enums.pokemon import EnergyType, PkmnRegStatus
 from enums.player import Currency
 from enums.task import TaskType, TaskDifficulty
@@ -127,6 +127,8 @@ class PlayerAction(ABC):
             return UseTMAction.fromJson(jsonObj)
         if actionType == ActionType.UseConsumable:
             return UseConsumableAction.fromJson(jsonObj)
+        if actionType == ActionType.Voucher:
+            return VoucherAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -2633,3 +2635,76 @@ class UseConsumableAction(PlayerAction):
         return cls(actionId=actionId,
                    turn=turn,
                    consumable=consumable)
+
+
+# Voucher
+
+class VoucherAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 voucher: str,
+                 reward: list[Item],
+                 toRemove: list[Item],
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.voucher = voucher
+        self.reward = reward
+        self.toRemove = toRemove
+        self.actionType = ActionType.Voucher
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        return f"Redeemed a {VoucherType(self.voucher).name} Voucher"
+
+    def updatePlayer(self, player):
+        for item in self.reward:
+            player.addItem(item)
+
+        for item in self.toRemove:
+            player.removeItem(item)
+
+        # QUICK FIX: give player extra movement if they got a mach bike
+        if self.voucher == 'bike-voucher' and any(item.name == 'mach-bike' for item in self.reward):
+            player.movement += 2
+            player.routeMovement += 2
+        elif self.voucher == 'bike-voucher' and any(item.name == 'acro-bike' for item in self.reward):
+            player.movement += 1
+
+    def toJson(self) -> dict:
+        return {
+            "actionType": self.actionType,
+            "actionId": self.actionId,
+            "turn": self.turn,
+            "voucher": self.voucher,
+            "reward": [item.toJson() for item in self.reward],
+            "toRemove": [item.toJson() for item in self.toRemove]
+        }
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        voucher = jsonObj["voucher"]
+        reward = [Item.fromJson(item) for item in jsonObj["reward"]]
+        toRemove = [Item.fromJson(item) for item in jsonObj["toRemove"]]
+        return cls(actionId=actionId,
+                   turn=turn,
+                   voucher=voucher,
+                   reward=reward,
+                   toRemove=toRemove)
