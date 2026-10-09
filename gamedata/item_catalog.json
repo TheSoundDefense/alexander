@@ -5795,5 +5795,14 @@
         "types": [
           "TCGcard"
         ]
+    },
+    "amys-name": {
+        "name": "amys-name",
+        "displayName": "Name: Amelia Condors",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Unique"
+        ]
     }
 }
