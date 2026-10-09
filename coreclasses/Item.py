@@ -184,7 +184,8 @@ class BikeVoucher (Voucher):
         super().__init__(redeemablePool=['mach-bike', 'acro-bike'], name=self.name, quantity=1)
         self.quantity = quantity
         self.untradeableQuantity = untradeableQuantity
-        self.redeemablePool = {"Mach Bike": [Item(name='mach-bike', quantity=1)], "Acro Bike": [Item(name='acro-bike', quantity=1)]}
+        self.redeemablePool = {"Mach Bike": [Item(name='mach-bike', quantity=1, untradeableQuantity=1)],
+                               "Acro Bike": [Item(name='acro-bike', quantity=1, untradeableQuantity=1)]}
 
     def reward(self):
         pass

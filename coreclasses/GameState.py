@@ -29,9 +29,9 @@ class GameState:
         self.uniqueCatchesCaught: list[str] = []
         if "uniqueCatchesCaught" in jsonObj:
             self.uniqueCatchesCaught = jsonObj["uniqueCatchesCaught"]
-        self.bikeRodFixed = False
-        if "bikeRodFixed" in jsonObj:
-            self.bikeRodFixed = jsonObj["bikeRodFixed"]
+        self.newBikesFixed = False
+        if "newBikesFixed" in jsonObj:
+            self.newBikesFixed = jsonObj["newBikesFixed"]
 
     def getTurn(self) -> int:
         return self.turn
@@ -131,7 +131,7 @@ class GameState:
         jsonObj["hiddenDiscoveries"] = self.hiddenDiscoveries.copy()
         jsonObj["uniqueCatchesFound"] = self.uniqueCatchesFound.copy()
         jsonObj["uniqueCatchesCaught"] = self.uniqueCatchesCaught.copy()
-        jsonObj["bikeRodFixed"] = self.bikeRodFixed
+        jsonObj["newBikesFixed"] = self.newBikesFixed
         return jsonObj
     
     def save(self):
