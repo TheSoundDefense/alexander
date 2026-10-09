@@ -18,6 +18,7 @@ from commands.challenge import (challenge_backend, complete_gym_challenge_backen
                                 plushies4autocomplete, challenge_confirmed)
 from commands.craft import craft_backend, available_crafts4autocomplete, mats_in_this_craft4autocomplete
 from commands.evolve import evolve_backend, evolve_chosen_evolution
+from commands.informative import leaderboard_backend
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lock_all_players_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
 from commands.move import move_backend, movedestinations4autocomplete
 from commands.inventory import inventory_display, mycards_backend
@@ -340,6 +341,7 @@ async def second_specialization(ctx: SlashContext, second_type: str):
     return_fields = choose_second_specialization(userid=str(ctx.author_id), second_type=second_type)
     await process_return_fields(ctx, return_fields)
 
+
 # -------------------------------------------------------------------------------------------------------------------- #
 """card"""
 
@@ -477,6 +479,21 @@ async def players(ctx: SlashContext):
     return_fields = players_backend()
 
     await process_return_fields(ctx, return_fields, ephemeral=True)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""leaderboard"""
+
+
+@dtd.subcommand(sub_cmd_name="leaderboard",
+                sub_cmd_description="Check the Ace leaderboard to see who's the acest of Aces")
+@command_handler
+async def leaderboard(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = leaderboard_backend()
+
+    await process_return_fields(ctx, return_fields)
 
 
 # -------------------------------------------------------------------------------------------------------------------- #

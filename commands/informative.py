@@ -1,0 +1,41 @@
+from interactions import Embed
+
+from coreclasses.GameState import GameState
+from coreclasses.Player import BasePlayer, CurrentPlayer
+from enums.messages import ReturnField
+from utils.registry import PlayerRegistry
+
+
+def leaderboard_backend() -> dict:
+    gamestate = GameState.load()
+    registry = PlayerRegistry.load()
+    players = [CurrentPlayer.load(userid) for userid, _ in registry]
+
+    # Sort out anyone who hasn't done any rated battles (to prevent division by 0 errors)
+    players = [player for player in players if player.ratedBattles > 0]
+
+    # Create Ace Standing string
+    players.sort(key=lambda x: x.aceStanding, reverse=True)
+    standing_str = '\n'.join([str(int(player.aceStanding))
+                             + f" {player.playerName[:20]}" for player in players])
+
+    # Create Ace Following string
+    players.sort(key=lambda x: x.aceStanding, reverse=True)
+    following_str = '\n'.join([str(int(player.streamerFollowing))
+                             + f" {player.playerName[:20]}" for player in players])
+
+    # Create winrate string
+    players.sort(key=lambda x: x.ratedBattles, reverse=True)
+    players.sort(key=lambda x: x.ratedWins/x.ratedBattles, reverse=True)
+    winrate_str = '\n'.join([str(int(100*player.ratedWins/player.ratedBattles))
+                             + f"% ({player.ratedWins}/{player.ratedBattles}) {player.playerName[:20]}" for player in players])
+
+    leaderboard = Embed(title='Ace Leaderboard',
+                        description=f'Turn {gamestate.turn}')
+    leaderboard.add_field(name="Standing", value=standing_str, inline=True)
+    leaderboard.add_field(name="Following", value=following_str, inline=True)
+    leaderboard.add_field(name="WR", value=winrate_str, inline=True)
+
+    return_fields = {ReturnField.Embeds: leaderboard}
+
+    return return_fields
