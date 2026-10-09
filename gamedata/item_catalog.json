@@ -5802,7 +5802,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "Unique"
+            "Unique",
+            "KeyItem"
         ]
     }
 }
