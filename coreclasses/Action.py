@@ -10,10 +10,12 @@ from enums.actions import ActionType
 from enums.battle import ResultReport
 from enums.items import Badge, Plushie, Shop, VoucherType
 from enums.pokemon import EnergyType, PkmnRegStatus
-from enums.player import Currency
+from enums.player import Currency, BreakPromotionReq
 from enums.task import TaskType, TaskDifficulty
 from enums.world import Terrain
 from info.gyms import badge_info
+from info.professions import breakTitle
+from info.rewards import vouchers
 from info.shops import shopInventory, shopCurrency
 from info.world import MoveNameMap
 from utils.message_utils import format_list_with_and, unreachableCodeException
@@ -86,6 +88,8 @@ class PlayerAction(ABC):
             return DuelAction.fromJson(jsonObj)
         if actionType == ActionType.DuelReceive:
             return DuelReceiveAction.fromJson(jsonObj)
+        if actionType == ActionType.PromotionDuel:
+            return PromotionDuelAction.fromJson(jsonObj)
         if actionType == ActionType.Move:
             return MoveAction.fromJson(jsonObj)
         if actionType in (ActionType.Survey, ActionType.Fishing):
@@ -615,7 +619,7 @@ class DuelAction(PlayerAction):
         opponent_name = jsonObj["opponentName"]
         turn = jsonObj["turn"]
         battleId = jsonObj["battleId"]
-        result = jsonObj["result"]
+        result = ResultReport(jsonObj["result"])
         free = jsonObj["free"]
         return cls(opponent_id=opponent_id,
                    opponent_name=opponent_name,
@@ -731,6 +735,90 @@ class DuelReceiveAction(PlayerAction):
                    battleId=battleId,
                    result=result,
                    actionId=actionId)
+
+
+# PromotionDuel
+
+class PromotionDuelAction(PlayerAction):
+    def __init__(self,
+                 promotion: BreakPromotionReq,
+                 turn: int,
+                 actionId: str = None,
+                 result: ResultReport = ResultReport.Unreported):
+        super().__init__(turn, actionId)
+        self.promotion = promotion
+        self.result = result
+        self.actionType = ActionType.PromotionDuel
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return True
+
+    @property
+    def isActionLocked(self) -> bool:
+        return True
+
+    @property
+    def displayString(self) -> str:
+        if self.result == ResultReport.Unreported:
+            return f"Challenged a Team Break Admin to a duel for advancement"
+        elif self.result == ResultReport.Win:
+            return f"Got promoted to {breakTitle[self.promotion.value]}"
+        elif self.result == ResultReport.Loss:
+            return f"Lost to a Team Break Admin"
+
+    def updatePlayer(self, player):
+        if self.result != ResultReport.Unreported:
+            # Give out stipend if this is the player's first battle this turn
+            stipend = player.stipendPayout
+            player.currency[Currency.LeaguePoints] += stipend
+            player.stipend = True
+
+            # Add to studyable battles
+            if self.turn in player.studyableTrainers:
+                if "Team Break Admin" not in player.studyableTrainers[self.turn]:
+                    player.studyableTrainers[self.turn].append("Team Break Admin")
+            else:
+                player.studyableTrainers[self.turn] = ["Team Break Admin"]
+
+        # Give them their promotion if they won
+        if self.result == ResultReport.Win:
+            player.breakPromotion = self.promotion
+
+        # Most importantly: the wagered cards
+        if self.result != ResultReport.Win:
+            player.packsToOpen -= self.promotion.value - 2
+
+    def toJson(self) -> dict:
+        return {
+            "actionType": self.actionType,
+            "actionId": self.actionId,
+            "promotion": self.promotion.value,
+            "result": self.result.value,
+            "turn": self.turn,
+        }
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict) -> PromotionDuelAction:
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
+        promotion = BreakPromotionReq(jsonObj["promotion"])
+        result = ResultReport(jsonObj["result"])
+        turn = jsonObj["turn"]
+        return cls(promotion=promotion,
+                   result=result,
+                   turn=turn,
+                   actionId=actionId)
+
 
 # Move
 
