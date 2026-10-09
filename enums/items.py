@@ -27,6 +27,7 @@ class ItemType(StrEnum):
     TypeResistBerry = "Type Resist Berry"
     TypeShard = "Type Shard"
     UltraTierBall = "Ultra Tier Ball"
+    Unique = "Unique"
     Untradeable = "Untradeable"
     WeatherStone = "Weather Stone"
     TCGcard = "Trading Card"

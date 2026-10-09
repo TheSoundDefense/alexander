@@ -22,12 +22,12 @@ from utils.locks import GetFileLock
 from utils.registry import PlayerRegistry
 from utils.state_io import read_state_json, StateCache
 
-def fixBikeRod():
+def fixNewBikes():
     registry = PlayerRegistry.load()
     for userid, _ in registry:
         player = BasePlayer.load(userid)
         for item in player.inventory:
-            if item.name in ["old-rod", "bike"]:
+            if item.name in ["mach-bike", "acro-bike"]:
                 item.untradeableQuantity = item.quantity
         player.save()
 
@@ -36,9 +36,9 @@ def startup_cleanup():
     done on startup.
     """
     gameState = GameState.load()
-    if not gameState.bikeRodFixed:
-        fixBikeRod()
-        gameState.bikeRodFixed = True
+    if not gameState.newBikesFixed:
+        fixNewBikes()
+        gameState.newBikesFixed = True
         gameState.save()
 
 def initialize_caches():

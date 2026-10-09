@@ -3,6 +3,7 @@ from interactions import Embed
 from coreclasses.Action import ChallengeAction, CompletedChallengeAction
 from coreclasses.GameState import GameState
 from coreclasses.Player import BasePlayer, CurrentPlayer
+from coreclasses.Tile import Tile
 from data_private import leader_userids_dict, leader_discordNames_dict
 from enums.actions import ActionType
 from enums.battle import ResultReport
@@ -11,11 +12,11 @@ from enums.messages import CardType
 from info.gyms import badge_info, plushie_dict, badge_level_caps, badge_usable_pokemon
 from info.world import Cities
 from utils.action_guards import execute_single_player_checks, ActionGuard
+from utils.confirmation import createConfirmationMessage
 from utils.message_utils import error_embed, ReturnField, ordinal, PlayerMessage, clean_and_split, format_list_with_and
 from utils.registry import PlayerRegistry
 
-
-def challenge_backend(userid):
+def challenge_checks(userid):
     Player = BasePlayer.load(userid)
     currentPlayer = CurrentPlayer.load(userid)
     gamestate = GameState.load()
@@ -24,37 +25,75 @@ def challenge_backend(userid):
                                                     ActionGuard.ActionsRemaining,
                                                     ActionGuard.MidAction()])
     if not ok:
-        return error_embed(err)
+        return False, err
     
     # Gyms can't be challenged on the first or final turns
     if gamestate.turn == 1:
-        return error_embed("The gyms aren't open yet! Gym leaders will start taking challenges on turn 2.")
+        return False, ("The gyms aren't open yet! Gym leaders will start taking challenges on turn 2.")
     if gamestate.turn == 20:
-        return error_embed("The registration desk has closed for the end of the season. We apologize for the "
-                           "inconvenience.")
+        return False, ("The registration desk has closed for the end of the season. We apologize for the "
+                       "inconvenience.")
 
     # Make sure the user hasn't already signed up for a challenge this turn
     if any([a for a in Player.queuedActions if isinstance(a, ChallengeAction)]):
-        return error_embed("***Another*** one?!\n"
-                           "You've already challenged one gym this turn -- that's the most you "
-                           "can possibly do. Please wait until next turn to challenge more.")
+        return False, ("***Another*** one?!\n"
+                       "You've already challenged one gym this turn -- that's the most you "
+                       "can possibly do. Please wait until next turn to challenge more.")
 
     # Figure out what tile the user is on
     tile = currentPlayer.currentTile
     if tile.getCoordsString() in Cities.keys():
         badge = [badge for badge in badge_info if badge_info[badge]['city'] == Cities[tile.getCoordsString()]][0]
     else:
-        return error_embed("Challenge? Challenge what gym?\n"
-                           "There's no gym around here, not for miles. Head to a city and try again.")
+        return False, ("Challenge? Challenge what gym?\n"
+                       "There's no gym around here, not for miles. Head to a city and try again.")
 
     # Make sure this isn't a gym the user has already beaten (unless they have 8 badges in which case they can rematch)
     if badge in currentPlayer.badges and Player.gymTrainerLevel < 8:
-        return error_embed("You already have this gym's badge! What are you challenging them again for?")
+        return False, ("You already have this gym's badge! What are you challenging them again for?")
 
     # Warn the player off if they have a pending challenge against this gym leader
     if Player.challenge and badge == Player.challenge.badge and Player.challenge.result == ResultReport.Unreported:
-        return error_embed("You haven't lost yet! Don't register for your next badge until your current challenge "
-                           "to this gym is over.")
+        return False, ("You haven't lost yet! Don't register for your next badge until your current challenge "
+                       "to this gym is over.")
+
+    return True, ""
+
+def challenge_backend(userid):
+    ok, err = challenge_checks(userid)
+    if not ok:
+        return error_embed(err)
+
+    challengeCoords = CurrentPlayer.load(userid).currentTile.getCoordsString()
+    normalizedCoords = challengeCoords.replace(",","__").replace("-","_")
+
+    confText = ("This Gym Challenge cannot be undone. If you challenge this "
+                "Gym, all the actions you have taken up to this point will "
+                "be locked in.\n\n"
+                "Are you sure you want to challenge this Gym?")
+    message = createConfirmationMessage("challengeconfirmation",
+                                        confText,
+                                        normalizedCoords)
+    return message
+
+
+def challenge_confirmed(userid, challengeCoords: str):
+    ok, err = challenge_checks(userid)
+    if not ok:
+        return error_embed(err)
+
+    Player = BasePlayer.load(userid)
+    currentPlayer = CurrentPlayer.load(userid)
+    gamestate = GameState.load()
+
+    # Figure out what tile the user is on
+    tile = Tile.fromCoords(challengeCoords)
+    if tile != currentPlayer.currentTile:
+        return error_embed("You seem to have moved since attempting this "
+                           "challenge action. The challenge has been "
+                           "cancelled.")
+
+    badge = [badge for badge in badge_info if badge_info[badge]['city'] == Cities[tile.getCoordsString()]][0]
 
     # Create a ChallengeAction and add it to the player's queue
     Action = ChallengeAction(badge=badge,
