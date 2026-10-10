@@ -60,6 +60,10 @@ def promotion_duel_backend(userid):
                            f"{"don't have a single one" if currentPlayer.packsToOpen == 0
                            else "only have " + str(wager)}.")
 
+    # Make sure the player is at least level 3
+    if currentPlayer.teamBreakLevel < 3:
+        return error_embed("You're not ready for an admin yet! Get to Team Break level 3 first.")
+
     # Make sure the player isn't already max level
     if breakLevel >= 8:
         return error_embed("You're already the boss, the fattest of cats! Just kick back, smoke your candy "
@@ -176,7 +180,7 @@ def breakchallengers4autocomplete() -> list[dict]:
             levelText = f"Promotion to Break level {action.promotion.value}: {breakTitle[action.promotion.value]}"
             name = f"{player.playerName} ({player.discordName}) - {levelText}"
             value = player.discordId
-            if player.challenge.result == ResultReport.Unreported:
+            if action.result == ResultReport.Unreported:
                 options.append({
                     "name": name,
                     "value": action.actionId + ' | ' + value,
