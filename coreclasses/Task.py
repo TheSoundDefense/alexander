@@ -1,9 +1,7 @@
 from interactions import Embed
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from copy import deepcopy
 import uuid
-import json
 
 from coreclasses.Item import Item
 from coreclasses.Tile import WorldMap

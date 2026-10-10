@@ -88,13 +88,24 @@ def my_actions_backend(userid):
     if not ok:
         return error_embed(errMessage)
     player = BasePlayer.load(userid)
+    currentPlayer = CurrentPlayer.load(userid)
     if not player.queuedActions:
         acts = "You have not taken any actions this turn."
     else:
         acts = '\n'.join([action.displayString for action in player.queuedActions])
-    actionsLeft = f"Actions remaining: {player.actionsRemaining}"
+    actionsLeft = (f"{player.actionsRemaining + player.professionActionsRemaining}/"
+                   f"{player.baseActions + player.baseProfessionActions} total actions remaining\n"
+                   f"{player.professionActionsRemaining}/{player.baseProfessionActions} professional actions remaining\n")
+    if currentPlayer.freeCrafts:
+        actionsLeft += f"{currentPlayer.freeCrafts} free crafts remaining\n"
+    if currentPlayer.freeExplores:
+        actionsLeft += f"{currentPlayer.freeExplores} free full survey or search actions remaining\n"
+    if currentPlayer.freeSearches:
+        actionsLeft += f"{currentPlayer.freeSearches} free search actions remaining\n"
     # movementLeft = f"Movement remaining: {player.getCurrentPlayer().movement}"
-    return {ReturnField.Message: f"Your actions this turn:\n\n{acts}\n\n{actionsLeft}"}  # \n{movementLeft}"
+    message = (f"Your actions this turn:\n\n{acts}\n\n"
+               f"{actionsLeft}")
+    return {ReturnField.Message: message}  # \n{movementLeft}"
 
 
 def players_backend():

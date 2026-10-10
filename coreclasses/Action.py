@@ -2577,7 +2577,8 @@ class CraftAction(PlayerAction):
             "turn": self.turn,
             "created": self.created,
             "used": [mat.toJson() for mat in self.used],
-            "cost": self.cost}
+            "cost": self.cost,
+            "free": self.free}
 
     @classmethod
     def fromJson(cls, jsonObj: dict):
@@ -2586,11 +2587,13 @@ class CraftAction(PlayerAction):
         created = jsonObj["created"]
         used = [Item.fromJson(mat) for mat in jsonObj["used"]]
         cost = jsonObj["cost"]
+        free = jsonObj["free"]
         return cls(actionId=actionId,
                    turn=turn,
                    created=created,
                    used=used,
-                   cost=cost)
+                   cost=cost,
+                   free=free)
 
 
 # Shop
