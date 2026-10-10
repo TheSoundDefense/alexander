@@ -176,7 +176,7 @@ def breakchallengers4autocomplete() -> list[dict]:
             levelText = f"Promotion to Break level {action.promotion.value}: {breakTitle[action.promotion.value]}"
             name = f"{player.playerName} ({player.discordName}) - {levelText}"
             value = player.discordId
-            if player.challenge.result == ResultReport.Unreported:
+            if action.result == ResultReport.Unreported:
                 options.append({
                     "name": name,
                     "value": action.actionId + ' | ' + value,
