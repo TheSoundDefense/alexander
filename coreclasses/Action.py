@@ -1399,6 +1399,9 @@ class RewardPokemonAction(PlayerAction):
     def updatePlayer(self, player):
         # Grant the pokemon that was earned as a prize
         if self.pokemon:
+            # The Pokemon's level should be set here, to the trainer's
+            # current level, because it may have retroactively changed.
+            self.pokemon.level = player.level
             if len([True for pkmn in player.team if pkmn.registration == PkmnRegStatus.Battle]) < 6:
                 player.team.append(self.pokemon)
             else:
@@ -1567,6 +1570,9 @@ class CatchAction(PlayerAction):
                               if not not b}
         # Add the Pokemon, if it was caught.
         if self.caughtPokemon:
+            # The Pokemon's level should be set here, to the trainer's
+            # current level, because it may have retroactively changed.
+            self.caughtPokemon.level = player.level
             if self.caughtPokemon.registration == PkmnRegStatus.Battle:
                 if player.openBattlePartySlots > 0:
                     player.team.append(self.caughtPokemon)
@@ -2130,6 +2136,9 @@ class EvolveAction(PlayerAction):
         for move in self.newMoves:
             pkmn.learnMove(move)
         if self.shedinja:
+            # The Shedinja's level should be set here, to the Pokemon's
+            # current level, because it may have retroactively changed.
+            self.shedinja.level = pkmn.level
             player.team.append(self.shedinja)
 
     def toJson(self) -> dict:
