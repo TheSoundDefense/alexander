@@ -3,6 +3,7 @@ from enum import auto, StrEnum
 from random import randint
 from uuid import uuid1
 
+from coreclasses.GameState import GameState
 from coreclasses.Item import Item, ItemCatalog
 from coreclasses.Pokemon import Pokemon, SpeciesMap
 from coreclasses.Tile import Tile
@@ -1710,6 +1711,18 @@ class TaskAction(PlayerAction):
         if self.difficulty == TaskDifficulty.Advanced:
             player.advancedTasksCompleted.append(self.taskId)
 
+        # Turn 4 update: tasks now give free crafts and free exploration actions on completion
+        if GameState.load().turn >= 4:
+            freeCrafts = 1
+            if player.labAssistantLevel >= 3:
+                freeCrafts += 1
+            if player.labAssistantLevel >= 6:
+                freeCrafts += 1
+
+            player.freeCrafts += freeCrafts
+            if player.labAssistantLevel >= 3:
+                player.freeExplores += 1
+
     def toJson(self) -> dict:
         jsonObj = {}
         jsonObj["actionType"] = self.actionType
@@ -2503,15 +2516,19 @@ class CraftAction(PlayerAction):
                  created: list[str],
                  used: list[Item],
                  cost: int,
+                 free: bool = False,
                  actionId: str = None):
         super().__init__(turn, actionId)
         self.created = created
         self.used = used
         self.cost = cost
+        self.free = free
         self.actionType = ActionType.Craft
 
     @property
     def actionCost(self) -> int:
+        if self.free:
+            return 0
         return 1
 
     @property
@@ -2532,11 +2549,15 @@ class CraftAction(PlayerAction):
 
     def updatePlayer(self, player):
         # Raise the player's Trainer Level
-        player.level += 1
+        if not self.free:
+            player.level += 1
 
         # Put the created items into the trainer's inventory
         for item in self.created:
-            itemObj = Item(name=item, quantity=1)
+            if ' | untradeable' in item:
+                itemObj = Item(name=item.split(' | ')[0], quantity=1, untradeableQuantity=1)
+            else:
+                itemObj = Item(name=item, quantity=1)
             player.addItem(itemObj)
 
         # Take the used mats out of the trainer's inventory
@@ -2545,6 +2566,9 @@ class CraftAction(PlayerAction):
 
         # Subtract the cost (and give the refund if applicable)
         player.currency[Currency.LeaguePoints] -= self.cost
+
+        # If this was a free craft, reduce the player's remaining free crafts
+        player.freeCrafts -= len(self.created)
 
     def toJson(self) -> dict:
         return {

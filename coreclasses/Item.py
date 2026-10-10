@@ -39,6 +39,10 @@ class Item:
     def displayName(self) -> str:
         if self.name == 'trading-card':
             return self.card
+        if ItemType.TM in self.types and self.quantity == self.untradeableQuantity:
+            name = ItemCatalog[self.name].displayName
+            name.replace('TM', 'untradeable TM')
+            return name
         return ItemCatalog[self.name].displayName
 
     @property

@@ -100,7 +100,10 @@ class BasePlayer:
                  consumedItems: dict[int, list[Item]] = None,
                  profession2RewardReceived: bool = False,
                  releaseCount: int = 0,
-                 exCardsBought: int = 0):
+                 exCardsBought: int = 0,
+                 freeCrafts: int = 0,
+                 freeExplores: int = 0,
+                 freeSearches: int = 0):
         if currency is None:
             currency = {
                 Currency.LeaguePoints: 0,
@@ -196,6 +199,9 @@ class BasePlayer:
         self.profession2RewardReceived = profession2RewardReceived
         self.releaseCount = releaseCount
         self.exCardsBought = exCardsBought
+        self.freeCrafts = freeCrafts
+        self.freeExplores = freeExplores
+        self.freeSearches = freeSearches
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):
@@ -883,6 +889,9 @@ class BasePlayer:
             updatedPlayer.team.append(pkmn)
         updatedPlayer.pendingFromBox = []
 
+        # Clear the player's unused free craft actions
+        updatedPlayer.freeCrafts = 0
+
         # Finally, return this player.
         return updatedPlayer
 
@@ -1016,7 +1025,14 @@ class BasePlayer:
         if self.profession2RewardReceived:
             jsonObj["profession2RewardReceived"] = self.profession2RewardReceived
         jsonObj["releaseCount"] = self.releaseCount
-        jsonObj["exCardsBought"] = self.exCardsBought
+        if self.exCardsBought:
+            jsonObj["exCardsBought"] = self.exCardsBought
+        if self.freeCrafts:
+            jsonObj["freeCrafts"] = self.freeCrafts
+        if self.freeExplores:
+            jsonObj["freeExplores"] = self.freeExplores
+        if self.freeSearches:
+            jsonObj["freeSearches"] = self.freeSearches
         return jsonObj
     
     @classmethod
@@ -1166,6 +1182,15 @@ class BasePlayer:
         exCardsBought = 0
         if 'exCardsBought' in jsonObj:
             exCardsBought = jsonObj["exCardsBought"]
+        freeCrafts = 0
+        if 'freeCrafts' in jsonObj:
+            freeCrafts = jsonObj["freeCrafts"]
+        freeExplores = 0
+        if 'freeExplores' in jsonObj:
+            freeExplores = jsonObj["freeExplores"]
+        freeSearches = 0
+        if 'freeSearches' in jsonObj:
+            freeSearches = jsonObj["freeSearches"]
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
@@ -1216,7 +1241,10 @@ class BasePlayer:
                    consumedItems=consumedItems,
                    profession2RewardReceived=profession2RewardReceived,
                    releaseCount=releaseCount,
-                   exCardsBought=exCardsBought)
+                   exCardsBought=exCardsBought,
+                   freeCrafts=freeCrafts,
+                   freeExplores=freeExplores,
+                   freeSearches=freeSearches)
 
 
 class CurrentPlayer(BasePlayer):
