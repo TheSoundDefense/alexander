@@ -199,23 +199,24 @@ class NormalBattleAction(PlayerAction):
                 if not player.getActionByType([ActionType.RatedBattle]):
                     player.aceStanding += self.aceStanding_inc
                 else:
-                    thisActionIndex = player.queuedActions.index(self)
-                    startIndex = 0
-                    promotedThisTurn = False
                     aceAction = player.getActionByType([ActionType.RatedBattle])
-                    aceBattlesToLevel2 = [battles for battles, level in aceBattles2Level.items() if level == 2][0]
-                    aceWinsToLevel2 = [battles for battles, level in aceWins2Level.items() if level == 2][0]
-                    if player.ratedBattles == aceBattlesToLevel2:
-                        promotedThisTurn = True
-                    else:
-                        if player.ratedWins == aceWinsToLevel2 and aceAction.result == ResultReport.Win:
+                    if aceAction.result != ResultReport.Unreported:
+                        thisActionIndex = player.queuedActions.index(self)
+                        startIndex = 0
+                        promotedThisTurn = False
+                        aceBattlesToLevel2 = [battles for battles, level in aceBattles2Level.items() if level == 2][0]
+                        aceWinsToLevel2 = [battles for battles, level in aceWins2Level.items() if level == 2][0]
+                        if player.ratedBattles == aceBattlesToLevel2:
                             promotedThisTurn = True
-                    if promotedThisTurn:
-                        startIndex = player.queuedActions.index(aceAction)
-                    if (player.actionCount([ActionType.NormalBattle, ActionType.NormalMultiBattle],
-                                           startIndex, thisActionIndex) < 2
-                            and self in player.queuedActions[startIndex:]):
-                        player.aceStanding += self.aceStanding_inc
+                        else:
+                            if player.ratedWins == aceWinsToLevel2 and aceAction.result == ResultReport.Win:
+                                promotedThisTurn = True
+                        if promotedThisTurn:
+                            startIndex = player.queuedActions.index(aceAction)
+                        if (player.actionCount([ActionType.NormalBattle, ActionType.NormalMultiBattle],
+                                               startIndex, thisActionIndex) < 2
+                                and self in player.queuedActions[startIndex:]):
+                            player.aceStanding += self.aceStanding_inc
             elif player.aceTrainerLevel > 2:
                 player.aceStanding += self.aceStanding_inc
 
@@ -323,23 +324,24 @@ class NormalMultiBattleAction(PlayerAction):
                 if not player.getActionByType([ActionType.RatedBattle]):
                     player.aceStanding += self.aceStanding_inc
                 else:
-                    thisActionIndex = player.queuedActions.index(self)
-                    startIndex = 0
-                    promotedThisTurn = False
                     aceAction = player.getActionByType([ActionType.RatedBattle])
-                    aceBattlesToLevel2 = [battles for battles, level in aceBattles2Level.items() if level == 2][0]
-                    aceWinsToLevel2 = [battles for battles, level in aceWins2Level.items() if level == 2][0]
-                    if player.ratedBattles == aceBattlesToLevel2:
-                        promotedThisTurn = True
-                    else:
-                        if player.ratedWins == aceWinsToLevel2 and aceAction.result == ResultReport.Win:
+                    if aceAction.result != ResultReport.Unreported:
+                        thisActionIndex = player.queuedActions.index(self)
+                        startIndex = 0
+                        promotedThisTurn = False
+                        aceBattlesToLevel2 = [battles for battles, level in aceBattles2Level.items() if level == 2][0]
+                        aceWinsToLevel2 = [battles for battles, level in aceWins2Level.items() if level == 2][0]
+                        if player.ratedBattles == aceBattlesToLevel2:
                             promotedThisTurn = True
-                    if promotedThisTurn:
-                        startIndex = player.queuedActions.index(aceAction)
-                    if (player.actionCount([ActionType.NormalBattle, ActionType.NormalMultiBattle],
-                                           startIndex, thisActionIndex) < 2
-                            and self in player.queuedActions[startIndex:]):
-                        player.aceStanding += self.aceStanding_inc
+                        else:
+                            if player.ratedWins == aceWinsToLevel2 and aceAction.result == ResultReport.Win:
+                                promotedThisTurn = True
+                        if promotedThisTurn:
+                            startIndex = player.queuedActions.index(aceAction)
+                        if (player.actionCount([ActionType.NormalBattle, ActionType.NormalMultiBattle],
+                                               startIndex, thisActionIndex) < 2
+                                and self in player.queuedActions[startIndex:]):
+                            player.aceStanding += self.aceStanding_inc
             elif player.aceTrainerLevel > 2:
                 player.aceStanding += self.aceStanding_inc
 
