@@ -319,7 +319,7 @@ class Pokemon:
         return hash(frozenset(self.toJson().items()))
 
     def __eq__(self, another):
-        return self.toJson() == another.toJson()
+        return self.id == another.id
 
     @property
     def displayName(self) -> str:
