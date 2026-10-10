@@ -83,7 +83,7 @@ def getPokemonLevel(currentPlayer: CurrentPlayer, ball: str) -> int:
     if ball in ["nest-ball", "level-ball"]:
         lowestLevel = min([p.level for p in currentPlayer.team])
         return max(1, lowestLevel - 5)
-    return currentPlayer.pokemonLevel
+    return currentPlayer.level
 
 def catch_checks(userid: str, pokemon: str, ball: str):
     checks = [
