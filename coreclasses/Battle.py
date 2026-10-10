@@ -507,7 +507,7 @@ class Duel(Battle):
                 packs += 1
 
             money = 250
-            if player.teamBreakLevel >= 4:
+            if currentPlayer.teamBreakLevel >= 4:
                 money += 250
             if action.free:
                 money += 100
