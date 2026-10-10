@@ -32,7 +32,7 @@ from commands.survey import fishing_backend, fishing_confirmed, fishingtiles4aut
 from commands.tasks import (turn_in_task_backend, create_survey_search_task_backend, create_catch_task_backend,
                             create_craft_task_backend, availableTasks4autocomplete, allOwnedPokemon4autocomplete,
                             allItems4autocomplete, allTiles4autocomplete, allTerrains4autocomplete)
-from commands.team_break import open_pack_backend
+from commands.team_break import open_pack_backend, promotion_duel_backend, complete_promotion_duel_backend, breakchallengers4autocomplete
 from commands.trade import (trade_item_backend, trade_item_confirmed, trade_money_backend, trade_money_confirmed, trade_pokemon_backend,
                             trade_pokemon_confirmed, receive_pokemon_backend, receive_pokemon_confirmed, receive_pokemon_rejected,
                             tradeableitems4autocomplete, trade_card_backend, trade_card_confirmed, tradeablecards4autocomplete,
@@ -47,7 +47,7 @@ from commands.choose_second_specialization import choose_second_specialization
 from coreclasses.Tile import WorldMap
 from data_private import (gm_userid, cogm_userids, private_bot_token, leader_alerts_channel, leader_userids_dict,
                           gm_alerts_channel, announcements_channel, lab_assistant_alerts_channel, players_role,
-                          backup_admin_userids, developer_ids)
+                          backup_admin_userids, developer_ids, break_admin_alerts_channel, break_admin_userids)
 from enums.battle import BattleType
 from enums.items import Badge, Plushie, Shop
 from enums.messages import CardType, ReturnField
@@ -134,6 +134,18 @@ def is_gym_leader():
     return check
 
 
+def is_break_admin():
+    """This command may only be ran by an admin or Break Admin."""
+
+    async def check(ctx: BaseContext) -> bool:
+        return (ctx.author_id in break_admin_userids or
+                ctx.author_id in cogm_userids or
+                ctx.author_id in backup_admin_userids or
+                ctx.author_id == gm_userid)
+
+    return check
+
+
 def is_developer():
     """This command may only be ran by a developer or admin."""
 
@@ -190,6 +202,14 @@ async def process_return_fields(ctx: InteractionContext, return_fields: dict, ep
         leaderMessages = return_fields[ReturnField.LeaderMessages]
         channel = bot.get_channel(leader_alerts_channel)
         for message in leaderMessages:
+            await channel.send(content=message.playerMessage,
+                               components=message.playerComponents,
+                               embeds=message.playerEmbeds)
+
+    if ReturnField.BreakAdminMessages in return_fields:
+        breakAdminMessages = return_fields[ReturnField.BreakAdminMessages]
+        channel = bot.get_channel(break_admin_alerts_channel)
+        for message in breakAdminMessages:
             await channel.send(content=message.playerMessage,
                                components=message.playerComponents,
                                embeds=message.playerEmbeds)
@@ -764,6 +784,48 @@ async def leader_ratedBattle_input(ctx: SlashContext, player_won: str, player_mo
         player_won = False
 
     return_fields = leader_rated_input_backend(player_won=player_won, player_mons_left=player_mons_left)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""promotion_duel"""
+
+
+@battle.subcommand(sub_cmd_name="promotion_duel",
+                   sub_cmd_description="Take on a Break Admin in a battle for a promotion.")
+@command_handler
+async def promotion_duel(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = promotion_duel_backend(userid=str(ctx.author_id))
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""complete_promotion_duel"""
+
+
+@base_admin_command.subcommand(sub_cmd_name="complete_promotion_duel",
+                               sub_cmd_description="Award a promotion if the player won it")
+@slash_option(name="challenge", description="Which duel challenge are you addressing?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="success", description="Will you award them a promotion?",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name="Yes, they succeeded", value="True"),
+                       SlashCommandChoice(name="No, they didn't succeed", value="False")])
+@check(is_break_admin())
+@command_handler
+async def complete_promotion_duel(ctx: SlashContext, challenge: str, success: str):
+    await ctx.defer(ephemeral=True)
+
+    if success == 'True':
+        success = True
+    else:
+        success = False
+    return_fields = complete_promotion_duel_backend(challengeId=challenge,
+                                                    success=success)
 
     await process_return_fields(ctx, return_fields)
 
@@ -2446,6 +2508,14 @@ def autocomplete_voucher_rewards(ctx: AutocompleteContext):
     rewards = voucher_rewards4autocomplete(ctx.args[0])
 
     return rewards
+
+@autocomplete_field(complete_promotion_duel, "challenge")
+@autocomplete_handler()
+def autocomplete_promotion_duel_challenges(ctx: AutocompleteContext):
+    """Fetch a list of all the challenges that have come in for promotion duels so far this turn."""
+    challenges = breakchallengers4autocomplete()
+
+    return challenges
 
 # -------------------------------------------------------------------------------------------------------------------- #
 """hooks"""

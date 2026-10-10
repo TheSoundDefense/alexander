@@ -17,6 +17,7 @@ class ReturnField(StrEnum):
     OtherPlayerMessages = "playerMessages"
     AdminMessages = "adminMessages"
     LeaderMessages = "leaderMessages"
+    BreakAdminMessages = "breakAdminMessages"
     PreserveLastMessage = "preserveLastMessage"
     Announcement = "announcement"
     LabAssistantMessages = 'labAssistantMessages'
