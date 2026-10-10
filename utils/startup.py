@@ -13,6 +13,7 @@ from enums.items import ItemType
 from enums.world import Terrain
 from info.pokemon import legendaries, subLegendaries, mythicals, ultraBeasts, HeartScaleMoves
 from hooks.profession_prize_hook import ProfessionPrizeHook
+from hooks.shinx_rookie_move_hook import ShinxRookieMoveHook
 from info.pokemon import MoveNameMap
 from info.shops import item_shop, item_shop_list, wilds_shop, wilds_shop_list, card_shop, basic_ex_cards
 from info.state_files import ALL_STATE_FILES
@@ -59,6 +60,7 @@ def initialize_caches():
 
 def registerHooks():
     registerHook(ProfessionPrizeHook)
+    registerHook(ShinxRookieMoveHook)
 
 def loadWorldData():
     loadPokedex()

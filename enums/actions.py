@@ -33,3 +33,4 @@ class ActionType(StrEnum):
     UseConsumable = "Use Consumable"
     Voucher = "Voucher"
     HeartScale = "Heart Scale"
+    DeleteMove = "Delete Move"

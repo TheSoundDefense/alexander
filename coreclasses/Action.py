@@ -138,6 +138,8 @@ class PlayerAction(ABC):
             return VoucherAction.fromJson(jsonObj)
         if actionType == ActionType.HeartScale:
             return HeartScaleAction.fromJson(jsonObj)
+        if actionType == ActionType.DeleteMove:
+            return DeleteMoveAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -2925,3 +2927,75 @@ class HeartScaleAction(PlayerAction):
                    pkmnName=pkmnName,
                    move=move,
                    cost=cost)
+
+# Delete Move
+
+class DeleteMoveAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 pkmnId: str,
+                 pkmnName: str,
+                 moveKept: str,
+                 moveDeleted: str,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.pkmnId = pkmnId
+        self.pkmnName = pkmnName
+        self.moveKept = moveKept
+        self.moveDeleted = moveDeleted
+        self.actionType = ActionType.DeleteMove
+
+    def __eq__(self, value):
+        return self.actionId == value.actionId
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return True
+
+    @property
+    def isActionLocked(self) -> bool:
+        return True
+
+    @property
+    def displayString(self) -> str:
+        keptMove = MoveNameMap[self.moveKept]
+        deletedMove = MoveNameMap[self.moveDeleted]
+        return f"Chose {keptMove} over {deletedMove} for {self.pkmnName}"
+
+    def updatePlayer(self, player):
+        pkmn: Pokemon = player.getPokemon(self.pkmnId)
+        pkmn.moves = [m for m in pkmn.moves if m != self.moveDeleted]
+
+    def toJson(self) -> dict:
+        return {
+            "actionType": self.actionType,
+            "actionId": self.actionId,
+            "turn": self.turn,
+            "pkmnId": self.pkmnId,
+            "pkmnName": self.pkmnName,
+            "moveKept": self.moveKept,
+            "moveDeleted": self.moveDeleted
+        }
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        pkmnId = jsonObj["pkmnId"]
+        pkmnName = jsonObj["pkmnName"]
+        moveKept = jsonObj["moveKept"]
+        moveDeleted = jsonObj["moveDeleted"]
+        return cls(actionId=actionId,
+                   turn=turn,
+                   pkmnId=pkmnId,
+                   pkmnName=pkmnName,
+                   moveKept=moveKept,
+                   moveDeleted=moveDeleted)

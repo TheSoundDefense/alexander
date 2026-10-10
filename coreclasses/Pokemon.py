@@ -189,7 +189,7 @@ class Species:
 
     def getNewMoves(self, oldLevel: int, newLevel: int) -> list[str]:
         return [moveData.name for moveData in self.moves
-                if moveData.move_learn_method == MoveSource.Level
+                if moveData.move_learn_method in [MoveSource.Level, MoveSource.LevelOneOf]
                 and oldLevel < moveData.level_learned_at <= newLevel]
 
     def toJson(self):

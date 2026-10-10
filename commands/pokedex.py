@@ -103,7 +103,11 @@ def pokedex_backend(species: str):
         sortedMoves = sorted(finalLists[0], key=lambda m: m.name)
         # Sort the moves by level.
         sortedMoves = sorted(sortedMoves, key=lambda m: m.level_learned_at)
-        moveString = "\n".join([f"Level {m.level_learned_at}: {MoveNameMap[m.name]}"
+        chooseOne = " (choose one)"
+        noChooseOne = ""
+        moveString = "\n".join([(f"Level {m.level_learned_at}"
+                                 f"{chooseOne if m.move_learn_method == MoveSource.LevelOneOf else noChooseOne}"
+                                 f": {MoveNameMap[m.name]}")
                                 for m in sortedMoves])
         dexEmbed.add_field("Level-Up Moves", moveString)
     # Do the remaining move lists.

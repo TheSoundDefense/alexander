@@ -8,6 +8,7 @@ from interactions import Button, ButtonStyle, ComponentContext, InteractionConte
 from enums.hooks import HookPosition
 from enums.messages import ReturnField
 from info.state_files import HOOKS_STATE_FILE
+from utils.cache import CacheItemLockedException
 from utils.locks import GetStateLock
 from utils.message_utils import send_message
 from utils.state_io import read_state_json, write_state_json
@@ -24,7 +25,6 @@ class Hook(ABC):
     # This indicates if a hook will be triggered before a command, after
     # a command, or both.
     @property
-    @abstractmethod
     def positions(self) -> list[HookPosition]:
         return [HookPosition.PreCommand, HookPosition.PostCommand]
     
@@ -104,13 +104,17 @@ def registerHook(hookClass):
 
 def _check_hooks(userid: str, position: HookPosition) -> dict | None:
     for hook in AllHooks:
-        hookObj: Hook = hook.load()
-        if position not in hookObj.positions:
+        try:
+            hookObj: Hook = hook.load()
+            if position not in hookObj.positions:
+                continue
+            if hookObj.userDismissed(userid):
+                continue
+            if hookObj.check(userid):
+                return hookObj.respond(userid)
+        # In this case, swallow cache lock exceptions.
+        except CacheItemLockedException:
             continue
-        if hookObj.userDismissed(userid):
-            continue
-        if hookObj.check(userid):
-            return hookObj.respond(userid)
 
 async def _send_message(ctx: InteractionContext, messageDict):
     msg = (messageDict[ReturnField.Message]
@@ -145,7 +149,7 @@ hookCallbackRegex = re.compile(fr"^hookbutton_(\w+)$")
 async def handleHookButtonCallback(ctx: ComponentContext):
     userid = str(ctx.author_id)
     buttonName = ctx.custom_id
-    hookRegex = re.compile(fr"^hookbutton_(\w+)_(\w+)$")
+    hookRegex = re.compile(fr"^hookbutton_([A-Za-z0-9]+)_(\w+)$")
     match = hookRegex.match(buttonName)
     if not match:
         await ctx.send("Invalid hook.",components=[])

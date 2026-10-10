@@ -48,8 +48,14 @@ def undo_confirmed(userid: str, actionId: str):
         return error_embed("You have taken another action since initiating this undo. "
                            "The undo operation has been cancelled.")
 
+    actionsToRemove = [actionId]
+    # Look for other actions that have this one as their parent action,
+    # and remove them as well.
+    for action in basePlayer.queuedActions:
+        if hasattr(action, "parentActionId") and action.parentActionId == actionId:
+            actionsToRemove.append(action.actionId)
     basePlayer.queuedActions = [a for a in basePlayer.queuedActions
-                                if a.actionId != actionId]
+                                if a.actionId not in actionsToRemove]
     basePlayer.save()
 
     message = f"Your last action:\n\n{undoAction.displayString}\n\nhas been undone."
