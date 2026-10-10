@@ -83,7 +83,8 @@ def getPokemonLevel(currentPlayer: CurrentPlayer, ball: str) -> int:
     if ball in ["nest-ball", "level-ball"]:
         lowestLevel = min([p.level for p in currentPlayer.team])
         return max(1, lowestLevel - 5)
-    return currentPlayer.pokemonLevel
+    # Add a level, because the trainer will gain a level from this.
+    return currentPlayer.level+1
 
 def catch_checks(userid: str, pokemon: str, ball: str):
     checks = [
