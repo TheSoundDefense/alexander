@@ -20,7 +20,7 @@ def leaderboard_backend() -> dict:
                              + f" {player.playerName[:20]}" for player in players])
 
     # Create Ace Following string
-    players.sort(key=lambda x: x.aceStanding, reverse=True)
+    players.sort(key=lambda x: x.streamerFollowing, reverse=True)
     following_str = '\n'.join([str(int(player.streamerFollowing))
                              + f" {player.playerName[:20]}" for player in players])
 
