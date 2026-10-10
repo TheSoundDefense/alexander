@@ -14,7 +14,7 @@ from enums.player import Currency, BreakPromotionReq
 from enums.task import TaskType, TaskDifficulty
 from enums.world import Terrain
 from info.gyms import badge_info
-from info.professions import breakTitle
+from info.professions import breakTitle, aceBattles2Level, aceWins2Level
 from info.rewards import vouchers
 from info.shops import shopInventory, shopCurrency
 from info.world import MoveNameMap
@@ -195,11 +195,29 @@ class NormalBattleAction(PlayerAction):
             player.stipend = True
 
             # Increase Ace Standing if ace level is at least 2 and this is one of the first two unranked battles this turn
-            if player.aceTrainerLevel >= 2:
-                thisActionIndex = player.queuedActions.index(self)
-                if sum([1 for action in player.queuedActions[:thisActionIndex]
-                        if isinstance(action, NormalBattleAction) or isinstance(action, NormalMultiBattleAction)]) < 2:
+            if player.aceTrainerLevel == 2:
+                if not player.getActionByType([ActionType.RatedBattle]):
                     player.aceStanding += self.aceStanding_inc
+                else:
+                    thisActionIndex = player.queuedActions.index(self)
+                    startIndex = 0
+                    promotedThisTurn = False
+                    aceAction = player.getActionByType([ActionType.RatedBattle])
+                    aceBattlesToLevel2 = [battles for battles, level in aceBattles2Level.items() if level == 2][0]
+                    aceWinsToLevel2 = [battles for battles, level in aceWins2Level.items() if level == 2][0]
+                    if player.ratedBattles == aceBattlesToLevel2:
+                        promotedThisTurn = True
+                    else:
+                        if player.ratedWins == aceWinsToLevel2 and aceAction.result == ResultReport.Win:
+                            promotedThisTurn = True
+                    if promotedThisTurn:
+                        startIndex = player.queuedActions.index(aceAction)
+                    if (player.actionCount([ActionType.NormalBattle, ActionType.NormalMultiBattle],
+                                           startIndex, thisActionIndex) < 2
+                            and self in player.queuedActions[startIndex:]):
+                        player.aceStanding += self.aceStanding_inc
+            elif player.aceTrainerLevel > 2:
+                player.aceStanding += self.aceStanding_inc
 
             # Adjust the player's total win/loss record
             player.unratedWinloss[self.result] += 1
@@ -301,11 +319,29 @@ class NormalMultiBattleAction(PlayerAction):
             player.stipend = True
 
             # Increase Ace Standing if ace level is at least 2 and this is one of the first two unranked battles this turn
-            if player.aceTrainerLevel >= 2:
-                thisActionIndex = player.queuedActions.index(self)
-                if sum([1 for action in player.queuedActions[:thisActionIndex]
-                        if isinstance(action, NormalBattleAction) or isinstance(action, NormalMultiBattleAction)]) < 2:
+            if player.aceTrainerLevel == 2:
+                if not player.getActionByType([ActionType.RatedBattle]):
                     player.aceStanding += self.aceStanding_inc
+                else:
+                    thisActionIndex = player.queuedActions.index(self)
+                    startIndex = 0
+                    promotedThisTurn = False
+                    aceAction = player.getActionByType([ActionType.RatedBattle])
+                    aceBattlesToLevel2 = [battles for battles, level in aceBattles2Level.items() if level == 2][0]
+                    aceWinsToLevel2 = [battles for battles, level in aceWins2Level.items() if level == 2][0]
+                    if player.ratedBattles == aceBattlesToLevel2:
+                        promotedThisTurn = True
+                    else:
+                        if player.ratedWins == aceWinsToLevel2 and aceAction.result == ResultReport.Win:
+                            promotedThisTurn = True
+                    if promotedThisTurn:
+                        startIndex = player.queuedActions.index(aceAction)
+                    if (player.actionCount([ActionType.NormalBattle, ActionType.NormalMultiBattle],
+                                           startIndex, thisActionIndex) < 2
+                            and self in player.queuedActions[startIndex:]):
+                        player.aceStanding += self.aceStanding_inc
+            elif player.aceTrainerLevel > 2:
+                player.aceStanding += self.aceStanding_inc
 
             # Adjust the player's total win/loss record
             player.unratedWinloss[self.result] += 1

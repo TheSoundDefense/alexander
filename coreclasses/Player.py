@@ -776,6 +776,15 @@ class BasePlayer:
 
         return trainer_embed
 
+    def actionCount(self, actionTypes: list[ActionType], startIndex: int = 0, endIndex: int = None) -> int:
+        return sum(1 for action in self.queuedActions[startIndex:endIndex] if action.actionType in actionTypes)
+
+    def getActionByType(self, actionTypes: list[ActionType], instanceNumber: int = 0,
+                        startIndex: int = 0, endIndex: int = None) -> PlayerAction | None:
+        actions = [action for action in self.queuedActions[startIndex:endIndex] if action.actionType in actionTypes]
+        if actions:
+            return actions[instanceNumber]
+
     def save(self):
         """Saves the Player object to file, and to the cache.
 
