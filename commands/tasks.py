@@ -333,11 +333,11 @@ def availableTasks4autocomplete(userid):
 def allOwnedPokemon4autocomplete(userid):
     player = CurrentPlayer.load(userid)
     options = []
-    for pkmn in player.team + player.box + player.pendingFromBox:
-        visible = pkmn.detailsString
+    for i, pkmn in player.team + player.box + player.pendingFromBox:
+        visible = i + ': ' + pkmn.detailsString
         option = {'name': visible,
                   'value': pkmn.id,
-                  'match_words': clean_and_split(visible)}
+                  'match_words': clean_and_split(visible) + [str(i)]}
         options.append(option)
     return options
 
