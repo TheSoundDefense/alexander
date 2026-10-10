@@ -825,8 +825,6 @@ class BasePlayer:
         gamestate = GameState.load()
         # Create a deep copy of the player
         updatedPlayer = BasePlayer.fromJson(self.toJson())
-        # Back up base player
-        self.writeBackupToFile()
 
         # Clear challenges from last turn. Unresolved gym challenges automatically become losses
         if updatedPlayer.challenge:
