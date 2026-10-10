@@ -5,7 +5,8 @@ from coreclasses.Pokemon import SpeciesMap
 from enums.messages import ReturnField
 from enums.pokemon import MoveSource
 from enums.world import Terrain
-from info.world import AltCatchRates, CatchRates, MoveNameMap
+from info.pokemon import MoveNameMap
+from info.world import AltCatchRates, CatchRates
 from utils.message_utils import clean_and_split, error_embed
 from utils.user import isAdmin
 

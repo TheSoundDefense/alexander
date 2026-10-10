@@ -3,20 +3,20 @@
 import json
 from pathlib import Path
 
-from coreclasses.Action import SurveyAction, InvestigateAction
 from coreclasses.Craft import CraftsCatalog, Craft
 from coreclasses.GameState import GameState
 from coreclasses.Item import ItemCatalog, ItemSpecs, TMCatalog, TMSpecs
 from coreclasses.Player import BasePlayer, BasePlayerCache, CurrentPlayerCache
-from coreclasses.Pokemon import Species, SpeciesMap
+from coreclasses.Pokemon import Species, SpeciesMap, TieredMove
 from coreclasses.Tile import Tile, WorldMap
 from enums.items import ItemType
 from enums.world import Terrain
-from info.pokemon import legendaries, subLegendaries, mythicals, ultraBeasts
+from info.pokemon import legendaries, subLegendaries, mythicals, ultraBeasts, HeartScaleMoves
 from hooks.profession_prize_hook import ProfessionPrizeHook
+from info.pokemon import MoveNameMap
 from info.shops import item_shop, item_shop_list, wilds_shop, wilds_shop_list, card_shop, basic_ex_cards
 from info.state_files import ALL_STATE_FILES
-from info.world import AltCatchRates, AltSurveyChances, CatchRates, EventFishingChances, FishingChances, MoveNameMap, SearchTable, SurveyChances
+from info.world import AltCatchRates, AltSurveyChances, CatchRates, EventFishingChances, FishingChances, SearchTable, SurveyChances
 from utils.hooks import registerHook
 from utils.locks import GetFileLock
 from utils.registry import PlayerRegistry
@@ -70,6 +70,7 @@ def loadWorldData():
     loadMoveNameMap()
     loadTMCatalog()
     loadCrafts()
+    loadHeartScaleMoves()
 
 def loadPokedex():
     pokedexFile = Path("gamedata") / "pokedex.json"
@@ -196,6 +197,14 @@ def loadCrafts():
                     CraftsCatalog[TMspecs.name] = Craft.fromJson(recipe_data)
         else:
             CraftsCatalog[recipe_name] = Craft.fromJson(recipe_data)
+
+def loadHeartScaleMoves():
+    tieredMovesFile = Path("gamedata") / "tiered_moves.json"
+    with GetFileLock(str(tieredMovesFile)):
+        with open(tieredMovesFile, "r") as f:
+            tieredMoves = json.load(f)
+    for moveName, moveData in tieredMoves.items():
+        HeartScaleMoves[moveName] = TieredMove.fromJson(moveData)
 
 def populateShops():
     for item in item_shop_list:

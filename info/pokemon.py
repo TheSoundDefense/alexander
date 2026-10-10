@@ -113,3 +113,6 @@ ultraBeasts = [
     'Stakataka',
     'Blacephalon'
 ]
+
+MoveNameMap = {}
+HeartScaleMoves = {}

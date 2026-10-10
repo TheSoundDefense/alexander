@@ -8,7 +8,7 @@ from coreclasses.Player import BasePlayer, CurrentPlayer
 from coreclasses.Pokemon import EvolutionData, Pokemon, SpeciesMap
 from enums.messages import CardType, ReturnField
 from enums.pokemon import EnergyType, EvolutionMethod, MoveSource, PkmnRegStatus
-from info.world import MoveNameMap
+from info.pokemon import MoveNameMap
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.easy_button import build_easy_button
 from utils.message_utils import error_embed, format_list_with_and

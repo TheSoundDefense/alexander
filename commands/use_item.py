@@ -6,7 +6,7 @@ from coreclasses.Item import Item, ItemCatalog
 from coreclasses.Player import BasePlayer, CurrentPlayer, PokemonNotFoundException
 from enums.items import ItemType
 from enums.messages import CardType, ReturnField
-from info.world import MoveNameMap
+from info.pokemon import MoveNameMap
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.message_utils import clean_and_split, error_embed
 

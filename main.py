@@ -18,6 +18,7 @@ from commands.challenge import (challenge_backend, complete_gym_challenge_backen
                                 plushies4autocomplete, challenge_confirmed)
 from commands.craft import craft_backend, available_crafts4autocomplete, mats_in_this_craft4autocomplete
 from commands.evolve import evolve_backend, evolve_chosen_evolution
+from commands.heart_scale import heart_scale_backend, heartscalemoves4autocomplete
 from commands.informative import leaderboard_backend
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lock_all_players_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
 from commands.move import move_backend, movedestinations4autocomplete
@@ -1316,6 +1317,27 @@ async def card_market(ctx: SlashContext, card: str):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""redeem_heart_scales"""
+
+
+@dtd.subcommand(sub_cmd_name="redeem_heart_scales",
+                sub_cmd_description="Teach your Pokemon a move in exchange for Heart Scales.")
+@slash_option(name="pokemon", description="Which Pokemon will you teach?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="move", description="Which move will you teach your Pokemon?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def heart_scale_command(ctx: SlashContext, pokemon: str, move: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = heart_scale_backend(userid=str(ctx.author_id),
+                                        pkmnId=pokemon,
+                                        move=move)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """evolve"""
 
 
@@ -2192,6 +2214,7 @@ def autocomplete_party(ctx: AutocompleteContext):
     return party
 
 @autocomplete_field(use_tm_command, "pokemon")
+@autocomplete_field(heart_scale_command, "pokemon")
 @autocomplete_handler()
 def autocomplete_current_battle_pokemon(ctx: AutocompleteContext):
     """Fetch a list of all battling Pokemon in the player's party."""
@@ -2199,6 +2222,23 @@ def autocomplete_current_battle_pokemon(ctx: AutocompleteContext):
     party = currentparty4autocomplete(str(ctx.author_id), battleOnly=True)
 
     return party
+
+@autocomplete_field(heart_scale_command, "move")
+@autocomplete_handler()
+def autocomplete_heart_scale_moves(ctx: AutocompleteContext):
+    """Fetch a list of all Heart Scale moves a Pokemon can learn."""
+
+    if len(ctx.args) < 1:
+        return [{
+            "name": ("You must select which Pokemon you're teaching first. "
+                     "Please delete the command and try again."),
+            "value": "",
+            "match_words": ""
+        }]
+
+    moves = heartscalemoves4autocomplete(userid=str(ctx.author_id), pkmnId=ctx.args[0])
+
+    return moves
 
 @autocomplete_field(complete_gym_challenge, "plushie1")
 @autocomplete_field(complete_gym_challenge, "plushie2")

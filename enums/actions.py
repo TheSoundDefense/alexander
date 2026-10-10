@@ -1,5 +1,6 @@
 from enum import StrEnum
 
+# Do not change any existing values. Only add new ones.
 class ActionType(StrEnum):
     NormalBattle = "Unrated Battle"
     NormalMultiBattle = "Unrated Multi Battle"
@@ -31,3 +32,4 @@ class ActionType(StrEnum):
     UseTM = "Use TM"
     UseConsumable = "Use Consumable"
     Voucher = "Voucher"
+    HeartScale = "Heart Scale"

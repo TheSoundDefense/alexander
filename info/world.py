@@ -144,5 +144,3 @@ EventFishingChances = {}
 SearchTable = {}
 CatchRates: dict[Terrain, dict[str, int]] = {}
 AltCatchRates: dict[Terrain, dict[str, int]] = {}
-
-MoveNameMap = {}

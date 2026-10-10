@@ -6,7 +6,7 @@ from interactions import Embed
 
 from coreclasses.Item import ItemCatalog
 from enums.pokemon import EnergyType, EvolutionMethod, MoveSource, RideType, StarterType, Stat, PkmnRegStatus
-from info.world import MoveNameMap
+from info.pokemon import MoveNameMap
 
 
 @dataclass
@@ -106,6 +106,22 @@ class Move:
 
 
 @dataclass
+class TieredMove:
+    name: str
+    displayName: str
+    cost: int
+
+    @classmethod
+    def fromJson(cls, jsonObj):
+        name = jsonObj["name"]
+        displayName = jsonObj["displayName"]
+        cost = jsonObj["cost"]
+        return cls(name=name,
+                   displayName=displayName,
+                   cost=cost)
+
+
+@dataclass
 class Species:
     name: str
     displayName: str
@@ -161,6 +177,11 @@ class Species:
             if move.name == moveName:
                 return move
         return None
+
+    def getHeartScaleMoves(self) -> list[Move]:
+        """Returns all Egg, Tutor and Remembered moves."""
+        moveSources = [MoveSource.Egg, MoveSource.Tutor, MoveSource.Remembered]
+        return [move for move in self.moves if move.move_learn_method in moveSources]
     
     def getSortedMoveList(self) -> dict[MoveSource, list]:
         """Returns a multiline string of all moves that can be learned."""
@@ -375,6 +396,10 @@ class Pokemon:
     def canLearn(self, moveName: str) -> Move | None:
         """Returns move data if this species can learn the given move."""
         return SpeciesMap[self.species].canLearn(moveName)
+
+    def getHeartScaleMoves(self) -> list[Move]:
+        """Returns all Egg, Tutor and Remembered moves."""
+        return SpeciesMap[self.species].getHeartScaleMoves()
 
     def getBaseSpecies(self) -> Species:
         return SpeciesMap[self.species].getBaseForm()

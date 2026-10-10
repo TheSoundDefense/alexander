@@ -2853,7 +2853,9 @@
         "displayName": "Heart Scale",
         "lpCost": 0,
         "wildPointCost": 0,
-        "types": []
+        "types": [
+            "KeyItem"
+        ]
     },
     "luxury-ball": {
         "name": "luxury-ball",

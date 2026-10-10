@@ -14,10 +14,10 @@ from enums.player import Currency, BreakPromotionReq
 from enums.task import TaskType, TaskDifficulty
 from enums.world import Terrain
 from info.gyms import badge_info
+from info.pokemon import MoveNameMap
 from info.professions import breakTitle, aceBattles2Level, aceWins2Level
 from info.rewards import vouchers
 from info.shops import shopInventory, shopCurrency
-from info.world import MoveNameMap
 from utils.message_utils import format_list_with_and, unreachableCodeException
 
 # Every player action class must inherit from this class.
@@ -136,6 +136,8 @@ class PlayerAction(ABC):
             return UseConsumableAction.fromJson(jsonObj)
         if actionType == ActionType.Voucher:
             return VoucherAction.fromJson(jsonObj)
+        if actionType == ActionType.HeartScale:
+            return HeartScaleAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -2843,3 +2845,74 @@ class VoucherAction(PlayerAction):
                    voucher=voucher,
                    reward=reward,
                    toRemove=toRemove)
+
+# Heart Scale
+
+class HeartScaleAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 pkmnId: str,
+                 pkmnName: str,
+                 move: str,
+                 cost: int,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.pkmnId = pkmnId
+        self.pkmnName = pkmnName
+        self.move = move
+        self.cost = cost
+        self.actionType = ActionType.HeartScale
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        moveName = MoveNameMap[self.move]
+        costPlural = "Scale" if self.cost == 1 else "Scales"
+        return f"Taught {moveName} to {self.pkmnName} (cost {self.cost} Heart {costPlural})"
+
+    def updatePlayer(self, player):
+        pkmn: Pokemon = player.getPokemon(self.pkmnId)
+        pkmn.moves.append(self.move)
+        heartScale = Item(name="heart-scale", quantity=self.cost)
+        player.removeItem(heartScale)
+
+    def toJson(self) -> dict:
+        return {
+            "actionType": self.actionType,
+            "actionId": self.actionId,
+            "turn": self.turn,
+            "pkmnId": self.pkmnId,
+            "pkmnName": self.pkmnName,
+            "move": self.move,
+            "cost": self.cost
+        }
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        pkmnId = jsonObj["pkmnId"]
+        pkmnName = jsonObj["pkmnName"]
+        move = jsonObj["move"]
+        cost = jsonObj["cost"]
+        return cls(actionId=actionId,
+                   turn=turn,
+                   pkmnId=pkmnId,
+                   pkmnName=pkmnName,
+                   move=move,
+                   cost=cost)
