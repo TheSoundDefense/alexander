@@ -120,7 +120,12 @@ class GameState:
         return len(self.pokedex)
 
     def getFullPokedexCount(self) -> int:
-        return len(self.pokedex) + len(self.queuedPokedex)
+        pokedexCopy = self.pokedex.copy()
+        queuedPokedexCopy = self.queuedPokedex.copy()
+        for pokemonName in queuedPokedexCopy:
+            if pokemonName not in pokedexCopy:
+                pokedexCopy[pokemonName] = set()
+        return len(pokedexCopy)
 
     def toJson(self):
         jsonObj = {}
