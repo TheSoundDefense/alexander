@@ -2562,7 +2562,8 @@ class CraftAction(PlayerAction):
 
     @property
     def displayString(self) -> str:
-        return f"Crafted: {format_list_with_and([ItemCatalog[item].displayName for item in self.created])}"
+        return (f"Crafted: {format_list_with_and([ItemCatalog[item].displayName for item in self.created])}"
+                f"{" (0 actions used)" if self.free else ''}")
 
     def updatePlayer(self, player):
         # Raise the player's Trainer Level
