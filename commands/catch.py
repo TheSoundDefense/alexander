@@ -74,7 +74,10 @@ def getRemainingCatches(currentPlayer: CurrentPlayer, pokemon: str) -> int:
     catches = currentPlayer.catches
     gameState = GameState.load()
     catchRates = AltCatchRates if gameState.bugContestComplete else CatchRates
-    catchesLeft = catchRates[currentBiome][pokemon]
+    if currentBiome == Terrain.SafariPark:
+        catchesLeft = 6
+    else:
+        catchesLeft = catchRates[currentBiome][pokemon]
     if pokemon in catches and currentBiome in catches[pokemon]:
         catchesLeft = catches[pokemon][currentBiome]
     return catchesLeft
@@ -102,7 +105,7 @@ def catch_checks(userid: str, pokemon: str, ball: str):
     for pkmn, biomes in currentPlayer.surveyDiscoveries.items():
         if biome in biomes:
             catchablePokemon.append(pkmn)
-    catchablePokemon.extend(gameState.getPokemonInBiome(biome))
+    catchablePokemon.extend(getPokemonInBiome(biome))
     if pokemon not in catchablePokemon:
         return False, "That Pokemon has not been reported in this location."
 
@@ -125,6 +128,18 @@ def catch_checks(userid: str, pokemon: str, ball: str):
         return False, ("Only one member of this species has ever been found. "
                        "You will not be able to catch another.")
     return True, ''
+
+def getPokemonInBiome(biome: Terrain) -> list[str]:
+    gameState = GameState.load()
+    if biome != Terrain.SafariPark:
+        return gameState.getPokemonInBiome(biome)
+    catchRates = AltCatchRates if gameState.bugContestComplete else CatchRates
+    catchablePokemon = set()
+    for biome, pokeList in catchRates.items():
+        for pokemon, catchRate in pokeList.items():
+            if catchRate == 6 and not gameState.isNewPokemon(pokemon):
+                catchablePokemon.add(pokemon)
+    return list(catchablePokemon)
 
 def catch_backend(userid: str, pokemon: str, ball: str):
     basePlayer = BasePlayer.load(userid)
@@ -425,8 +440,7 @@ def catchablepokemon4autocomplete(userid: str) -> list[dict]:
     
     currentPlayer = CurrentPlayer.load(userid)
     currentBiome = currentPlayer.currentTile.terrain
-    gameState = GameState.load()
-    catchablePokemon = gameState.getPokemonInBiome(currentBiome)
+    catchablePokemon = getPokemonInBiome(currentBiome)
     playerSurveys = currentPlayer.surveyDiscoveries
     for pokemon, biomes in playerSurveys.items():
         if currentBiome in biomes:
