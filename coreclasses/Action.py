@@ -1579,6 +1579,8 @@ class CatchAction(PlayerAction):
             # Remove any species with no catch data.
             player.catches = {s: b for s, b in player.catches.items()
                               if not not b}
+        # Increment the player level.
+        player.level += 1
         # Add the Pokemon, if it was caught.
         if self.caughtPokemon:
             # The Pokemon's level should be set here, to the trainer's
@@ -1606,8 +1608,6 @@ class CatchAction(PlayerAction):
         # If a Heavy Ball was used, use 5 movement.
         if self.ball == "heavy-ball":
             player.useAnyMovement(5)
-        # Increment the player level.
-        player.level += 1
 
     def toJson(self) -> dict:
         jsonObj = {}
