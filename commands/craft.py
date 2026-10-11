@@ -47,7 +47,7 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
     # If they tried free-crafting more items than they have free crafts left, kick them out
     if free and len(crafts) > currentPlayer.freeCrafts:
         return error_embed(f"You haven't done enough tasks for all that crafting! You tried to craft {len(crafts)} "
-                           f"items without spending an action, but you can only craft "
+                           f"item{'s' if len(crafts) > 1 else ''} without spending an action, but you can only craft "
                            f"{currentPlayer.freeCrafts} items for free.")
 
     # If this is a TM for movesharing they don't need lab levels, and don't pay a shard
