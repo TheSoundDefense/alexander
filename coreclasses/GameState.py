@@ -32,6 +32,9 @@ class GameState:
         self.taskMoneyAwarded = False
         if "taskMoneyAwarded" in jsonObj:
             self.taskMoneyAwarded = jsonObj["taskMoneyAwarded"]
+        self.extraBikeRemoved = False
+        if "extraBikeRemoved" in jsonObj:
+            self.extraBikeRemoved = jsonObj["extraBikeRemoved"]
 
     def getTurn(self) -> int:
         return self.turn
@@ -137,6 +140,7 @@ class GameState:
         jsonObj["uniqueCatchesFound"] = self.uniqueCatchesFound.copy()
         jsonObj["uniqueCatchesCaught"] = self.uniqueCatchesCaught.copy()
         jsonObj["taskMoneyAwarded"] = self.taskMoneyAwarded
+        jsonObj["extraBikeRemoved"] = self.extraBikeRemoved
         return jsonObj
     
     def save(self):
