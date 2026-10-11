@@ -22,15 +22,17 @@ def getCatchRate(species: str, biome: Terrain) -> int:
     return CatchRates[biome][species]
 
 def survey_checks(userid: str, freeAction: bool):
+    currentPlayer = CurrentPlayer.load(userid)
+
     checks = [
-        ActionGuard.ActionsRemaining,
         ActionGuard.MidAction(),
     ]
+    if not currentPlayer.freeExplores:
+        checks.append(ActionGuard.ActionsRemaining)
     ok, err = execute_single_player_checks(userid, checks)
     if not ok:
         return ok, err
 
-    currentPlayer = CurrentPlayer.load(userid)
     if freeAction and not currentPlayer.freeExplores:
         return False, "You do not have any free explore actions!"
 
