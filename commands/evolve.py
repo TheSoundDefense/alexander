@@ -168,6 +168,8 @@ def evolve_chosen_evolution(userid: str, pkmnId: str, newSpecies: str):
     for move in SpeciesMap[newSpecies].moves:
         if move.move_learn_method in [MoveSource.Evolution, MoveSource.FormChange]:
             newMoves.append(move.name)
+    # Look for moves the new evolution would have learned at this level.
+    newMoves += SpeciesMap[newSpecies].getNewMoves(pkmn.level-1, pkmn.level)
     shedinja = None
     if pkmn.species == "nincada":
         hasSpace = len(currentPlayer.battleParty) < 6
