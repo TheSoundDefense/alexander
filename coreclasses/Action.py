@@ -2604,7 +2604,9 @@ class CraftAction(PlayerAction):
         created = jsonObj["created"]
         used = [Item.fromJson(mat) for mat in jsonObj["used"]]
         cost = jsonObj["cost"]
-        free = jsonObj["free"]
+        free = False
+        if 'free' in jsonObj:
+            free = jsonObj["free"]
         return cls(actionId=actionId,
                    turn=turn,
                    created=created,
