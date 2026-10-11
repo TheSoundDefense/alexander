@@ -187,6 +187,9 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
     if free:
         free_string = ("\n\nThe lab's Porygon came to help you with the designs as a reward for completing your task. "
                        "With Porygon's help, crafting was effortless! No actions were consumed.")
+    level_string = ''
+    if not free:
+        level_string = '\n\nYou gained a Trainer Level!'
     resembed = Embed(title="It's like magic! But actually, it's complicated science",
                      description=f"You put your crafting skills to the test, and it turns out your labmates taught "
                                  f"you well. You managed to craft:\n\n"
@@ -194,7 +197,7 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
                                  f"{cost_string}"
                                  f"The following materials have been removed from your inventory:\n\n"
                                  f"{items2string(mats)}"
-                                 f"{free_string}",
+                                 f"{level_string}{free_string}",
                      color=CardType.Trainer)
     resembed.set_thumbnail('https://media.discordapp.net/attachments/1457436938456928431/1555325480092311662/'
                            'image.psd35.png?backend=b2&ex=6ac01d3b&is=6abecbbb&hm=41b63f0dfaad4339ba46f82bc9a'
