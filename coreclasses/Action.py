@@ -1390,7 +1390,9 @@ class RewardPokemonAction(PlayerAction):
 
     @property
     def skippable(self) -> bool:
-        return True
+        if not self.pokemon:
+            return True
+        return False
 
     @property
     def isActionLocked(self) -> bool:
