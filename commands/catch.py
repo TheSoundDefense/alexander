@@ -113,7 +113,7 @@ def catch_checks(userid: str, pokemon: str, ball: str):
         return False, "You do not have any of this Poke Ball to use."
 
     if ball == "heavy-ball":
-        if currentPlayer.movement < 5:
+        if currentPlayer.totalMovement < 5:
             return False, ("You can only use a Heavy Ball if you have at "
                            "least 5 movement remaining this turn.")
     if ball == "quick-ball":
