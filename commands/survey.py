@@ -21,7 +21,7 @@ def getCatchRate(species: str, biome: Terrain) -> int:
         return AltCatchRates[biome][species]
     return CatchRates[biome][species]
 
-def survey_checks(userid: str):
+def survey_checks(userid: str, freeAction: bool):
     checks = [
         ActionGuard.ActionsRemaining,
         ActionGuard.MidAction(),
@@ -30,14 +30,18 @@ def survey_checks(userid: str):
     if not ok:
         return ok, err
 
-    currentTile = CurrentPlayer.load(userid).currentTile
+    currentPlayer = CurrentPlayer.load(userid)
+    if freeAction and not currentPlayer.freeExplores:
+        return False, "You do not have any free explore actions!"
+
+    currentTile = currentPlayer.currentTile
     if currentTile.terrain in (Terrain.Coastal, Terrain.Ocean):
         return False, ("You can't survey on water! You'll need to `fish` to "
                        "explore the waters of Laurum.")
     return True, ''
 
 # Returns: fishingTile (Tile)
-def fishing_checks(userid: str, fishingCoords: str):
+def fishing_checks(userid: str, fishingCoords: str, freeAction: bool):
     checks = [
         ActionGuard.ActionsRemaining,
         ActionGuard.MidAction,
@@ -45,6 +49,10 @@ def fishing_checks(userid: str, fishingCoords: str):
     ok, err = execute_single_player_checks(userid, checks)
     if not ok:
         return ok, err
+
+    currentPlayer = CurrentPlayer.load(userid)
+    if freeAction and not currentPlayer.freeExplores:
+        return False, "You do not have any free explore actions!"
 
     if fishingCoords not in WorldMap:
         return False, ("We have no idea where you're trying to fish. "
@@ -58,7 +66,7 @@ def fishing_checks(userid: str, fishingCoords: str):
     if not GameState.load().getPokedexCount() >= 40:
         return False, ("You can't fish until you get access to a fishing rod! "
                        "You and your compatriots will need to discover more Pokemon."), None
-    currentTile = CurrentPlayer.load(userid).currentTile
+    currentTile = currentPlayer.currentTile
     if not currentTile.isNeighborOf(fishingTile):
         return False, ("You're too far away from that spot to fish in it! "
                        "Try fishing somewhere a little closer."), None
@@ -130,17 +138,7 @@ def getBonuses(userid: str):
     if explorerLevel >= 6:
         bonusPoints += 1
 
-    basePlayer = BasePlayer.load(userid)
-    freeAction = False
-    if explorerLevel >= 7:
-        freeAction = True
-        for action in basePlayer.queuedActions:
-            if isinstance(action, SurveyAction) or isinstance(action, SearchAction):
-                if action.freeAction:
-                    freeAction = False
-                    break
-
-    return (bonusPoints, freeAction)
+    return bonusPoints
 
 # The Safari Park is handled differently.
 def getSafariChances():
@@ -202,8 +200,8 @@ def getSurveyResult(terrain: Terrain,
 
     return (surveyedPokemon, wildPoints)
 
-def survey_backend(userid: str):
-    ok, err = survey_checks(userid)
+def survey_backend(userid: str, freeAction: bool):
+    ok, err = survey_checks(userid, freeAction)
     if not ok:
         return error_embed(err)
 
@@ -215,11 +213,12 @@ def survey_backend(userid: str):
                 "Do you wish to proceed with this survey?")
     confMessage = createConfirmationMessage("surveyconfirmation",
                                             confText,
-                                            normalizedCoords)
+                                            normalizedCoords,
+                                            "True" if freeAction else "False")
     return confMessage
 
-def survey_confirmed(userid: str, coords: str):
-    ok, err = survey_checks(userid)
+def survey_confirmed(userid: str, coords: str, freeAction: bool):
+    ok, err = survey_checks(userid, freeAction)
     if not ok:
         return error_embed(err)
 
@@ -253,7 +252,7 @@ def survey_confirmed(userid: str, coords: str):
                                                   surveyChances,
                                                   userid,
                                                   forceNew)
-    bonusPoints, freeAction = getBonuses(userid)
+    bonusPoints = getBonuses(userid)
 
     gameState = GameState.load()
     action = SurveyAction(coords=surveyTile.getCoordsString(),
@@ -338,8 +337,8 @@ def survey_confirmed(userid: str, coords: str):
         ReturnField.Embeds: embeds
     }
 
-def fishing_backend(userid: str, coords: str):
-    ok, err, data = fishing_checks(userid, coords)
+def fishing_backend(userid: str, coords: str, freeAction: bool):
+    ok, err, data = fishing_checks(userid, coords, freeAction)
     if not ok:
         return error_embed(err)
     fishingTile = data
@@ -352,11 +351,12 @@ def fishing_backend(userid: str, coords: str):
                 "Do you wish to proceed with fishing here?")
     confMessage = createConfirmationMessage("fishingconfirmation",
                                             confText,
-                                            normalizedCoords)
+                                            normalizedCoords,
+                                            "True" if freeAction else "False")
     return confMessage
 
-def fishing_confirmed(userid: str, coords: str):
-    ok, err, data = fishing_checks(userid, coords)
+def fishing_confirmed(userid: str, coords: str, freeAction: bool):
+    ok, err, data = fishing_checks(userid, coords, freeAction)
     if not ok:
         return error_embed(err)
     fishingTile = data
@@ -377,7 +377,7 @@ def fishing_confirmed(userid: str, coords: str):
                                                   surveyChances,
                                                   userid,
                                                   forceNew)
-    bonusPoints, freeAction = getBonuses(userid)
+    bonusPoints = getBonuses(userid)
 
     gameState = GameState.load()
     action = SurveyAction(coords=fishingTile.getCoordsString(),

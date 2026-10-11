@@ -1012,6 +1012,8 @@ class SurveyAction(PlayerAction):
         player.level += 1
         player.currency[Currency.WildsPoints] += self.wildPoints
         player.surveyHistory.append((self.turn, self.coords))
+        if self.freeAction:
+            player.freeExplores -= 1
         currentTile = Tile.fromCoords(self.coords)
         if self.surveyResults:
             for pokemon in self.surveyResults:
@@ -1130,6 +1132,8 @@ class SearchAction(PlayerAction):
             player.currency[Currency.WildsPoints] += self.wildPoints
             player.addPokemonLevel()
             player.searchHistory.append((self.turn, self.coords))
+            if self.freeAction:
+                player.freeExplores -= 1
 
     def toJson(self) -> dict:
         jsonObj = {}

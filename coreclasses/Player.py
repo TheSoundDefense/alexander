@@ -890,6 +890,11 @@ class BasePlayer:
         # Clear the player's unused free craft actions
         updatedPlayer.freeCrafts = 0
 
+        # Add any start-of-turn free explore actions.
+        updatedPlayer.freeExplores = 0
+        if updatedPlayer.explorerLevel >= 7:
+            updatedPlayer.freeExplores = 1
+
         # Finally, return this player.
         return updatedPlayer
 

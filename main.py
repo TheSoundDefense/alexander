@@ -1035,22 +1035,30 @@ async def transit(ctx: SlashContext, destination: str):
 
 @explore.subcommand(sub_cmd_name="survey",
                     sub_cmd_description="Scout for new species in your current location.")
+@slash_option(name="free", description="Would you like to use a free explore action?",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes", value="True"),
+                       SlashCommandChoice(name="No", value="False")])
 @command_handler
-async def survey_command(ctx: SlashContext):
+async def survey_command(ctx: SlashContext, free: str = "False"):
     await ctx.defer(ephemeral=True)
 
-    return_fields = survey_backend(userid=str(ctx.author_id))
+    freeAction = True if free == "True" else False
+    return_fields = survey_backend(userid=str(ctx.author_id),
+                                   freeAction=freeAction)
 
     await process_return_fields(ctx, return_fields)
 
 
 @confirmation_message_callback("surveyconfirmation")
-async def survey_callback(ctx: ComponentContext, normalizedCoords: str):
+async def survey_callback(ctx: ComponentContext, normalizedCoords: str, freeAction: str):
     await ctx.defer(edit_origin=True)
 
     coords = normalizedCoords.replace("__",",").replace("_","-")
+    freeAction = True if freeAction == "True" else False
     return_fields = survey_confirmed(userid=str(ctx.author_id),
-                                     coords=coords)
+                                     coords=coords,
+                                     freeAction=freeAction)
 
     await process_return_fields(ctx, return_fields)
 
@@ -1061,22 +1069,30 @@ async def survey_callback(ctx: ComponentContext, normalizedCoords: str):
 
 @explore.subcommand(sub_cmd_name="search",
                     sub_cmd_description="Look for useful items in your current location.")
+@slash_option(name="free", description="Would you like to use a free explore action?",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes", value="True"),
+                       SlashCommandChoice(name="No", value="False")])
 @command_handler
-async def search_command(ctx: SlashContext):
+async def search_command(ctx: SlashContext, free: str = "False"):
     await ctx.defer(ephemeral=True)
 
-    return_fields = search_backend(userid=str(ctx.author_id))
+    freeAction = True if free == "True" else False
+    return_fields = search_backend(userid=str(ctx.author_id),
+                                   freeAction=freeAction)
 
     await process_return_fields(ctx, return_fields)
 
 
 @confirmation_message_callback("searchconfirmation")
-async def search_callback(ctx: ComponentContext, normalizedCoords: str):
+async def search_callback(ctx: ComponentContext, normalizedCoords: str, freeAction: str):
     await ctx.defer(edit_origin=True)
 
     coords = normalizedCoords.replace("__",",").replace("_","-")
+    freeAction = True if freeAction == "True" else False
     return_fields = search_confirmed(userid=str(ctx.author_id),
-                                     coords=coords)
+                                     coords=coords,
+                                     freeAction=freeAction)
 
     await process_return_fields(ctx, return_fields)
 

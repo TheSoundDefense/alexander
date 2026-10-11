@@ -43,7 +43,7 @@ typeShardTable = [
     {"item": "support-shard", "findRate": 0.1},
 ]
 
-def search_checks(userid: str):
+def search_checks(userid: str, freeAction: bool):
     checks = [
         ActionGuard.ActionsRemaining,
         ActionGuard.MidAction(exceptFor=ActionType.Search),
@@ -51,6 +51,10 @@ def search_checks(userid: str):
     ok, err = execute_single_player_checks(userid, checks)
     if not ok:
         return ok, err
+
+    currentPlayer = CurrentPlayer.load(userid)
+    if freeAction and not currentPlayer.freeExplores:
+        return False, "You don't have any free explore actions!"
 
     return True, ''
 
@@ -111,20 +115,10 @@ def getBonuses(userid: str):
     if explorerLevel >= 6:
         bonusPoints += 1
 
-    basePlayer = BasePlayer.load(userid)
-    freeAction = False
-    if explorerLevel >= 7:
-        freeAction = True
-        for action in basePlayer.queuedActions:
-            if isinstance(action, SurveyAction) or isinstance(action, SearchAction):
-                if action.freeAction:
-                    freeAction = False
-                    break
+    return bonusPoints
 
-    return (bonusPoints, freeAction)
-
-def search_backend(userid: str):
-    ok, err = search_checks(userid)
+def search_backend(userid: str, freeAction: bool):
+    ok, err = search_checks(userid, freeAction)
     if not ok:
         return error_embed(err)
 
@@ -143,11 +137,12 @@ def search_backend(userid: str):
                 "Do you wish to proceed with this search?")
     confMessage = createConfirmationMessage("searchconfirmation",
                                             confText,
-                                            normalizedCoords)
+                                            normalizedCoords,
+                                            "True" if freeAction else "False")
     return confMessage
 
-def search_confirmed(userid: str, coords: str):
-    ok, err = search_checks(userid)
+def search_confirmed(userid: str, coords: str, freeAction: bool):
+    ok, err = search_checks(userid, freeAction)
     if not ok:
         return error_embed(err)
 
@@ -162,7 +157,7 @@ def search_confirmed(userid: str, coords: str):
     foundItems, typeShard, wildPoints = getSearchResult(searchTile.terrain,
                                                         searchChances,
                                                         userid)
-    bonusPoints, freeAction = getBonuses(userid)
+    bonusPoints = getBonuses(userid)
 
     # If the player is standing on an undiscovered hidden biome, flip a
     # coin to see if they find it.
@@ -203,7 +198,8 @@ def search_confirmed(userid: str, coords: str):
                                foundItems=foundItems,
                                typeShard=typeShard,
                                wildPoints=wildPoints,
-                               hiddenCoords=hiddenCoords)
+                               hiddenCoords=hiddenCoords,
+                               freeAction=freeAction)
     else:
         return search_create_buttons(foundItems, action.actionId)
 
@@ -254,6 +250,7 @@ def search_remove_item(userid: str,
     typeShard = searchAction.typeShard
     wildPoints = searchAction.wildPoints
     hiddenCoords = searchAction.hiddenCoords
+    freeAction = searchAction.freeAction
 
     # Remove the removedItem from the foundItems, exactly once.
     finalFoundItems = []
@@ -276,14 +273,16 @@ def search_remove_item(userid: str,
                            foundItems=finalFoundItems,
                            typeShard=typeShard,
                            wildPoints=wildPoints,
-                           hiddenCoords=hiddenCoords)
+                           hiddenCoords=hiddenCoords,
+                           freeAction=freeAction)
 
 def search_finalize(userid: str,
                     searchTile: Tile,
                     foundItems: list[str],
                     typeShard: str,
                     wildPoints: int,
-                    hiddenCoords: str):
+                    hiddenCoords: str,
+                    freeAction: bool):
     # First off, if there are hidden coordinates listed here, mark
     # in the GameState that a hidden biome was discovered.
     if hiddenCoords:
@@ -302,7 +301,7 @@ def search_finalize(userid: str,
     searchResults.append("Oran Berry")
     searchResultString = "\n".join(searchResults)
 
-    bonusPoints, freeAction = getBonuses(userid)
+    bonusPoints = getBonuses(userid)
     bonusPointsMessage = ("." if bonusPoints == 0
                           else f", plus {bonusPoints} additional Wild Points for your explorer prowess!")
     freeActionMessage = ("" if not freeAction
