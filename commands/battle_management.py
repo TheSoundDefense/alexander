@@ -334,6 +334,10 @@ def complete_battle(battle: Battle, recordingUnfainted: bool):
         action = battle.linkedAction(player)
         action.result = battle.resultReports[player.discordId]
 
+        # Move the action to the end of the player's actionQueue
+        player.queuedActions.remove(action)
+        player.queueAction(action)
+
         # Duels are added to a player's duel history IF they are the one who used the Duel action
         if battle.battleType == BattleType.Duel and player.discordId == battle.sender:
             player.duelHistory.append(battle.get_BattleResult_obj(player.discordId))

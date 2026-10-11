@@ -507,7 +507,7 @@ class Duel(Battle):
                 packs += 1
 
             money = 250
-            if player.teamBreakLevel >= 4:
+            if currentPlayer.teamBreakLevel >= 4:
                 money += 250
             if action.free:
                 money += 100
@@ -542,7 +542,7 @@ class Duel(Battle):
                 winloss_string = "Bummer that you lost the battle. It wasn't too bad, though."
             else:
                 raise unreachableCodeException()
-            packs_string = (f"\nYou got a {packs} pack{'s' if packs > 1 else ''}! "
+            packs_string = (f"\nYou got {'a ' if packs == 1 else ''}{packs} pack{'s' if packs > 1 else ''}! "
                             f"Open {'it' if packs == 1 else 'them'} and see what you get.")
             money_string = f"\nYou got {money} LP for participating!"
             level_string = ""

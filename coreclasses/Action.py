@@ -3,6 +3,7 @@ from enum import auto, StrEnum
 from random import randint
 from uuid import uuid1
 
+from coreclasses.GameState import GameState
 from coreclasses.Item import Item, ItemCatalog
 from coreclasses.Pokemon import Pokemon, SpeciesMap
 from coreclasses.Tile import Tile
@@ -203,23 +204,24 @@ class NormalBattleAction(PlayerAction):
                 if not player.getActionByType([ActionType.RatedBattle]):
                     player.aceStanding += self.aceStanding_inc
                 else:
-                    thisActionIndex = player.queuedActions.index(self)
-                    startIndex = 0
-                    promotedThisTurn = False
                     aceAction = player.getActionByType([ActionType.RatedBattle])
-                    aceBattlesToLevel2 = [battles for battles, level in aceBattles2Level.items() if level == 2][0]
-                    aceWinsToLevel2 = [battles for battles, level in aceWins2Level.items() if level == 2][0]
-                    if player.ratedBattles == aceBattlesToLevel2:
-                        promotedThisTurn = True
-                    else:
-                        if player.ratedWins == aceWinsToLevel2 and aceAction.result == ResultReport.Win:
+                    if aceAction.result != ResultReport.Unreported:
+                        thisActionIndex = player.queuedActions.index(self)
+                        startIndex = 0
+                        promotedThisTurn = False
+                        aceBattlesToLevel2 = [battles for battles, level in aceBattles2Level.items() if level == 2][0]
+                        aceWinsToLevel2 = [battles for battles, level in aceWins2Level.items() if level == 2][0]
+                        if player.ratedBattles == aceBattlesToLevel2:
                             promotedThisTurn = True
-                    if promotedThisTurn:
-                        startIndex = player.queuedActions.index(aceAction)
-                    if (player.actionCount([ActionType.NormalBattle, ActionType.NormalMultiBattle],
-                                           startIndex, thisActionIndex) < 2
-                            and self in player.queuedActions[startIndex:]):
-                        player.aceStanding += self.aceStanding_inc
+                        else:
+                            if player.ratedWins == aceWinsToLevel2 and aceAction.result == ResultReport.Win:
+                                promotedThisTurn = True
+                        if promotedThisTurn:
+                            startIndex = player.queuedActions.index(aceAction)
+                        if (player.actionCount([ActionType.NormalBattle, ActionType.NormalMultiBattle],
+                                               startIndex, thisActionIndex) < 2
+                                and self in player.queuedActions[startIndex:]):
+                            player.aceStanding += self.aceStanding_inc
             elif player.aceTrainerLevel > 2:
                 player.aceStanding += self.aceStanding_inc
 
@@ -327,23 +329,24 @@ class NormalMultiBattleAction(PlayerAction):
                 if not player.getActionByType([ActionType.RatedBattle]):
                     player.aceStanding += self.aceStanding_inc
                 else:
-                    thisActionIndex = player.queuedActions.index(self)
-                    startIndex = 0
-                    promotedThisTurn = False
                     aceAction = player.getActionByType([ActionType.RatedBattle])
-                    aceBattlesToLevel2 = [battles for battles, level in aceBattles2Level.items() if level == 2][0]
-                    aceWinsToLevel2 = [battles for battles, level in aceWins2Level.items() if level == 2][0]
-                    if player.ratedBattles == aceBattlesToLevel2:
-                        promotedThisTurn = True
-                    else:
-                        if player.ratedWins == aceWinsToLevel2 and aceAction.result == ResultReport.Win:
+                    if aceAction.result != ResultReport.Unreported:
+                        thisActionIndex = player.queuedActions.index(self)
+                        startIndex = 0
+                        promotedThisTurn = False
+                        aceBattlesToLevel2 = [battles for battles, level in aceBattles2Level.items() if level == 2][0]
+                        aceWinsToLevel2 = [battles for battles, level in aceWins2Level.items() if level == 2][0]
+                        if player.ratedBattles == aceBattlesToLevel2:
                             promotedThisTurn = True
-                    if promotedThisTurn:
-                        startIndex = player.queuedActions.index(aceAction)
-                    if (player.actionCount([ActionType.NormalBattle, ActionType.NormalMultiBattle],
-                                           startIndex, thisActionIndex) < 2
-                            and self in player.queuedActions[startIndex:]):
-                        player.aceStanding += self.aceStanding_inc
+                        else:
+                            if player.ratedWins == aceWinsToLevel2 and aceAction.result == ResultReport.Win:
+                                promotedThisTurn = True
+                        if promotedThisTurn:
+                            startIndex = player.queuedActions.index(aceAction)
+                        if (player.actionCount([ActionType.NormalBattle, ActionType.NormalMultiBattle],
+                                               startIndex, thisActionIndex) < 2
+                                and self in player.queuedActions[startIndex:]):
+                            player.aceStanding += self.aceStanding_inc
             elif player.aceTrainerLevel > 2:
                 player.aceStanding += self.aceStanding_inc
 
@@ -1718,6 +1721,18 @@ class TaskAction(PlayerAction):
         if self.difficulty == TaskDifficulty.Advanced:
             player.advancedTasksCompleted.append(self.taskId)
 
+        # Turn 4 update: tasks now give free crafts and free exploration actions on completion
+        if GameState.load().turn >= 4:
+            freeCrafts = 1
+            if player.labAssistantLevel >= 3:
+                freeCrafts += 1
+            if player.labAssistantLevel >= 6:
+                freeCrafts += 1
+
+            player.freeCrafts += freeCrafts
+            if player.labAssistantLevel >= 3:
+                player.freeExplores += 1
+
     def toJson(self) -> dict:
         jsonObj = {}
         jsonObj["actionType"] = self.actionType
@@ -2514,15 +2529,19 @@ class CraftAction(PlayerAction):
                  created: list[str],
                  used: list[Item],
                  cost: int,
+                 free: bool = False,
                  actionId: str = None):
         super().__init__(turn, actionId)
         self.created = created
         self.used = used
         self.cost = cost
+        self.free = free
         self.actionType = ActionType.Craft
 
     @property
     def actionCost(self) -> int:
+        if self.free:
+            return 0
         return 1
 
     @property
@@ -2543,11 +2562,15 @@ class CraftAction(PlayerAction):
 
     def updatePlayer(self, player):
         # Raise the player's Trainer Level
-        player.level += 1
+        if not self.free:
+            player.level += 1
 
         # Put the created items into the trainer's inventory
         for item in self.created:
-            itemObj = Item(name=item, quantity=1)
+            if ' | untradeable' in item:
+                itemObj = Item(name=item.split(' | ')[0], quantity=1, untradeableQuantity=1)
+            else:
+                itemObj = Item(name=item, quantity=1)
             player.addItem(itemObj)
 
         # Take the used mats out of the trainer's inventory
@@ -2557,6 +2580,9 @@ class CraftAction(PlayerAction):
         # Subtract the cost (and give the refund if applicable)
         player.currency[Currency.LeaguePoints] -= self.cost
 
+        # If this was a free craft, reduce the player's remaining free crafts
+        player.freeCrafts -= len(self.created)
+
     def toJson(self) -> dict:
         return {
             "actionType": self.actionType,
@@ -2564,7 +2590,8 @@ class CraftAction(PlayerAction):
             "turn": self.turn,
             "created": self.created,
             "used": [mat.toJson() for mat in self.used],
-            "cost": self.cost}
+            "cost": self.cost,
+            "free": self.free}
 
     @classmethod
     def fromJson(cls, jsonObj: dict):
@@ -2573,11 +2600,13 @@ class CraftAction(PlayerAction):
         created = jsonObj["created"]
         used = [Item.fromJson(mat) for mat in jsonObj["used"]]
         cost = jsonObj["cost"]
+        free = jsonObj["free"]
         return cls(actionId=actionId,
                    turn=turn,
                    created=created,
                    used=used,
-                   cost=cost)
+                   cost=cost,
+                   free=free)
 
 
 # Shop

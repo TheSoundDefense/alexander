@@ -107,6 +107,15 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
         med += 1
     elif task.difficulty == TaskDifficulty.Advanced:
         adv += 1
+    freeCrafts_string = ''
+    if GameState.load().turn >= 4:
+        freeCrafts = 1
+        if player.labAssistantLevel >= 3:
+            freeCrafts += 1
+        if player.labAssistantLevel >= 6:
+            freeCrafts += 1
+        freeCrafts_string = (f"\nPorygon has offered you some help as a reward. "
+                             f"You got {freeCrafts} free crafts!")
     resembed = Embed(title="Task completed!",
                      description=f"You completed {'a' if task.difficulty == TaskDifficulty.Basic else 'an'} "
                                  f"{task.difficulty.value.lower()} task! Maya approves.\n\n"
@@ -114,7 +123,8 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
                                  f"{basic} basic {'task' if basic == 1 else 'tasks'}\n"
                                  f"{med} intermediate {'task' if med == 1 else 'tasks'}\n"
                                  f"{adv} advanced {'task' if adv == 1 else 'tasks'}\n\n"
-                                 f"You gained 2 Trainer Levels.",
+                                 f"You gained 2 Trainer Levels."
+                                 f"{freeCrafts_string}",
                      color=CardType.Trainer)
     resembed.set_thumbnail("https://media.discordapp.net/attachments/1457436938456928431/1554142821802311762/"
                            "image.png?ex=6abbcfcb&is=6aba7e4b&hm=e7788a834457ce316740fd5d2fb1d17ed508b8f51baf"
@@ -333,11 +343,11 @@ def availableTasks4autocomplete(userid):
 def allOwnedPokemon4autocomplete(userid):
     player = CurrentPlayer.load(userid)
     options = []
-    for pkmn in player.team + player.box + player.pendingFromBox:
-        visible = pkmn.detailsString
+    for i, pkmn in player.team + player.box + player.pendingFromBox:
+        visible = i + ': ' + pkmn.detailsString
         option = {'name': visible,
                   'value': pkmn.id,
-                  'match_words': clean_and_split(visible)}
+                  'match_words': clean_and_split(visible) + [str(i)]}
         options.append(option)
     return options
 

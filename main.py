@@ -1232,9 +1232,21 @@ async def fishing_callback(ctx: ComponentContext, normalizedCoords: str):
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @slash_option(name="item4", description="What item would you like to craft?",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="free", description="Use free crafting (from tasks completed this turn) instead of spending an action",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes, I'd like to use my free crafts", value="True"),
+                       SlashCommandChoice(name="No, I'm spending one of my actions on this crafting", value="False")])
 @slash_option(name="refunded_resource", description="If you're a Researcher (or higher), "
                                                     "you can get one resource refunded",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="move_sharing_tms", description="# of TMs that are untradeable; no lv requirement; no shard cost. "
+                                                   "Put these TMs as the first items",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="None of my items are TMs meant for sharing moves among my team", value="0"),
+                       SlashCommandChoice(name="The first TM in my list of crafted items is for move-sharing", value="1"),
+                       SlashCommandChoice(name="The first two TMs in my list of crafted items are for move-sharing", value="2"),
+                       SlashCommandChoice(name="The first three TMs in my list of crafted items are for move-sharing", value="3"),
+                       SlashCommandChoice(name="The first four TMs in my list of crafted items are for move-sharing", value="4")])
 @slash_option(name="prefer_support_shards", description="Preferentially use Support Shards over Type Shards for "
                                                         "crafting status move TMs (no by default)",
               opt_type=OptionType.STRING, required=False,
@@ -1242,20 +1254,33 @@ async def fishing_callback(ctx: ComponentContext, normalizedCoords: str):
                        SlashCommandChoice(name="No, I'd rather use Type Shards", value="False")])
 @command_handler
 async def craft(ctx: SlashContext, item1: str, item2: str, item3: str, item4: str = None,
-                          refunded_resource: str = None, prefer_support_shards: str = "False"):
+                free: str = "False", refunded_resource: str = None, move_sharing_tms: str = "0",
+                prefer_support_shards: str = "False"):
     await ctx.defer(ephemeral=True)
+
+    if free == 'True':
+        free = True
+    else:
+        free = False
 
     if prefer_support_shards == 'True':
         prefer_support_shards = True
     else:
         prefer_support_shards = False
 
+    if move_sharing_tms in ['0', '1', '2', '3', '4']:
+        move_sharing_tms = int(move_sharing_tms)
+    else:
+        return {ReturnField.Message, "Please pick a number from the dropdown for the `move_sharing_tms` field."}
+
     return_fields = craft_backend(userid=str(ctx.author_id),
                                   item1=item1,
                                   item2=item2,
                                   item3=item3,
                                   item4=item4,
+                                  free=free,
                                   refunded_mat=refunded_resource,
+                                  move_sharing=move_sharing_tms,
                                   supportShardsPreferred=prefer_support_shards)
 
     await process_return_fields(ctx, return_fields)

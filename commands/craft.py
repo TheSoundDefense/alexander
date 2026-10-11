@@ -11,19 +11,18 @@ from enums.player import Currency
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.compare import matchFound
 from utils.item_utils import addItem2List
-from utils.message_utils import clean_and_split, error_embed, items2string
+from utils.message_utils import clean_and_split, error_embed, items2string, format_list_with_and
 
 
-def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = None,
-                  refunded_mat: str = None, supportShardsPreferred: bool = False):
+def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = None, refunded_mat: str = None,
+                  free: bool = False, move_sharing: int = 0, supportShardsPreferred: bool = False):
     player = BasePlayer.load(userid)
     currentPlayer = CurrentPlayer.load(userid)
     gamestate = GameState.load()
 
-    checks = [
-        ActionGuard.ActionsRemaining,
-        ActionGuard.MidAction()
-    ]
+    checks = [ActionGuard.MidAction()]
+    if not free:
+        checks.append(ActionGuard.ActionsRemaining)
     ok, err = execute_single_player_checks(userid, checks)
     if not ok:
         return error_embed(err)
@@ -41,22 +40,36 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
     # Get craft objects for each craft
     crafts = [Craft.load(craft) for craft in crafts if craft]
 
-    # If they entered 4 items, make sure the pokedex completion is high enough
-    if len(crafts) > 3 and gamestate.getPokedexCount() < 280:
+    # If they entered 4 items for normal crafting, make sure the pokedex completion is high enough
+    if not free and len(crafts) > 3 and gamestate.getPokedexCount() < 280:
         return error_embed(f"You can only make three items per crafting action!")
 
-    # If a partner knows this TM's move, they don't need lab levels, and don't pay a shard
-    donatedMoves = {}
+    # If they tried free-crafting more items than they have free crafts left, kick them out
+    if free and len(crafts) > currentPlayer.freeCrafts:
+        return error_embed(f"You haven't done enough tasks for all that crafting! You tried to craft {len(crafts)} "
+                           f"items without spending an action, but you can only craft "
+                           f"{currentPlayer.freeCrafts} items for free.")
+
+    # If this is a TM for movesharing they don't need lab levels, and don't pay a shard
+    donatedMoves = []
     for craft in crafts:
-        if ItemType.TMCrafting in craft.specs.types:
+        if ItemType.TM in craft.specs.types and move_sharing > len(donatedMoves):
             for pokemon in currentPlayer.battleParty:
                 if craft.move in pokemon.moves:
-                    donatedMoves[craft.name] = pokemon
+                    donatedMoves.append(craft, pokemon)
+
+    # If the player asked for more move-sharing moves than are possible, kick them out
+    if move_sharing > len(donatedMoves):
+        return error_embed(f"You asked for {move_sharing} untradeable move-sharing TMs, but we only found "
+                           f"{len(donatedMoves)} move{'s' if len(donatedMoves) > 1 else ''} "
+                           f"that your party pokemon could contribute: "
+                           f"{format_list_with_and([f"{craft.displayName} from {pokemon.displayName}" 
+                                                    for craft, pokemon in donatedMoves])}.")
 
     # Make sure the player's lab assistant level is high enough to craft all these items
     for craft in crafts:
         if currentPlayer.labAssistantLevel < craft.minLabLevel:
-            if craft.name in donatedMoves:
+            if any(c == craft for c, p in donatedMoves):
                 continue
             return error_embed(f"You cannot craft a {craft.displayName}. Crafting this item requires a minimum "
                                f"lab assistant level of {craft.minLabLevel}, whereas your lab assistant level is "
@@ -64,54 +77,19 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
 
     # Gather all the required mats
     mats = []
+    move_shares = 0
     for craft in crafts:
-        addedMats = craft.finalIngredients(mats_spent=mats, player=currentPlayer, moveKnown=craft.name in donatedMoves,
+        moveKnown = None
+        if ItemType.TM in craft.specs.types:
+            moveKnown = False
+            if any(c == craft for c, p in donatedMoves):
+                if move_shares < move_sharing:
+                    moveKnown = True
+                    move_shares += 1
+        addedMats = craft.finalIngredients(mats_spent=mats, player=currentPlayer, moveKnown=moveKnown,
                                            supportShardsPreferred=supportShardsPreferred)
         for mat in addedMats:
             mats = addItem2List(mats, mat)
-
-        # if ItemType.TMCrafting in craft.specs.types:
-        #     # If the move is known, no type shard is needed
-        #     if craft.name in donatedMoves:
-        #         for mat in craft.itemizedIngredients:
-        #             if ItemType.TypeShard not in mat.types:
-        #                 addItem2List(mats, mat)
-        #     # Substitute type shards with support shards or vice versa depending on need and preference
-        #     else:
-        #         for mat in craft.itemizedIngredients:
-        #             if ItemType.TypeShard in mat.types:
-        #                 # Figure out how many support shards and type shards the player has left
-        #                 playerSptShards = currentPlayer.getItem('support-shard')
-        #                 playerSptShards = playerSptShards.quantity if playerSptShards else 0
-        #                 matsSptShards = [item for item in mats if item.name == 'support-shard']
-        #                 matsSptShards = matsSptShards[0] if matsSptShards else 0
-        #                 SptShards = playerSptShards - matsSptShards
-        #                 playerTypeShards = currentPlayer.getItem(mat.name)
-        #                 playerTypeShards = playerTypeShards.quantity if playerTypeShards else 0
-        #                 matsTypeShards = [item for item in mats if item.name == mat.name]
-        #                 matsTypeShards = matsTypeShards[0] if matsTypeShards else 0
-        #                 TypeShards = playerTypeShards - matsTypeShards
-        #                 # Do the aforementioned shard substitutions
-        #                 if supportShardsPreferred:
-        #                     if SptShards <= 0:
-        #                         if TypeShards <= 0:
-        #                             return error_embed(f"You've run out of both Support Shards and {mat.displayName}s "
-        #                                                f"and cannot craft {craft.displayName}.")
-        #                         addItem2List(mats, mat)
-        #                     else:
-        #                         addItem2List(mats, Item(name='support-shard', quantity=1))
-        #                 else:
-        #                     if TypeShards <= 0:
-        #                         if SptShards <= 0:
-        #                             return error_embed(f"You've run out of both {mat.displayName}s and Support Shards "
-        #                                                f"and cannot craft {craft.displayName}.")
-        #                         addItem2List(mats, Item(name='support-shard', quantity=1))
-        #                     else:
-        #                         addItem2List(mats, mat)
-        # # For other, simpler crafts
-        # else:
-        #     for mat in craft.itemizedIngredients:
-        #         addItem2List(mats, mat)
 
     # Make sure the player actually owns all these mats
     for mat in mats:
@@ -128,6 +106,9 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
             return error_embed("You must be lab assistant level 5 or higher to have "
                                "one of your crafting materials refunded.")
 
+        # Free crafting means no mat refunds
+        if free:
+            return error_embed("You can't refund your materials if you're crafting for free!")
 
         # Make sure the refunded mat is a real mat
         if refunded_mat not in ItemCatalog:
@@ -183,9 +164,11 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
 
     # Create the action
     action = CraftAction(turn=gamestate.turn,
-                         created=[craft.name for craft in crafts],
+                         created=[craft.name + (' | untradeable' if any(c == craft for c, p in donatedMoves) else '')
+                                  for craft in crafts],
                          used=mats,
-                         cost=cost-refund)
+                         cost=cost - refund,
+                         free=free)
     player.queueAction(action)
     player.save()
 
@@ -194,19 +177,24 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
     if not refund:
         cost_string = f"This cost you {cost} LP.\n"
     elif cost and refund:
-        if cost-refund >= 0:
-            cost_string = f"This cost you {cost-refund} LP net (after a {refund} LP refund).\n"
+        if cost - refund >= 0:
+            cost_string = f"This cost you {cost - refund} LP net (after a {refund} LP refund).\n"
         else:
-            cost_string = f"You got a {refund-cost} LP net refund (after paying {cost} LP in crafting fees).\n"
+            cost_string = f"You got a {refund - cost} LP net refund (after paying {cost} LP in crafting fees).\n"
     elif refund and not cost:
         cost_string = f"You got a {refund} LP refund!\n"
+    free_string = ''
+    if free:
+        free_string = ("\n\nThe lab's Porygon came to help you with the designs as a reward for completing your task. "
+                       "With Porygon's help, crafting was effortless! No actions were consumed.")
     resembed = Embed(title="It's like magic! But actually, it's complicated science",
                      description=f"You put your crafting skills to the test, and it turns out your labmates taught "
                                  f"you well. You managed to craft:\n\n"
                                  f"{'\n'.join([craft.displayName for craft in crafts])}\n\n"
                                  f"{cost_string}"
                                  f"The following materials have been removed from your inventory:\n\n"
-                                 f"{items2string(mats)}",
+                                 f"{items2string(mats)}"
+                                 f"{free_string}",
                      color=CardType.Trainer)
     resembed.set_thumbnail('https://media.discordapp.net/attachments/1457436938456928431/1555325480092311662/'
                            'image.psd35.png?backend=b2&ex=6ac01d3b&is=6abecbbb&hm=41b63f0dfaad4339ba46f82bc9a'
