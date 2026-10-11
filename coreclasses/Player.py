@@ -657,7 +657,10 @@ class BasePlayer:
         if not self.gymHandicap:
             levelCap_string = f"Level {baseLevelCap}"
         else:
-            levelCap_string = '\n'.join([f"{badge_info[badge]['city']}: {baseLevelCap + self.gymHandicap[badge]}" for badge in Badge])
+            levelCap_string = '\n'.join([f"{badge_info[badge]['city']}: "
+                                         f"{baseLevelCap + (self.gymHandicap[badge] 
+                                                            if badge in self.gymHandicap else 0)}"
+                                         for badge in Badge])
 
         # Create the embed, which summarizes the trainer's status
         trainer_embed = Embed(
