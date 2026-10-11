@@ -242,6 +242,8 @@ def investigate_checks(userid: str):
     if isWater and not GameState.load().getPokedexCount() >= 40:
         return False, ("You can't investigate in water until you get access to a fishing rod! "
                         "You and your compatriots will need to discover more Pokemon.")
+    if currentBiome == Terrain.SafariPark:
+        return False, "Investigating is not permitted in the Safari Park!"
 
     return True, ''
 

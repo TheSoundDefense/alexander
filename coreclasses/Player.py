@@ -314,6 +314,23 @@ class BasePlayer:
                                     f"they only have {self.routeMovement} route movement.")
         self.routeMovement -= routeMovement
 
+    def useAnyMovement(self, totalMovement):
+        if totalMovement > self.totalMovement:
+            raise MovementException(f"Player cannot use {totalMovement} movement as "
+                                    f"they only have {self.totalMovement} movement.")
+        # If movement alone can cover it, do so.
+        if self.movement >= totalMovement:
+            self.movement -= totalMovement
+            return
+        totalMovement -= self.movement
+        self.movement = 0
+        # Try using the ride bonus.
+        if self.rideBonusAvailable:
+            totalMovement -= 1
+            self.rideBonusUsed = True
+        # Take the rest (which may be 0) out of route movement.
+        self.routeMovement -= totalMovement
+
     @property
     def ride(self) -> bool:
         return any([p for p in self.team if p.ride])

@@ -1603,7 +1603,7 @@ class CatchAction(PlayerAction):
         player.removeItem(Item(self.ball, 1))
         # If a Heavy Ball was used, use 5 movement.
         if self.ball == "heavy-ball":
-            player.useMovement(5)
+            player.useAnyMovement(5)
         # Increment the player level.
         player.level += 1
 
