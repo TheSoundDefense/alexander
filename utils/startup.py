@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+from coreclasses.Action import TaskAction
 from coreclasses.Craft import CraftsCatalog, Craft
 from coreclasses.GameState import GameState
 from coreclasses.Item import ItemCatalog, ItemSpecs, TMCatalog, TMSpecs
@@ -23,13 +24,15 @@ from utils.locks import GetFileLock
 from utils.registry import PlayerRegistry
 from utils.state_io import read_state_json, StateCache
 
-def fixNewBikes():
+def awardTaskMoney():
     registry = PlayerRegistry.load()
     for userid, _ in registry:
         player = BasePlayer.load(userid)
-        for item in player.inventory:
-            if item.name in ["mach-bike", "acro-bike"]:
-                item.untradeableQuantity = item.quantity
+        actionHistory = player.readActionHistory()
+        money = 0
+        for action in actionHistory:
+            if isinstance(action, TaskAction) and action.turn <= 3:
+                money += 500
         player.save()
 
 def startup_cleanup():
@@ -37,9 +40,9 @@ def startup_cleanup():
     done on startup.
     """
     gameState = GameState.load()
-    if not gameState.newBikesFixed:
-        fixNewBikes()
-        gameState.newBikesFixed = True
+    if gameState.turn >= 4 and not gameState.taskMoneyAwarded:
+        awardTaskMoney()
+        gameState.taskMoneyAwarded = True
         gameState.save()
 
 def initialize_caches():

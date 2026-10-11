@@ -949,8 +949,9 @@ class BasePlayer:
                 os.mkdir(Path("players") / self.discordId)
             if os.path.isfile(filePath):
                 with open(filePath, "r", encoding="utf-8") as f:
-                    actionHistory = json.load(f)
-                    return actionHistory
+                    actionHistoryJson = json.load(f)
+        actionHistory = [PlayerAction.fromJson(a) for a in actionHistoryJson]
+        return actionHistory
 
     def toJson(self) -> dict:
         jsonObj = {}
