@@ -343,7 +343,7 @@ def availableTasks4autocomplete(userid):
 def allOwnedPokemon4autocomplete(userid):
     player = CurrentPlayer.load(userid)
     options = []
-    for i, pkmn in player.team + player.box + player.pendingFromBox:
+    for i, pkmn in enumerate(player.team + player.box + player.pendingFromBox):
         visible = i + ': ' + pkmn.detailsString
         option = {'name': visible,
                   'value': pkmn.id,
