@@ -115,7 +115,7 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
         if player.labAssistantLevel >= 6:
             freeCrafts += 1
         freeCrafts_string = (f"\nPorygon has offered you some help as a reward. "
-                             f"You got {freeCrafts} free crafts!")
+                             f"You got {freeCrafts} free craft{'s' if freeCrafts > 1 else ''}!")
     resembed = Embed(title="Task completed!",
                      description=f"You completed {'a' if task.difficulty == TaskDifficulty.Basic else 'an'} "
                                  f"{task.difficulty.value.lower()} task! Maya approves.\n\n"
