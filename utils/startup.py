@@ -3,10 +3,10 @@
 import json
 from pathlib import Path
 
-from coreclasses.Action import TaskAction
+from coreclasses.Action import VoucherAction, TaskAction
 from coreclasses.Craft import CraftsCatalog, Craft
 from coreclasses.GameState import GameState
-from coreclasses.Item import ItemCatalog, ItemSpecs, TMCatalog, TMSpecs
+from coreclasses.Item import Item, ItemCatalog, ItemSpecs, TMCatalog, TMSpecs
 from coreclasses.Player import BasePlayer, BasePlayerCache, CurrentPlayerCache
 from coreclasses.Pokemon import Species, SpeciesMap, TieredMove
 from coreclasses.Tile import Tile, WorldMap
@@ -23,6 +23,15 @@ from utils.hooks import registerHook
 from utils.locks import GetFileLock
 from utils.registry import PlayerRegistry
 from utils.state_io import read_state_json, StateCache
+
+def removeExtraBike():
+    registry = PlayerRegistry.load()
+    for userid, _ in registry:
+        player = BasePlayer.load(userid)
+        player.queuedActions = [a for a in player.queuedActions
+                                if not isinstance(a, VoucherAction)]
+        player.removeItem(Item(name="bike-voucher", quantity=1))
+        player.save()
 
 def awardTaskMoney():
     registry = PlayerRegistry.load()
@@ -43,6 +52,10 @@ def startup_cleanup():
     if gameState.turn >= 4 and not gameState.taskMoneyAwarded:
         awardTaskMoney()
         gameState.taskMoneyAwarded = True
+        gameState.save()
+    if not gameState.extraBikeRemoved:
+        removeExtraBike()
+        gameState.extraBikeRemoved = True
         gameState.save()
 
 def initialize_caches():

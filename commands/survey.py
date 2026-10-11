@@ -38,6 +38,8 @@ def survey_checks(userid: str, freeAction: bool):
     if currentTile.terrain in (Terrain.Coastal, Terrain.Ocean):
         return False, ("You can't survey on water! You'll need to `fish` to "
                        "explore the waters of Laurum.")
+    if currentTile.terrain == Terrain.SafariPark:
+        return False, "Surveying is not allowed in the Safari Park!"
     return True, ''
 
 # Returns: fishingTile (Tile)
