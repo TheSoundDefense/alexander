@@ -1,4 +1,4 @@
-from interactions import ActionRow, BaseComponent, BaseContext, Embed
+from interactions import ActionRow, BaseComponent, BaseContext, Embed, File
 from enums.messages import ReturnField, CardType
 
 CONTENT_CHAR_LIMIT = 2000
@@ -28,16 +28,19 @@ class MessageContents:
                  *,
                  content: str = "",
                  components: list[BaseComponent] | list[ActionRow] = None,
-                 embeds: list[Embed] = None):
+                 embeds: list[Embed] = None,
+                 file: File = None):
         self.content = content
         self.components = components if components else []
         self.embeds = embeds if embeds else []
+        self.file = file
 
 async def send_message(send_object,
                        content: str = "",
                        *,
                        components: list[BaseComponent] | list[ActionRow] = [],
                        embeds: Embed | list[Embed] = [],
+                       file: File = None,
                        ephemeral: bool = True):
     """Send a message to a context object. If the message is too
     large for one Discord message, split it into multiple messages
@@ -113,9 +116,12 @@ async def send_message(send_object,
             # Set the new current message to the last group of embeds.
             current_message = MessageContents(embeds=embed_groups[-1])
 
-    # Lastly, if we have any components, assign those.
+    # If we have any components, assign those.
     if components:
         current_message.components = components
+    # Lastly, if we have a file, assign it.
+    if file:
+        current_message.file = file
     # Add this last message to the list.
     messages.append(current_message)
 
@@ -127,11 +133,13 @@ async def send_message(send_object,
             await send_object.send(content=message.content,
                                    components=message.components,
                                    embeds=message.embeds,
+                                   file=message.file,
                                    ephemeral=ephemeral)
         else:
             await send_object.send(content=message.content,
                                    components=message.components,
-                                   embeds=message.embeds)
+                                   embeds=message.embeds,
+                                   file=file)
 
 def error_embed(message: str) -> dict:
     embed = Embed(title="Error",
