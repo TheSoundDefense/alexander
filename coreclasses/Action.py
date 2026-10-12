@@ -1323,9 +1323,9 @@ class CompletedChallengeAction(PlayerAction):
 
         # Give out a handicap if they lost
         if self.result == ResultReport.Loss:
-            handicap = 2
-            if player.gymTrainerLevel >= 4:
-                handicap += len(player.badges)//3
+            handicap = 1
+            if player.gymTrainerLevel >= 3:
+                handicap += 1
             if self.badge in player.gymHandicap:
                 player.gymHandicap[self.badge] += handicap
             else:
@@ -2588,7 +2588,8 @@ class CraftAction(PlayerAction):
         player.currency[Currency.LeaguePoints] -= self.cost
 
         # If this was a free craft, reduce the player's remaining free crafts
-        player.freeCrafts -= len(self.created)
+        if self.free:
+            player.freeCrafts -= len(self.created)
 
     def toJson(self) -> dict:
         return {
