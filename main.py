@@ -1223,12 +1223,18 @@ async def catch_specialization_callback(ctx: ComponentContext, selection: str):
                     sub_cmd_description="Fish for new species in or around your current location.")
 @slash_option(name="tile", description="Which tile will you fish on?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="free", description="Would you like to use a free explore action?",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes", value="True"),
+                       SlashCommandChoice(name="No", value="False")])
 @command_handler
-async def fishing_command(ctx: SlashContext, tile: str):
+async def fishing_command(ctx: SlashContext, tile: str, free: str = "False"):
     await ctx.defer(ephemeral=True)
 
+    freeAction = True if free == "True" else False
     return_fields = fishing_backend(userid=str(ctx.author_id),
-                                    coords=tile)
+                                    coords=tile,
+                                    freeAction=freeAction)
 
     await process_return_fields(ctx, return_fields)
 
