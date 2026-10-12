@@ -242,9 +242,9 @@ async def process_return_fields(ctx: InteractionContext, return_fields: dict, ep
     embeds = (return_fields[ReturnField.Embeds]
               if ReturnField.Embeds in return_fields
               else defaultEmbeds)
-    file = (return_fields[ReturnField.File
+    file = (return_fields[ReturnField.File]
             if ReturnField.File in return_fields
-            else defaultFile])
+            else defaultFile)
 
     await send_message(ctx,
                        content=message,
