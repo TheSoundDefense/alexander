@@ -119,7 +119,7 @@ def challenge_confirmed(userid, challengeCoords: str):
                                  f"to schedule your battle if you haven't already.",
                      color=CardType.Trainer)
 
-    leader_id = leader_userids_dict[badge_info[badge]['leader']]
+    leader_id = str(leader_userids_dict[badge_info[badge]['leader']])
     trainer_string = f"{Player.playerName} ({Player.discordName})"
     badge_count_string = ordinal[challenge_level]
 
