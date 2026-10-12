@@ -301,10 +301,10 @@ def investigate_confirmed(userid: str, coords: str):
     basePlayer.queueAction(action)
     basePlayer.save()
 
-    # If there are three or fewer items found, we can move right to
+    # If the player is explorer level 2 or below, we can move right to
     # the survey portion. Otherwise, we need to prompt the player to
     # discard an item.
-    if len(foundItems) < 4:
+    if currentPlayer.explorerLevel < 3:
         return investigate_add_survey_results(userid=userid,
                                               investigateTile=investigateTile,
                                               actionId=action.actionId)
