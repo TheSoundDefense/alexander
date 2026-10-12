@@ -43,7 +43,7 @@ def leaderboard_backend() -> dict:
     return return_fields
 
 
-def get_user_json(userid: str, current: bool = False) -> File:
+def get_user_json(userid: str, current: bool = False) -> dict:
     if current:
         player = CurrentPlayer.load(userid)
     else:
@@ -52,4 +52,6 @@ def get_user_json(userid: str, current: bool = False) -> File:
     playerJson = dumps(playerJson, indent=4)
     playerJson = BytesIO(playerJson.encode("utf-8"))
     playerJsonFile = File(file=playerJson, file_name=f"{player.playerName}.json")
-    return playerJsonFile
+
+    return_fields = {ReturnField.File: playerJsonFile}
+    return return_fields

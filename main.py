@@ -227,6 +227,7 @@ async def process_return_fields(ctx: InteractionContext, return_fields: dict, ep
     defaultMessage = ""
     defaultComponents = []
     defaultEmbeds = []
+    defaultFile = None
     if (ReturnField.PreserveLastMessage in return_fields and
         return_fields[ReturnField.PreserveLastMessage]):
         defaultMessage = None
@@ -241,11 +242,15 @@ async def process_return_fields(ctx: InteractionContext, return_fields: dict, ep
     embeds = (return_fields[ReturnField.Embeds]
               if ReturnField.Embeds in return_fields
               else defaultEmbeds)
+    file = (return_fields[ReturnField.File
+            if ReturnField.File in return_fields
+            else defaultFile])
 
     await send_message(ctx,
                        content=message,
                        components=components,
                        embeds=embeds,
+                       file=file,
                        ephemeral=ephemeral)
 
 
@@ -443,8 +448,8 @@ async def actions(ctx: SlashContext):
                        SlashCommandChoice(name='Actions', value='actions'),
                        SlashCommandChoice(name='Inventory', value='inventory'),
                        SlashCommandChoice(name='Wallet', value='wallet'),
-                       SlashCommandChoice(name='Player json', value='baseJson'),
-                       SlashCommandChoice(name='Current Player json', value='currentJson')])
+                       SlashCommandChoice(name='Player JSON', value='baseJson'),
+                       SlashCommandChoice(name='Current Player JSON', value='currentJson')])
 @command_handler
 async def peek(ctx: SlashContext, player: str, info_type: str):
     await ctx.defer(ephemeral=True)
@@ -470,10 +475,7 @@ async def peek(ctx: SlashContext, player: str, info_type: str):
     else:
         return_fields = {ReturnField.Message: "Something weird has happened. Contact a bot dev"}
 
-    if isinstance(return_fields, dict):
-        await process_return_fields(ctx, return_fields, ephemeral=True)
-    else:
-        await ctx.send(file=return_fields)
+    await process_return_fields(ctx, return_fields, ephemeral=True)
 
 
 # -------------------------------------------------------------------------------------------------------------------- #

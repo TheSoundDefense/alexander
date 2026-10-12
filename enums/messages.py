@@ -14,6 +14,7 @@ class ReturnField(StrEnum):
     Components = "components"
     Embeds = "embeds"
     Modal = "modal"
+    File = "file"
     OtherPlayerMessages = "playerMessages"
     AdminMessages = "adminMessages"
     LeaderMessages = "leaderMessages"
