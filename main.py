@@ -19,7 +19,7 @@ from commands.challenge import (challenge_backend, complete_gym_challenge_backen
 from commands.craft import craft_backend, available_crafts4autocomplete, mats_in_this_craft4autocomplete
 from commands.evolve import evolve_backend, evolve_chosen_evolution
 from commands.heart_scale import heart_scale_backend, heartscalemoves4autocomplete
-from commands.informative import leaderboard_backend
+from commands.informative import leaderboard_backend, get_user_json
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lock_all_players_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
 from commands.move import move_backend, movedestinations4autocomplete
 from commands.inventory import inventory_display, mycards_backend
@@ -442,7 +442,9 @@ async def actions(ctx: SlashContext):
                        SlashCommandChoice(name='Trading Cards', value='tcg'),
                        SlashCommandChoice(name='Actions', value='actions'),
                        SlashCommandChoice(name='Inventory', value='inventory'),
-                       SlashCommandChoice(name='Wallet', value='wallet')])
+                       SlashCommandChoice(name='Wallet', value='wallet'),
+                       SlashCommandChoice(name='Player json', value='baseJson'),
+                       SlashCommandChoice(name='Current Player json', value='currentJson')])
 @command_handler
 async def peek(ctx: SlashContext, player: str, info_type: str):
     await ctx.defer(ephemeral=True)
@@ -461,10 +463,17 @@ async def peek(ctx: SlashContext, player: str, info_type: str):
         return_fields = inventory_display(userid=player)
     elif info_type == 'wallet':
         return_fields = wallet_display(userid=player)
+    elif info_type == 'baseJson':
+        return_fields = get_user_json(userid=player)
+    elif info_type == 'currentJson':
+        return_fields = get_user_json(userid=player, current=True)
     else:
         return_fields = {ReturnField.Message: "Something weird has happened. Contact a bot dev"}
 
-    await process_return_fields(ctx, return_fields, ephemeral=True)
+    if isinstance(return_fields, dict):
+        await process_return_fields(ctx, return_fields, ephemeral=True)
+    else:
+        await ctx.send(file=return_fields)
 
 
 # -------------------------------------------------------------------------------------------------------------------- #

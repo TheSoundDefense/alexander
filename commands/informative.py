@@ -1,4 +1,6 @@
-from interactions import Embed
+from interactions import Embed, File
+from io import BytesIO
+from json import dumps
 
 from coreclasses.GameState import GameState
 from coreclasses.Player import BasePlayer, CurrentPlayer
@@ -39,3 +41,15 @@ def leaderboard_backend() -> dict:
     return_fields = {ReturnField.Embeds: leaderboard}
 
     return return_fields
+
+
+def get_user_json(userid: str, current: bool = False) -> File:
+    if current:
+        player = CurrentPlayer.load(userid)
+    else:
+        player = BasePlayer.load(userid)
+    playerJson = player.toJson()
+    playerJson = dumps(playerJson, indent=4)
+    playerJson = BytesIO(playerJson.encode("utf-8"))
+    playerJsonFile = File(file=playerJson, file_name=f"{player.playerName}.json")
+    return playerJsonFile
