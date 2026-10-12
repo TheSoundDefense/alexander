@@ -930,6 +930,8 @@ class MoveAction(PlayerAction):
             player.useRideBonus()
         if self.routeMovementUsed:
             player.useRouteMovement(self.routeMovementUsed)
+        if GameState.load().turn >= 5:
+            player.currency[Currency.WildsPoints] += 1
 
     def toJson(self) -> dict:
         jsonObj = {}
