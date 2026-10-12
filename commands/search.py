@@ -176,10 +176,10 @@ def search_confirmed(userid: str, coords: str, freeAction: bool):
     else:
         hiddenCoords = ""
 
-    # If there are two or fewer items found, we can consider the action
+    # If the user is explorer level 2 or below, we can consider the action
     # resolved. Otherwise, it is unresolved, and the player needs to be
     # prompted to discard an item.
-    resolved = len(foundItems) <= 2
+    resolved = currentPlayer.explorerLevel < 3
     basePlayer = BasePlayer.load(userid)
     action = SearchAction(coords=coords,
                           foundItems=foundItems,
