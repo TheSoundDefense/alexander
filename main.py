@@ -1240,12 +1240,14 @@ async def fishing_command(ctx: SlashContext, tile: str, free: str = "False"):
 
 
 @confirmation_message_callback("fishingconfirmation")
-async def fishing_callback(ctx: ComponentContext, normalizedCoords: str):
+async def fishing_callback(ctx: ComponentContext, normalizedCoords: str, free: str):
     await ctx.defer(edit_origin=True)
 
     coords = normalizedCoords.replace("__",",").replace("_","-")
+    freeAction = True if free == "True" else False
     return_fields = fishing_confirmed(userid=str(ctx.author_id),
-                                      coords=coords)
+                                      coords=coords,
+                                      freeAction=freeAction)
 
     await process_return_fields(ctx, return_fields)
 
