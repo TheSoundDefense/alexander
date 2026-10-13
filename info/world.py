@@ -11,6 +11,15 @@ Cities = {
     "16,16": "Lysen"
 }
 
+HiddenBiomes = {
+    "Tangled Nest": "24,2-h",
+    "Mirror Zone": "21,6-h",
+    "Ascendant Plane": "14,7-h",
+    "Boneyard": "18,10-h",
+    "Hidden Realm": "23,11-h",
+    "Hollow World": "24,15-h"
+}
+
 MovementCostMap = {
     Terrain.AscendantPlane: 4,
     Terrain.Boneyard: 1,

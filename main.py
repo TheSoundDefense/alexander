@@ -31,7 +31,7 @@ from commands.reward import (professionLv2_reward_backend, thirdBadge_reward_bac
                              profession2_prizes4autocomplete)
 from commands.search import search_backend, search_confirmed, search_remove_item
 from commands.study import study_backend, opponents_this_turn4autocomplete
-from commands.survey import fishing_backend, fishing_confirmed, fishingtiles4autocomplete, survey_backend, survey_confirmed, surveylist_backend
+from commands.survey import fishing_backend, fishing_confirmed, fishingtiles4autocomplete, survey_backend, survey_confirmed, surveylist_backend, foundTerrains4autocomplete
 from commands.tasks import (turn_in_task_backend, create_survey_search_task_backend, create_catch_task_backend,
                             create_craft_task_backend, availableTasks4autocomplete, allOwnedPokemon4autocomplete,
                             allItems4autocomplete, allTiles4autocomplete, allTerrains4autocomplete)
@@ -1107,8 +1107,7 @@ async def survey_callback(ctx: ComponentContext, normalizedCoords: str, freeActi
 @explore.subcommand(sub_cmd_name="surveylist",
                     sub_cmd_description="Find information on Pokemon in a certain biome, or of a certain type.")
 @slash_option(name="biome", description="What biome do you want to search?",
-              opt_type=OptionType.STRING, required=False,
-              choices=[SlashCommandChoice(name=b.value, value=b.value) for b in Terrain])
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
 @slash_option(name="type", description="What Pokemon type do you want to search for?",
               opt_type=OptionType.STRING, required=False,
               choices=[SlashCommandChoice(name=t.value, value=t.value) for t in EnergyType])
@@ -2524,6 +2523,15 @@ def autocomplete_all_terrains(ctx: AutocompleteContext):
     """Fetch a list of all the terrains in the game."""
 
     terrains = allTerrains4autocomplete()
+
+    return terrains
+
+@autocomplete_field(surveylist_command, "biome")
+@autocomplete_handler()
+def autocomplete_found_terrains(ctx: AutocompleteContext):
+    """Fetch a list of all found terrains in the game."""
+
+    terrains = foundTerrains4autocomplete()
 
     return terrains
 
