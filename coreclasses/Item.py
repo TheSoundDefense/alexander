@@ -41,7 +41,7 @@ class Item:
             return self.card
         if ItemType.TM in self.types and self.quantity == self.untradeableQuantity:
             name = ItemCatalog[self.name].displayName
-            name.replace('TM', 'untradeable TM')
+            name = name.replace('TM', 'untradeable TM')
             return name
         return ItemCatalog[self.name].displayName
 

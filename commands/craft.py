@@ -51,12 +51,12 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
                            f"{currentPlayer.freeCrafts} items for free.")
 
     # If this is a TM for movesharing they don't need lab levels, and don't pay a shard
-    donatedMoves = []
-    for craft in crafts:
+    donatedMoves = {}
+    for i, craft in enumerate(crafts):
         if ItemType.TM in craft.specs.types and move_sharing > len(donatedMoves):
             for pokemon in currentPlayer.battleParty:
-                if craft.move in pokemon.moves:
-                    donatedMoves.append(craft, pokemon)
+                if craft.moveName in pokemon.moves:
+                    donatedMoves[i] = (craft, pokemon)
 
     # If the player asked for more move-sharing moves than are possible, kick them out
     if move_sharing > len(donatedMoves):
@@ -64,12 +64,13 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
                            f"{len(donatedMoves)} move{'s' if len(donatedMoves) > 1 else ''} "
                            f"that your party pokemon could contribute: "
                            f"{format_list_with_and([f"{craft.displayName} from {pokemon.displayName}" 
-                                                    for craft, pokemon in donatedMoves])}.")
+                                                    for craft, pokemon in list(donatedMoves.values())])}.")
 
     # Make sure the player's lab assistant level is high enough to craft all these items
-    for craft in crafts:
+    move_sharing_insufficient_levels = []
+    for i, craft in enumerate(crafts):
         if currentPlayer.labAssistantLevel < craft.minLabLevel:
-            if any(c == craft for c, p in donatedMoves):
+            if i in donatedMoves:
                 continue
             return error_embed(f"You cannot craft a {craft.displayName}. Crafting this item requires a minimum "
                                f"lab assistant level of {craft.minLabLevel}, whereas your lab assistant level is "
@@ -77,16 +78,8 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
 
     # Gather all the required mats
     mats = []
-    move_shares = 0
-    for craft in crafts:
-        moveKnown = None
-        if ItemType.TM in craft.specs.types:
-            moveKnown = False
-            if any(c == craft for c, p in donatedMoves):
-                if move_shares < move_sharing:
-                    moveKnown = True
-                    move_shares += 1
-        addedMats = craft.finalIngredients(mats_spent=mats, player=currentPlayer, moveKnown=moveKnown,
+    for i, craft in enumerate(crafts):
+        addedMats = craft.finalIngredients(mats_spent=mats, player=currentPlayer, moveKnown=i in donatedMoves,
                                            supportShardsPreferred=supportShardsPreferred)
         for mat in addedMats:
             mats = addItem2List(mats, mat)
@@ -164,8 +157,8 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
 
     # Create the action
     action = CraftAction(turn=gamestate.turn,
-                         created=[craft.name + (' | untradeable' if any(c == craft for c, p in donatedMoves) else '')
-                                  for craft in crafts],
+                         created=[craft.name + (' | untradeable' if i in donatedMoves else '')
+                                  for i, craft in enumerate(crafts)],
                          used=mats,
                          cost=cost - refund,
                          free=free)
@@ -193,7 +186,9 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
     resembed = Embed(title="It's like magic! But actually, it's complicated science",
                      description=f"You put your crafting skills to the test, and it turns out your labmates taught "
                                  f"you well. You managed to craft:\n\n"
-                                 f"{'\n'.join([craft.displayName for craft in crafts])}\n\n"
+                                 f"{'\n'.join([craft.displayName if i not in donatedMoves 
+                                               else craft.displayName.replace('TM', 'untradeable TM') 
+                                               for i, craft in enumerate(crafts)])}\n\n"
                                  f"{cost_string}"
                                  f"The following materials have been removed from your inventory:\n\n"
                                  f"{items2string(mats)}"
@@ -215,7 +210,16 @@ def available_crafts4autocomplete(userid, args) -> list[dict]:
                    'match_words': ["None"]}]
     for name, recipe in CraftsCatalog.items():
         if player.labAssistantLevel < recipe.minLabLevel:
-            continue
+            if ItemType.TM not in recipe.specs.types:
+                continue
+            else:
+                moveKnown = False
+                for pokemon in player.battleParty:
+                    if recipe.moveName in pokemon.moves:
+                        moveKnown = True
+                        break
+                if not moveKnown:
+                    continue
         quantities = {}
         mats_spent = []
         for arg in args:
