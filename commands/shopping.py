@@ -6,8 +6,8 @@ from coreclasses.Item import Item, ItemCatalog
 from coreclasses.Player import BasePlayer, CurrentPlayer
 from enums.items import Shop, ItemType
 from enums.messages import CardType
+from enums.world import Terrain
 from info.shops import shopInventory, shopCurrency, card_shop
-from info.world import Cities
 from utils.action_guards import execute_single_player_checks, ActionGuard
 from utils.message_utils import error_embed, ReturnField, PlayerMessage, format_list_with_and, unreachable_code_embed, \
     clean_and_split
@@ -29,8 +29,8 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
         return error_embed(f"You defaulted on your box fees last turn! Your access to all shops has been revoked "
                            f"until you can successfully pay your box fees.")
 
-    # If it's the Item Market, make sure the player is in a city
-    if shop in [Shop.Item, Shop.Card] and currentPlayer.currentTile.getCoordsString() not in Cities:
+    # If it's the Item Market or Card Market, make sure the player is in a city or town
+    if shop in [Shop.Item, Shop.Card] and currentPlayer.currentTile.terrain not in [Terrain.City, Terrain.Town]:
         return error_embed("There's no store here! You need to be in a city to buy from the Item Market.")
 
     # Convert cards to the correct item
