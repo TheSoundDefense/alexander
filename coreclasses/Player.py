@@ -103,7 +103,8 @@ class BasePlayer:
                  exCardsBought: int = 0,
                  freeCrafts: int = 0,
                  freeExplores: int = 0,
-                 freeSearches: int = 0):
+                 freeSearches: int = 0,
+                 bankrupt: bool = False):
         if currency is None:
             currency = {
                 Currency.LeaguePoints: 0,
@@ -202,6 +203,7 @@ class BasePlayer:
         self.freeCrafts = freeCrafts
         self.freeExplores = freeExplores
         self.freeSearches = freeSearches
+        self.bankrupt = bankrupt
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):
@@ -915,6 +917,14 @@ class BasePlayer:
         if updatedPlayer.explorerLevel >= 7:
             updatedPlayer.freeExplores = 1
 
+        # Subtract box fees
+        boxFees = 500 * len(updatedPlayer.boxedPokemon)
+        if updatedPlayer.currency[Currency.LeaguePoints] - boxFees < 0:
+            updatedPlayer.bankrupt = True
+        else:
+            updatedPlayer.currency[Currency.LeaguePoints] -= boxFees
+            updatedPlayer.bankrupt = False
+
         # Finally, return this player.
         return updatedPlayer
 
@@ -1057,6 +1067,8 @@ class BasePlayer:
             jsonObj["freeExplores"] = self.freeExplores
         if self.freeSearches:
             jsonObj["freeSearches"] = self.freeSearches
+        if self.bankrupt:
+            jsonObj["bankrupt"] = self.bankrupt
         return jsonObj
     
     @classmethod
@@ -1215,6 +1227,9 @@ class BasePlayer:
         freeSearches = 0
         if 'freeSearches' in jsonObj:
             freeSearches = jsonObj["freeSearches"]
+        bankrupt = False
+        if 'bankrupt' in jsonObj:
+            bankrupt = jsonObj["bankrupt"]
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
@@ -1268,7 +1283,8 @@ class BasePlayer:
                    exCardsBought=exCardsBought,
                    freeCrafts=freeCrafts,
                    freeExplores=freeExplores,
-                   freeSearches=freeSearches)
+                   freeSearches=freeSearches,
+                   bankrupt=bankrupt)
 
 
 class CurrentPlayer(BasePlayer):

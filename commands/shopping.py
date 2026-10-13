@@ -24,6 +24,11 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
     if not ok:
         return error_embed(err)
 
+    # Don't let the player access shops if they're bankrupt
+    if player.bankrupt:
+        return error_embed(f"You defaulted on your box fees last turn! Your access to all shops has been revoked "
+                           f"until you can successfully pay your box fees.")
+
     # If it's the Item Market, make sure the player is in a city
     if shop in [Shop.Item, Shop.Card] and currentPlayer.currentTile.getCoordsString() not in Cities:
         return error_embed("There's no store here! You need to be in a city to buy from the Item Market.")
