@@ -8,6 +8,7 @@ from coreclasses.Player import BasePlayer, CurrentPlayer
 from coreclasses.Pokemon import SpeciesMap
 from coreclasses.Tile import Tile, WorldMap
 from enums.messages import CardType, ReturnField
+from enums.pokemon import EnergyType
 from enums.world import Terrain
 from info.state_files import GAME_STATE_FILE
 from info.world import AltCatchRates, AltSurveyChances, CatchRates, EventFishingChances, FishingChances, SurveyChances, UniqueCatches
@@ -426,6 +427,40 @@ def fishing_confirmed(userid: str, coords: str, freeAction: bool):
     return {
         ReturnField.Embeds: [successEmbed]
     }
+
+def surveylist_backend(biome: str = "", type: str = ""):
+    if not biome and not type:
+        return error_embed("You must specify either a biome or a Pokemon type.")
+    gameState = GameState.load()
+    pokemonStr = ""
+    if biome:
+        pokemonFound = gameState.getPokemonInBiome(Terrain(biome))
+        if type:
+            energyType = EnergyType(type)
+            pokemonFound = [p for p in pokemonFound
+                            if energyType in SpeciesMap[p].types]
+        pokemonList = [SpeciesMap[p].displayName for p in pokemonFound]
+        pokemonStr = "\n".join(pokemonList)
+    elif type:
+        energyType = EnergyType(type)
+        pokemonList = []
+        for pokemon, biomes in gameState.pokedex.items():
+            if energyType in SpeciesMap[pokemon].types:
+                biomeStr = ", ".join([b.value for b in biomes])
+                pokeInfo = f"{SpeciesMap[pokemon].displayName} (found in: {biomeStr})"
+                pokemonList.append(pokeInfo)
+        pokemonStr = "\n".join(pokemonList)
+
+    if biome and type:
+        title = f"Survey Report: {biome}, {type} Type"
+    elif biome:
+        title = f"Survey Report: {biome}"
+    else:
+        title = f"Survey Report: {type} Type"
+    embed = Embed(title=title,
+                  description=pokemonStr,
+                  color=CardType.Explorer)
+    return {ReturnField.Embeds: [embed]}
 
 def fishingtiles4autocomplete(userid: str):
     currentPlayer = CurrentPlayer.load(userid)
