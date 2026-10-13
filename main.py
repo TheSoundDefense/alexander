@@ -2320,6 +2320,15 @@ def autocomplete_party(ctx: AutocompleteContext):
 
     return party
 
+@autocomplete_field(daycare, "pokemon")
+@autocomplete_handler()
+def autocomplete_current_pokemon_plus_pending(ctx: AutocompleteContext):
+    """Fetch a list of all Pokemon in the player's party, including Pokemon incoming from the box."""
+
+    party = currentparty4autocomplete(str(ctx.author_id), pendingFromBox=True)
+
+    return party
+
 @autocomplete_field(use_tm_command, "pokemon")
 @autocomplete_field(heart_scale_command, "pokemon")
 @autocomplete_handler()
@@ -2366,7 +2375,6 @@ def autocomplete_gym_plushies(ctx: AutocompleteContext):
 
     return options
 
-@autocomplete_field(daycare, "pokemon")
 @autocomplete_handler()
 def autocomplete_currentparty(ctx: AutocompleteContext):
     """Fetch a list of all pokemon in the player's current party"""

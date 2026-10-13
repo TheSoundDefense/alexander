@@ -137,10 +137,13 @@ def party4autocomplete(userid):
     return party_autocomplete
 
 
-def currentparty4autocomplete(userid, battleOnly=False):
+def currentparty4autocomplete(userid: str, battleOnly: bool = False, pendingFromBox: bool = False):
     player = CurrentPlayer.load(userid)
     party_autocomplete = []
-    for Pkmn in player.team:
+    team = player.team
+    if pendingFromBox:
+        team += player.pendingFromBox
+    for Pkmn in team:
         if battleOnly and Pkmn.registration != PkmnRegStatus.Battle:
             continue
         nickname = Pkmn.name if Pkmn.name else "no nickname"
