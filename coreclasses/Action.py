@@ -3006,9 +3006,6 @@ class DeleteMoveAction(PlayerAction):
         self.moveDeleted = moveDeleted
         self.actionType = ActionType.DeleteMove
 
-    def __eq__(self, value):
-        return self.actionId == value.actionId
-
     @property
     def actionCost(self) -> int:
         return 0
@@ -3074,9 +3071,6 @@ class DaycareAction(PlayerAction):
         self.pokemonName = pokemonName
         self.pokemonId = pokemonId
         self.actionType = ActionType.Daycare
-
-    def __eq__(self, value):
-        return self.actionId == value.actionId
 
     @property
     def actionCost(self) -> int:
