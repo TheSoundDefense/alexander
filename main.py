@@ -17,6 +17,7 @@ from commands.catch import (catch_backend, catch_confirmed, catch_select_slot, c
 from commands.challenge import (challenge_backend, complete_gym_challenge_backend, gymchallengers4autocomplete,
                                 plushies4autocomplete, challenge_confirmed)
 from commands.craft import craft_backend, available_crafts4autocomplete, mats_in_this_craft4autocomplete
+from commands.daycare import daycare_backend
 from commands.evolve import evolve_backend, evolve_chosen_evolution
 from commands.heart_scale import heart_scale_backend, heartscalemoves4autocomplete
 from commands.informative import leaderboard_backend, get_user_json
@@ -103,6 +104,14 @@ trade = SlashCommand(
 shop = SlashCommand(
     name="dtdshop",
     description="Commands for shopping.")
+
+info = SlashCommand(
+    name="dtdinfo",
+    description="Commands for getting information.")
+
+team = SlashCommand(
+    name="dtdteam",
+    description="Commands for team management.")
 
 botcmd = SlashCommand(
     name="dtdbot",
@@ -482,7 +491,7 @@ async def peek(ctx: SlashContext, player: str, info_type: str):
 """players"""
 
 
-@dtd.subcommand(sub_cmd_name="players",
+@info.subcommand(sub_cmd_name="players",
                 sub_cmd_description="Get information about your fellow adventurers")
 @command_handler
 async def players(ctx: SlashContext):
@@ -497,7 +506,7 @@ async def players(ctx: SlashContext):
 """leaderboard"""
 
 
-@dtd.subcommand(sub_cmd_name="leaderboard",
+@battle.subcommand(sub_cmd_name="leaderboard",
                 sub_cmd_description="Check the Ace leaderboard to see who's the acest of Aces")
 @command_handler
 async def leaderboard(ctx: SlashContext):
@@ -512,7 +521,7 @@ async def leaderboard(ctx: SlashContext):
 """nickname"""
 
 
-@dtd.subcommand(sub_cmd_name="nickname",
+@team.subcommand(sub_cmd_name="nickname",
                sub_cmd_description="Give your pokemon a nickname!")
 @slash_option(name="pokemon", description="Whose name will be changed?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
@@ -538,7 +547,7 @@ async def nickname(ctx: SlashContext, pokemon, new_name):
 """sprite_override"""
 
 
-@dtd.subcommand(sub_cmd_name="sprite_override",
+@team.subcommand(sub_cmd_name="sprite_override",
                sub_cmd_description="Change your pokemon's sprite!")
 @slash_option(name="pokemon", description="Whose sprite will be changed?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
@@ -573,6 +582,23 @@ async def change_portrait(ctx: SlashContext, image_url: str):
     await ctx.defer(ephemeral=True)
 
     return_fields = change_portrait_backend(userid=str(ctx.author_id), new_image=image_url)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""daycare"""
+
+
+@team.subcommand(sub_cmd_name="daycare",
+                sub_cmd_description="Level a pokemon up to your Bond Level for 1000 LP. Must be in a town")
+@slash_option(name="pokemon", description="Which pokemon would you like to level up?",
+              opt_type=OptionType.STRING, required=True)
+@command_handler
+async def daycare(ctx: SlashContext, pokemon: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = daycare_backend(userid=str(ctx.author_id), pokemonid=pokemon)
 
     await process_return_fields(ctx, return_fields)
 
@@ -1378,7 +1404,7 @@ async def card_market(ctx: SlashContext, card: str):
 """redeem_heart_scales"""
 
 
-@dtd.subcommand(sub_cmd_name="redeem_heart_scales",
+@team.subcommand(sub_cmd_name="redeem_heart_scales",
                 sub_cmd_description="Teach your Pokemon a move in exchange for Heart Scales.")
 @slash_option(name="pokemon", description="Which Pokemon will you teach?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
@@ -1399,7 +1425,7 @@ async def heart_scale_command(ctx: SlashContext, pokemon: str, move: str):
 """evolve"""
 
 
-@dtd.subcommand(sub_cmd_name="evolve",
+@team.subcommand(sub_cmd_name="evolve",
                 sub_cmd_description="Evolve one of your Pokemon, or check evolution requirements.")
 @slash_option(name="pokemon", description="Which Pokemon do you want to evolve?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
@@ -1439,8 +1465,8 @@ async def evolve_cancel_callback(ctx: ComponentContext):
 """open pack"""
 
 
-@explore.subcommand(sub_cmd_name="open_pack",
-                    sub_cmd_description="Open a pack of pokemon cards for your Team Break shenanigans")
+@dtd.subcommand(sub_cmd_name="open_pack",
+                sub_cmd_description="Open a pack of pokemon cards for your Team Break shenanigans")
 @slash_option(name="draft_code", description="Please paste in the 'Text' export output from View Draft -> Export Deck",
               opt_type=OptionType.STRING, required=True)
 @command_handler
@@ -1457,7 +1483,7 @@ async def open_pack(ctx: SlashContext, draft_code: str):
 
 
 @dtd.subcommand(sub_cmd_name="mycards",
-                    sub_cmd_description="Take inventory of all the Pokemon TCG cards you have for Team Break shenanigans")
+                sub_cmd_description="Take inventory of all the Pokemon TCG cards you have for Team Break shenanigans")
 @command_handler
 async def mycards(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
@@ -1471,8 +1497,8 @@ async def mycards(ctx: SlashContext):
 """use_tm"""
 
 
-@dtd.subcommand(sub_cmd_name="use_tm",
-                sub_cmd_description="Use a TM to teach one of your Pokemon a move.")
+@team.subcommand(sub_cmd_name="use_tm",
+                 sub_cmd_description="Use a TM to teach one of your Pokemon a move.")
 @slash_option(name="tm", description="Which TM will you use?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @slash_option(name="pokemon", description="Which Pokemon will you teach this move to?",
@@ -1492,8 +1518,8 @@ async def use_tm_command(ctx: SlashContext, tm: str, pokemon: str):
 """use_consumable"""
 
 
-@dtd.subcommand(sub_cmd_name="use_consumable",
-                sub_cmd_description="Use a consumable item and feel its effects for the next two turns.")
+@battle.subcommand(sub_cmd_name="use_consumable",
+                   sub_cmd_description="Use a consumable item and feel its effects for the next two turns.")
 @slash_option(name="item", description="Which item will you use?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
@@ -1510,8 +1536,8 @@ async def use_consumable_command(ctx: SlashContext, item: str):
 """store/retrieve/release"""
 
 
-@dtd.subcommand(sub_cmd_name="store",
-                sub_cmd_description="Send one of your Pokemon to your storage box.")
+@team.subcommand(sub_cmd_name="store",
+                 sub_cmd_description="Send one of your Pokemon to your storage box.")
 @slash_option(name="pokemon", description="Which Pokemon do you want to store?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
@@ -1525,8 +1551,8 @@ async def store_command(ctx: SlashContext, pokemon: str):
     await process_return_fields(ctx, return_fields)
 
 
-@dtd.subcommand(sub_cmd_name="retrieve",
-                sub_cmd_description="Obtain one of your Pokemon from your storage box.")
+@team.subcommand(sub_cmd_name="retrieve",
+                 sub_cmd_description="Obtain one of your Pokemon from your storage box.")
 @slash_option(name="pokemon", description="Which Pokemon do you want to retrieve?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
@@ -1540,8 +1566,8 @@ async def retrieve_command(ctx: SlashContext, pokemon: str):
     await process_return_fields(ctx, return_fields)
 
 
-@dtd.subcommand(sub_cmd_name="release",
-                sub_cmd_description="Release one of your Pokemon back into the wild.")
+@team.subcommand(sub_cmd_name="release",
+                 sub_cmd_description="Release one of your Pokemon back into the wild.")
 @slash_option(name="pokemon", description="Which Pokemon do you want to release?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
@@ -1604,7 +1630,7 @@ async def trade_item_callback(ctx: ComponentContext, recipientId: str, normalize
 
 
 @trade.subcommand(sub_cmd_name="card",
-                  sub_cmd_description="Send a trading to another player.")
+                  sub_cmd_description="Send a trading card to another player.")
 @slash_option(name="recipient", description="Which player are you sending this card to?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @slash_option(name="card", description="Which card are you sending?",
@@ -1696,7 +1722,7 @@ async def trade_pokemon_callback(ctx: ComponentContext, recipientId: str, normal
 
 
 @trade.subcommand(sub_cmd_name="receive_pokemon",
-                  sub_cmd_description="Review your unresolved Pokemon trades that hav ebeen sent to you.")
+                  sub_cmd_description="Review your unresolved Pokemon trades that have been sent to you.")
 @slash_option(name="pokemon", description="Which Pokemon trade do you want to review?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
@@ -2129,8 +2155,8 @@ async def unlock_all_caches(ctx: SlashContext):
 """pokedex"""
 
 
-@dtd.subcommand(sub_cmd_name="pokedex",
-                sub_cmd_description="Get detailed information about a Pokemon.")
+@info.subcommand(sub_cmd_name="pokedex",
+                 sub_cmd_description="Get detailed information about a Pokemon.")
 @slash_option(name="pokemon", description="Which Pokemon would you like to look up?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
@@ -2317,6 +2343,7 @@ def autocomplete_gym_plushies(ctx: AutocompleteContext):
 
     return options
 
+@autocomplete_field(daycare, "pokemon")
 @autocomplete_handler()
 def autocomplete_currentparty(ctx: AutocompleteContext):
     """Fetch a list of all pokemon in the player's current party"""
