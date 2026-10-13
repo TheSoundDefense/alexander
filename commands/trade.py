@@ -6,6 +6,7 @@ from coreclasses.Item import Item, ItemCatalog
 from coreclasses.Player import BasePlayer, CurrentPlayer, PokemonNotFoundException
 from coreclasses.Pokemon import Pokemon
 from enums.actions import ActionType
+from enums.items import ItemType
 from enums.messages import CardType, ReturnField
 from enums.player import Currency
 from enums.pokemon import PkmnRegStatus
@@ -127,6 +128,10 @@ def trade_item_checks(userid: str, recipientId: str, itemName: str, quantity: in
 
     if quantity < 1:
         return False, "You need to trade at least one of something!"
+
+    itemTypes = ItemCatalog[itemName].types
+    if ItemType.Untradeable in itemTypes:
+        return False, "This is not an item that can be traded!"
 
     currentPlayer = CurrentPlayer.load(userid)
     ownedItem = currentPlayer.getItem(itemName)
