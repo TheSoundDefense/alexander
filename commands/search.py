@@ -49,7 +49,7 @@ def search_checks(userid: str, freeAction: bool):
     checks = [
         ActionGuard.MidAction(exceptFor=ActionType.Search),
     ]
-    if not currentPlayer.freeExplores:
+    if not freeAction:
         checks.append(ActionGuard.ActionsRemaining)
     ok, err = execute_single_player_checks(userid, checks)
     if not ok:
