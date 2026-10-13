@@ -746,7 +746,7 @@ class BasePlayer:
         wins = self.ratedWins
         standing_str = f"\nAce Standing: {self.aceStanding}" if self.aceStanding else ''
         following_str = f"\nStream Following: {self.streamerFollowing}" if self.streamerFollowing else ''
-        funding_str = f"\nLP per turn: {60*self.aceHotshotWins + 50*self.aceNewStarCount}" if self.aceHotshotWins else ''
+        funding_str = f"\nLP per turn: {60*self.ratedWins + 50*self.aceNewStarCount}" if self.ratedWins else ''
         if battles >= max(aceBattles2Level) or aceLevel+1 not in aceBattles2Level.values():
             battles2nextRank = ''
         else:
