@@ -2854,7 +2854,8 @@
         "lpCost": 0,
         "wildPointCost": 0,
         "types": [
-            "KeyItem"
+            "KeyItem",
+            "Untradeable"
         ]
     },
     "luxury-ball": {
