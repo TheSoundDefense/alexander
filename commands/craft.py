@@ -64,7 +64,7 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
                            f"{len(donatedMoves)} move{'s' if len(donatedMoves) > 1 else ''} "
                            f"that your party pokemon could contribute: "
                            f"{format_list_with_and([f"{craft.displayName} from {pokemon.displayName}" 
-                                                    for craft, pokemon in donatedMoves])}.")
+                                                    for craft, pokemon in list(donatedMoves.values())])}.")
 
     # Make sure the player's lab assistant level is high enough to craft all these items
     move_sharing_insufficient_levels = []
