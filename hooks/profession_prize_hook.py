@@ -1,7 +1,7 @@
 from interactions import Embed
 
 from coreclasses.Action import RewardPokemonAction
-from coreclasses.Player import BasePlayer, CurrentPlayer
+from coreclasses.Player import BasePlayer, CurrentPlayer, PlayerNotFoundException
 from enums.hooks import HookPosition
 from enums.messages import CardType, ReturnField
 from utils.hooks import Hook
@@ -16,9 +16,13 @@ class ProfessionPrizeHook(Hook):
         return [HookPosition.PostCommand]
     
     def check(self, userid) -> bool:
+        try:
+            basePlayer = BasePlayer.load(userid)
+        except PlayerNotFoundException:
+            self.dismiss(userid)
+            return False
         # If the player already chose their prize this turn,
         # immediately dismiss.
-        basePlayer = BasePlayer.load(userid)
         for action in basePlayer.queuedActions:
             if isinstance(action, RewardPokemonAction):
                 self.dismiss(userid)

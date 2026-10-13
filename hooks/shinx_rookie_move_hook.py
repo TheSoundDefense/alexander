@@ -2,7 +2,7 @@ from interactions import Embed
 
 from coreclasses.Action import DeleteMoveAction
 from coreclasses.GameState import GameState
-from coreclasses.Player import BasePlayer, CurrentPlayer
+from coreclasses.Player import BasePlayer, CurrentPlayer, PlayerNotFoundException
 from enums.messages import CardType, ReturnField
 from info.pokemon import MoveNameMap
 from utils.hooks import Hook
@@ -12,10 +12,14 @@ class ShinxRookieMoveHook(Hook):
     their Rookie starter Shinx.
     """
     def check(self, userid) -> bool:
+        try:
+            basePlayer = BasePlayer.load(userid)
+        except PlayerNotFoundException:
+            self.dismiss(userid)
+            return False
         # If this player did not have anything in the Rookie Shinx line
         # at the start of the turn, dismiss. They'll never have to worry
         # about this.
-        basePlayer = BasePlayer.load(userid)
         shinxLine = ["shinx-rookie", "luxio-rookie", "luxray-rookie"]
         hasShinx = any([p for p in basePlayer.team + basePlayer.box
                         if p.species in shinxLine])
