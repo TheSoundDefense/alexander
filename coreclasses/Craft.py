@@ -43,45 +43,55 @@ class Craft:
             return TMCatalog[self.move]
         return None
 
+    @property
+    def moveName(self) -> str | None:
+        if ItemType.TM in self.specs.types:
+            return self.move[:-3]
+        return None
+
     def finalIngredients(self, mats_spent: list[Item], player,
                          moveKnown: bool | None = None, supportShardsPreferred: bool = False) -> list[Item]:
         # First, check if there's a partner who knows this move if the information isn't supplied
-        if ItemType.TMCrafting in self.specs.types and moveKnown == None:
+        if ItemType.TM in self.specs.types and moveKnown == None:
             for pokemon in player.battleParty:
                 if self.move in pokemon.moves:
                     moveKnown = True
                     break
         mats = []
         for mat in self.itemizedIngredients:
-            if ItemType.TypeShard in mat.types and self.TMspecs.support:
+            if ItemType.TypeShard in mat.types:
                 if moveKnown:
                     continue  # Shard not needed if a partner knows this move
-                # Figure out how many support shards and type shards the player has left
-                playerSptShards = player.getItem('support-shard')
-                playerSptShards = playerSptShards.quantity if playerSptShards else 0
-                matsSptShards = [item for item in mats_spent if item.name == 'support-shard']
-                matsSptShards = matsSptShards[0].quantity if matsSptShards else 0
-                SptShards = playerSptShards - matsSptShards
-                playerTypeShards = player.getItem(mat.name)
-                playerTypeShards = playerTypeShards.quantity if playerTypeShards else 0
-                matsTypeShards = [item for item in mats_spent if item.name == mat.name]
-                matsTypeShards = matsTypeShards[0].quantity if matsTypeShards else 0
-                TypeShards = playerTypeShards - matsTypeShards
-                # Do the aforementioned shard substitutions
-                if supportShardsPreferred:
-                    if SptShards <= 0:
-                        mats_spent = addItem2List(mats_spent, mat)
-                        mats = addItem2List(mats, mat)
+                if self.TMspecs.support:
+                    # Figure out how many support shards and type shards the player has left
+                    playerSptShards = player.getItem('support-shard')
+                    playerSptShards = playerSptShards.quantity if playerSptShards else 0
+                    matsSptShards = [item for item in mats_spent if item.name == 'support-shard']
+                    matsSptShards = matsSptShards[0].quantity if matsSptShards else 0
+                    SptShards = playerSptShards - matsSptShards
+                    playerTypeShards = player.getItem(mat.name)
+                    playerTypeShards = playerTypeShards.quantity if playerTypeShards else 0
+                    matsTypeShards = [item for item in mats_spent if item.name == mat.name]
+                    matsTypeShards = matsTypeShards[0].quantity if matsTypeShards else 0
+                    TypeShards = playerTypeShards - matsTypeShards
+                    # Do the aforementioned shard substitutions
+                    if supportShardsPreferred:
+                        if SptShards <= 0:
+                            mats_spent = addItem2List(mats_spent, mat)
+                            mats = addItem2List(mats, mat)
+                        else:
+                            mats_spent = (mats_spent, Item(name='support-shard', quantity=1))
+                            mats = addItem2List(mats, Item(name='support-shard', quantity=1))
                     else:
-                        mats_spent = (mats_spent, Item(name='support-shard', quantity=1))
-                        mats = addItem2List(mats, Item(name='support-shard', quantity=1))
+                        if TypeShards <= 0:
+                            mats_spent = addItem2List(mats_spent, Item(name='support-shard', quantity=1))
+                            mats = addItem2List(mats, Item(name='support-shard', quantity=1))
+                        else:
+                            mats_spent = addItem2List(mats_spent, mat)
+                            mats = addItem2List(mats, mat)
                 else:
-                    if TypeShards <= 0:
-                        mats_spent = addItem2List(mats_spent, Item(name='support-shard', quantity=1))
-                        mats = addItem2List(mats, Item(name='support-shard', quantity=1))
-                    else:
-                        mats_spent = addItem2List(mats_spent, mat)
-                        mats = addItem2List(mats, mat)
+                    mats_spent = addItem2List(mats_spent, mat)
+                    mats = addItem2List(mats, mat)
             # For other, simpler crafts
             else:
                 mats_spent = addItem2List(mats_spent, mat)

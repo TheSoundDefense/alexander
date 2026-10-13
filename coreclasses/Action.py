@@ -2578,8 +2578,14 @@ class CraftAction(PlayerAction):
 
     @property
     def displayString(self) -> str:
-        return (f"Crafted: {format_list_with_and([ItemCatalog[item].displayName for item in self.created])}"
-                f"{" (0 actions used)" if self.free else ''}")
+        items = []
+        for item in self.created:
+            if ' | untradeable' in item:
+                itemObj = Item(name=item.split(' | ')[0], quantity=1, untradeableQuantity=1)
+            else:
+                itemObj = Item(name=item, quantity=1)
+            items.append(itemObj.displayName)
+        return (f"Crafted: {format_list_with_and(items)}{" (0 actions used)" if self.free else ''}")
 
     def updatePlayer(self, player):
         # Raise the player's Trainer Level

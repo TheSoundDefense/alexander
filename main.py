@@ -1272,14 +1272,14 @@ async def fishing_callback(ctx: ComponentContext, normalizedCoords: str):
 @slash_option(name="refunded_resource", description="If you're a Researcher (or higher), "
                                                     "you can get one resource refunded",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
-# @slash_option(name="move_sharing_tms", description="# of TMs that are untradeable; no lv requirement; no shard cost. "
-#                                                    "Put these TMs as the first items",
-#               opt_type=OptionType.STRING, required=False,
-#               choices=[SlashCommandChoice(name="None of my items are TMs meant for sharing moves among my team", value="0"),
-#                        SlashCommandChoice(name="The first TM in my list of crafted items is for move-sharing", value="1"),
-#                        SlashCommandChoice(name="The first two TMs in my list of crafted items are for move-sharing", value="2"),
-#                        SlashCommandChoice(name="The first three TMs in my list of crafted items are for move-sharing", value="3"),
-#                        SlashCommandChoice(name="The first four TMs in my list of crafted items are for move-sharing", value="4")])
+@slash_option(name="move_sharing_tms", description="# of TMs that are untradeable; no lv requirement; no shard cost. "
+                                                   "Put these TMs as the first items",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="None of my items are TMs meant for sharing moves among my team", value="0"),
+                       SlashCommandChoice(name="The first TM in my list of crafted items is for move-sharing", value="1"),
+                       SlashCommandChoice(name="The first two TMs in my list of crafted items are for move-sharing", value="2"),
+                       SlashCommandChoice(name="The first three TMs in my list of crafted items are for move-sharing", value="3"),
+                       SlashCommandChoice(name="The first four TMs in my list of crafted items are for move-sharing", value="4")])
 @slash_option(name="prefer_support_shards", description="Preferentially use Support Shards over Type Shards for "
                                                         "crafting status move TMs (no by default)",
               opt_type=OptionType.STRING, required=False,

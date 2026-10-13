@@ -898,7 +898,7 @@ class BasePlayer:
             del updatedPlayer.consumedItems[gamestate.turn - 2]
 
         # Add turns to Pokemon on the team
-        pkmnList = updatedPlayer.team[:]  # TODO: add utility pokemon if they're not part of the team
+        pkmnList = updatedPlayer.team[:]
         for pkmn in pkmnList:
             pkmn.turnsInParty += 1
 
