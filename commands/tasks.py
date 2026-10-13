@@ -33,7 +33,7 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
 
     # Check to see if the user can complete this task
     if not task.checkCompletion(currentPlayer):
-        return error_embed(task.uncompleteableTaskConfirmation)
+        return error_embed(task.uncompleteableTaskConfirmation[:4050])
 
     # Make sure it's not too early to turn in this task
     if not gamestate.turn >= task.turnAvailable:

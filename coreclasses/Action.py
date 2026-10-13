@@ -141,6 +141,8 @@ class PlayerAction(ABC):
             return HeartScaleAction.fromJson(jsonObj)
         if actionType == ActionType.DeleteMove:
             return DeleteMoveAction.fromJson(jsonObj)
+        if actionType == ActionType.Daycare:
+            return DaycareAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -3004,9 +3006,6 @@ class DeleteMoveAction(PlayerAction):
         self.moveDeleted = moveDeleted
         self.actionType = ActionType.DeleteMove
 
-    def __eq__(self, value):
-        return self.actionId == value.actionId
-
     @property
     def actionCost(self) -> int:
         return 0
@@ -3058,3 +3057,62 @@ class DeleteMoveAction(PlayerAction):
                    pkmnName=pkmnName,
                    moveKept=moveKept,
                    moveDeleted=moveDeleted)
+
+
+# Daycare
+
+class DaycareAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 pokemonName: str,
+                 pokemonId: str,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.pokemonName = pokemonName
+        self.pokemonId = pokemonId
+        self.actionType = ActionType.Daycare
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        return f"Gave {self.pokemonName} some time at the daycare"
+
+    def updatePlayer(self, player):
+        pokemon: Pokemon = player.getPokemon(self.pokemonId)
+        pokemon.level = player.pokemonLevel
+        player.currency[Currency.LeaguePoints] -= 1000
+
+    def toJson(self) -> dict:
+        return {
+            "actionType": self.actionType,
+            "actionId": self.actionId,
+            "turn": self.turn,
+            "pokemonName": self.pokemonName,
+            "pokemonId": self.pokemonId,
+        }
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        pokemonName = jsonObj["pokemonName"]
+        pokemonId = jsonObj["pokemonId"]
+        return cls(actionId=actionId,
+                   turn=turn,
+                   pokemonName=pokemonName,
+                   pokemonId=pokemonId)

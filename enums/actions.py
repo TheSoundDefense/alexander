@@ -34,3 +34,4 @@ class ActionType(StrEnum):
     Voucher = "Voucher"
     HeartScale = "Heart Scale"
     DeleteMove = "Delete Move"
+    Daycare = "Daycare"

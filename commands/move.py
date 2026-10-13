@@ -120,9 +120,13 @@ def move_backend(userid: str, directionInt: int, forceNormal: bool):
         trekMessage = "After an arduous journey"
     else:
         trekMessage = "After an exhausting slog"
+    wildsPoint_str = ''
+    if GameState.load().turn >= 5:
+        wildsPoint_str = '\nYou got 1 Wilds Point!'
     description = (f"{trekMessage}, you have arrived at {destTile.getDisplayString()}!\n\n"
                    f"You have {remainingMovement} movement and "
-                   f"{remainingRouteMovement} route movement remaining.")
+                   f"{remainingRouteMovement} route movement remaining."
+                   f"{wildsPoint_str}")
     embed = Embed(title="You made it!",
                   description=description,
                   color=CardType.Trainer)
