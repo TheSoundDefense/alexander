@@ -633,15 +633,15 @@ class DuelAction(PlayerAction):
                 player.currency[Currency.LeaguePoints] += 100
 
             # Give the player packs to open
-            player.packsToOpen += 2
+            player.addItem(Item(name='booster-pack', quantity=2))
             if breakLevel == 3:
                 thisActionIndex = player.queuedActions.index(self)
                 if (not any([True for action in player.queuedActions[:thisActionIndex]
                             if action.actionType in [ActionType.Duel, ActionType.DuelReceive]])
                         or self.result == ResultReport.Win and player.progressDuelWins == 3):
-                    player.packsToOpen += 1
+                    player.addItem(Item(name='booster-pack', quantity=1))
             if breakLevel >= 4:
-                player.packsToOpen += 1
+                player.addItem(Item(name='booster-pack', quantity=1))
 
             # Increase the battle count of all battle pokemon in the player's party
             for pokemon in player.team:
@@ -742,13 +742,13 @@ class DuelReceiveAction(PlayerAction):
                 thisActionIndex = player.queuedActions.index(self)
                 if not any([True for action in player.queuedActions[:thisActionIndex]
                             if action.actionType in [ActionType.Duel, ActionType.DuelReceive]]):
-                    player.packsToOpen += 1
+                    player.addItem(Item(name='booster-pack', quantity=1))
             if breakLevel >= 4:
-                player.packsToOpen += 1
+                player.addItem(Item(name='booster-pack', quantity=1))
             player.currency[Currency.LeaguePoints] += 125
             if player.teamBreakLevel >= 4:
                 player.currency[Currency.LeaguePoints] += 125
-            player.packsToOpen += 1
+            player.addItem(Item(name='booster-pack', quantity=1))
 
             # Increase the battle count of all battle pokemon in the player's party
             for pokemon in player.team:
@@ -852,7 +852,7 @@ class PromotionDuelAction(PlayerAction):
 
         # Most importantly: the wagered cards
         if self.result != ResultReport.Win:
-            player.packsToOpen -= self.promotion.value - 2
+            player.removeItem(Item(name='booster-pack', quantity=self.promotion.value - 2))
 
     def toJson(self) -> dict:
         return {
@@ -1501,7 +1501,7 @@ class OpenPackAction(PlayerAction):
             player.addItem(card)
 
         # Remove a pack from the player
-        player.packsToOpen -= 1
+        player.removeItem(Item(name='booster-pack', quantity=1))
 
     def toJson(self) -> dict:
         jsonObj = {}
