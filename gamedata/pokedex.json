@@ -152825,7 +152825,7 @@
                 "move_learn_method": "machine"
             },
             {
-                "name": " night-slash",
+                "name": "night-slash",
                 "level_learned_at": 1,
                 "move_learn_method": "remember"
             },
@@ -208546,7 +208546,7 @@
                 "move_learn_method": "level-up"
             },
             {
-                "name": "zapc-annon",
+                "name": "zap-cannon",
                 "level_learned_at": 54,
                 "move_learn_method": "level-up"
             },

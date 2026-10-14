@@ -52,7 +52,7 @@ def pokemonCanEvolve(pkmn: Pokemon, evo: EvolutionData, player: CurrentPlayer):
 
 def evolutionMatchesType(species: str, player: CurrentPlayer) -> bool:
     pkmn = SpeciesMap[species]
-    types = pkmn.types
+    types = pkmn.getAllTypes() + pkmn.getFinalEvoTypes()
     for energyType in types:
         if energyType in player.types:
             return True
