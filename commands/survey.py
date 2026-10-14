@@ -8,13 +8,15 @@ from coreclasses.Player import BasePlayer, CurrentPlayer
 from coreclasses.Pokemon import SpeciesMap
 from coreclasses.Tile import Tile, WorldMap
 from enums.messages import CardType, ReturnField
+from enums.pokemon import EnergyType
 from enums.world import Terrain
 from info.state_files import GAME_STATE_FILE
-from info.world import AltCatchRates, AltSurveyChances, CatchRates, EventFishingChances, FishingChances, SurveyChances, UniqueCatches
+from info.world import (AltCatchRates, AltSurveyChances, CatchRates, EventFishingChances, FishingChances,
+                        HiddenBiomes, SurveyChances, UniqueCatches)
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.confirmation import createConfirmationMessage
 from utils.locks import GetStateLock
-from utils.message_utils import error_embed
+from utils.message_utils import clean_and_split, error_embed
 
 def getCatchRate(species: str, biome: Terrain) -> int:
     if GameState.load().bugContestComplete:
@@ -427,6 +429,44 @@ def fishing_confirmed(userid: str, coords: str, freeAction: bool):
         ReturnField.Embeds: [successEmbed]
     }
 
+def surveylist_backend(biome: str = "", type: str = ""):
+    if not biome and not type:
+        return error_embed("You must specify either a biome or a Pokemon type.")
+    gameState = GameState.load()
+    catchRates = AltCatchRates if gameState.bugContestComplete else CatchRates
+    pokemonStr = ""
+    terrain = Terrain[biome] if biome else None
+    if biome:
+        pokemonFound = gameState.getPokemonInBiome(terrain)
+        if type:
+            energyType = EnergyType(type)
+            pokemonFound = [p for p in pokemonFound
+                            if energyType in SpeciesMap[p].types]
+        pokemonList = [f"{SpeciesMap[p].displayName} (catch rate: {catchRates[terrain][p]})"
+                       for p in pokemonFound]
+        pokemonStr = "\n".join(pokemonList)
+    elif type:
+        energyType = EnergyType(type)
+        pokemonList = []
+        for pokemon, biomes in gameState.pokedex.items():
+            if energyType in SpeciesMap[pokemon].types:
+                biomeStr = ", ".join([b.value for b in biomes])
+                sampleBiome = next(iter(biomes))
+                pokeInfo = f"{SpeciesMap[pokemon].displayName} (found in: {biomeStr}) (catch rate: {catchRates[sampleBiome][pokemon]})"
+                pokemonList.append(pokeInfo)
+        pokemonStr = "\n".join(pokemonList)
+
+    if biome and type:
+        title = f"Survey Report: {terrain.value}, {type} Type"
+    elif biome:
+        title = f"Survey Report: {terrain.value}"
+    else:
+        title = f"Survey Report: {type} Type"
+    embed = Embed(title=title,
+                  description=pokemonStr,
+                  color=CardType.Explorer)
+    return {ReturnField.Embeds: [embed]}
+
 def fishingtiles4autocomplete(userid: str):
     currentPlayer = CurrentPlayer.load(userid)
     currentTile = currentPlayer.currentTile
@@ -444,4 +484,20 @@ def fishingtiles4autocomplete(userid: str):
             "value": value,
             "match_words": match_words
         })
+    return options
+
+def foundTerrains4autocomplete():
+    gameState = GameState.load()
+    foundTerrains: list[Terrain] = []
+    for terrain in Terrain:
+        if terrain.value not in HiddenBiomes:
+            foundTerrains.append(terrain)
+            continue
+        hiddenCoords = HiddenBiomes[terrain.value]
+        if gameState.isHiddenBiomeDiscovered(hiddenCoords):
+            foundTerrains.append(terrain)
+    options = [{'name': terrain.value,
+                'value': terrain.name,
+                'match_words': clean_and_split(terrain.value)}
+               for terrain in foundTerrains]
     return options
