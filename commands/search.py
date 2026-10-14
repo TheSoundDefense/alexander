@@ -184,6 +184,7 @@ def search_confirmed(userid: str, coords: str, freeAction: bool):
     action = SearchAction(coords=coords,
                           foundItems=foundItems,
                           typeShard=typeShard,
+                          lp=0,
                           wildPoints=wildPoints+bonusPoints,
                           turn=GameState.load().turn,
                           resolved=resolved,
@@ -195,10 +196,21 @@ def search_confirmed(userid: str, coords: str, freeAction: bool):
     # If there are only two items found, we can move right to assigning
     # them. Otherwise, we need to prompt the player to discard an item.
     if resolved:
+        lp = 0
+        # If any of the found items are LP, separate them out.
+        for foundItem in foundItems:
+            if foundItem.endswith("-lp"):
+                foundLp = int(foundItem[:-3])
+                lp += foundLp
+        foundItems = [i for i in foundItems if not i.endswith("-lp")]
+        action.foundItems = foundItems
+        action.lp = lp
+        basePlayer.save()
         return search_finalize(userid=userid,
                                searchTile=searchTile,
                                foundItems=foundItems,
                                typeShard=typeShard,
+                               lp=lp,
                                wildPoints=wildPoints,
                                hiddenCoords=hiddenCoords,
                                freeAction=freeAction)
@@ -217,7 +229,10 @@ def search_create_buttons(foundItems: list[str], actionId: str):
         else:
             itemCount[item] += 1
     for item in itemCount:
-        itemName = ItemCatalog[item].displayName
+        if item.endswith("-lp"):
+            itemName = item.upper().replace("-"," ")
+        else:
+            itemName = ItemCatalog[item].displayName
         if itemCount[item] > 1:
             itemName += (" (1)")
         normalizedItem = item.replace("-","_")
@@ -227,7 +242,13 @@ def search_create_buttons(foundItems: list[str], actionId: str):
                                        normalizedActionId)
         buttons.append(itemButton)
 
-    itemString = "\n".join([ItemCatalog[i].displayName for i in foundItems])
+    itemNames = []
+    for item in foundItems:
+        if item.endswith("-lp"):
+            itemNames.append(item.upper().replace("-"," "))
+        else:
+            itemNames.append(ItemCatalog[item].displayName)
+    itemString = "\n".join(itemNames)
     message = ("You found the following items in your search:\n"
                f"{itemString}\n\n"
                "You must discard one item. Which will you discard?")
@@ -263,6 +284,15 @@ def search_remove_item(userid: str,
         else:
             finalFoundItems.append(item)
 
+    # If any of the found items are LP, separate them out.
+    lp = 0
+    for foundItem in finalFoundItems:
+        if foundItem.endswith("-lp"):
+            foundLp = int(foundItem[:-3])
+            lp += foundLp
+    finalFoundItems = [i for i in finalFoundItems if not i.endswith("-lp")]
+    searchAction.lp = lp
+
     # Set the new item list in the action and resolve it.
     searchAction.foundItems = finalFoundItems
     searchAction.resolved = True
@@ -274,6 +304,7 @@ def search_remove_item(userid: str,
                            searchTile=searchTile,
                            foundItems=finalFoundItems,
                            typeShard=typeShard,
+                           lp=lp,
                            wildPoints=wildPoints,
                            hiddenCoords=hiddenCoords,
                            freeAction=freeAction)
@@ -282,6 +313,7 @@ def search_finalize(userid: str,
                     searchTile: Tile,
                     foundItems: list[str],
                     typeShard: str,
+                    lp: int,
                     wildPoints: int,
                     hiddenCoords: str,
                     freeAction: bool):
@@ -301,6 +333,8 @@ def search_finalize(userid: str,
             searchResults.append(ItemCatalog[item].displayName)
     searchResults.append(ItemCatalog[typeShard].displayName)
     searchResults.append("Oran Berry")
+    if lp:
+        searchResults.append(f"{lp} LP")
     searchResultString = "\n".join(searchResults)
 
     bonusPoints = getBonuses(userid)

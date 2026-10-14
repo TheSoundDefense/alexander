@@ -1085,6 +1085,7 @@ class SearchAction(PlayerAction):
                  coords: str,
                  foundItems: list[str],
                  typeShard: str,
+                 lp: int,
                  wildPoints: int,
                  turn: int,
                  resolved: bool,
@@ -1095,6 +1096,7 @@ class SearchAction(PlayerAction):
         self.coords = coords
         self.foundItems = foundItems
         self.typeShard = typeShard
+        self.lp = lp
         self.wildPoints = wildPoints
         self.resolved = resolved
         self.freeAction = freeAction
@@ -1130,6 +1132,8 @@ class SearchAction(PlayerAction):
                 results.append(ItemCatalog[item].displayName)
         results.append(ItemCatalog[self.typeShard].displayName)
         results.append("an Oran Berry")
+        if self.lp:
+            results.append(f"{self.lp} LP")
         resultString = format_list_with_and(results) if results else "nothing"
         tileName = Tile.fromCoords(self.coords).getDisplayString()
         resolvedString = "" if self.resolved else " (and needs to discard one)"
@@ -1145,6 +1149,7 @@ class SearchAction(PlayerAction):
                 player.addItem(item)
             player.addItem(Item(self.typeShard, 1))
             player.addItem(Item("oran-berry", 1))
+            player.currency[Currency.LeaguePoints] += self.lp
             player.currency[Currency.WildsPoints] += self.wildPoints
             player.addPokemonLevel()
             player.searchHistory.append((self.turn, self.coords))
@@ -1158,6 +1163,8 @@ class SearchAction(PlayerAction):
         jsonObj["coords"] = self.coords
         jsonObj["foundItems"] = self.foundItems.copy()
         jsonObj["typeShard"] = self.typeShard
+        if self.lp:
+            jsonObj["lp"] = self.lp
         jsonObj["wildPoints"] = self.wildPoints
         jsonObj["turn"] = self.turn
         jsonObj["resolved"] = self.resolved
@@ -1172,6 +1179,9 @@ class SearchAction(PlayerAction):
         coords = jsonObj["coords"]
         foundItems = jsonObj["foundItems"]
         typeShard = jsonObj["typeShard"]
+        lp = 0
+        if "lp" in jsonObj:
+            lp = jsonObj["lp"]
         wildPoints = jsonObj["wildPoints"]
         turn = jsonObj["turn"]
         resolved = jsonObj["resolved"]
@@ -1183,6 +1193,7 @@ class SearchAction(PlayerAction):
                    coords=coords,
                    foundItems=foundItems,
                    typeShard=typeShard,
+                   lp=lp,
                    wildPoints=wildPoints,
                    turn=turn,
                    resolved=resolved,
@@ -2001,6 +2012,7 @@ class InvestigateAction(PlayerAction):
                  surveyResults: list[str | None],
                  foundItems: list[str | None],
                  typeShard: str,
+                 lp: int,
                  wildPoints: int,
                  turn: int,
                  resolved: bool,
@@ -2010,6 +2022,7 @@ class InvestigateAction(PlayerAction):
         self.surveyResults = surveyResults
         self.foundItems = foundItems
         self.typeShard = typeShard
+        self.lp = lp
         self.wildPoints = wildPoints
         self.resolved = resolved
         self.actionType = ActionType.Investigate
@@ -2038,6 +2051,8 @@ class InvestigateAction(PlayerAction):
                 results.append(ItemCatalog[item].displayName)
         results.append(ItemCatalog[self.typeShard].displayName)
         results.append("an Oran Berry")
+        if self.lp:
+            results.append(f"{self.lp} LP")
         itemString = format_list_with_and(results) if results else "no items"
 
         results = []
@@ -2059,6 +2074,7 @@ class InvestigateAction(PlayerAction):
             player.investigateCount += 1
             player.addPokemonLevel()
             player.addPokemonLevel()
+            player.currency[Currency.LeaguePoints] += self.lp
             player.currency[Currency.WildsPoints] += self.wildPoints
             # Search portion
             for itemName in self.foundItems:
@@ -2094,6 +2110,8 @@ class InvestigateAction(PlayerAction):
         jsonObj["surveyResults"] = [p for p in self.surveyResults]
         jsonObj["foundItems"] = [i for i in self.foundItems]
         jsonObj["typeShard"] = self.typeShard
+        if self.lp:
+            jsonObj["lp"] = self.lp
         jsonObj["wildPoints"] = self.wildPoints
         jsonObj["turn"] = self.turn
         jsonObj["resolved"] = self.resolved
@@ -2106,6 +2124,9 @@ class InvestigateAction(PlayerAction):
         surveyResults = jsonObj["surveyResults"]
         foundItems = jsonObj["foundItems"]
         typeShard = jsonObj["typeShard"]
+        lp = 0
+        if "lp" in jsonObj:
+            lp = jsonObj["lp"]
         wildPoints = jsonObj["wildPoints"]
         turn = jsonObj["turn"]
         resolved = jsonObj["resolved"]
@@ -2114,6 +2135,7 @@ class InvestigateAction(PlayerAction):
                    surveyResults=surveyResults,
                    foundItems=foundItems,
                    typeShard=typeShard,
+                   lp=lp,
                    wildPoints=wildPoints,
                    turn=turn,
                    resolved=resolved)

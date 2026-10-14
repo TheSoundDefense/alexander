@@ -295,6 +295,7 @@ def investigate_confirmed(userid: str, coords: str):
                                surveyResults=[],
                                foundItems=foundItems,
                                typeShard=typeShard,
+                               lp=0,
                                wildPoints=wildPoints,
                                turn=GameState.load().turn,
                                resolved=False)
@@ -324,7 +325,10 @@ def investigate_create_drop_buttons(foundItems: list[str],
         else:
             itemCount[item] += 1
     for item in itemCount:
-        itemName = ItemCatalog[item].displayName
+        if item.endswith("-lp"):
+            itemName = item.upper().replace("-"," ")
+        else:
+            itemName = ItemCatalog[item].displayName
         if itemCount[item] > 1:
             itemName += (" (1)")
         normalizedItem = item.replace("-","_")
@@ -334,7 +338,13 @@ def investigate_create_drop_buttons(foundItems: list[str],
                                        normalizedActionId)
         buttons.append(itemButton)
 
-    itemString = "\n".join([ItemCatalog[i].displayName for i in foundItems])
+    itemNames = []
+    for item in foundItems:
+        if item.endswith("-lp"):
+            itemNames.append(item.upper().replace("-"," "))
+        else:
+            itemNames.append(ItemCatalog[item].displayName)
+    itemString = "\n".join(itemNames)
     message = ("You found the following items in your investigation:\n"
                f"{itemString}\n\n"
                "You must discard one item. Which will you discard?")
@@ -425,6 +435,16 @@ def investigate_add_survey_results(userid: str,
                                       forceNew)
     investigateAction.surveyResults = surveyedPokemon
     investigateAction.wildPoints += bonusPoints
+
+    lp = 0
+    # If any of the found items are LP, separate them out.
+    for foundItem in foundItems:
+        if foundItem.endswith("-lp"):
+            foundLp = int(foundItem[:-3])
+            lp += foundLp
+    foundItems = [i for i in foundItems if not i.endswith("-lp")]
+    investigateAction.foundItems = foundItems
+    investigateAction.lp = lp
     investigateAction.resolved = True
     basePlayer.save()
 
@@ -433,6 +453,7 @@ def investigate_add_survey_results(userid: str,
                                 surveyedPokemon=surveyedPokemon,
                                 foundItems=foundItems,
                                 typeShard=typeShard,
+                                lp=lp,
                                 wildPoints=wildPoints)
 
 def investigate_finalize(userid: str,
@@ -440,6 +461,7 @@ def investigate_finalize(userid: str,
                          surveyedPokemon: list[str],
                          foundItems: list[str],
                          typeShard: str,
+                         lp: int,
                          wildPoints: int):
     searchResults = []
     for item in foundItems:
@@ -449,6 +471,8 @@ def investigate_finalize(userid: str,
             searchResults.append(ItemCatalog[item].displayName)
     searchResults.append(ItemCatalog[typeShard].displayName)
     searchResults.append("Oran Berry")
+    if lp:
+        searchResults.append(f"{lp} LP")
     searchResultString = "\n".join(searchResults)
 
     surveyResults = []

@@ -11,6 +11,7 @@ from coreclasses.Player import BasePlayer, BasePlayerCache, CurrentPlayerCache
 from coreclasses.Pokemon import Species, SpeciesMap, TieredMove
 from coreclasses.Tile import Tile, WorldMap
 from enums.items import ItemType
+from enums.player import Currency
 from enums.world import Terrain
 from info.pokemon import legendaries, subLegendaries, mythicals, ultraBeasts, HeartScaleMoves
 from hooks.profession_prize_hook import ProfessionPrizeHook
@@ -42,6 +43,7 @@ def awardTaskMoney():
         for action in actionHistory:
             if isinstance(action, TaskAction) and action.turn <= 3:
                 money += 500
+        player.currency[Currency.LeaguePoints] += money
         player.save()
 
 def startup_cleanup():

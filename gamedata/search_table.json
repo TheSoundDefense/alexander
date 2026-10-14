@@ -2,7 +2,7 @@
     "Empty Desert": [],
     "Coastal Cliffs": [
         {
-            "item": "apricorn",
+            "item": "360-lp",
             "findRate": 0.15
         },
         {
@@ -52,7 +52,7 @@
     ],
     "Coastal Desert": [
         {
-            "item": "apricorn",
+            "item": "180-lp",
             "findRate": 0.15
         },
         {
@@ -94,7 +94,7 @@
     ],
     "Coral Reef": [
         {
-            "item": "apricorn",
+            "item": "180-lp",
             "findRate": 0.15
         },
         {
@@ -144,7 +144,7 @@
     ],
     "Deep Desert": [
         {
-            "item": "apricorn",
+            "item": "240-lp",
             "findRate": 0.17
         },
         {
@@ -186,7 +186,7 @@
     ],
     "Desert Route": [
         {
-            "item": "apricorn",
+            "item": "60-lp",
             "findRate": 0.15
         },
         {
@@ -232,7 +232,7 @@
     ],
     "Desiccated Mountains": [
         {
-            "item": "apricorn",
+            "item": "360-lp",
             "findRate": 0.15
         },
         {
@@ -282,7 +282,7 @@
     ],
     "Foothills": [
         {
-            "item": "apricorn",
+            "item": "300-lp",
             "findRate": 0.15
         },
         {
@@ -324,7 +324,7 @@
     ],
     "Forest Hills": [
         {
-            "item": "apricorn",
+            "item": "300-lp",
             "findRate": 0.16
         },
         {
@@ -366,7 +366,7 @@
     ],
     "Green Mountains": [
         {
-            "item": "apricorn",
+            "item": "360-lp",
             "findRate": 0.19
         },
         {
@@ -408,7 +408,7 @@
     ],
     "Lush Hills": [
         {
-            "item": "apricorn",
+            "item": "300-lp",
             "findRate": 0.18
         },
         {
@@ -446,7 +446,7 @@
     ],
     "Marshlands": [
         {
-            "item": "apricorn",
+            "item": "180-lp",
             "findRate": 0.15
         },
         {
@@ -488,7 +488,7 @@
     ],
     "Dried Forest": [
         {
-            "item": "apricorn",
+            "item": "120-lp",
             "findRate": 0.17
         },
         {
@@ -530,7 +530,7 @@
     ],
     "Desiccated Forest": [
         {
-            "item": "apricorn",
+            "item": "120-lp",
             "findRate": 0.15
         },
         {
@@ -572,7 +572,7 @@
     ],
     "Pine Forest": [
         {
-            "item": "apricorn",
+            "item": "120-lp",
             "findRate": 0.15
         },
         {
@@ -614,7 +614,7 @@
     ],
     "Rainforest": [
         {
-            "item": "apricorn",
+            "item": "120-lp",
             "findRate": 0.17
         },
         {
@@ -652,7 +652,7 @@
     ],
     "Dense Rainforest": [
         {
-            "item": "apricorn",
+            "item": "120-lp",
             "findRate": 0.16
         },
         {
@@ -694,7 +694,7 @@
     ],
     "Rocky Shores": [
         {
-            "item": "apricorn",
+            "item": "240-lp",
             "findRate": 0.17
         },
         {
@@ -736,7 +736,7 @@
     ],
     "Safari Park": [
         {
-            "item": "apricorn",
+            "item": "240-lp",
             "findRate": 0.19
         },
         {
@@ -774,7 +774,7 @@
     ],
     "Sand Dunes": [
         {
-            "item": "apricorn",
+            "item": "300-lp",
             "findRate": 0.16
         },
         {
@@ -816,7 +816,7 @@
     ],
     "Sandstorm": [
         {
-            "item": "apricorn",
+            "item": "240-lp",
             "findRate": 0.15
         },
         {
@@ -858,7 +858,7 @@
     ],
     "Sacred Site": [
         {
-            "item": "apricorn",
+            "item": "240-lp",
             "findRate": 0.15
         },
         {
@@ -900,7 +900,7 @@
     ],
     "Snowcaps": [
         {
-            "item": "apricorn",
+            "item": "360-lp",
             "findRate": 0.15
         },
         {
@@ -946,7 +946,7 @@
     ],
     "Steelix Hive": [
         {
-            "item": "apricorn",
+            "item": "300-lp",
             "findRate": 0.15
         },
         {
@@ -988,7 +988,7 @@
     ],
     "Swamp": [
         {
-            "item": "apricorn",
+            "item": "180-lp",
             "findRate": 0.15
         },
         {
@@ -1030,7 +1030,7 @@
     ],
     "Docile Grasslands": [
         {
-            "item": "apricorn",
+            "item": "60-lp",
             "findRate": 0.16
         },
         {
@@ -1072,7 +1072,7 @@
     ],
     "Tamed Grasslands": [
         {
-            "item": "apricorn",
+            "item": "60-lp",
             "findRate": 0.16
         },
         {
@@ -1114,7 +1114,7 @@
     ],
     "Temperate Rainforest": [
         {
-            "item": "apricorn",
+            "item": "120-lp",
             "findRate": 0.15
         },
         {
@@ -1156,7 +1156,7 @@
     ],
     "Town": [
         {
-            "item": "apricorn",
+            "item": "60-lp",
             "findRate": 0.15
         },
         {
@@ -1202,7 +1202,7 @@
     ],
     "Tropical Rainforest": [
         {
-            "item": "apricorn",
+            "item": "120-lp",
             "findRate": 0.15
         },
         {
@@ -1244,7 +1244,7 @@
     ],
     "Tundra": [
         {
-            "item": "apricorn",
+            "item": "180-lp",
             "findRate": 0.15
         },
         {
@@ -1286,7 +1286,7 @@
     ],
     "Polar Tundra": [
         {
-            "item": "apricorn",
+            "item": "180-lp",
             "findRate": 0.15
         },
         {
@@ -1328,7 +1328,7 @@
     ],
     "Whirlpool": [
         {
-            "item": "apricorn",
+            "item": "240-lp",
             "findRate": 0.15
         },
         {
@@ -1374,7 +1374,7 @@
     ],
     "Wild Grasslands": [
         {
-            "item": "apricorn",
+            "item": "60-lp",
             "findRate": 0.15
         },
         {
@@ -1416,7 +1416,7 @@
     ],
     "Misty Glade": [
         {
-            "item": "apricorn",
+            "item": "300-lp",
             "findRate": 0.15
         },
         {
@@ -1458,7 +1458,7 @@
     ],
     "City": [
         {
-            "item": "apricorn",
+            "item": "60-lp",
             "findRate": 0.15
         },
         {
@@ -1500,7 +1500,7 @@
     ],
     "Ocean": [
         {
-            "item": "apricorn",
+            "item": "300-lp",
             "findRate": 0.15
         },
         {
@@ -1546,7 +1546,7 @@
     ],
     "Coastal": [
         {
-            "item": "apricorn",
+            "item": "240-lp",
             "findRate": 0.17
         },
         {
@@ -1588,7 +1588,7 @@
     ],
     "Hollow World": [
         {
-            "item": "apricorn",
+            "item": "500-lp",
             "findRate": 0.15
         },
         {
@@ -1626,7 +1626,7 @@
     ],
     "Hidden Realm": [
         {
-            "item": "apricorn",
+            "item": "500-lp",
             "findRate": 0.16
         },
         {
@@ -1664,7 +1664,7 @@
     ],
     "Tangled Nest": [
         {
-            "item": "apricorn",
+            "item": "500-lp",
             "findRate": 0.19
         },
         {
@@ -1698,7 +1698,7 @@
     ],
     "Ascendant Plane": [
         {
-            "item": "apricorn",
+            "item": "500-lp",
             "findRate": 0.15
         },
         {
@@ -1736,7 +1736,7 @@
     ],
     "Boneyard": [
         {
-            "item": "apricorn",
+            "item": "500-lp",
             "findRate": 0.15
         },
         {
@@ -1774,7 +1774,7 @@
     ],
     "Mirror Zone": [
         {
-            "item": "apricorn",
+            "item": "500-lp",
             "findRate": 0.15
         },
         {
