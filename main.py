@@ -31,7 +31,8 @@ from commands.reward import (professionLv2_reward_backend, thirdBadge_reward_bac
                              profession2_prizes4autocomplete)
 from commands.search import search_backend, search_confirmed, search_remove_item
 from commands.study import study_backend, opponents_this_turn4autocomplete
-from commands.survey import fishing_backend, fishing_confirmed, fishingtiles4autocomplete, survey_backend, survey_confirmed, surveylist_backend, foundTerrains4autocomplete
+from commands.survey import (fishing_backend, fishing_confirmed, fishingtiles4autocomplete, survey_backend, survey_confirmed,
+                             surveylist_backend, foundTerrains4autocomplete, haul_backend, haul_confirmed)
 from commands.tasks import (turn_in_task_backend, create_survey_search_task_backend, create_catch_task_backend,
                             create_craft_task_backend, availableTasks4autocomplete, allOwnedPokemon4autocomplete,
                             allItems4autocomplete, allTiles4autocomplete, allTerrains4autocomplete)
@@ -112,6 +113,10 @@ info = SlashCommand(
 team = SlashCommand(
     name="dtdteam",
     description="Commands for team management.")
+
+contest = SlashCommand(
+    name="dtdcontest",
+    description="Commands for contests.")
 
 botcmd = SlashCommand(
     name="dtdbot",
@@ -1299,6 +1304,35 @@ async def fishing_callback(ctx: ComponentContext, normalizedCoords: str, free: s
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+# """haul_in_catch"""
+
+
+# @contest.subcommand(sub_cmd_name="haul_in_catch",
+#                     sub_cmd_description="Fish up something for the fishing contest!")
+# @slash_option(name="tile", description="Which tile will you fish on?",
+#               opt_type=OptionType.STRING, required=True, autocomplete=True)
+# @command_handler
+# async def haul_command(ctx: SlashContext, tile: str):
+#     await ctx.defer(ephemeral=True)
+
+#     return_fields = haul_backend(userid=str(ctx.author_id),
+#                                  coords=tile)
+
+#     await process_return_fields(ctx, return_fields)
+
+
+# @confirmation_message_callback("haulconfirmation")
+# async def haul_callback(ctx: ComponentContext, normalizedCoords: str):
+#     await ctx.defer(edit_origin=True)
+
+#     coords = normalizedCoords.replace("__",",").replace("_","-")
+#     return_fields = haul_confirmed(userid=str(ctx.author_id),
+#                                    coords=coords)
+
+#     await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """craft"""
 
 
@@ -2436,6 +2470,7 @@ def autocomplete_gym_challengers(ctx: AutocompleteContext):
     return options
 
 @autocomplete_field(fishing_command, "tile")
+# @autocomplete_field(haul_command, "tile")
 @autocomplete_handler()
 def autocomplete_fishing_tiles(ctx: AutocompleteContext):
     """Fetch a list of tiles to fish on."""

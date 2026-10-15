@@ -3,7 +3,7 @@ from enum import auto, StrEnum
 from random import randint
 from uuid import uuid1
 
-from coreclasses.GameState import GameState
+from coreclasses.Contest import FishingContestData
 from coreclasses.Item import Item, ItemCatalog
 from coreclasses.Pokemon import Pokemon, SpeciesMap
 from coreclasses.Tile import Tile
@@ -143,6 +143,8 @@ class PlayerAction(ABC):
             return DeleteMoveAction.fromJson(jsonObj)
         if actionType == ActionType.Daycare:
             return DaycareAction.fromJson(jsonObj)
+        if actionType == ActionType.Haul:
+            return HaulAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -932,8 +934,18 @@ class MoveAction(PlayerAction):
             player.useRideBonus()
         if self.routeMovementUsed:
             player.useRouteMovement(self.routeMovementUsed)
-        if GameState.load().turn >= 5:
+        if self.turn >= 5:
             player.currency[Currency.WildsPoints] += 1
+        if 6 <= self.turn <= 9:
+            # Track movement for the fishing contest.
+            if not player.fishingContestData:
+                player.fishingContestData = FishingContestData()
+            if self.destTile.isOceanRoute:
+                player.fishingContestData.waterRouteMovement += 1
+            elif self.destTile.terrain == Terrain.Ocean:
+                player.fishingContestData.oceanMovement += 1
+            elif self.destTile.terrain == Terrain.Whirlpool:
+                player.fishingContestData.whirlpoolMovement += 1
 
     def toJson(self) -> dict:
         jsonObj = {}
@@ -1755,7 +1767,7 @@ class TaskAction(PlayerAction):
             player.advancedTasksCompleted.append(self.taskId)
 
         # Turn 4 update: tasks now give free crafts and free exploration actions on completion
-        if GameState.load().turn >= 4:
+        if self.turn >= 4:
             freeCrafts = 1
             if player.labAssistantLevel >= 3:
                 freeCrafts += 1
@@ -3141,3 +3153,101 @@ class DaycareAction(PlayerAction):
                    turn=turn,
                    pokemonName=pokemonName,
                    pokemonId=pokemonId)
+
+# Haul
+
+class HaulAction(PlayerAction):
+    def __init__(self,
+                 coords: str,
+                 pokemon: str,
+                 wildPoints: int,
+                 anglerCoins: int,
+                 weight: float,
+                 turn: int,
+                 success: bool = True,
+                 resolved: bool = True,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.coords = coords
+        self.pokemon = pokemon
+        self.wildPoints = wildPoints
+        self.anglerCoins = anglerCoins
+        self.weight = weight
+        self.success = success
+        self.resolved = resolved
+        self.actionType = ActionType.Haul
+
+    @property
+    def actionCost(self) -> int:
+        return 1
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return True
+
+    @property
+    def displayString(self) -> str:
+        displayName = SpeciesMap[self.pokemon].displayName
+        tileName = Tile.fromCoords(self.coords).getDisplayString()
+        return (f"Fished in {tileName} for the fishing contest, "
+                f"earning {self.wildPoints} Wild Points, and found "
+                f"{displayName} (weighing {self.weight:.2f} kg, and "
+                f"worth {self.anglerCoins} Angler Coins)")
+
+    def updatePlayer(self, player):
+        player.level += 1
+        player.currency[Currency.WildsPoints] += self.wildPoints
+        player.currency[Currency.AnglerCoins] += self.anglerCoins
+        player.surveyHistory.append((self.turn, self.coords))
+        if not player.fishingContestData:
+            player.fishingContestData = FishingContestData()
+        player.fishingContestData.waterRouteMovement = 0
+        player.fishingContestData.oceanMovement = 0
+        player.fishingContestData.whirlpoolMovement = 0
+        if self.weight > player.fishingContestData.heaviestWeight:
+            player.fishingContestData.heaviestWeight = self.weight
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["coords"] = self.coords
+        jsonObj["pokemon"] = self.pokemon
+        jsonObj["wildPoints"] = self.wildPoints
+        jsonObj["anglerCoins"] = self.anglerCoins
+        jsonObj["weight"] = self.weight
+        jsonObj["turn"] = self.turn
+        jsonObj["success"] = self.success
+        jsonObj["resolved"] = self.resolved
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
+        coords = jsonObj["coords"]
+        pokemon = jsonObj["pokemon"]
+        wildPoints = jsonObj["wildPoints"]
+        anglerCoins = jsonObj["anglerCoins"]
+        weight = jsonObj["weight"]
+        turn = jsonObj["turn"]
+        success = jsonObj["success"]
+        resolved = jsonObj["resolved"]
+        return cls(coords=coords,
+                   pokemon=pokemon,
+                   wildPoints=wildPoints,
+                   anglerCoins=anglerCoins,
+                   weight=weight,
+                   turn=turn,
+                   success=success,
+                   resolved=resolved,
+                   actionId=actionId)

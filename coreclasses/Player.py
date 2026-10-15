@@ -7,6 +7,7 @@ from coreclasses.Item import Item, InsufficientItemException, NegativeNumberExce
 from coreclasses.Pokemon import Pokemon, SpeciesMap
 from coreclasses.Action import PlayerAction, RatedBattleAction, ChallengeAction, CompletedChallengeAction
 from coreclasses.Battle import BattleResult, ResultReport
+from coreclasses.Contest import FishingContestData
 from coreclasses.GameState import GameState
 from coreclasses.Tile import Tile
 from enums.actions import ActionType
@@ -104,7 +105,8 @@ class BasePlayer:
                  freeCrafts: int = 0,
                  freeExplores: int = 0,
                  freeSearches: int = 0,
-                 bankrupt: bool = False):
+                 bankrupt: bool = False,
+                 fishingContestData: FishingContestData = None):
         if currency is None:
             currency = {
                 Currency.LeaguePoints: 0,
@@ -204,6 +206,7 @@ class BasePlayer:
         self.freeExplores = freeExplores
         self.freeSearches = freeSearches
         self.bankrupt = bankrupt
+        self.fishingContestData = fishingContestData
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):
@@ -1069,6 +1072,8 @@ class BasePlayer:
             jsonObj["freeSearches"] = self.freeSearches
         if self.bankrupt:
             jsonObj["bankrupt"] = self.bankrupt
+        if self.fishingContestData:
+            jsonObj["fishingContestData"] = self.fishingContestData.toJson()
         return jsonObj
     
     @classmethod
@@ -1230,6 +1235,9 @@ class BasePlayer:
         bankrupt = False
         if 'bankrupt' in jsonObj:
             bankrupt = jsonObj["bankrupt"]
+        fishingContestData = None
+        if 'fishingContestData' in jsonObj:
+            fishingContestData = FishingContestData.fromJson(jsonObj["fishingContestData"])
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
@@ -1284,7 +1292,8 @@ class BasePlayer:
                    freeCrafts=freeCrafts,
                    freeExplores=freeExplores,
                    freeSearches=freeSearches,
-                   bankrupt=bankrupt)
+                   bankrupt=bankrupt,
+                   fishingContestData=fishingContestData)
 
 
 class CurrentPlayer(BasePlayer):

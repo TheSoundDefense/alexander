@@ -145,6 +145,17 @@ UniqueCatches = {
                      "You, and you alone, may `/catch` Sandy Shocks.")
 }
 
+# This maps weight to coin rewards.
+AnglerCoinRewards = {
+    0.0: 1,
+    10.0: 2,
+    25.0: 3,
+    50.0: 4,
+    80.0: 6,
+    150.0: 9,
+    300.0: 14
+}
+
 SurveyChances = {}
 AltSurveyChances = {}
 FishingChances = {}

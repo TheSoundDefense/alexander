@@ -147,10 +147,6 @@
         {
             "pokemon": "wailord",
             "chance": 0.025
-        },
-        {
-            "pokemon": "wailord",
-            "chance": 0.05
         }
     ],
     "Coastal": [

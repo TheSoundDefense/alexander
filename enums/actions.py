@@ -35,3 +35,4 @@ class ActionType(StrEnum):
     HeartScale = "Heart Scale"
     DeleteMove = "Delete Move"
     Daycare = "Daycare"
+    Haul = "Haul"

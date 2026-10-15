@@ -2,7 +2,7 @@ from random import randint, random
 
 from interactions import Embed
 
-from coreclasses.Action import InvestigateAction, SearchAction, SurveyAction
+from coreclasses.Action import HaulAction, InvestigateAction, SearchAction, SurveyAction
 from coreclasses.GameState import GameState
 from coreclasses.Player import BasePlayer, CurrentPlayer
 from coreclasses.Pokemon import SpeciesMap
@@ -11,12 +11,12 @@ from enums.messages import CardType, ReturnField
 from enums.pokemon import EnergyType
 from enums.world import Terrain
 from info.state_files import GAME_STATE_FILE
-from info.world import (AltCatchRates, AltSurveyChances, CatchRates, EventFishingChances, FishingChances,
-                        HiddenBiomes, SurveyChances, UniqueCatches)
+from info.world import (AltCatchRates, AltSurveyChances, AnglerCoinRewards, CatchRates, EventFishingChances,
+                        FishingChances, HiddenBiomes, SurveyChances, UniqueCatches)
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.confirmation import createConfirmationMessage
 from utils.locks import GetStateLock
-from utils.message_utils import clean_and_split, error_embed
+from utils.message_utils import clean_and_split, error_embed, PlayerMessage
 
 def getCatchRate(species: str, biome: Terrain) -> int:
     if GameState.load().bugContestComplete:
@@ -54,15 +54,15 @@ def fishing_checks(userid: str, fishingCoords: str, freeAction: bool):
     ]
     ok, err = execute_single_player_checks(userid, checks)
     if not ok:
-        return ok, err
+        return ok, err, None
 
     currentPlayer = CurrentPlayer.load(userid)
     if freeAction and not currentPlayer.freeExplores:
-        return False, "You do not have any free explore actions!"
+        return False, "You do not have any free explore actions!", None
 
     if fishingCoords not in WorldMap:
         return False, ("We have no idea where you're trying to fish. "
-                       "Are you on another planet or something?")
+                       "Are you on another planet or something?"), None
 
     fishingTile = Tile.fromCoords(fishingCoords)
     fishingBiome = fishingTile.terrain
@@ -428,6 +428,130 @@ def fishing_confirmed(userid: str, coords: str, freeAction: bool):
     return {
         ReturnField.Embeds: [successEmbed]
     }
+
+def haul_backend(userid: str, coords: str):
+    ok, err, data = fishing_checks(userid=userid, fishingCoords=coords, freeAction=False)
+    if not ok:
+        return error_embed(err)
+    fishingTile = data
+
+    gameState = GameState.load()
+    if gameState.turn < 6:
+        return error_embed("Fishing contest? What do you mean? Maybe "
+                           "on turn 6...")
+    if gameState.turn > 9:
+        return error_embed("The fishing contest is now over. We hope you "
+                           "caught something exciting!")
+
+    fishingCoords = fishingTile.getCoordsString()
+    normalizedCoords = fishingCoords.replace(",","__").replace("-","_")
+
+    confText = ("Fishing actions cannot be undone. If you proceed, all of "
+                "your actions up to this point will be locked in.\n\n"
+                "This action is specifically for the fishing contest. You "
+                "will not advance the Pokedex by hauling in a catch.\n\n"
+                "Do you wish to proceed with fishing here?")
+    confMessage = createConfirmationMessage("haulconfirmation",
+                                            confText,
+                                            normalizedCoords)
+    return confMessage
+
+def haul_confirmed(userid: str, coords: str):
+    ok, err, data = fishing_checks(userid=userid, fishingCoords=coords, freeAction=False)
+    if not ok:
+        return error_embed(err)
+    fishingTile = data
+
+    gameState = GameState.load()
+    if gameState.turn < 6:
+        return error_embed("Fishing contest? What do you mean? Maybe "
+                           "on turn 6...")
+    if gameState.turn > 9:
+        return error_embed("The fishing contest is now over. We hope you "
+                           "caught something exciting!")
+
+    currentPlayer = CurrentPlayer.load(userid)
+    fishingChances = EventFishingChances[fishingTile.terrain]
+
+    fishedPokemon = rollSurveyResult(fishingTile.terrain,
+                                     fishingChances)
+
+    # Obtain the modified weight.
+    catchWeight = SpeciesMap[fishedPokemon].weight / 10.0
+    catchWeight *= ((randint(-20, 20) + 100) / 100)
+    if currentPlayer.fishingContestData:
+        catchWeight *= currentPlayer.fishingContestData.getWeightMultiplier()
+
+    # Convert to coins.
+    anglerCoins = 0
+    for weight, coins in AnglerCoinRewards.items():
+        if catchWeight < weight:
+            break
+        anglerCoins = coins
+
+    wildPoints = randint(1, 6)
+    bonusPoints = getBonuses(userid)
+
+    # If the player caught a Gyarados, the action is unresolved until
+    # a GM battles the player.
+    resolved = fishedPokemon != "gyarados"
+
+    action = HaulAction(coords=coords,
+                        pokemon=fishedPokemon,
+                        wildPoints=wildPoints+bonusPoints,
+                        anglerCoins=anglerCoins,
+                        weight=catchWeight,
+                        turn=gameState.turn,
+                        success=resolved,
+                        resolved=resolved)
+    basePlayer = BasePlayer.load(userid)
+    basePlayer.queueAction(action)
+    basePlayer.save()
+
+    previousWeight = (currentPlayer.fishingContestData.heaviestWeight
+                      if currentPlayer.fishingContestData
+                      else 0)
+    newRecord = catchWeight > previousWeight
+
+    if resolved:
+        if catchWeight < 10:
+            title = "You fished up a small fry!"
+        elif catchWeight < 80:
+            title = "You caught a fish thiiiiiis big!"
+        else:
+            title = "Whoa, that's a big one!"
+        displayName = SpeciesMap[fishedPokemon].displayName
+        recordString = (f"\n\nYou set a new personal record with this {catchWeight:.2f} "
+                        "kg catch!" if newRecord else "")
+        description = (f"You just fished up a {catchWeight:.2f} kg {displayName}! "
+                       f"That's worth {anglerCoins} Angler Coins in the contest!"
+                       f"{recordString}")
+        thumbnail = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThBkBYhe8yaJ3unjfrzVXTQAh8tX55t6CyKvUVuZehEA&s"
+    else:
+        title = "Whoa, that's a big waaaAAAAAAUUGH!"
+        description = (f"That {catchWeight:.2f} kg fish you just caught is a "
+                       "Gyarados! A **very angry** Gyarados! And it's not leaving!\n\n"
+                       "A GM will contact you shortly so you can fight off this leviathan.")
+        thumbnail = "https://mir-s3-cdn-cf.behance.net/projects/404/dc7322202702517.Y3JvcCwyNDgwLDE5MzksMCww.jpg"
+
+    embed = Embed(title=title,
+                  description=description,
+                  color=CardType.Explorer)
+    embed.set_thumbnail(thumbnail)
+
+    return_fields = {ReturnField.Embeds: [embed]}
+
+    if not resolved:
+        gmDesc = (f"{currentPlayer.playerName} ({currentPlayer.discordName}) "
+                  "managed to fish up a Gyarados in the contest. They will need "
+                  "to battle in order to be freed.")
+        gmEmbed = Embed(title="Wild Gyarados spotted!",
+                        description=gmDesc)
+        gmEmbed.set_thumbnail("https://mir-s3-cdn-cf.behance.net/projects/404/dc7322202702517.Y3JvcCwyNDgwLDE5MzksMCww.jpg")
+        gmMessage = PlayerMessage(playerEmbeds=[gmEmbed])
+        return_fields[ReturnField.LeaderMessages] = [gmMessage]
+
+    return return_fields
 
 def surveylist_backend(biome: str = "", type: str = ""):
     if not biome and not type:
