@@ -5799,6 +5799,15 @@
           "TCGcard"
         ]
     },
+    "booster-pack": {
+        "name": "booster-pack",
+        "displayName": "Booster Pack",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "KeyItem"
+        ]
+    },
     "amys-name": {
         "name": "amys-name",
         "displayName": "Name: Amelia Condors",

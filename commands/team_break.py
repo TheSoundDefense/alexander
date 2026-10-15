@@ -18,7 +18,7 @@ def open_pack_backend(userid: str, draft_code: str):
     currentPlayer = CurrentPlayer.load(userid)
     gamestate = GameState.load()
 
-    if currentPlayer.packsToOpen <= 0:
+    if not currentPlayer.getItem('booster-pack'):
         return error_embed("You don't have any packs you can open! Go duel some more to earn some packs.")
 
     cards = itemizeCards(draft_code)
@@ -30,10 +30,15 @@ def open_pack_backend(userid: str, draft_code: str):
     player.queueAction(action)
     player.save()
 
+    playerPacks = currentPlayer.getItem('booster-pack')
+    if playerPacks:
+        playerPacks = playerPacks.quantity
+    else:
+        playerPacks = 0
     resembed = Embed(title="Snip",
                      description= (f"Marvel abounds. Look at all the new friends you've made!\n\n"
                                    f"{'\n'.join(card.card for card in cards)}\n\n"
-                                   f"You have {currentPlayer.packsToOpen - 1} pack(s) left to open."),
+                                   f"You have {playerPacks - 1} pack(s) left to open."),
                      color=CardType.Explorer)
 
     return_fields = {ReturnField.Embeds: resembed}
@@ -54,11 +59,16 @@ def promotion_duel_backend(userid):
     breakLevel = currentPlayer.teamBreakLevel
     wager = breakLevel - 1
     promotionName = breakTitle[breakLevel + 1]
-    if currentPlayer.packsToOpen < wager:
+    playerPacks = currentPlayer.getItem('booster-pack')
+    if playerPacks:
+        playerPacks = playerPacks.quantity
+    else:
+        playerPacks = 0
+    if playerPacks < wager:
         return error_embed(f"You don't have enough packs to wager on this promotion duel! Your promotion to "
                            f"{promotionName} requires that you put {wager} packs on the line, and you "
-                           f"{"don't have a single one" if currentPlayer.packsToOpen == 0
-                           else "only have " + str(wager)}.")
+                           f"{"don't have a single one" if playerPacks == 0
+                           else "only have " + str(playerPacks)}.")
 
     # Make sure the player is at least level 3
     if currentPlayer.teamBreakLevel < 3:
