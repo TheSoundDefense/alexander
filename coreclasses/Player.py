@@ -1189,7 +1189,7 @@ class BasePlayer:
             stipend = jsonObj["stipend"]
         packsToOpen = 0
         if 'packsToOpen' in jsonObj:
-            packsToOpen = jsonObj["packsToOpen"]
+            inventory.append(Item(name='booster-pack', quantity=jsonObj["packsToOpen"]))
         plushies = []
         if 'plushies' in jsonObj:
             plushies = [Plushie(p) for p in jsonObj["plushies"]]
