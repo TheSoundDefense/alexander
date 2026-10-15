@@ -78,6 +78,11 @@ def getRemainingCatches(currentPlayer: CurrentPlayer, pokemon: str) -> int:
         catchesLeft = 6
     else:
         catchesLeft = catchRates[currentBiome][pokemon]
+    # For Coastal and Ocean catches, the base catch rate is reduced by
+    # 1 if the player has the Good Rod.
+    if (currentBiome in [Terrain.Coastal, Terrain.Ocean] and
+        not not currentPlayer.getItem("good-rod")):
+        catchesLeft = max(1, catchesLeft - 1)
     if pokemon in catches and currentBiome in catches[pokemon]:
         catchesLeft = catches[pokemon][currentBiome]
     return catchesLeft
