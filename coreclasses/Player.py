@@ -814,6 +814,11 @@ class BasePlayer:
         if actions:
             return actions[instanceNumber]
 
+    def getActionById(self, actionId: str) -> PlayerAction | None:
+        actions = [action for action in self.queuedActions if action.actionId == actionId]
+        if actions:
+            return actions[0]
+
     def save(self):
         """Saves the Player object to file, and to the cache.
 
