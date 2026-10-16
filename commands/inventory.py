@@ -82,8 +82,9 @@ def mycards_backend(userid) -> dict:
         characters += len(card)
         if characters > 3600:
             embedCardsList.append(embedStrings)
-            embedStrings = []
-            characters = 0
+            if card != cardStrings[-1]:
+                embedStrings = []
+                characters = 0
     embedCardsList.append(embedStrings)
     cardEmbed = Embed(
         title="Your Cards:",
