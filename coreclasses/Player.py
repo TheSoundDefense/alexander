@@ -492,8 +492,6 @@ class BasePlayer:
             if actions >= tier:
                 level = exploreActions2Level[tier]
                 break
-        if level > 4 and GameState.load().turn < 11:
-            level = 4
         return level
 
     @property
