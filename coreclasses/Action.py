@@ -3205,19 +3205,21 @@ class HaulAction(PlayerAction):
                 f"worth {self.anglerCoins} Angler Coins)")
 
     def updatePlayer(self, player):
-        player.level += 1
-        if self.professionAction:
-            player.addPokemonLevel()
-        player.currency[Currency.WildsPoints] += self.wildPoints
-        player.currency[Currency.AnglerCoins] += self.anglerCoins
-        player.surveyHistory.append((self.turn, self.coords))
-        if not player.fishingContestData:
-            player.fishingContestData = FishingContestData()
-        player.fishingContestData.waterRouteMovement = 0
-        player.fishingContestData.oceanMovement = 0
-        player.fishingContestData.whirlpoolMovement = 0
-        if self.weight > player.fishingContestData.heaviestWeight:
-            player.fishingContestData.heaviestWeight = self.weight
+        if self.resolved:
+            player.level += 1
+            if self.professionAction:
+                player.addPokemonLevel()
+            player.surveyHistory.append((self.turn, self.coords))
+            if self.success:
+                player.currency[Currency.WildsPoints] += self.wildPoints
+                player.currency[Currency.AnglerCoins] += self.anglerCoins
+                if not player.fishingContestData:
+                    player.fishingContestData = FishingContestData()
+                player.fishingContestData.waterRouteMovement = 0
+                player.fishingContestData.oceanMovement = 0
+                player.fishingContestData.whirlpoolMovement = 0
+                if self.weight > player.fishingContestData.heaviestWeight:
+                    player.fishingContestData.heaviestWeight = self.weight
 
     def toJson(self) -> dict:
         jsonObj = {}

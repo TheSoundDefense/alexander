@@ -562,7 +562,7 @@ def haul_confirmed(userid: str, coords: str, profession: bool):
 
     return return_fields
 
-def resolve_gyarados_backend(actionAndUser: str, success = bool):
+def resolve_gyarados_backend(actionAndUser: str, success: bool):
     actionId, userid = actionAndUser.split(' | ')
     basePlayer = BasePlayer.load(userid)
     currentPlayer = CurrentPlayer.load(userid)
@@ -574,13 +574,10 @@ def resolve_gyarados_backend(actionAndUser: str, success = bool):
                            f"({basePlayer.discordName})'s queued actions; discordID {basePlayer.discordId}")
 
     # Update the player's action
-    if success:
-        action.success = True
-    else:
-        action.success = False
+    action.success = success
     action.resolved = True
-    if currentPlayer.fishingContestData:
-        action.weight = action.weight // currentPlayer.fishingContestData.getWeightMultiplier()
+    if not success and currentPlayer.fishingContestData:
+        action.weight = action.weight / currentPlayer.fishingContestData.getWeightMultiplier()
     basePlayer.save()
 
     previousWeight = (currentPlayer.fishingContestData.heaviestWeight
@@ -592,13 +589,15 @@ def resolve_gyarados_backend(actionAndUser: str, success = bool):
     recordString = (f"\n\nYou set a new personal record with this {action.weight:.2f} "
                     "kg catch!" if newRecord else "")
     if success:
+        bondLevelMessage = ", 1 Bond level" if action.professionAction else ""
         message = (f"You managed to catch the {action.weight:.2f} kg Gyarados! Honestly, a Gyarados. At least the "
                    f"coins are good.\n\n"
-                   f"You got {action.anglerCoins}.{recordString}")
+                   f"You got 1 Trainer level{bondLevelMessage}, {action.wildPoints} "
+                   f"Wild Points and {action.anglerCoins} Angler Coins.{recordString}")
     else:
         message = (f"You managed to calm the Gyarados enough to weigh it, but it made a mess out of everything, "
                    f"scale included. You're pretty sure that monster of a fish actually weighed weight more than "
-                   f"{action.weight}! No choice but to fetch a new scale -- that Gyarados will just have to "
+                   f"{action.weight:.2f} kg! No choice but to fetch a new scale -- that Gyarados will just have to "
                    f"be recorded at the weight you got.")
     playerMsg = Embed(title="And so the Gyarados' rage was quelled",
                       description=message,
@@ -616,8 +615,6 @@ def resolve_gyarados_backend(actionAndUser: str, success = bool):
                      ReturnField.OtherPlayerMessages: playerMsgObj}
 
     return return_fields
-
-
 
 
 def surveylist_backend(biome: str = "", type: str = ""):
@@ -706,8 +703,7 @@ def gyarados4autocomplete():
                 continue
             if action.pokemon != 'gyarados':
                 continue
-            levelText = f"{player.playerName} ({player.discordName}) trainer lv{player.level} | bond lv{player.pokemonLevel} | action {player.queuedActions.index(action)}"
-            name = f"{player.playerName} ({player.discordName}) - {levelText}"
+            name = f"{player.playerName} ({player.discordName})"
             userid = player.discordId
             if not action.resolved:
                 options.append({
