@@ -429,7 +429,7 @@ def fishing_confirmed(userid: str, coords: str, freeAction: bool):
         ReturnField.Embeds: [successEmbed]
     }
 
-def haul_backend(userid: str, coords: str):
+def haul_backend(userid: str, coords: str, profession: bool):
     ok, err, data = fishing_checks(userid=userid, fishingCoords=coords, freeAction=False)
     if not ok:
         return error_embed(err)
@@ -453,10 +453,11 @@ def haul_backend(userid: str, coords: str):
                 "Do you wish to proceed with fishing here?")
     confMessage = createConfirmationMessage("haulconfirmation",
                                             confText,
-                                            normalizedCoords)
+                                            normalizedCoords,
+                                            "True" if profession else "False")
     return confMessage
 
-def haul_confirmed(userid: str, coords: str):
+def haul_confirmed(userid: str, coords: str, profession: bool):
     ok, err, data = fishing_checks(userid=userid, fishingCoords=coords, freeAction=False)
     if not ok:
         return error_embed(err)
@@ -502,6 +503,7 @@ def haul_confirmed(userid: str, coords: str):
                         anglerCoins=anglerCoins,
                         weight=catchWeight,
                         turn=gameState.turn,
+                        professionAction=profession,
                         success=resolved,
                         resolved=resolved)
     basePlayer = BasePlayer.load(userid)
@@ -523,8 +525,12 @@ def haul_confirmed(userid: str, coords: str):
         displayName = SpeciesMap[fishedPokemon].displayName
         recordString = (f"\n\nYou set a new personal record with this {catchWeight:.2f} "
                         "kg catch!" if newRecord else "")
+        bonusPointsMessage = ("." if bonusPoints == 0
+                              else f", plus {bonusPoints} additional Wild Points for your explorer prowess!")
+        bondLevelMessage = ", 1 Bond level" if profession else ""
         description = (f"You just fished up a {catchWeight:.2f} kg {displayName}! "
-                       f"That's worth {anglerCoins} Angler Coins in the contest!"
+                       f"That's worth {anglerCoins} Angler Coins in the contest!\n\n"
+                       f"You gained 1 Trainer level{bondLevelMessage} and {wildPoints} Wild Points{bonusPointsMessage}"
                        f"{recordString}")
         thumbnail = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThBkBYhe8yaJ3unjfrzVXTQAh8tX55t6CyKvUVuZehEA&s"
     else:

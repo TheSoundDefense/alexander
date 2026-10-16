@@ -1307,29 +1307,37 @@ async def fishing_callback(ctx: ComponentContext, normalizedCoords: str, free: s
 # """haul_in_catch"""
 
 
-# @contest.subcommand(sub_cmd_name="haul_in_catch",
-#                     sub_cmd_description="Fish up something for the fishing contest!")
-# @slash_option(name="tile", description="Which tile will you fish on?",
-#               opt_type=OptionType.STRING, required=True, autocomplete=True)
-# @command_handler
-# async def haul_command(ctx: SlashContext, tile: str):
-#     await ctx.defer(ephemeral=True)
+@contest.subcommand(sub_cmd_name="haul_in_catch",
+                    sub_cmd_description="Fish up something for the fishing contest!")
+@slash_option(name="tile", description="Which tile will you fish on?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="profession", description="Will you use a profession action to get +1 Trainer and +1 bond level?",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes", value="True"),
+                       SlashCommandChoice(name="No", value="False")])
+@command_handler
+async def haul_command(ctx: SlashContext, tile: str, profession: str = "False"):
+    await ctx.defer(ephemeral=True)
 
-#     return_fields = haul_backend(userid=str(ctx.author_id),
-#                                  coords=tile)
+    profession = True if profession == "True" else False
+    return_fields = haul_backend(userid=str(ctx.author_id),
+                                 coords=tile,
+                                 profession=profession)
 
-#     await process_return_fields(ctx, return_fields)
+    await process_return_fields(ctx, return_fields)
 
 
-# @confirmation_message_callback("haulconfirmation")
-# async def haul_callback(ctx: ComponentContext, normalizedCoords: str):
-#     await ctx.defer(edit_origin=True)
+@confirmation_message_callback("haulconfirmation")
+async def haul_callback(ctx: ComponentContext, normalizedCoords: str, profession: str):
+    await ctx.defer(edit_origin=True)
 
-#     coords = normalizedCoords.replace("__",",").replace("_","-")
-#     return_fields = haul_confirmed(userid=str(ctx.author_id),
-#                                    coords=coords)
+    coords = normalizedCoords.replace("__",",").replace("_","-")
+    profession = True if profession == "True" else False
+    return_fields = haul_confirmed(userid=str(ctx.author_id),
+                                   coords=coords,
+                                   profession=profession)
 
-#     await process_return_fields(ctx, return_fields)
+    await process_return_fields(ctx, return_fields)
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -2470,7 +2478,7 @@ def autocomplete_gym_challengers(ctx: AutocompleteContext):
     return options
 
 @autocomplete_field(fishing_command, "tile")
-# @autocomplete_field(haul_command, "tile")
+@autocomplete_field(haul_command, "tile")
 @autocomplete_handler()
 def autocomplete_fishing_tiles(ctx: AutocompleteContext):
     """Fetch a list of tiles to fish on."""
