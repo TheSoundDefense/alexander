@@ -2,6 +2,7 @@ from interactions import Embed
 
 from coreclasses.Action import OpenPackAction, PromotionDuelAction
 from coreclasses.GameState import GameState
+from coreclasses.Item import Item
 from coreclasses.Player import BasePlayer, CurrentPlayer
 from enums.actions import ActionType
 from enums.battle import ResultReport
@@ -176,6 +177,12 @@ def complete_promotion_duel_backend(challengeId: str, success: bool):
     return return_fields
 
 
+def view_card_backend(card) -> dict:
+    cardObj = Item(name='trading-card', quantity=1, card=card)
+    return_fields = {ReturnField.Message: cardObj.cardImageURL}
+    return return_fields
+
+
 def breakchallengers4autocomplete() -> list[dict]:
     registry = PlayerRegistry.load()
     options = []
@@ -203,3 +210,20 @@ def breakchallengers4autocomplete() -> list[dict]:
                     "match_words": [value] + clean_and_split(name) + ['processed']
                 })
     return options + processedOptions
+
+
+def ownedCards4autocomplete(userid: str):
+    currentPlayer = CurrentPlayer.load(userid)
+    options = []
+    for item in currentPlayer.inventory:
+        if item.name != "trading-card":
+            continue
+        itemName = f"{item.displayName} ({item.quantity})"
+        value = item.card
+        match_words = clean_and_split(item.displayName)
+        options.append({
+            "name": itemName,
+            "value": value,
+            "match_words": match_words
+        })
+    return options

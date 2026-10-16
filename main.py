@@ -36,7 +36,8 @@ from commands.survey import (fishing_backend, fishing_confirmed, fishingtiles4au
 from commands.tasks import (turn_in_task_backend, create_survey_search_task_backend, create_catch_task_backend,
                             create_craft_task_backend, availableTasks4autocomplete, allOwnedPokemon4autocomplete,
                             allItems4autocomplete, allTiles4autocomplete, allTerrains4autocomplete)
-from commands.team_break import open_pack_backend, promotion_duel_backend, complete_promotion_duel_backend, breakchallengers4autocomplete
+from commands.team_break import (open_pack_backend, promotion_duel_backend, complete_promotion_duel_backend,
+                                 view_card_backend, breakchallengers4autocomplete, ownedCards4autocomplete)
 from commands.trade import (trade_item_backend, trade_item_confirmed, trade_money_backend, trade_money_confirmed, trade_pokemon_backend,
                             trade_pokemon_confirmed, receive_pokemon_backend, receive_pokemon_confirmed, receive_pokemon_rejected,
                             tradeableitems4autocomplete, trade_card_backend, trade_card_confirmed, tradeablecards4autocomplete,
@@ -1551,6 +1552,23 @@ async def mycards(ctx: SlashContext):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""view_card"""
+
+
+@dtd.subcommand(sub_cmd_name="view_card",
+                sub_cmd_description="Get the image for a trading card that you own as a URL")
+@slash_option(name="card", description="Which of your cards would you like to see?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def view_card(ctx: SlashContext, card: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = view_card_backend(card=card)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """use_tm"""
 
 
@@ -2644,6 +2662,15 @@ def autocomplete_tradeable_cards(ctx: AutocompleteContext):
     """Fetch a list of all cards the player can trade."""
 
     cards = tradeablecards4autocomplete(str(ctx.author_id))
+
+    return cards
+
+@autocomplete_field(view_card, "card")
+@autocomplete_handler()
+def autocomplete_owned_cards(ctx: AutocompleteContext):
+    """Fetch a list of all cards the player owns."""
+
+    cards = ownedCards4autocomplete(str(ctx.author_id))
 
     return cards
 
