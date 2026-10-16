@@ -492,8 +492,6 @@ class BasePlayer:
             if actions >= tier:
                 level = exploreActions2Level[tier]
                 break
-        if level > 4 and GameState.load().turn < 11:
-            level = 4
         return level
 
     @property
@@ -815,6 +813,11 @@ class BasePlayer:
         actions = [action for action in self.queuedActions[startIndex:endIndex] if action.actionType in actionTypes]
         if actions:
             return actions[instanceNumber]
+
+    def getActionById(self, actionId: str) -> PlayerAction | None:
+        actions = [action for action in self.queuedActions if action.actionId == actionId]
+        if actions:
+            return actions[0]
 
     def save(self):
         """Saves the Player object to file, and to the cache.

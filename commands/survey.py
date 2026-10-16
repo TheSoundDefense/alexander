@@ -7,6 +7,7 @@ from coreclasses.GameState import GameState
 from coreclasses.Player import BasePlayer, CurrentPlayer
 from coreclasses.Pokemon import SpeciesMap
 from coreclasses.Tile import Tile, WorldMap
+from enums.actions import ActionType
 from enums.messages import CardType, ReturnField
 from enums.pokemon import EnergyType
 from enums.world import Terrain
@@ -17,6 +18,8 @@ from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.confirmation import createConfirmationMessage
 from utils.locks import GetStateLock
 from utils.message_utils import clean_and_split, error_embed, PlayerMessage
+from utils.registry import PlayerRegistry
+
 
 def getCatchRate(species: str, biome: Terrain) -> int:
     if GameState.load().bugContestComplete:
@@ -559,6 +562,64 @@ def haul_confirmed(userid: str, coords: str, profession: bool):
 
     return return_fields
 
+def resolve_gyarados_backend(actionAndUser: str, success = bool):
+    actionId, userid = actionAndUser.split(' | ')
+    basePlayer = BasePlayer.load(userid)
+    currentPlayer = CurrentPlayer.load(userid)
+    action: HaulAction = basePlayer.getActionById(actionId)
+
+    # Make sure the action was found
+    if not action:
+        return error_embed(f"Action with ID {actionId} not found in {basePlayer.playerName} "
+                           f"({basePlayer.discordName})'s queued actions; discordID {basePlayer.discordId}")
+
+    # Update the player's action
+    if success:
+        action.success = True
+    else:
+        action.success = False
+    action.resolved = True
+    if currentPlayer.fishingContestData:
+        action.weight = action.weight // currentPlayer.fishingContestData.getWeightMultiplier()
+    basePlayer.save()
+
+    previousWeight = (currentPlayer.fishingContestData.heaviestWeight
+                      if currentPlayer.fishingContestData
+                      else 0)
+    newRecord = action.weight > previousWeight
+
+    # Send an embed back to the player
+    recordString = (f"\n\nYou set a new personal record with this {action.weight:.2f} "
+                    "kg catch!" if newRecord else "")
+    if success:
+        message = (f"You managed to catch the {action.weight:.2f} kg Gyarados! Honestly, a Gyarados. At least the "
+                   f"coins are good.\n\n"
+                   f"You got {action.anglerCoins}.{recordString}")
+    else:
+        message = (f"You managed to calm the Gyarados enough to weigh it, but it made a mess out of everything, "
+                   f"scale included. You're pretty sure that monster of a fish actually weighed weight more than "
+                   f"{action.weight}! No choice but to fetch a new scale -- that Gyarados will just have to "
+                   f"be recorded at the weight you got.")
+    playerMsg = Embed(title="And so the Gyarados' rage was quelled",
+                      description=message,
+                      color=CardType.Battle)
+    playerMsgObj = [PlayerMessage(playerId=basePlayer.discordId ,playerEmbeds=[playerMsg])]
+
+    # Create a confirmation message to send to the user
+    userMsg = Embed(title="Blub blub",
+                      description=f"And so {basePlayer.playerName}'s fishing expedition ended in "
+                                  f"{'success' if success else 'failure'}.\n"
+                                  f"You make an excellent Gyarados. Thank you! :)",
+                      color=CardType.Battle)
+
+    return_fields = {ReturnField.Embeds: userMsg,
+                     ReturnField.OtherPlayerMessages: playerMsgObj}
+
+    return return_fields
+
+
+
+
 def surveylist_backend(biome: str = "", type: str = ""):
     if not biome and not type:
         return error_embed("You must specify either a biome or a Pokemon type.")
@@ -631,3 +692,33 @@ def foundTerrains4autocomplete():
                 'match_words': clean_and_split(terrain.value)}
                for terrain in foundTerrains]
     return options
+
+def gyarados4autocomplete():
+    registry = PlayerRegistry.load()
+    options = []
+    processedOptions = []
+    for userid, _ in registry:
+        player = BasePlayer.load(userid)
+        if not any(action.actionType == ActionType.Haul for action in player.queuedActions):
+            continue
+        for action in player.queuedActions:
+            if action.actionType != ActionType.Haul:
+                continue
+            if action.pokemon != 'gyarados':
+                continue
+            levelText = f"{player.playerName} ({player.discordName}) trainer lv{player.level} | bond lv{player.pokemonLevel} | action {player.queuedActions.index(action)}"
+            name = f"{player.playerName} ({player.discordName}) - {levelText}"
+            userid = player.discordId
+            if not action.resolved:
+                options.append({
+                    "name": name,
+                    "value": action.actionId + ' | ' + userid,
+                    "match_words": [userid] + clean_and_split(name)
+                })
+            else:  # Putting completed challenges at the bottom of the list
+                processedOptions.append({
+                    "name": "[processed] " + name,
+                    "value": action.actionId + ' | ' + userid,
+                    "match_words": [userid] + clean_and_split(name) + ['processed']
+                })
+    return options + processedOptions
