@@ -3164,6 +3164,7 @@ class HaulAction(PlayerAction):
                  anglerCoins: int,
                  weight: float,
                  turn: int,
+                 professionAction: bool = False,
                  success: bool = True,
                  resolved: bool = True,
                  actionId: str = None):
@@ -3173,17 +3174,18 @@ class HaulAction(PlayerAction):
         self.wildPoints = wildPoints
         self.anglerCoins = anglerCoins
         self.weight = weight
+        self.professionAction = professionAction
         self.success = success
         self.resolved = resolved
         self.actionType = ActionType.Haul
 
     @property
     def actionCost(self) -> int:
-        return 1
+        return 0 if self.professionAction else 1
 
     @property
     def professionActionCost(self) -> int:
-        return 0
+        return 1 if self.professionAction else 0
 
     @property
     def skippable(self) -> bool:
@@ -3203,17 +3205,21 @@ class HaulAction(PlayerAction):
                 f"worth {self.anglerCoins} Angler Coins)")
 
     def updatePlayer(self, player):
-        player.level += 1
-        player.currency[Currency.WildsPoints] += self.wildPoints
-        player.currency[Currency.AnglerCoins] += self.anglerCoins
-        player.surveyHistory.append((self.turn, self.coords))
-        if not player.fishingContestData:
-            player.fishingContestData = FishingContestData()
-        player.fishingContestData.waterRouteMovement = 0
-        player.fishingContestData.oceanMovement = 0
-        player.fishingContestData.whirlpoolMovement = 0
-        if self.weight > player.fishingContestData.heaviestWeight:
-            player.fishingContestData.heaviestWeight = self.weight
+        if self.resolved:
+            player.level += 1
+            if self.professionAction:
+                player.addPokemonLevel()
+            player.surveyHistory.append((self.turn, self.coords))
+            if self.success:
+                player.currency[Currency.WildsPoints] += self.wildPoints
+                player.currency[Currency.AnglerCoins] += self.anglerCoins
+                if not player.fishingContestData:
+                    player.fishingContestData = FishingContestData()
+                player.fishingContestData.waterRouteMovement = 0
+                player.fishingContestData.oceanMovement = 0
+                player.fishingContestData.whirlpoolMovement = 0
+                if self.weight > player.fishingContestData.heaviestWeight:
+                    player.fishingContestData.heaviestWeight = self.weight
 
     def toJson(self) -> dict:
         jsonObj = {}
@@ -3225,6 +3231,7 @@ class HaulAction(PlayerAction):
         jsonObj["anglerCoins"] = self.anglerCoins
         jsonObj["weight"] = self.weight
         jsonObj["turn"] = self.turn
+        jsonObj["professionAction"] = self.professionAction
         jsonObj["success"] = self.success
         jsonObj["resolved"] = self.resolved
         return jsonObj
@@ -3240,6 +3247,7 @@ class HaulAction(PlayerAction):
         anglerCoins = jsonObj["anglerCoins"]
         weight = jsonObj["weight"]
         turn = jsonObj["turn"]
+        professionAction = jsonObj["professionAction"]
         success = jsonObj["success"]
         resolved = jsonObj["resolved"]
         return cls(coords=coords,
@@ -3248,6 +3256,7 @@ class HaulAction(PlayerAction):
                    anglerCoins=anglerCoins,
                    weight=weight,
                    turn=turn,
+                   professionAction=professionAction,
                    success=success,
                    resolved=resolved,
                    actionId=actionId)
