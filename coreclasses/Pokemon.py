@@ -187,12 +187,18 @@ class Species:
     def getHeartScaleMoves(self) -> list[Move]:
         """Returns all Egg, Tutor and Remembered moves."""
         moveSources = [MoveSource.Egg, MoveSource.Tutor, MoveSource.Remembered]
-        finalMoves = {move for move in self.moves if move.move_learn_method in moveSources}
-        if self.evolvesFrom:
-            preEvoMoves = SpeciesMap[self.evolvesFrom].getHeartScaleMoves()
-            for move in preEvoMoves:
-                finalMoves.add(move)
-        return list(finalMoves)
+        finalMoves: list[Move] = []
+        finalMoveNames: set[str] = set()
+        for move in self.moves:
+            if move.name in finalMoveNames:
+                continue
+            if move.move_learn_method in moveSources:
+                finalMoves.append(move)
+                finalMoveNames.add(move.name)
+            elif move.move_learn_method == MoveSource.Level and move.level_learned_at == 1:
+                finalMoves.append(move)
+                finalMoveNames.add(move.name)
+        return finalMoves
     
     def getSortedMoveList(self) -> dict[MoveSource, list]:
         """Returns a multiline string of all moves that can be learned."""
