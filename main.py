@@ -176,6 +176,19 @@ def is_developer():
     return check
 
 
+def is_member_of(*player_groups: list[str]):
+    """This command may only be run by a member of any of the provided groups."""
+
+    async def check(ctx: BaseContext) -> bool:
+        all_groups = player_groups
+        for player_group in all_groups:
+            if ctx.author_id in player_group:
+                return True
+        return False
+
+    return check
+
+
 async def process_return_fields(ctx: InteractionContext, return_fields: dict, ephemeral=True):
     # If a modal is present, we cannot send any other messages
     # back to the player.
