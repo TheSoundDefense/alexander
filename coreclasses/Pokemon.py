@@ -88,6 +88,12 @@ class Move:
     level_learned_at: int
     move_learn_method: MoveSource
 
+    def __hash__(self):
+        return hash(frozenset(self.toJson().items()))
+
+    def __eq__(self, another):
+        return self.toJson() == another.toJson()
+
     def toJson(self):
         return {
             "name": self.name,
@@ -181,7 +187,12 @@ class Species:
     def getHeartScaleMoves(self) -> list[Move]:
         """Returns all Egg, Tutor and Remembered moves."""
         moveSources = [MoveSource.Egg, MoveSource.Tutor, MoveSource.Remembered]
-        return [move for move in self.moves if move.move_learn_method in moveSources]
+        finalMoves = {move for move in self.moves if move.move_learn_method in moveSources}
+        if self.evolvesFrom:
+            preEvoMoves = SpeciesMap[self.evolvesFrom].getHeartScaleMoves()
+            for move in preEvoMoves:
+                finalMoves.add(move)
+        return list(finalMoves)
     
     def getSortedMoveList(self) -> dict[MoveSource, list]:
         """Returns a multiline string of all moves that can be learned."""
