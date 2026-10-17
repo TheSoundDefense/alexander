@@ -2778,7 +2778,7 @@ def autocomplete_card_market_inventory(ctx: AutocompleteContext):
 @autocomplete_field(angler_store, "item")
 @autocomplete_handler()
 def autocomplete_angler_store_inventory(ctx: AutocompleteContext):
-    """Fetch a list of all the cards one can buy from the Angler Store."""
+    """Fetch a list of all the items one can buy from the Angler Store."""
 
     items = shopInventory4autocomplete(shop=Shop.Fishing, userid=str(ctx.author_id))
 

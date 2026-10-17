@@ -1091,7 +1091,7 @@ class BasePlayer:
         if self.fishingContestData:
             jsonObj["fishingContestData"] = self.fishingContestData.toJson()
         if self.uniqueShopBuys:
-            jsonObj["uniqueShopBuys"] = {shop.value: items for shop, items in self.uniqueShopBuys.items()}
+            jsonObj["uniqueShopBuys"] = {shop.value: [i for i in items] for shop, items in self.uniqueShopBuys.items()}
         return jsonObj
     
     @classmethod

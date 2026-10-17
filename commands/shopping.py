@@ -69,7 +69,7 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
 
         # And make sure they're not buying more than one right now
         if quantity > 1:
-            return error_embed(f"You're limited to buying just one {specs.displayName} at the {shop.value}")
+            return error_embed(f"You're limited to buying just one {specs.displayName} at the {shop.value}.")
 
     # If the player bought an ex card, make sure they're a high enough break level
     if shop == Shop.Card and not card.split(' | ')[0].endswith(' BREAK') and player.teamBreakLevel < 4:

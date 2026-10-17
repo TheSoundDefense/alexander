@@ -17,9 +17,7 @@ bug_shop_onlyOne = []
 fossil_shop_onlyOne = []
 
 fishing_shop_untradeables = [
-    'heavy-duty-boots',
-    'terrain-extender',
-    'clear-amulet'
+    'heavy-duty-boots'
 ]
 
 item_shop_list = [
