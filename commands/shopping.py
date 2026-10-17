@@ -7,7 +7,7 @@ from coreclasses.Player import BasePlayer, CurrentPlayer
 from enums.items import Shop, ItemType
 from enums.messages import CardType
 from enums.world import Terrain
-from info.shops import shopInventory, shopCurrency, card_shop
+from info.shops import shopInventory, shopCurrency, card_shop, fishing_shop_untradeables, shopUniqueList
 from utils.action_guards import execute_single_player_checks, ActionGuard
 from utils.message_utils import error_embed, ReturnField, PlayerMessage, format_list_with_and, unreachable_code_embed, \
     clean_and_split
@@ -46,6 +46,11 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
     # Get the item's specs
     specs = ItemCatalog[item]
 
+    # Don't accept 0 or negative quantities
+    if quantity <= 0:
+        return error_embed(f"Oh, what a riot. You'll buy {quantity} {specs.displayName}s, is it? It's so funny, "
+                           f"I forgot to laugh. Come back with a positive integer, next time!")
+
     # Make sure the selected item is actually sold at the selected shop
     if not (item in inventory or card in inventory):
         return error_embed(f"The {shop.value} does not sell {specs.displayName}s. Please select from the dropdown.")
@@ -55,6 +60,16 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
         return error_embed("You must have a lab assistant level of 2 or above to access the Item Market.")
     if shop == Shop.Card and currentPlayer.teamBreakLevel < 2:
         return error_embed("You must have a Team Break level of 2 or above to access the Card Market.")
+
+    # If it's an item that can only be bought once, make sure it's their first time buying it
+    if item in shopUniqueList[shop]:
+        if shop in currentPlayer.uniqueShopBuys and item in currentPlayer.uniqueShopBuys[shop]:
+            return error_embed(f"You're limited to buying just one {specs.displayName} at the {shop.value} -- "
+                               f"and you've already bought yours!")
+
+        # And make sure they're not buying more than one right now
+        if quantity > 1:
+            return error_embed(f"You're limited to buying just one {specs.displayName} at the {shop.value}")
 
     # If the player bought an ex card, make sure they're a high enough break level
     if shop == Shop.Card and not card.split(' | ')[0].endswith(' BREAK') and player.teamBreakLevel < 4:
@@ -84,7 +99,7 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
 
     # Create the item being bought
     itemObj = Item(name=item, quantity=quantity, card=card)
-    if discount:
+    if discount or (shop == Shop.Fishing and item in fishing_shop_untradeables):
         itemObj.untradeableQuantity = quantity
 
     # Create a ShopAction and add it to the player's queue

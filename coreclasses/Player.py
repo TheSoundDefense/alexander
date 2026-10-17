@@ -11,7 +11,7 @@ from coreclasses.Contest import FishingContestData
 from coreclasses.GameState import GameState
 from coreclasses.Tile import Tile
 from enums.actions import ActionType
-from enums.items import Badge, Plushie, ItemType
+from enums.items import Badge, Plushie, ItemType, Shop
 from enums.player import Start, Profession, BreakPromotionReq, Currency
 from enums.pokemon import EnergyType, PkmnRegStatus
 from enums.world import Terrain
@@ -106,7 +106,8 @@ class BasePlayer:
                  freeExplores: int = 0,
                  freeSearches: int = 0,
                  bankrupt: bool = False,
-                 fishingContestData: FishingContestData = None):
+                 fishingContestData: FishingContestData = None,
+                 uniqueShopBuys: dict[Shop, list[str]] = None):
         if currency is None:
             currency = {
                 Currency.LeaguePoints: 0,
@@ -151,6 +152,8 @@ class BasePlayer:
             surveyHistory = []
         if searchHistory == None:
             searchHistory = []
+        if uniqueShopBuys == None:
+            uniqueShopBuys = {}
         self.discordId = discordId
         self.discordName = discordName
         self.playerName = playerName
@@ -207,6 +210,7 @@ class BasePlayer:
         self.freeSearches = freeSearches
         self.bankrupt = bankrupt
         self.fishingContestData = fishingContestData
+        self.uniqueShopBuys = uniqueShopBuys
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):
@@ -1086,6 +1090,8 @@ class BasePlayer:
             jsonObj["bankrupt"] = self.bankrupt
         if self.fishingContestData:
             jsonObj["fishingContestData"] = self.fishingContestData.toJson()
+        if self.uniqueShopBuys:
+            jsonObj["uniqueShopBuys"] = {shop.value: items for shop, items in self.uniqueShopBuys.items()}
         return jsonObj
     
     @classmethod
@@ -1250,6 +1256,9 @@ class BasePlayer:
         fishingContestData = None
         if 'fishingContestData' in jsonObj:
             fishingContestData = FishingContestData.fromJson(jsonObj["fishingContestData"])
+        uniqueShopBuys = {}
+        if 'uniqueShopBuys' in jsonObj:
+            uniqueShopBuys = {Shop(shop): items for shop, items in jsonObj["uniqueShopBuys"].items()}
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
@@ -1305,7 +1314,8 @@ class BasePlayer:
                    freeExplores=freeExplores,
                    freeSearches=freeSearches,
                    bankrupt=bankrupt,
-                   fishingContestData=fishingContestData)
+                   fishingContestData=fishingContestData,
+                   uniqueShopBuys=uniqueShopBuys)
 
 
 class CurrentPlayer(BasePlayer):
