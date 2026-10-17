@@ -50,11 +50,17 @@ def survey_checks(userid: str, freeAction: bool):
     return True, ''
 
 # Returns: fishingTile (Tile)
-def fishing_checks(userid: str, fishingCoords: str, freeAction: bool):
+def fishing_checks(userid: str,
+                   fishingCoords: str,
+                   freeAction: bool,
+                   contest: bool = False,
+                   professionalAction: bool = False):
     checks = [
         ActionGuard.ActionsRemaining,
         ActionGuard.MidAction,
     ]
+    if professionalAction:
+        checks.append(ActionGuard.ProfessionActionsRemaining)
     ok, err = execute_single_player_checks(userid, checks)
     if not ok:
         return ok, err, None
@@ -69,14 +75,17 @@ def fishing_checks(userid: str, fishingCoords: str, freeAction: bool):
 
     fishingTile = Tile.fromCoords(fishingCoords)
     fishingBiome = fishingTile.terrain
-    if fishingBiome not in (Terrain.Ocean, Terrain.Coastal):
+    validTerrains = [Terrain.Ocean, Terrain.Coastal]
+    if contest:
+        validTerrains.append(Terrain.Whirlpool)
+    if fishingBiome not in validTerrains:
         return False, ("You can't fish on dry land! Use the `survey` command "
                        "to search for Pokemon on land."), None
     if not GameState.load().getPokedexCount() >= 40:
         return False, ("You can't fish until you get access to a fishing rod! "
                        "You and your compatriots will need to discover more Pokemon."), None
     currentTile = currentPlayer.currentTile
-    if not currentTile.isNeighborOf(fishingTile):
+    if currentTile != fishingTile and not currentTile.isNeighborOf(fishingTile):
         return False, ("You're too far away from that spot to fish in it! "
                        "Try fishing somewhere a little closer."), None
     return True, '', fishingTile
@@ -433,7 +442,11 @@ def fishing_confirmed(userid: str, coords: str, freeAction: bool):
     }
 
 def haul_backend(userid: str, coords: str, profession: bool):
-    ok, err, data = fishing_checks(userid=userid, fishingCoords=coords, freeAction=False)
+    ok, err, data = fishing_checks(userid=userid,
+                                   fishingCoords=coords,
+                                   freeAction=False,
+                                   contest=True,
+                                   professionalAction=profession)
     if not ok:
         return error_embed(err)
     fishingTile = data
@@ -461,7 +474,11 @@ def haul_backend(userid: str, coords: str, profession: bool):
     return confMessage
 
 def haul_confirmed(userid: str, coords: str, profession: bool):
-    ok, err, data = fishing_checks(userid=userid, fishingCoords=coords, freeAction=False)
+    ok, err, data = fishing_checks(userid=userid,
+                                   fishingCoords=coords,
+                                   freeAction=False,
+                                   contest=True,
+                                   professionalAction=profession)
     if not ok:
         return error_embed(err)
     fishingTile = data
@@ -475,14 +492,18 @@ def haul_confirmed(userid: str, coords: str, profession: bool):
                            "caught something exciting!")
 
     currentPlayer = CurrentPlayer.load(userid)
-    fishingChances = EventFishingChances[fishingTile.terrain]
+    if fishingTile.terrain == Terrain.Whirlpool:
+        fishingChances = EventFishingChances[Terrain.Ocean]
+    else:
+        fishingChances = EventFishingChances[fishingTile.terrain]
 
     fishedPokemon = rollSurveyResult(fishingTile.terrain,
                                      fishingChances)
 
     # Obtain the modified weight.
     catchWeight = SpeciesMap[fishedPokemon].weight / 10.0
-    catchWeight *= ((randint(-20, 20) + 100) / 100)
+    catchVariance = ((randint(-20, 20) + 100) / 100)
+    catchWeight *= catchVariance
     if currentPlayer.fishingContestData:
         catchWeight *= currentPlayer.fishingContestData.getWeightMultiplier()
 
@@ -655,14 +676,17 @@ def surveylist_backend(biome: str = "", type: str = ""):
                   color=CardType.Explorer)
     return {ReturnField.Embeds: [embed]}
 
-def fishingtiles4autocomplete(userid: str):
+def fishingtiles4autocomplete(userid: str, contest: bool = False):
     currentPlayer = CurrentPlayer.load(userid)
     currentTile = currentPlayer.currentTile
     neighbors = [t for _, t in currentTile.getAllNeighbors()]
     candidatesTiles = [currentTile] + neighbors
     options = []
+    validTerrains = [Terrain.Coastal, Terrain.Ocean]
+    if contest:
+        validTerrains.append(Terrain.Whirlpool)
     for candidate in candidatesTiles:
-        if candidate.terrain not in (Terrain.Coastal, Terrain.Ocean):
+        if candidate.terrain not in validTerrains:
             continue
         name = candidate.getDisplayString()
         value = candidate.getCoordsString()

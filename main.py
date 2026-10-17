@@ -1310,57 +1310,57 @@ async def fishing_callback(ctx: ComponentContext, normalizedCoords: str, free: s
 """haul_in_catch"""
 
 
-# @contest.subcommand(sub_cmd_name="haul_in_catch",
-#                     sub_cmd_description="Fish up something for the fishing contest!")
-# @slash_option(name="tile", description="Which tile will you fish on?",
-#               opt_type=OptionType.STRING, required=True, autocomplete=True)
-# @slash_option(name="profession", description="Will you use a profession action to get +1 Trainer and +1 Bond level?",
-#               opt_type=OptionType.STRING, required=False,
-#               choices=[SlashCommandChoice(name="Yes", value="True"),
-#                        SlashCommandChoice(name="No", value="False")])
-# @command_handler
-# async def haul_command(ctx: SlashContext, tile: str, profession: str = "False"):
-#     await ctx.defer(ephemeral=True)
+@contest.subcommand(sub_cmd_name="haul_in_catch",
+                    sub_cmd_description="Fish up something for the fishing contest!")
+@slash_option(name="tile", description="Which tile will you fish on?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="profession", description="Will you use a profession action to get +1 Trainer and +1 Bond level?",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes", value="True"),
+                       SlashCommandChoice(name="No", value="False")])
+@command_handler
+async def haul_command(ctx: SlashContext, tile: str, profession: str = "False"):
+    await ctx.defer(ephemeral=True)
 
-#     profession = True if profession == "True" else False
-#     return_fields = haul_backend(userid=str(ctx.author_id),
-#                                  coords=tile,
-#                                  profession=profession)
+    profession = True if profession == "True" else False
+    return_fields = haul_backend(userid=str(ctx.author_id),
+                                 coords=tile,
+                                 profession=profession)
 
-#     await process_return_fields(ctx, return_fields)
-
-
-# @confirmation_message_callback("haulconfirmation")
-# async def haul_callback(ctx: ComponentContext, normalizedCoords: str, profession: str):
-#     await ctx.defer(edit_origin=True)
-
-#     coords = normalizedCoords.replace("__",",").replace("_","-")
-#     profession = True if profession == "True" else False
-#     return_fields = haul_confirmed(userid=str(ctx.author_id),
-#                                    coords=coords,
-#                                    profession=profession)
-
-#     await process_return_fields(ctx, return_fields)
+    await process_return_fields(ctx, return_fields)
 
 
-# @base_admin_command.subcommand(sub_cmd_name="finish_gyarados_battle",
-#                                sub_cmd_description="Report the results of a battle with a Gyarados.")
-# @slash_option(name="player", description="Which player is battling?",
-#               opt_type=OptionType.STRING, required=True, autocomplete=True)
-# @slash_option(name="success", description="Did they defeat the Gyarados?",
-#               opt_type=OptionType.STRING, required=True,
-#               choices=[SlashCommandChoice(name="Yes", value="True"),
-#                        SlashCommandChoice(name="No", value="False")])
-# @check(is_gym_leader())
-# @command_handler
-# async def finish_gyarados_battle_command(ctx: SlashContext, player: str, success: str):
-#     await ctx.defer(ephemeral=True)
+@confirmation_message_callback("haulconfirmation")
+async def haul_callback(ctx: ComponentContext, normalizedCoords: str, profession: str):
+    await ctx.defer(edit_origin=True)
 
-#     success = True if success == "True" else False
-#     return_fields = resolve_gyarados_backend(actionAndUser=player,
-#                                              success=success)
+    coords = normalizedCoords.replace("__",",").replace("_","-")
+    profession = True if profession == "True" else False
+    return_fields = haul_confirmed(userid=str(ctx.author_id),
+                                   coords=coords,
+                                   profession=profession)
 
-#     await process_return_fields(ctx, return_fields)
+    await process_return_fields(ctx, return_fields)
+
+
+@base_admin_command.subcommand(sub_cmd_name="finish_gyarados_battle",
+                               sub_cmd_description="Report the results of a battle with a Gyarados.")
+@slash_option(name="player", description="Which player is battling?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="success", description="Did they defeat the Gyarados?",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name="Yes", value="True"),
+                       SlashCommandChoice(name="No", value="False")])
+@check(is_gym_leader())
+@command_handler
+async def finish_gyarados_battle_command(ctx: SlashContext, player: str, success: str):
+    await ctx.defer(ephemeral=True)
+
+    success = True if success == "True" else False
+    return_fields = resolve_gyarados_backend(actionAndUser=player,
+                                             success=success)
+
+    await process_return_fields(ctx, return_fields)
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -2518,12 +2518,20 @@ def autocomplete_gym_challengers(ctx: AutocompleteContext):
     return options
 
 @autocomplete_field(fishing_command, "tile")
-# @autocomplete_field(haul_command, "tile")
 @autocomplete_handler()
 def autocomplete_fishing_tiles(ctx: AutocompleteContext):
     """Fetch a list of tiles to fish on."""
 
     tiles = fishingtiles4autocomplete(str(ctx.author_id))
+
+    return tiles
+
+@autocomplete_field(haul_command, "tile")
+@autocomplete_handler()
+def autocomplete_fishing_tiles(ctx: AutocompleteContext):
+    """Fetch a list of tiles to fish on."""
+
+    tiles = fishingtiles4autocomplete(str(ctx.author_id), contest=True)
 
     return tiles
 
@@ -2790,7 +2798,7 @@ def autocomplete_promotion_duel_challenges(ctx: AutocompleteContext):
 
     return challenges
 
-# @autocomplete_field(finish_gyarados_battle_command, "player")
+@autocomplete_field(finish_gyarados_battle_command, "player")
 @autocomplete_handler()
 def autocomplete_gyarados_battles(ctx: AutocompleteContext):
     """Fetch a list of all players battling a Gyarados."""
