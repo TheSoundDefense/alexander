@@ -652,6 +652,12 @@ class BasePlayer:
             title=f"{self.playerName} [Level {self.level}]",
             description=descriptionString,
             color=CardType.Trainer)
+        if 6 <= gameState.turn <= 9:
+            if self.fishingContestData:
+                contest_string = f"Heaviest catch: {self.fishingContestData.heaviestWeight:.2f} kg"
+            else:
+                contest_string = "No catches yet!"
+            trainer_embed.add_field(name='Fishing Contest', value=contest_string)
         trainer_embed.add_field(name='Currencies', value=currency_string+' ', inline=True)
         trainer_embed.add_field(name='Professions', value=professions_string+' ', inline=True)
         trainer_embed.add_field(name='Badges', value=badges_string+' ')

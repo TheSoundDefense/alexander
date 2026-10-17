@@ -96,7 +96,7 @@ def battle_backend(battleType: BattleType, senderId: str, opponentId: str = None
                 return error_embed("You've already signed up for a rated battle this turn. You must have an "
                                    "Ace Trainer Level of 3 or more to sign up for two rated battles in one turn.")
             if aceLevel < 5:
-                if CurrentPlayer.load(senderId).movement < 5:
+                if CurrentPlayer.load(senderId).totalMovement < 5:
                     return error_embed("You must have at least 5 movement available to spend to sign up "
                                    "for a second rated battle. This cost is lifted at Ace Trainer Level 5.")
                 else:
