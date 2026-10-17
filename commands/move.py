@@ -104,7 +104,7 @@ def move_backend(userid: str, directionInt: int, forceNormal: bool):
     basePlayer.save()
 
     # Create the response embed.
-    remainingMovement = currentPlayer.movement - movementUsed
+    remainingMovement = currentPlayer.movement - movementUsed + (1 if currentPlayer.rideBonusAvailable else 0)
     remainingRouteMovement = currentPlayer.routeMovement - routeMovementUsed
     totalMovementUsed = movementUsed + routeMovementUsed
     trekMessage = ""
