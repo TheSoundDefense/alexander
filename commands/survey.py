@@ -366,6 +366,8 @@ def fishing_backend(userid: str, coords: str, freeAction: bool):
 
     confText = ("Fishing actions cannot be undone. If you proceed, all of "
                 "your actions up to this point will be locked in.\n\n"
+                "**This action will not count for the fishing contest.** "
+                "To participate in that, use `/dtdcontest haul_in_catch`.\n\n"
                 "Do you wish to proceed with fishing here?")
     confMessage = createConfirmationMessage("fishingconfirmation",
                                             confText,
