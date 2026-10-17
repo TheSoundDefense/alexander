@@ -89,21 +89,30 @@ def my_actions_backend(userid):
         return error_embed(errMessage)
     player = BasePlayer.load(userid)
     currentPlayer = CurrentPlayer.load(userid)
+    gamestate = GameState.load()
+
     if not player.queuedActions:
         acts = "You have not taken any actions this turn."
     else:
         acts = '\n'.join([action.displayString for action in player.queuedActions])
-    actionsLeft = (f"{player.actionsRemaining}/{player.baseActions + player.baseProfessionActions} total actions remaining\n"
-                   f"{player.professionActionsRemaining}/{player.baseProfessionActions} professional actions remaining\n")
+    actionsLeft = (f"**{player.actionsRemaining}**/{player.baseActions + player.baseProfessionActions} total actions remaining\n"
+                   f"**{player.professionActionsRemaining}**/{player.baseProfessionActions} professional actions remaining\n")
     if currentPlayer.freeCrafts:
-        actionsLeft += f"{currentPlayer.freeCrafts} free crafts remaining\n"
+        actionsLeft += f"**{currentPlayer.freeCrafts}** free crafts remaining\n"
     if currentPlayer.freeExplores:
-        actionsLeft += f"{currentPlayer.freeExplores} free full survey or search actions remaining\n"
+        actionsLeft += f"**{currentPlayer.freeExplores}** free full survey or search actions remaining\n"
     if currentPlayer.freeSearches:
-        actionsLeft += f"{currentPlayer.freeSearches} free search actions remaining\n"
-    # movementLeft = f"Movement remaining: {player.getCurrentPlayer().movement}"
+        actionsLeft += f"**{currentPlayer.freeSearches}** free search actions remaining\n"
+    if currentPlayer.ride:
+        movement = (f"**{currentPlayer.movement + (1 if currentPlayer.rideBonusAvailable else 0)}**/"
+                    f"{currentPlayer.getBaseMovement(gamestate) + 1} movement remaining (adjusted for ride Pokemon)\n")
+    else:
+        movement = f"**{currentPlayer.movement}**/{currentPlayer.getBaseMovement(gamestate)} movement remaining\n"
+    routeMovement = f"**{currentPlayer.routeMovement}**/{currentPlayer.baseRouteMovement} route movement remaining"
     message = (f"Your actions this turn:\n\n{acts}\n\n"
-               f"{actionsLeft}")
+               f"{actionsLeft}"
+               f"{movement}"
+               f"{routeMovement}")
     return {ReturnField.Message: message}  # \n{movementLeft}"
 
 

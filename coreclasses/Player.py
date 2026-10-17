@@ -601,9 +601,12 @@ class BasePlayer:
         location = self.currentTile.getDisplayString()
         specs = ", ".join([t.value for t in self.types])
         spec_string = f"Specializations: {specs}"
-        movement_string = f"Movement(Route): **{self.movement}**({self.routeMovement}) / **{self.getBaseMovement(gameState)}**({self.baseRouteMovement})"
         if self.ride:
-            movement_string += " (adjusted for ride pokemon)"
+            movement_string = (f"Movement(Route): **{self.movement + (1 if self.rideBonusAvailable else 0)}**({self.routeMovement}) "
+                               f"/ **{self.getBaseMovement(gameState) + 1}**({self.baseRouteMovement}) (adjusted for ride pokemon)")
+        else:
+            movement_string = (f"Movement(Route): **{self.movement}**({self.routeMovement}) "
+                               f"/ **{self.getBaseMovement(gameState)}**({self.baseRouteMovement})")
         actions_string = (f"Actions(Professional): **{basePlayer.actionsRemaining}**({basePlayer.professionActionsRemaining})"
                           f" / **{self.baseActions + self.baseProfessionActions}**({self.baseProfessionActions})")
 
