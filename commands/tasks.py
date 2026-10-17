@@ -110,9 +110,9 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
     freeCrafts_string = ''
     if GameState.load().turn >= 4:
         freeCrafts = 1
-        if player.labAssistantLevel >= 3:
+        if currentPlayer.labAssistantLevel >= 3:
             freeCrafts += 1
-        if player.labAssistantLevel >= 6:
+        if currentPlayer.labAssistantLevel >= 6:
             freeCrafts += 1
         freeCrafts_string = (f"\nPorygon has offered you some help as a reward. "
                              f"You got {freeCrafts} free craft{'s' if freeCrafts > 1 else ''}!")
