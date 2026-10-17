@@ -2742,7 +2742,7 @@ class ShopAction(PlayerAction):
             player.exCardsBought += 1
 
         # If the item is something you can only buy once from that shop, add it to the player's file
-        if self.item.name in shopUniqueList[self.shop]:
+        if self.shop in shopUniqueList and self.item.name in shopUniqueList[self.shop]:
             if self.shop in player.uniqueShopBuys:
                 player.uniqueShopBuys[self.shop].append(self.item.name)
             else:

@@ -160,7 +160,7 @@ def currentparty4autocomplete(userid: str, battleOnly: bool = False, pendingFrom
         autocomplete_name = f"{species_name} ({nickname})"
         party_autocomplete.append({'name': autocomplete_name,
                                    'value': Pkmn.id,
-                                   'match_words': [species_name, nickname.split()]})
+                                   'match_words': [species_name] + nickname.split()})
     return party_autocomplete
 
 def currentpokemon4autocomplete(userid):
@@ -172,5 +172,5 @@ def currentpokemon4autocomplete(userid):
         autocomplete_name = f"{species_name} ({nickname})"
         party_autocomplete.append({'name': autocomplete_name,
                                    'value': Pkmn.id,
-                                   'match_words': [species_name, nickname.split()]})
+                                   'match_words': [species_name] + nickname.split()})
     return party_autocomplete

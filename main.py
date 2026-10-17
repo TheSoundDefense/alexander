@@ -176,6 +176,20 @@ def is_developer():
     return check
 
 
+def is_contributor():
+    """This command may only be ran by a developer, gym leader, break admin, or game admin."""
+
+    async def check(ctx: BaseContext) -> bool:
+        return (ctx.author_id in cogm_userids
+                or ctx.author_id == gm_userid
+                or ctx.author_id in backup_admin_userids
+                or ctx.author_id in developer_ids
+                or ctx.author_id in list(leader_userids_dict.values())
+                or ctx.author_id in break_admin_userids)
+      
+    return check
+
+
 def is_member_of(*player_groups: list[str]):
     """This command may only be run by a member of any of the provided groups."""
 
@@ -479,7 +493,7 @@ async def actions(ctx: SlashContext):
                        SlashCommandChoice(name='Wallet', value='wallet'),
                        SlashCommandChoice(name='Player JSON', value='baseJson'),
                        SlashCommandChoice(name='Current Player JSON', value='currentJson')])
-@check(is_developer())
+@check(is_contributor())
 @command_handler
 async def peek(ctx: SlashContext, player: str, info_type: str):
     await ctx.defer(ephemeral=True)
