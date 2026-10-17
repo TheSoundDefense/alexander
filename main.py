@@ -466,7 +466,7 @@ async def actions(ctx: SlashContext):
                        SlashCommandChoice(name='Wallet', value='wallet'),
                        SlashCommandChoice(name='Player JSON', value='baseJson'),
                        SlashCommandChoice(name='Current Player JSON', value='currentJson')])
-@check(is_developer())
+@check(is_developer() or is_gym_leader() or is_break_admin())
 @command_handler
 async def peek(ctx: SlashContext, player: str, info_type: str):
     await ctx.defer(ephemeral=True)
