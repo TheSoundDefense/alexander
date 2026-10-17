@@ -186,6 +186,19 @@ def is_contributor():
                 or ctx.author_id in developer_ids
                 or ctx.author_id in list(leader_userids_dict.values())
                 or ctx.author_id in break_admin_userids)
+      
+    return check
+
+
+def is_member_of(*player_groups: list[str]):
+    """This command may only be run by a member of any of the provided groups."""
+
+    async def check(ctx: BaseContext) -> bool:
+        all_groups = player_groups
+        for player_group in all_groups:
+            if ctx.author_id in player_group:
+                return True
+        return False
 
     return check
 
