@@ -68,7 +68,8 @@ def evolve_backend(userid: str, pkmnId: str):
     evolutionsString = "\n".join([e.getDisplayString() for e in pkmn.evolutions])
     possibleEvolutions = [e.evolves_into for e in pkmn.evolutions
                           if pokemonCanEvolve(pkmn, e, currentPlayer)
-                          and evolutionMatchesType(e.evolves_into, currentPlayer)]
+                          and (evolutionMatchesType(e.evolves_into, currentPlayer)
+                               or pkmn.registration == PkmnRegStatus.Utility)]
     if not possibleEvolutions:
         errMessage = (f"{pkmn.displayName} has the following evolutions:\n\n"
                       f"{evolutionsString}\n\n"
