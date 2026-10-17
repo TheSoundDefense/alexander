@@ -183,7 +183,18 @@ def endturn_confirmed():
                            "from fluvial fields; scientists say serious situations spanning the seas may start soon. "
                            "Perchance, please practice proper precautions.")
         elif gamestate.turn == 6:
-            description = "FISHING UPDATE"
+            description = ("*From the front page of Emerald City's most notorious tabloid magazine, The Emerald Bugle.\n\n"
+                           "Famed fishing guru T. Hunt's announcement of a fishing contest has driven the trainers "
+                           "of Laurum into something of a FRENZY. Hundreds, if not THOUSANDS, of trainers have "
+                           "swarmed the coasts and lakes of Laurum, desperate to learn the ancient art from our "
+                           "country's greatest master- and, perhaps, to earn themselves the right to bond with one "
+                           "of Hunt's famous lines of Water-type Pokemon!\n\n"
+                           "The celebrity's offer to host trainers aboard his mega yacht, the Orient, has seen dozens "
+                           "of trainers swarming the coasts of Laurum, ready to undertake their education at the "
+                           "hand of a master such as Hunt. It's sheer pandemonium over there!\n\n"
+                           "To all those aspiring trainers looking to win the contest for themselves, the "
+                           "Emerald Bugle has only this to say;\n\n"
+                           "Good luck! You're going to need it!*")
         elif gamestate.turn == 7:
             description = "FISHING UPDATE"
         elif gamestate.turn == 8:
