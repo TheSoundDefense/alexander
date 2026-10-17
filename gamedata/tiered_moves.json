@@ -1,58 +1,13 @@
 {
-    "curse": {
-        "name": "curse",
-        "displayName": "Curse",
-        "cost": 2
-    },
-    "ingrain": {
-        "name": "ingrain",
-        "displayName": "Ingrain",
-        "cost": 2
-    },
-    "petal-dance": {
-        "name": "petal-dance",
-        "displayName": "Petal Dance",
-        "cost": 4
-    },
-    "toxic": {
-        "name": "toxic",
-        "displayName": "Toxic",
-        "cost": 2
-    },
-    "ancient-power": {
-        "name": "ancient-power",
-        "displayName": "Ancient Power",
-        "cost": 2
-    },
-    "belly-drum": {
-        "name": "belly-drum",
-        "displayName": "Belly Drum",
-        "cost": 3
-    },
     "bite": {
         "name": "bite",
         "displayName": "Bite",
         "cost": 1
     },
-    "counter": {
-        "name": "counter",
-        "displayName": "Counter",
-        "cost": 2
-    },
-    "dragon-rush": {
-        "name": "dragon-rush",
-        "displayName": "Dragon Rush",
-        "cost": 3
-    },
     "dragon-tail": {
         "name": "dragon-tail",
         "displayName": "Dragon Tail",
         "cost": 1
-    },
-    "iron-tail": {
-        "name": "iron-tail",
-        "displayName": "Iron Tail",
-        "cost": 3
     },
     "metal-claw": {
         "name": "metal-claw",
@@ -64,45 +19,15 @@
         "displayName": "Aqua Jet",
         "cost": 1
     },
-    "aqua-ring": {
-        "name": "aqua-ring",
-        "displayName": "Aqua Ring",
-        "cost": 2
-    },
-    "fake-out": {
-        "name": "fake-out",
-        "displayName": "Fake Out",
-        "cost": 3
-    },
-    "flail": {
-        "name": "flail",
-        "displayName": "Flail",
-        "cost": 2
-    },
     "life-dew": {
         "name": "life-dew",
         "displayName": "Life Dew",
         "cost": 1
     },
-    "mirror-coat": {
-        "name": "mirror-coat",
-        "displayName": "Mirror Coat",
-        "cost": 2
-    },
     "mist": {
         "name": "mist",
         "displayName": "Mist",
         "cost": 1
-    },
-    "water-spout": {
-        "name": "water-spout",
-        "displayName": "Water Spout",
-        "cost": 4
-    },
-    "yawn": {
-        "name": "yawn",
-        "displayName": "Yawn",
-        "cost": 2
     },
     "poison-fang": {
         "name": "poison-fang",
@@ -124,11 +49,6 @@
         "displayName": "Spite",
         "cost": 1
     },
-    "sucker-punch": {
-        "name": "sucker-punch",
-        "displayName": "Sucker Punch",
-        "cost": 3
-    },
     "switcheroo": {
         "name": "switcheroo",
         "displayName": "Switcheroo",
@@ -149,45 +69,15 @@
         "displayName": "Present",
         "cost": 1
     },
-    "tickle": {
-        "name": "tickle",
-        "displayName": "Tickle",
-        "cost": 2
-    },
-    "wish": {
-        "name": "wish",
-        "displayName": "Wish",
-        "cost": 3
-    },
-    "hone-claws": {
-        "name": "hone-claws",
-        "displayName": "Hone Claws",
-        "cost": 2
-    },
     "mud-slap": {
         "name": "mud-slap",
         "displayName": "Mud-Slap",
         "cost": 1
     },
-    "night-slash": {
-        "name": "night-slash",
-        "displayName": "Night Slash",
-        "cost": 2
-    },
-    "crush-claw": {
-        "name": "crush-claw",
-        "displayName": "Crush Claw",
-        "cost": 3
-    },
     "ice-shard": {
         "name": "ice-shard",
         "displayName": "Ice Shard",
         "cost": 1
-    },
-    "heal-pulse": {
-        "name": "heal-pulse",
-        "displayName": "Heal Pulse",
-        "cost": 2
     },
     "baby-doll-eyes": {
         "name": "baby-doll-eyes",
@@ -199,35 +89,10 @@
         "displayName": "Flame Charge",
         "cost": 1
     },
-    "healing-wish": {
-        "name": "healing-wish",
-        "displayName": "Healing Wish",
-        "cost": 4
-    },
-    "howl": {
-        "name": "howl",
-        "displayName": "Howl",
-        "cost": 2
-    },
-    "hypnosis": {
-        "name": "hypnosis",
-        "displayName": "Hypnosis",
-        "cost": 2
-    },
-    "memento": {
-        "name": "memento",
-        "displayName": "Memento",
-        "cost": 3
-    },
     "roar": {
         "name": "roar",
         "displayName": "Roar",
         "cost": 1
-    },
-    "moonblast": {
-        "name": "moonblast",
-        "displayName": "Moonblast",
-        "cost": 4
     },
     "covet": {
         "name": "covet",
@@ -239,16 +104,6 @@
         "displayName": "Gravity",
         "cost": 1
     },
-    "last-resort": {
-        "name": "last-resort",
-        "displayName": "Last Resort",
-        "cost": 4
-    },
-    "perish-song": {
-        "name": "perish-song",
-        "displayName": "Perish Song",
-        "cost": 3
-    },
     "rollout": {
         "name": "rollout",
         "displayName": "Rollout",
@@ -259,75 +114,25 @@
         "displayName": "After You",
         "cost": 1
     },
-    "leech-seed": {
-        "name": "leech-seed",
-        "displayName": "Leech Seed",
-        "cost": 2
-    },
     "razor-leaf": {
         "name": "razor-leaf",
         "displayName": "Razor Leaf",
         "cost": 1
-    },
-    "strength-sap": {
-        "name": "strength-sap",
-        "displayName": "Strength Sap",
-        "cost": 3
-    },
-    "synthesis": {
-        "name": "synthesis",
-        "displayName": "Synthesis",
-        "cost": 2
     },
     "teeter-dance": {
         "name": "teeter-dance",
         "displayName": "Teeter Dance",
         "cost": 1
     },
-    "agility": {
-        "name": "agility",
-        "displayName": "Agility",
-        "cost": 2
-    },
-    "baton-pass": {
-        "name": "baton-pass",
-        "displayName": "Baton Pass",
-        "cost": 4
-    },
     "bug-bite": {
         "name": "bug-bite",
         "displayName": "Bug Bite",
         "cost": 1
     },
-    "morning-sun": {
-        "name": "morning-sun",
-        "displayName": "Morning Sun",
-        "cost": 2
-    },
-    "rage-powder": {
-        "name": "rage-powder",
-        "displayName": "Rage Powder",
-        "cost": 3
-    },
     "screech": {
         "name": "screech",
         "displayName": "Screech",
         "cost": 1
-    },
-    "toxic-spikes": {
-        "name": "toxic-spikes",
-        "displayName": "Toxic Spikes",
-        "cost": 3
-    },
-    "venoshock": {
-        "name": "venoshock",
-        "displayName": "Venoshock",
-        "cost": 2
-    },
-    "final-gambit": {
-        "name": "final-gambit",
-        "displayName": "Final Gambit",
-        "cost": 4
     },
     "headbutt": {
         "name": "headbutt",
@@ -339,30 +144,10 @@
         "displayName": "Metal Sound",
         "cost": 1
     },
-    "thrash": {
-        "name": "thrash",
-        "displayName": "Thrash",
-        "cost": 4
-    },
     "tail-whip": {
         "name": "tail-whip",
         "displayName": "Tail Whip",
         "cost": 1
-    },
-    "flatter": {
-        "name": "flatter",
-        "displayName": "Flatter",
-        "cost": 2
-    },
-    "parting-shot": {
-        "name": "parting-shot",
-        "displayName": "Parting Shot",
-        "cost": 2
-    },
-    "double-edge": {
-        "name": "double-edge",
-        "displayName": "Double-Edge",
-        "cost": 4
     },
     "clear-smog": {
         "name": "clear-smog",
@@ -374,11 +159,6 @@
         "displayName": "Confuse Ray",
         "cost": 1
     },
-    "cross-chop": {
-        "name": "cross-chop",
-        "displayName": "Cross Chop",
-        "cost": 4
-    },
     "psybeam": {
         "name": "psybeam",
         "displayName": "Psybeam",
@@ -389,40 +169,10 @@
         "displayName": "Simple Beam",
         "cost": 1
     },
-    "beat-up": {
-        "name": "beat-up",
-        "displayName": "Beat Up",
-        "cost": 2
-    },
-    "encore": {
-        "name": "encore",
-        "displayName": "Encore",
-        "cost": 2
-    },
     "double-kick": {
         "name": "double-kick",
         "displayName": "Double Kick",
         "cost": 1
-    },
-    "raging-fury": {
-        "name": "raging-fury",
-        "displayName": "Raging Fury",
-        "cost": 4
-    },
-    "head-smash": {
-        "name": "head-smash",
-        "displayName": "Head Smash",
-        "cost": 4
-    },
-    "endeavor": {
-        "name": "endeavor",
-        "displayName": "Endeavor",
-        "cost": 2
-    },
-    "muddy-water": {
-        "name": "muddy-water",
-        "displayName": "Muddy Water",
-        "cost": 4
     },
     "splash": {
         "name": "splash",
@@ -439,70 +189,20 @@
         "displayName": "Worry Seed",
         "cost": 1
     },
-    "acupressure": {
-        "name": "acupressure",
-        "displayName": "Acupressure",
-        "cost": 2
-    },
-    "aurora-beam": {
-        "name": "aurora-beam",
-        "displayName": "Aurora Beam",
-        "cost": 2
-    },
     "haze": {
         "name": "haze",
         "displayName": "Haze",
         "cost": 1
-    },
-    "knock-off": {
-        "name": "knock-off",
-        "displayName": "Knock Off",
-        "cost": 4
-    },
-    "rapid-spin": {
-        "name": "rapid-spin",
-        "displayName": "Rapid Spin",
-        "cost": 2
     },
     "block": {
         "name": "block",
         "displayName": "Block",
         "cost": 1
     },
-    "dynamic-punch": {
-        "name": "dynamic-punch",
-        "displayName": "Dynamic Punch",
-        "cost": 4
-    },
-    "hammer-arm": {
-        "name": "hammer-arm",
-        "displayName": "Hammer Arm",
-        "cost": 4
-    },
-    "mega-punch": {
-        "name": "mega-punch",
-        "displayName": "Mega Punch",
-        "cost": 2
-    },
-    "wide-guard": {
-        "name": "wide-guard",
-        "displayName": "Wide Guard",
-        "cost": 2
-    },
     "endure": {
         "name": "endure",
         "displayName": "Endure",
         "cost": 1
-    },
-    "zap-cannon": {
-        "name": "zap-cannon",
-        "displayName": "Zap Cannon",
-        "cost": 4
-    },
-    "belch": {
-        "name": "belch",
-        "displayName": "Belch",
-        "cost": 3
     },
     "stomp": {
         "name": "stomp",
@@ -514,36 +214,6 @@
         "displayName": "Electroweb",
         "cost": 1
     },
-    "explosion": {
-        "name": "explosion",
-        "displayName": "Explosion",
-        "cost": 4
-    },
-    "assurance": {
-        "name": "assurance",
-        "displayName": "Assurance",
-        "cost": 2
-    },
-    "sky-attack": {
-        "name": "sky-attack",
-        "displayName": "Sky Attack",
-        "cost": 4
-    },
-    "whirlwind": {
-        "name": "whirlwind",
-        "displayName": "Whirlwind",
-        "cost": 2
-    },
-    "disable": {
-        "name": "disable",
-        "displayName": "Disable",
-        "cost": 2
-    },
-    "entrainment": {
-        "name": "entrainment",
-        "displayName": "Entrainment",
-        "cost": 2
-    },
     "lick": {
         "name": "lick",
         "displayName": "Lick",
@@ -553,11 +223,6 @@
         "name": "spit-up",
         "displayName": "Spit Up",
         "cost": 1
-    },
-    "stockpile": {
-        "name": "stockpile",
-        "displayName": "Stockpile",
-        "cost": 2
     },
     "swallow": {
         "name": "swallow",
@@ -574,25 +239,10 @@
         "displayName": "Mean Look",
         "cost": 1
     },
-    "shadow-punch": {
-        "name": "shadow-punch",
-        "displayName": "Shadow Punch",
-        "cost": 2
-    },
     "shadow-sneak": {
         "name": "shadow-sneak",
         "displayName": "Shadow Sneak",
         "cost": 1
-    },
-    "recycle": {
-        "name": "recycle",
-        "displayName": "Recycle",
-        "cost": 2
-    },
-    "bubble-beam": {
-        "name": "bubble-beam",
-        "displayName": "Bubble Beam",
-        "cost": 2
     },
     "astonish": {
         "name": "astonish",
@@ -604,110 +254,30 @@
         "displayName": "Reflect Type",
         "cost": 1
     },
-    "smog": {
-        "name": "smog",
-        "displayName": "Smog",
-        "cost": 2
-    },
-    "fire-punch": {
-        "name": "fire-punch",
-        "displayName": "Fire Punch",
-        "cost": 2
-    },
     "guard-swap": {
         "name": "guard-swap",
         "displayName": "Guard Swap",
         "cost": 1
-    },
-    "ice-punch": {
-        "name": "ice-punch",
-        "displayName": "Ice Punch",
-        "cost": 2
     },
     "power-split": {
         "name": "power-split",
         "displayName": "Power Split",
         "cost": 1
     },
-    "psycho-cut": {
-        "name": "psycho-cut",
-        "displayName": "Psycho Cut",
-        "cost": 3
-    },
     "role-play": {
         "name": "role-play",
         "displayName": "Role Play",
         "cost": 1
-    },
-    "thunder-punch": {
-        "name": "thunder-punch",
-        "displayName": "Thunder Punch",
-        "cost": 2
-    },
-    "moonlight": {
-        "name": "moonlight",
-        "displayName": "Moonlight",
-        "cost": 3
-    },
-    "poison-powder": {
-        "name": "poison-powder",
-        "displayName": "Poison Powder",
-        "cost": 2
-    },
-    "sleep-powder": {
-        "name": "sleep-powder",
-        "displayName": "Sleep Powder",
-        "cost": 2
-    },
-    "stun-spore": {
-        "name": "stun-spore",
-        "displayName": "Stun Spore",
-        "cost": 2
-    },
-    "bullet-punch": {
-        "name": "bullet-punch",
-        "displayName": "Bullet Punch",
-        "cost": 2
     },
     "feint": {
         "name": "feint",
         "displayName": "Feint",
         "cost": 1
     },
-    "high-jump-kick": {
-        "name": "high-jump-kick",
-        "displayName": "High Jump Kick",
-        "cost": 4
-    },
-    "mach-punch": {
-        "name": "mach-punch",
-        "displayName": "Mach Punch",
-        "cost": 2
-    },
-    "vacuum-wave": {
-        "name": "vacuum-wave",
-        "displayName": "Vacuum Wave",
-        "cost": 2
-    },
-    "pain-split": {
-        "name": "pain-split",
-        "displayName": "Pain Split",
-        "cost": 2
-    },
     "guard-split": {
         "name": "guard-split",
         "displayName": "Guard Split",
         "cost": 1
-    },
-    "metal-burst": {
-        "name": "metal-burst",
-        "displayName": "Metal Burst",
-        "cost": 3
-    },
-    "rock-polish": {
-        "name": "rock-polish",
-        "displayName": "Rock Polish",
-        "cost": 2
     },
     "heal-bell": {
         "name": "heal-bell",
@@ -724,46 +294,6 @@
         "displayName": "Defog",
         "cost": 1
     },
-    "quick-guard": {
-        "name": "quick-guard",
-        "displayName": "Quick Guard",
-        "cost": 2
-    },
-    "focus-punch": {
-        "name": "focus-punch",
-        "displayName": "Focus Punch",
-        "cost": 4
-    },
-    "follow-me": {
-        "name": "follow-me",
-        "displayName": "Follow Me",
-        "cost": 3
-    },
-    "freeze-dry": {
-        "name": "freeze-dry",
-        "displayName": "Freeze-Dry",
-        "cost": 3
-    },
-    "sparkling-aria": {
-        "name": "sparkling-aria",
-        "displayName": "Sparkling Aria",
-        "cost": 3
-    },
-    "detect": {
-        "name": "detect",
-        "displayName": "Detect",
-        "cost": 2
-    },
-    "dragon-breath": {
-        "name": "dragon-breath",
-        "displayName": "Dragon Breath",
-        "cost": 2
-    },
-    "extreme-speed": {
-        "name": "extreme-speed",
-        "displayName": "Extreme Speed",
-        "cost": 4
-    },
     "supersonic": {
         "name": "supersonic",
         "displayName": "Supersonic",
@@ -774,30 +304,10 @@
         "displayName": "Vine Whip",
         "cost": 1
     },
-    "extrasensory": {
-        "name": "extrasensory",
-        "displayName": "Extrasensory",
-        "cost": 3
-    },
-    "reversal": {
-        "name": "reversal",
-        "displayName": "Reversal",
-        "cost": 2
-    },
     "focus-energy": {
         "name": "focus-energy",
         "displayName": "Focus Energy",
         "cost": 1
-    },
-    "slash": {
-        "name": "slash",
-        "displayName": "Slash",
-        "cost": 2
-    },
-    "tidy-up": {
-        "name": "tidy-up",
-        "displayName": "Tidy Up",
-        "cost": 3
     },
     "feather-dance": {
         "name": "feather-dance",
@@ -813,16 +323,6 @@
         "name": "wing-attack",
         "displayName": "Wing Attack",
         "cost": 1
-    },
-    "lunge": {
-        "name": "lunge",
-        "displayName": "Lunge",
-        "cost": 3
-    },
-    "megahorn": {
-        "name": "megahorn",
-        "displayName": "Megahorn",
-        "cost": 4
     },
     "soak": {
         "name": "soak",
@@ -844,11 +344,6 @@
         "displayName": "Copycat",
         "cost": 1
     },
-    "sing": {
-        "name": "sing",
-        "displayName": "Sing",
-        "cost": 2
-    },
     "defense-curl": {
         "name": "defense-curl",
         "displayName": "Defense Curl",
@@ -859,90 +354,10 @@
         "displayName": "Harden",
         "cost": 1
     },
-    "cotton-guard": {
-        "name": "cotton-guard",
-        "displayName": "Cotton Guard",
-        "cost": 3
-    },
     "grassy-terrain": {
         "name": "grassy-terrain",
         "displayName": "Grassy Terrain",
         "cost": 1
-    },
-    "seed-bomb": {
-        "name": "seed-bomb",
-        "displayName": "Seed Bomb",
-        "cost": 2
-    },
-    "bounce": {
-        "name": "bounce",
-        "displayName": "Bounce",
-        "cost": 2
-    },
-    "slam": {
-        "name": "slam",
-        "displayName": "Slam",
-        "cost": 3
-    },
-    "recover": {
-        "name": "recover",
-        "displayName": "Recover",
-        "cost": 3
-    },
-    "brave-bird": {
-        "name": "brave-bird",
-        "displayName": "Brave Bird",
-        "cost": 4
-    },
-    "drill-peck": {
-        "name": "drill-peck",
-        "displayName": "Drill Peck",
-        "cost": 2
-    },
-    "destiny-bond": {
-        "name": "destiny-bond",
-        "displayName": "Destiny Bond",
-        "cost": 4
-    },
-    "imprison": {
-        "name": "imprison",
-        "displayName": "Imprison",
-        "cost": 2
-    },
-    "wonder-room": {
-        "name": "wonder-room",
-        "displayName": "Wonder Room",
-        "cost": 2
-    },
-    "ally-switch": {
-        "name": "ally-switch",
-        "displayName": "Ally Switch",
-        "cost": 2
-    },
-    "future-sight": {
-        "name": "future-sight",
-        "displayName": "Future Sight",
-        "cost": 3
-    },
-    "take-down": {
-        "name": "take-down",
-        "displayName": "Take Down",
-        "cost": 2
-    },
-    "uproar": {
-        "name": "uproar",
-        "displayName": "Uproar",
-        "cost": 2
-    },
-    "pin-missile": {
-        "name": "pin-missile",
-        "displayName": "Pin Missile",
-        "cost": 2
-    },
-    "power-trick": {
-        "name": "power-trick",
-        "displayName": "Power Trick",
-        "cost": 2
     },
     "sand-tomb": {
         "name": "sand-tomb",
@@ -954,60 +369,10 @@
         "displayName": "Swift",
         "cost": 1
     },
-    "aqua-tail": {
-        "name": "aqua-tail",
-        "displayName": "Aqua Tail",
-        "cost": 3
-    },
-    "cross-poison": {
-        "name": "cross-poison",
-        "displayName": "Cross Poison",
-        "cost": 3
-    },
-    "mimic": {
-        "name": "mimic",
-        "displayName": "Mimic",
-        "cost": 2
-    },
-    "retaliate": {
-        "name": "retaliate",
-        "displayName": "Retaliate",
-        "cost": 2
-    },
     "snore": {
         "name": "snore",
         "displayName": "Snore",
         "cost": 1
-    },
-    "barb-barrage": {
-        "name": "barb-barrage",
-        "displayName": "Barb Barrage",
-        "cost": 3
-    },
-    "self-destruct": {
-        "name": "self-destruct",
-        "displayName": "Self-Destruct",
-        "cost": 4
-    },
-    "double-hit": {
-        "name": "double-hit",
-        "displayName": "Double Hit",
-        "cost": 2
-    },
-    "icicle-crash": {
-        "name": "icicle-crash",
-        "displayName": "Icicle Crash",
-        "cost": 3
-    },
-    "close-combat": {
-        "name": "close-combat",
-        "displayName": "Close Combat",
-        "cost": 4
-    },
-    "crunch": {
-        "name": "crunch",
-        "displayName": "Crunch",
-        "cost": 3
     },
     "fake-tears": {
         "name": "fake-tears",
@@ -1019,25 +384,10 @@
         "displayName": "Fury Cutter",
         "cost": 1
     },
-    "acid-armor": {
-        "name": "acid-armor",
-        "displayName": "Acid Armor",
-        "cost": 2
-    },
-    "inferno": {
-        "name": "inferno",
-        "displayName": "Inferno",
-        "cost": 4
-    },
     "smokescreen": {
         "name": "smokescreen",
         "displayName": "Smokescreen",
         "cost": 1
-    },
-    "aurora-veil": {
-        "name": "aurora-veil",
-        "displayName": "Aurora Veil",
-        "cost": 4
     },
     "quick-attack": {
         "name": "quick-attack",
@@ -1049,11 +399,6 @@
         "displayName": "Air Cutter",
         "cost": 1
     },
-    "roost": {
-        "name": "roost",
-        "displayName": "Roost",
-        "cost": 3
-    },
     "fire-spin": {
         "name": "fire-spin",
         "displayName": "Fire Spin",
@@ -1063,51 +408,6 @@
         "name": "thunder-fang",
         "displayName": "Thunder Fang",
         "cost": 1
-    },
-    "body-slam": {
-        "name": "body-slam",
-        "displayName": "Body Slam",
-        "cost": 3
-    },
-    "heavy-slam": {
-        "name": "heavy-slam",
-        "displayName": "Heavy Slam",
-        "cost": 3
-    },
-    "high-horsepower": {
-        "name": "high-horsepower",
-        "displayName": "High Horsepower",
-        "cost": 3
-    },
-    "play-rough": {
-        "name": "play-rough",
-        "displayName": "Play Rough",
-        "cost": 3
-    },
-    "psyshield-bash": {
-        "name": "psyshield-bash",
-        "displayName": "Psyshield Bash",
-        "cost": 3
-    },
-    "dragon-dance": {
-        "name": "dragon-dance",
-        "displayName": "Dragon Dance",
-        "cost": 3
-    },
-    "iron-defense": {
-        "name": "iron-defense",
-        "displayName": "Iron Defense",
-        "cost": 3
-    },
-    "iron-head": {
-        "name": "iron-head",
-        "displayName": "Iron Head",
-        "cost": 3
-    },
-    "outrage": {
-        "name": "outrage",
-        "displayName": "Outrage",
-        "cost": 4
     },
     "absorb": {
         "name": "absorb",
@@ -1144,21 +444,6 @@
         "displayName": "Twister",
         "cost": 1
     },
-    "mystical-fire": {
-        "name": "mystical-fire",
-        "displayName": "Mystical Fire",
-        "cost": 3
-    },
-    "fell-stinger": {
-        "name": "fell-stinger",
-        "displayName": "Fell Stinger",
-        "cost": 2
-    },
-    "hydro-pump": {
-        "name": "hydro-pump",
-        "displayName": "Hydro Pump",
-        "cost": 4
-    },
     "mud-shot": {
         "name": "mud-shot",
         "displayName": "Mud Shot",
@@ -1168,16 +453,6 @@
         "name": "charm",
         "displayName": "Charm",
         "cost": 1
-    },
-    "helping-hand": {
-        "name": "helping-hand",
-        "displayName": "Helping Hand",
-        "cost": 2
-    },
-    "torment": {
-        "name": "torment",
-        "displayName": "Torment",
-        "cost": 2
     },
     "power-swap": {
         "name": "power-swap",
@@ -1189,16 +464,6 @@
         "displayName": "Sweet Kiss",
         "cost": 1
     },
-    "swagger": {
-        "name": "swagger",
-        "displayName": "Swagger",
-        "cost": 3
-    },
-    "attract": {
-        "name": "attract",
-        "displayName": "Attract",
-        "cost": 2
-    },
     "growth": {
         "name": "growth",
         "displayName": "Growth",
@@ -1209,75 +474,20 @@
         "displayName": "Stuff Cheeks",
         "cost": 1
     },
-    "heat-wave": {
-        "name": "heat-wave",
-        "displayName": "Heat Wave",
-        "cost": 3
-    },
-    "amnesia": {
-        "name": "amnesia",
-        "displayName": "Amnesia",
-        "cost": 2
-    },
     "trick": {
         "name": "trick",
         "displayName": "Trick",
         "cost": 1
-    },
-    "zen-headbutt": {
-        "name": "zen-headbutt",
-        "displayName": "Zen Headbutt",
-        "cost": 3
-    },
-    "first-impression": {
-        "name": "first-impression",
-        "displayName": "First Impression",
-        "cost": 4
     },
     "acid": {
         "name": "acid",
         "displayName": "Acid",
         "cost": 1
     },
-    "tailwind": {
-        "name": "tailwind",
-        "displayName": "Tailwind",
-        "cost": 4
-    },
     "spark": {
         "name": "spark",
         "displayName": "Spark",
         "cost": 1
-    },
-    "gunk-shot": {
-        "name": "gunk-shot",
-        "displayName": "Gunk Shot",
-        "cost": 4
-    },
-    "leaf-blade": {
-        "name": "leaf-blade",
-        "displayName": "Leaf Blade",
-        "cost": 3
-    },
-    "cosmic-power": {
-        "name": "cosmic-power",
-        "displayName": "Cosmic Power",
-        "cost": 2
-    },
-    "shell-smash": {
-        "name": "shell-smash",
-        "displayName": "Shell Smash",
-        "cost": 4
-    },
-    "superpower": {
-        "name": "superpower",
-        "displayName": "Superpower",
-        "cost": 4
-    },
-    "power-trip": {
-        "name": "power-trip",
-        "displayName": "Power Trip",
-        "cost": 2
     },
     "fury-attack": {
         "name": "fury-attack",
@@ -1309,50 +519,15 @@
         "displayName": "Circle Throw",
         "cost": 1
     },
-    "weather-ball": {
-        "name": "weather-ball",
-        "displayName": "Weather Ball",
-        "cost": 3
-    },
     "glare": {
         "name": "glare",
         "displayName": "Glare",
         "cost": 1
     },
-    "air-slash": {
-        "name": "air-slash",
-        "displayName": "Air Slash",
-        "cost": 3
-    },
-    "aqua-cutter": {
-        "name": "aqua-cutter",
-        "displayName": "Aqua Cutter",
-        "cost": 2
-    },
-    "sacred-sword": {
-        "name": "sacred-sword",
-        "displayName": "Sacred Sword",
-        "cost": 3
-    },
-    "comeuppance": {
-        "name": "comeuppance",
-        "displayName": "Comeuppance",
-        "cost": 2
-    },
-    "brine": {
-        "name": "brine",
-        "displayName": "Brine",
-        "cost": 2
-    },
     "dive": {
         "name": "dive",
         "displayName": "Dive",
         "cost": 1
-    },
-    "steel-wing": {
-        "name": "steel-wing",
-        "displayName": "Steel Wing",
-        "cost": 2
     },
     "sleep-talk": {
         "name": "sleep-talk",
@@ -1379,55 +554,25 @@
         "displayName": "Struggle Bug",
         "cost": 1
     },
-    "frost-breath": {
-        "name": "frost-breath",
-        "displayName": "Frost Breath",
-        "cost": 3
-    },
     "rock-smash": {
         "name": "rock-smash",
         "displayName": "Rock Smash",
         "cost": 1
-    },
-    "spikes": {
-        "name": "spikes",
-        "displayName": "Spikes",
-        "cost": 2
     },
     "super-fang": {
         "name": "super-fang",
         "displayName": "Super Fang",
         "cost": 1
     },
-    "magic-room": {
-        "name": "magic-room",
-        "displayName": "Magic Room",
-        "cost": 3
-    },
-    "flare-blitz": {
-        "name": "flare-blitz",
-        "displayName": "Flare Blitz",
-        "cost": 4
-    },
     "tearful-look": {
         "name": "tearful-look",
         "displayName": "Tearful Look",
         "cost": 1
     },
-    "milk-drink": {
-        "name": "milk-drink",
-        "displayName": "Milk Drink",
-        "cost": 2
-    },
     "magnet-rise": {
         "name": "magnet-rise",
         "displayName": "Magnet Rise",
         "cost": 1
-    },
-    "boomburst": {
-        "name": "boomburst",
-        "displayName": "Boomburst",
-        "cost": 4
     },
     "fire-fang": {
         "name": "fire-fang",
@@ -1439,20 +584,10 @@
         "displayName": "Ice Fang",
         "cost": 1
     },
-    "discharge": {
-        "name": "discharge",
-        "displayName": "Discharge",
-        "cost": 3
-    },
     "pluck": {
         "name": "pluck",
         "displayName": "Pluck",
         "cost": 1
-    },
-    "quiver-dance": {
-        "name": "quiver-dance",
-        "displayName": "Quiver Dance",
-        "cost": 4
     },
     "safeguard": {
         "name": "safeguard",
@@ -1464,35 +599,15 @@
         "displayName": "Aromatic Mist",
         "cost": 1
     },
-    "sticky-web": {
-        "name": "sticky-web",
-        "displayName": "Sticky Web",
-        "cost": 2
-    },
     "smack-down": {
         "name": "smack-down",
         "displayName": "Smack Down",
         "cost": 1
     },
-    "dream-eater": {
-        "name": "dream-eater",
-        "displayName": "Dream Eater",
-        "cost": 2
-    },
-    "strength": {
-        "name": "strength",
-        "displayName": "Strength",
-        "cost": 2
-    },
     "gastro-acid": {
         "name": "gastro-acid",
         "displayName": "Gastro Acid",
         "cost": 1
-    },
-    "nuzzle": {
-        "name": "nuzzle",
-        "displayName": "Nuzzle",
-        "cost": 2
     },
     "quash": {
         "name": "quash",
@@ -1509,95 +624,20 @@
         "displayName": "Psych Up",
         "cost": 1
     },
-    "petal-blizzard": {
-        "name": "petal-blizzard",
-        "displayName": "Petal Blizzard",
-        "cost": 3
-    },
-    "slack-off": {
-        "name": "slack-off",
-        "displayName": "Slack Off",
-        "cost": 3
-    },
-    "skitter-smack": {
-        "name": "skitter-smack",
-        "displayName": "Skitter Smack",
-        "cost": 2
-    },
-    "icicle-spear": {
-        "name": "icicle-spear",
-        "displayName": "Icicle Spear",
-        "cost": 2
-    },
-    "power-whip": {
-        "name": "power-whip",
-        "displayName": "Power Whip",
-        "cost": 4
-    },
-    "crabhammer": {
-        "name": "crabhammer",
-        "displayName": "Crabhammer",
-        "cost": 4
-    },
-    "power-gem": {
-        "name": "power-gem",
-        "displayName": "Power Gem",
-        "cost": 3
-    },
-    "ice-hammer": {
-        "name": "ice-hammer",
-        "displayName": "Ice Hammer",
-        "cost": 4
-    },
     "string-shot": {
         "name": "string-shot",
         "displayName": "String Shot",
         "cost": 1
-    },
-    "tail-glow": {
-        "name": "tail-glow",
-        "displayName": "Tail Glow",
-        "cost": 4
-    },
-    "meteor-mash": {
-        "name": "meteor-mash",
-        "displayName": "Meteor Mash",
-        "cost": 3
     },
     "powder-snow": {
         "name": "powder-snow",
         "displayName": "Powder Snow",
         "cost": 1
     },
-    "wood-hammer": {
-        "name": "wood-hammer",
-        "displayName": "Wood Hammer",
-        "cost": 4
-    },
-    "bone-rush": {
-        "name": "bone-rush",
-        "displayName": "Bone Rush",
-        "cost": 2
-    },
     "force-palm": {
         "name": "force-palm",
         "displayName": "Force Palm",
         "cost": 1
-    },
-    "spiky-shield": {
-        "name": "spiky-shield",
-        "displayName": "Spiky Shield",
-        "cost": 2
-    },
-    "nature-power": {
-        "name": "nature-power",
-        "displayName": "Nature Power",
-        "cost": 2
-    },
-    "skull-bash": {
-        "name": "skull-bash",
-        "displayName": "Skull Bash",
-        "cost": 4
     },
     "confusion": {
         "name": "confusion",
@@ -1619,40 +659,15 @@
         "displayName": "Magic Coat",
         "cost": 1
     },
-    "submission": {
-        "name": "submission",
-        "displayName": "Submission",
-        "cost": 2
-    },
     "grudge": {
         "name": "grudge",
         "displayName": "Grudge",
         "cost": 1
     },
-    "octazooka": {
-        "name": "octazooka",
-        "displayName": "Octazooka",
-        "cost": 2
-    },
     "mega-drain": {
         "name": "mega-drain",
         "displayName": "Mega Drain",
         "cost": 1
-    },
-    "psycho-shift": {
-        "name": "psycho-shift",
-        "displayName": "Psycho Shift",
-        "cost": 2
-    },
-    "power-up-punch": {
-        "name": "power-up-punch",
-        "displayName": "Power-Up Punch",
-        "cost": 2
-    },
-    "cotton-spore": {
-        "name": "cotton-spore",
-        "displayName": "Cotton Spore",
-        "cost": 2
     },
     "bind": {
         "name": "bind",
@@ -1664,20 +679,10 @@
         "displayName": "Flower Shield",
         "cost": 1
     },
-    "autotomize": {
-        "name": "autotomize",
-        "displayName": "Autotomize",
-        "cost": 2
-    },
     "flame-wheel": {
         "name": "flame-wheel",
         "displayName": "Flame Wheel",
         "cost": 1
-    },
-    "incinerate": {
-        "name": "incinerate",
-        "displayName": "Incinerate",
-        "cost": 2
     },
     "rock-throw": {
         "name": "rock-throw",
@@ -1689,50 +694,15 @@
         "displayName": "Vital Throw",
         "cost": 1
     },
-    "storm-throw": {
-        "name": "storm-throw",
-        "displayName": "Storm Throw",
-        "cost": 3
-    },
     "leaf-tornado": {
         "name": "leaf-tornado",
         "displayName": "Leaf Tornado",
         "cost": 1
     },
-    "earth-power": {
-        "name": "earth-power",
-        "displayName": "Earth Power",
-        "cost": 3
-    },
-    "giga-drain": {
-        "name": "giga-drain",
-        "displayName": "Giga Drain",
-        "cost": 3
-    },
-    "grass-whistle": {
-        "name": "grass-whistle",
-        "displayName": "Grass Whistle",
-        "cost": 2
-    },
-    "leaf-storm": {
-        "name": "leaf-storm",
-        "displayName": "Leaf Storm",
-        "cost": 4
-    },
     "magical-leaf": {
         "name": "magical-leaf",
         "displayName": "Magical Leaf",
         "cost": 1
-    },
-    "dragon-pulse": {
-        "name": "dragon-pulse",
-        "displayName": "Dragon Pulse",
-        "cost": 3
-    },
-    "aura-sphere": {
-        "name": "aura-sphere",
-        "displayName": "Aura Sphere",
-        "cost": 3
     },
     "foresight": {
         "name": "foresight",
@@ -1754,35 +724,10 @@
         "displayName": "Feint Attack",
         "cost": 1
     },
-    "pursuit": {
-        "name": "pursuit",
-        "displayName": "Pursuit",
-        "cost": 3
-    },
-    "me-first": {
-        "name": "me-first",
-        "displayName": "Me First",
-        "cost": 2
-    },
-    "revenge": {
-        "name": "revenge",
-        "displayName": "Revenge",
-        "cost": 3
-    },
     "snatch": {
         "name": "snatch",
         "displayName": "Snatch",
         "cost": 1
-    },
-    "razor-wind": {
-        "name": "razor-wind",
-        "displayName": "Razor Wind",
-        "cost": 2
-    },
-    "tri-attack": {
-        "name": "tri-attack",
-        "displayName": "Tri Attack",
-        "cost": 3
     },
     "bestow": {
         "name": "bestow",
@@ -1804,16 +749,6 @@
         "displayName": "Lucky Chant",
         "cost": 1
     },
-    "chip-away": {
-        "name": "chip-away",
-        "displayName": "Chip Away",
-        "cost": 2
-    },
-    "rock-climb": {
-        "name": "rock-climb",
-        "displayName": "Rock Climb",
-        "cost": 3
-    },
     "rototiller": {
         "name": "rototiller",
         "displayName": "Rototiller",
@@ -1834,50 +769,10 @@
         "displayName": "Misty Terrain",
         "cost": 1
     },
-    "stored-power": {
-        "name": "stored-power",
-        "displayName": "Stored Power",
-        "cost": 2
-    },
     "captivate": {
         "name": "captivate",
         "displayName": "Captivate",
         "cost": 1
-    },
-    "hex": {
-        "name": "hex",
-        "displayName": "Hex",
-        "cost": 3
-    },
-    "secret-power": {
-        "name": "secret-power",
-        "displayName": "Secret Power",
-        "cost": 2
-    },
-    "tail-slap": {
-        "name": "tail-slap",
-        "displayName": "Tail Slap",
-        "cost": 2
-    },
-    "punishment": {
-        "name": "punishment",
-        "displayName": "Punishment",
-        "cost": 2
-    },
-    "nasty-plot": {
-        "name": "nasty-plot",
-        "displayName": "Nasty Plot",
-        "cost": 3
-    },
-    "natural-gift": {
-        "name": "natural-gift",
-        "displayName": "Natural Gift",
-        "cost": 2
-    },
-    "signal-beam": {
-        "name": "signal-beam",
-        "displayName": "Signal Beam",
-        "cost": 2
     },
     "skill-swap": {
         "name": "skill-swap",
@@ -1889,55 +784,20 @@
         "displayName": "Mud Bomb",
         "cost": 1
     },
-    "assist": {
-        "name": "assist",
-        "displayName": "Assist",
-        "cost": 2
-    },
-    "foul-play": {
-        "name": "foul-play",
-        "displayName": "Foul Play",
-        "cost": 3
-    },
     "odor-sleuth": {
         "name": "odor-sleuth",
         "displayName": "Odor Sleuth",
         "cost": 1
-    },
-    "synchronoise": {
-        "name": "synchronoise",
-        "displayName": "Synchronoise",
-        "cost": 3
     },
     "meditate": {
         "name": "meditate",
         "displayName": "Meditate",
         "cost": 1
     },
-    "smelling-salts": {
-        "name": "smelling-salts",
-        "displayName": "Smelling Salts",
-        "cost": 2
-    },
-    "burn-up": {
-        "name": "burn-up",
-        "displayName": "Burn Up",
-        "cost": 3
-    },
-    "ice-ball": {
-        "name": "ice-ball",
-        "displayName": "Ice Ball",
-        "cost": 2
-    },
     "water-sport": {
         "name": "water-sport",
         "displayName": "Water Sport",
         "cost": 1
-    },
-    "barrier": {
-        "name": "barrier",
-        "displayName": "Barrier",
-        "cost": 2
     },
     "psychic-terrain": {
         "name": "psychic-terrain",
@@ -1948,16 +808,6 @@
         "name": "rolling-kick",
         "displayName": "Rolling Kick",
         "cost": 1
-    },
-    "bullet-seed": {
-        "name": "bullet-seed",
-        "displayName": "Bullet Seed",
-        "cost": 2
-    },
-    "leech-life": {
-        "name": "leech-life",
-        "displayName": "Leech Life",
-        "cost": 3
     },
     "bubble": {
         "name": "bubble",
@@ -1974,21 +824,6 @@
         "displayName": "Mirror Move",
         "cost": 1
     },
-    "trump-card": {
-        "name": "trump-card",
-        "displayName": "Trump Card",
-        "cost": 2
-    },
-    "avalanche": {
-        "name": "avalanche",
-        "displayName": "Avalanche",
-        "cost": 3
-    },
-    "rock-blast": {
-        "name": "rock-blast",
-        "displayName": "Rock Blast",
-        "cost": 2
-    },
     "twineedle": {
         "name": "twineedle",
         "displayName": "Twineedle",
@@ -1999,35 +834,10 @@
         "displayName": "Psywave",
         "cost": 1
     },
-    "stealth-rock": {
-        "name": "stealth-rock",
-        "displayName": "Stealth Rock",
-        "cost": 3
-    },
-    "magnitude": {
-        "name": "magnitude",
-        "displayName": "Magnitude",
-        "cost": 2
-    },
-    "wake-up-slap": {
-        "name": "wake-up-slap",
-        "displayName": "Wake-Up Slap",
-        "cost": 2
-    },
-    "dragon-rage": {
-        "name": "dragon-rage",
-        "displayName": "Dragon Rage",
-        "cost": 3
-    },
     "icy-wind": {
         "name": "icy-wind",
         "displayName": "Icy Wind",
         "cost": 1
-    },
-    "bug-buzz": {
-        "name": "bug-buzz",
-        "displayName": "Bug Buzz",
-        "cost": 3
     },
     "silver-wind": {
         "name": "silver-wind",
@@ -2049,36 +859,6 @@
         "displayName": "Whirlpool",
         "cost": 1
     },
-    "wring-out": {
-        "name": "wring-out",
-        "displayName": "Wring Out",
-        "cost": 2
-    },
-    "flame-burst": {
-        "name": "flame-burst",
-        "displayName": "Flame Burst",
-        "cost": 2
-    },
-    "hurricane": {
-        "name": "hurricane",
-        "displayName": "Hurricane",
-        "cost": 4
-    },
-    "dizzy-punch": {
-        "name": "dizzy-punch",
-        "displayName": "Dizzy Punch",
-        "cost": 2
-    },
-    "drain-punch": {
-        "name": "drain-punch",
-        "displayName": "Drain Punch",
-        "cost": 3
-    },
-    "sonic-boom": {
-        "name": "sonic-boom",
-        "displayName": "Sonic Boom",
-        "cost": 2
-    },
     "camouflage": {
         "name": "camouflage",
         "displayName": "Camouflage",
@@ -2088,21 +868,6 @@
         "name": "ominous-wind",
         "displayName": "Ominous Wind",
         "cost": 1
-    },
-    "psychic-fangs": {
-        "name": "psychic-fangs",
-        "displayName": "Psychic Fangs",
-        "cost": 3
-    },
-    "throat-chop": {
-        "name": "throat-chop",
-        "displayName": "Throat Chop",
-        "cost": 3
-    },
-    "liquidation": {
-        "name": "liquidation",
-        "displayName": "Liquidation",
-        "cost": 3
     },
     "rage": {
         "name": "rage",
@@ -2119,60 +884,20 @@
         "displayName": "Water Gun",
         "cost": 1
     },
-    "electro-ball": {
-        "name": "electro-ball",
-        "displayName": "Electro Ball",
-        "cost": 2
-    },
-    "eruption": {
-        "name": "eruption",
-        "displayName": "Eruption",
-        "cost": 4
-    },
     "spotlight": {
         "name": "spotlight",
         "displayName": "Spotlight",
         "cost": 1
-    },
-    "hyper-voice": {
-        "name": "hyper-voice",
-        "displayName": "Hyper Voice",
-        "cost": 3
-    },
-    "phantom-force": {
-        "name": "phantom-force",
-        "displayName": "Phantom Force",
-        "cost": 2
-    },
-    "dark-pulse": {
-        "name": "dark-pulse",
-        "displayName": "Dark Pulse",
-        "cost": 3
-    },
-    "dragon-hammer": {
-        "name": "dragon-hammer",
-        "displayName": "Dragon Hammer",
-        "cost": 3
     },
     "crafty-shield": {
         "name": "crafty-shield",
         "displayName": "Crafty Shield",
         "cost": 1
     },
-    "blaze-kick": {
-        "name": "blaze-kick",
-        "displayName": "Blaze Kick",
-        "cost": 3
-    },
     "ion-deluge": {
         "name": "ion-deluge",
         "displayName": "Ion Deluge",
         "cost": 1
-    },
-    "sky-uppercut": {
-        "name": "sky-uppercut",
-        "displayName": "Sky Uppercut",
-        "cost": 3
     },
     "nightmare": {
         "name": "nightmare",
@@ -2214,11 +939,6 @@
         "displayName": "Speed Swap",
         "cost": 1
     },
-    "drill-run": {
-        "name": "drill-run",
-        "displayName": "Drill Run",
-        "cost": 2
-    },
     "horn-attack": {
         "name": "horn-attack",
         "displayName": "Horn Attack",
@@ -2229,30 +949,660 @@
         "displayName": "Constrict",
         "cost": 1
     },
-    "teleport": {
-        "name": "teleport",
-        "displayName": "Teleport",
-        "cost": 2
-    },
     "wrap": {
         "name": "wrap",
         "displayName": "Wrap",
         "cost": 1
-    },
-    "work-up": {
-        "name": "work-up",
-        "displayName": "Work Up",
-        "cost": 2
     },
     "thief": {
         "name": "thief",
         "displayName": "Thief",
         "cost": 1
     },
-    "mega-kick": {
-        "name": "mega-kick",
-        "displayName": "Mega Kick",
-        "cost": 4
+    "laser-focus": {
+        "name": "laser-focus",
+        "displayName": "Laser Focus",
+        "cost": 1
+    },
+    "corrosive-gas": {
+        "name": "corrosive-gas",
+        "displayName": "Corrosive Gas",
+        "cost": 1
+    },
+    "curse": {
+        "name": "curse",
+        "displayName": "Curse",
+        "cost": 2
+    },
+    "ingrain": {
+        "name": "ingrain",
+        "displayName": "Ingrain",
+        "cost": 2
+    },
+    "toxic": {
+        "name": "toxic",
+        "displayName": "Toxic",
+        "cost": 2
+    },
+    "ancient-power": {
+        "name": "ancient-power",
+        "displayName": "Ancient Power",
+        "cost": 2
+    },
+    "counter": {
+        "name": "counter",
+        "displayName": "Counter",
+        "cost": 2
+    },
+    "aqua-ring": {
+        "name": "aqua-ring",
+        "displayName": "Aqua Ring",
+        "cost": 2
+    },
+    "flail": {
+        "name": "flail",
+        "displayName": "Flail",
+        "cost": 2
+    },
+    "mirror-coat": {
+        "name": "mirror-coat",
+        "displayName": "Mirror Coat",
+        "cost": 2
+    },
+    "yawn": {
+        "name": "yawn",
+        "displayName": "Yawn",
+        "cost": 2
+    },
+    "tickle": {
+        "name": "tickle",
+        "displayName": "Tickle",
+        "cost": 2
+    },
+    "hone-claws": {
+        "name": "hone-claws",
+        "displayName": "Hone Claws",
+        "cost": 2
+    },
+    "night-slash": {
+        "name": "night-slash",
+        "displayName": "Night Slash",
+        "cost": 2
+    },
+    "heal-pulse": {
+        "name": "heal-pulse",
+        "displayName": "Heal Pulse",
+        "cost": 2
+    },
+    "howl": {
+        "name": "howl",
+        "displayName": "Howl",
+        "cost": 2
+    },
+    "hypnosis": {
+        "name": "hypnosis",
+        "displayName": "Hypnosis",
+        "cost": 2
+    },
+    "leech-seed": {
+        "name": "leech-seed",
+        "displayName": "Leech Seed",
+        "cost": 2
+    },
+    "synthesis": {
+        "name": "synthesis",
+        "displayName": "Synthesis",
+        "cost": 2
+    },
+    "agility": {
+        "name": "agility",
+        "displayName": "Agility",
+        "cost": 2
+    },
+    "morning-sun": {
+        "name": "morning-sun",
+        "displayName": "Morning Sun",
+        "cost": 2
+    },
+    "venoshock": {
+        "name": "venoshock",
+        "displayName": "Venoshock",
+        "cost": 2
+    },
+    "flatter": {
+        "name": "flatter",
+        "displayName": "Flatter",
+        "cost": 2
+    },
+    "parting-shot": {
+        "name": "parting-shot",
+        "displayName": "Parting Shot",
+        "cost": 2
+    },
+    "beat-up": {
+        "name": "beat-up",
+        "displayName": "Beat Up",
+        "cost": 2
+    },
+    "encore": {
+        "name": "encore",
+        "displayName": "Encore",
+        "cost": 2
+    },
+    "endeavor": {
+        "name": "endeavor",
+        "displayName": "Endeavor",
+        "cost": 2
+    },
+    "acupressure": {
+        "name": "acupressure",
+        "displayName": "Acupressure",
+        "cost": 2
+    },
+    "aurora-beam": {
+        "name": "aurora-beam",
+        "displayName": "Aurora Beam",
+        "cost": 2
+    },
+    "rapid-spin": {
+        "name": "rapid-spin",
+        "displayName": "Rapid Spin",
+        "cost": 2
+    },
+    "mega-punch": {
+        "name": "mega-punch",
+        "displayName": "Mega Punch",
+        "cost": 2
+    },
+    "wide-guard": {
+        "name": "wide-guard",
+        "displayName": "Wide Guard",
+        "cost": 2
+    },
+    "assurance": {
+        "name": "assurance",
+        "displayName": "Assurance",
+        "cost": 2
+    },
+    "whirlwind": {
+        "name": "whirlwind",
+        "displayName": "Whirlwind",
+        "cost": 2
+    },
+    "disable": {
+        "name": "disable",
+        "displayName": "Disable",
+        "cost": 2
+    },
+    "entrainment": {
+        "name": "entrainment",
+        "displayName": "Entrainment",
+        "cost": 2
+    },
+    "stockpile": {
+        "name": "stockpile",
+        "displayName": "Stockpile",
+        "cost": 2
+    },
+    "shadow-punch": {
+        "name": "shadow-punch",
+        "displayName": "Shadow Punch",
+        "cost": 2
+    },
+    "recycle": {
+        "name": "recycle",
+        "displayName": "Recycle",
+        "cost": 2
+    },
+    "bubble-beam": {
+        "name": "bubble-beam",
+        "displayName": "Bubble Beam",
+        "cost": 2
+    },
+    "smog": {
+        "name": "smog",
+        "displayName": "Smog",
+        "cost": 2
+    },
+    "fire-punch": {
+        "name": "fire-punch",
+        "displayName": "Fire Punch",
+        "cost": 2
+    },
+    "ice-punch": {
+        "name": "ice-punch",
+        "displayName": "Ice Punch",
+        "cost": 2
+    },
+    "thunder-punch": {
+        "name": "thunder-punch",
+        "displayName": "Thunder Punch",
+        "cost": 2
+    },
+    "poison-powder": {
+        "name": "poison-powder",
+        "displayName": "Poison Powder",
+        "cost": 2
+    },
+    "sleep-powder": {
+        "name": "sleep-powder",
+        "displayName": "Sleep Powder",
+        "cost": 2
+    },
+    "stun-spore": {
+        "name": "stun-spore",
+        "displayName": "Stun Spore",
+        "cost": 2
+    },
+    "bullet-punch": {
+        "name": "bullet-punch",
+        "displayName": "Bullet Punch",
+        "cost": 2
+    },
+    "mach-punch": {
+        "name": "mach-punch",
+        "displayName": "Mach Punch",
+        "cost": 2
+    },
+    "vacuum-wave": {
+        "name": "vacuum-wave",
+        "displayName": "Vacuum Wave",
+        "cost": 2
+    },
+    "pain-split": {
+        "name": "pain-split",
+        "displayName": "Pain Split",
+        "cost": 2
+    },
+    "rock-polish": {
+        "name": "rock-polish",
+        "displayName": "Rock Polish",
+        "cost": 2
+    },
+    "quick-guard": {
+        "name": "quick-guard",
+        "displayName": "Quick Guard",
+        "cost": 2
+    },
+    "detect": {
+        "name": "detect",
+        "displayName": "Detect",
+        "cost": 2
+    },
+    "dragon-breath": {
+        "name": "dragon-breath",
+        "displayName": "Dragon Breath",
+        "cost": 2
+    },
+    "reversal": {
+        "name": "reversal",
+        "displayName": "Reversal",
+        "cost": 2
+    },
+    "slash": {
+        "name": "slash",
+        "displayName": "Slash",
+        "cost": 2
+    },
+    "sing": {
+        "name": "sing",
+        "displayName": "Sing",
+        "cost": 2
+    },
+    "seed-bomb": {
+        "name": "seed-bomb",
+        "displayName": "Seed Bomb",
+        "cost": 2
+    },
+    "bounce": {
+        "name": "bounce",
+        "displayName": "Bounce",
+        "cost": 2
+    },
+    "drill-peck": {
+        "name": "drill-peck",
+        "displayName": "Drill Peck",
+        "cost": 2
+    },
+    "imprison": {
+        "name": "imprison",
+        "displayName": "Imprison",
+        "cost": 2
+    },
+    "wonder-room": {
+        "name": "wonder-room",
+        "displayName": "Wonder Room",
+        "cost": 2
+    },
+    "ally-switch": {
+        "name": "ally-switch",
+        "displayName": "Ally Switch",
+        "cost": 2
+    },
+    "take-down": {
+        "name": "take-down",
+        "displayName": "Take Down",
+        "cost": 2
+    },
+    "uproar": {
+        "name": "uproar",
+        "displayName": "Uproar",
+        "cost": 2
+    },
+    "pin-missile": {
+        "name": "pin-missile",
+        "displayName": "Pin Missile",
+        "cost": 2
+    },
+    "power-trick": {
+        "name": "power-trick",
+        "displayName": "Power Trick",
+        "cost": 2
+    },
+    "mimic": {
+        "name": "mimic",
+        "displayName": "Mimic",
+        "cost": 2
+    },
+    "retaliate": {
+        "name": "retaliate",
+        "displayName": "Retaliate",
+        "cost": 2
+    },
+    "double-hit": {
+        "name": "double-hit",
+        "displayName": "Double Hit",
+        "cost": 2
+    },
+    "acid-armor": {
+        "name": "acid-armor",
+        "displayName": "Acid Armor",
+        "cost": 2
+    },
+    "fell-stinger": {
+        "name": "fell-stinger",
+        "displayName": "Fell Stinger",
+        "cost": 2
+    },
+    "helping-hand": {
+        "name": "helping-hand",
+        "displayName": "Helping Hand",
+        "cost": 2
+    },
+    "torment": {
+        "name": "torment",
+        "displayName": "Torment",
+        "cost": 2
+    },
+    "attract": {
+        "name": "attract",
+        "displayName": "Attract",
+        "cost": 2
+    },
+    "amnesia": {
+        "name": "amnesia",
+        "displayName": "Amnesia",
+        "cost": 2
+    },
+    "cosmic-power": {
+        "name": "cosmic-power",
+        "displayName": "Cosmic Power",
+        "cost": 2
+    },
+    "power-trip": {
+        "name": "power-trip",
+        "displayName": "Power Trip",
+        "cost": 2
+    },
+    "aqua-cutter": {
+        "name": "aqua-cutter",
+        "displayName": "Aqua Cutter",
+        "cost": 2
+    },
+    "comeuppance": {
+        "name": "comeuppance",
+        "displayName": "Comeuppance",
+        "cost": 2
+    },
+    "brine": {
+        "name": "brine",
+        "displayName": "Brine",
+        "cost": 2
+    },
+    "steel-wing": {
+        "name": "steel-wing",
+        "displayName": "Steel Wing",
+        "cost": 2
+    },
+    "spikes": {
+        "name": "spikes",
+        "displayName": "Spikes",
+        "cost": 2
+    },
+    "milk-drink": {
+        "name": "milk-drink",
+        "displayName": "Milk Drink",
+        "cost": 2
+    },
+    "sticky-web": {
+        "name": "sticky-web",
+        "displayName": "Sticky Web",
+        "cost": 2
+    },
+    "dream-eater": {
+        "name": "dream-eater",
+        "displayName": "Dream Eater",
+        "cost": 2
+    },
+    "strength": {
+        "name": "strength",
+        "displayName": "Strength",
+        "cost": 2
+    },
+    "nuzzle": {
+        "name": "nuzzle",
+        "displayName": "Nuzzle",
+        "cost": 2
+    },
+    "skitter-smack": {
+        "name": "skitter-smack",
+        "displayName": "Skitter Smack",
+        "cost": 2
+    },
+    "icicle-spear": {
+        "name": "icicle-spear",
+        "displayName": "Icicle Spear",
+        "cost": 2
+    },
+    "bone-rush": {
+        "name": "bone-rush",
+        "displayName": "Bone Rush",
+        "cost": 2
+    },
+    "spiky-shield": {
+        "name": "spiky-shield",
+        "displayName": "Spiky Shield",
+        "cost": 2
+    },
+    "nature-power": {
+        "name": "nature-power",
+        "displayName": "Nature Power",
+        "cost": 2
+    },
+    "submission": {
+        "name": "submission",
+        "displayName": "Submission",
+        "cost": 2
+    },
+    "octazooka": {
+        "name": "octazooka",
+        "displayName": "Octazooka",
+        "cost": 2
+    },
+    "psycho-shift": {
+        "name": "psycho-shift",
+        "displayName": "Psycho Shift",
+        "cost": 2
+    },
+    "power-up-punch": {
+        "name": "power-up-punch",
+        "displayName": "Power-Up Punch",
+        "cost": 2
+    },
+    "cotton-spore": {
+        "name": "cotton-spore",
+        "displayName": "Cotton Spore",
+        "cost": 2
+    },
+    "autotomize": {
+        "name": "autotomize",
+        "displayName": "Autotomize",
+        "cost": 2
+    },
+    "incinerate": {
+        "name": "incinerate",
+        "displayName": "Incinerate",
+        "cost": 2
+    },
+    "grass-whistle": {
+        "name": "grass-whistle",
+        "displayName": "Grass Whistle",
+        "cost": 2
+    },
+    "me-first": {
+        "name": "me-first",
+        "displayName": "Me First",
+        "cost": 2
+    },
+    "razor-wind": {
+        "name": "razor-wind",
+        "displayName": "Razor Wind",
+        "cost": 2
+    },
+    "chip-away": {
+        "name": "chip-away",
+        "displayName": "Chip Away",
+        "cost": 2
+    },
+    "stored-power": {
+        "name": "stored-power",
+        "displayName": "Stored Power",
+        "cost": 2
+    },
+    "secret-power": {
+        "name": "secret-power",
+        "displayName": "Secret Power",
+        "cost": 2
+    },
+    "tail-slap": {
+        "name": "tail-slap",
+        "displayName": "Tail Slap",
+        "cost": 2
+    },
+    "punishment": {
+        "name": "punishment",
+        "displayName": "Punishment",
+        "cost": 2
+    },
+    "natural-gift": {
+        "name": "natural-gift",
+        "displayName": "Natural Gift",
+        "cost": 2
+    },
+    "signal-beam": {
+        "name": "signal-beam",
+        "displayName": "Signal Beam",
+        "cost": 2
+    },
+    "assist": {
+        "name": "assist",
+        "displayName": "Assist",
+        "cost": 2
+    },
+    "smelling-salts": {
+        "name": "smelling-salts",
+        "displayName": "Smelling Salts",
+        "cost": 2
+    },
+    "ice-ball": {
+        "name": "ice-ball",
+        "displayName": "Ice Ball",
+        "cost": 2
+    },
+    "barrier": {
+        "name": "barrier",
+        "displayName": "Barrier",
+        "cost": 2
+    },
+    "bullet-seed": {
+        "name": "bullet-seed",
+        "displayName": "Bullet Seed",
+        "cost": 2
+    },
+    "trump-card": {
+        "name": "trump-card",
+        "displayName": "Trump Card",
+        "cost": 2
+    },
+    "rock-blast": {
+        "name": "rock-blast",
+        "displayName": "Rock Blast",
+        "cost": 2
+    },
+    "magnitude": {
+        "name": "magnitude",
+        "displayName": "Magnitude",
+        "cost": 2
+    },
+    "wake-up-slap": {
+        "name": "wake-up-slap",
+        "displayName": "Wake-Up Slap",
+        "cost": 2
+    },
+    "wring-out": {
+        "name": "wring-out",
+        "displayName": "Wring Out",
+        "cost": 2
+    },
+    "flame-burst": {
+        "name": "flame-burst",
+        "displayName": "Flame Burst",
+        "cost": 2
+    },
+    "dizzy-punch": {
+        "name": "dizzy-punch",
+        "displayName": "Dizzy Punch",
+        "cost": 2
+    },
+    "sonic-boom": {
+        "name": "sonic-boom",
+        "displayName": "Sonic Boom",
+        "cost": 2
+    },
+    "electro-ball": {
+        "name": "electro-ball",
+        "displayName": "Electro Ball",
+        "cost": 2
+    },
+    "phantom-force": {
+        "name": "phantom-force",
+        "displayName": "Phantom Force",
+        "cost": 2
+    },
+    "drill-run": {
+        "name": "drill-run",
+        "displayName": "Drill Run",
+        "cost": 2
+    },
+    "teleport": {
+        "name": "teleport",
+        "displayName": "Teleport",
+        "cost": 2
+    },
+    "work-up": {
+        "name": "work-up",
+        "displayName": "Work Up",
+        "cost": 2
     },
     "stomping-tantrum": {
         "name": "stomping-tantrum",
@@ -2264,9 +1614,769 @@
         "displayName": "Bulk Up",
         "cost": 2
     },
+    "burning-jealousy": {
+        "name": "burning-jealousy",
+        "displayName": "Burning Jealousy",
+        "cost": 2
+    },
+    "flip-turn": {
+        "name": "flip-turn",
+        "displayName": "Flip Turn",
+        "cost": 2
+    },
+    "grass-pledge": {
+        "name": "grass-pledge",
+        "displayName": "Grass Pledge",
+        "cost": 2
+    },
+    "fire-pledge": {
+        "name": "fire-pledge",
+        "displayName": "Fire Pledge",
+        "cost": 2
+    },
+    "water-pledge": {
+        "name": "water-pledge",
+        "displayName": "Water Pledge",
+        "cost": 2
+    },
+    "lash-out": {
+        "name": "lash-out",
+        "displayName": "Lash Out",
+        "cost": 2
+    },
+    "grassy-glide": {
+        "name": "grassy-glide",
+        "displayName": "Grassy Glide",
+        "cost": 2
+    },
+    "coaching": {
+        "name": "coaching",
+        "displayName": "Coaching",
+        "cost": 2
+    },
+    "steel-roller": {
+        "name": "steel-roller",
+        "displayName": "Steel Roller",
+        "cost": 2
+    },
+    "belly-drum": {
+        "name": "belly-drum",
+        "displayName": "Belly Drum",
+        "cost": 3
+    },
+    "dragon-rush": {
+        "name": "dragon-rush",
+        "displayName": "Dragon Rush",
+        "cost": 3
+    },
+    "iron-tail": {
+        "name": "iron-tail",
+        "displayName": "Iron Tail",
+        "cost": 3
+    },
+    "fake-out": {
+        "name": "fake-out",
+        "displayName": "Fake Out",
+        "cost": 3
+    },
+    "sucker-punch": {
+        "name": "sucker-punch",
+        "displayName": "Sucker Punch",
+        "cost": 3
+    },
+    "wish": {
+        "name": "wish",
+        "displayName": "Wish",
+        "cost": 3
+    },
+    "crush-claw": {
+        "name": "crush-claw",
+        "displayName": "Crush Claw",
+        "cost": 3
+    },
+    "memento": {
+        "name": "memento",
+        "displayName": "Memento",
+        "cost": 3
+    },
+    "perish-song": {
+        "name": "perish-song",
+        "displayName": "Perish Song",
+        "cost": 3
+    },
+    "strength-sap": {
+        "name": "strength-sap",
+        "displayName": "Strength Sap",
+        "cost": 3
+    },
+    "rage-powder": {
+        "name": "rage-powder",
+        "displayName": "Rage Powder",
+        "cost": 3
+    },
+    "toxic-spikes": {
+        "name": "toxic-spikes",
+        "displayName": "Toxic Spikes",
+        "cost": 3
+    },
+    "belch": {
+        "name": "belch",
+        "displayName": "Belch",
+        "cost": 3
+    },
+    "psycho-cut": {
+        "name": "psycho-cut",
+        "displayName": "Psycho Cut",
+        "cost": 3
+    },
+    "moonlight": {
+        "name": "moonlight",
+        "displayName": "Moonlight",
+        "cost": 3
+    },
+    "metal-burst": {
+        "name": "metal-burst",
+        "displayName": "Metal Burst",
+        "cost": 3
+    },
+    "follow-me": {
+        "name": "follow-me",
+        "displayName": "Follow Me",
+        "cost": 3
+    },
+    "freeze-dry": {
+        "name": "freeze-dry",
+        "displayName": "Freeze-Dry",
+        "cost": 3
+    },
+    "sparkling-aria": {
+        "name": "sparkling-aria",
+        "displayName": "Sparkling Aria",
+        "cost": 3
+    },
+    "extrasensory": {
+        "name": "extrasensory",
+        "displayName": "Extrasensory",
+        "cost": 3
+    },
+    "tidy-up": {
+        "name": "tidy-up",
+        "displayName": "Tidy Up",
+        "cost": 3
+    },
+    "lunge": {
+        "name": "lunge",
+        "displayName": "Lunge",
+        "cost": 3
+    },
+    "cotton-guard": {
+        "name": "cotton-guard",
+        "displayName": "Cotton Guard",
+        "cost": 3
+    },
+    "slam": {
+        "name": "slam",
+        "displayName": "Slam",
+        "cost": 3
+    },
+    "recover": {
+        "name": "recover",
+        "displayName": "Recover",
+        "cost": 3
+    },
+    "future-sight": {
+        "name": "future-sight",
+        "displayName": "Future Sight",
+        "cost": 3
+    },
+    "aqua-tail": {
+        "name": "aqua-tail",
+        "displayName": "Aqua Tail",
+        "cost": 3
+    },
+    "cross-poison": {
+        "name": "cross-poison",
+        "displayName": "Cross Poison",
+        "cost": 3
+    },
+    "barb-barrage": {
+        "name": "barb-barrage",
+        "displayName": "Barb Barrage",
+        "cost": 3
+    },
+    "icicle-crash": {
+        "name": "icicle-crash",
+        "displayName": "Icicle Crash",
+        "cost": 3
+    },
+    "crunch": {
+        "name": "crunch",
+        "displayName": "Crunch",
+        "cost": 3
+    },
+    "roost": {
+        "name": "roost",
+        "displayName": "Roost",
+        "cost": 3
+    },
+    "body-slam": {
+        "name": "body-slam",
+        "displayName": "Body Slam",
+        "cost": 3
+    },
+    "heavy-slam": {
+        "name": "heavy-slam",
+        "displayName": "Heavy Slam",
+        "cost": 3
+    },
+    "high-horsepower": {
+        "name": "high-horsepower",
+        "displayName": "High Horsepower",
+        "cost": 3
+    },
+    "play-rough": {
+        "name": "play-rough",
+        "displayName": "Play Rough",
+        "cost": 3
+    },
+    "psyshield-bash": {
+        "name": "psyshield-bash",
+        "displayName": "Psyshield Bash",
+        "cost": 3
+    },
+    "dragon-dance": {
+        "name": "dragon-dance",
+        "displayName": "Dragon Dance",
+        "cost": 3
+    },
+    "iron-defense": {
+        "name": "iron-defense",
+        "displayName": "Iron Defense",
+        "cost": 3
+    },
+    "iron-head": {
+        "name": "iron-head",
+        "displayName": "Iron Head",
+        "cost": 3
+    },
+    "mystical-fire": {
+        "name": "mystical-fire",
+        "displayName": "Mystical Fire",
+        "cost": 3
+    },
+    "swagger": {
+        "name": "swagger",
+        "displayName": "Swagger",
+        "cost": 3
+    },
+    "heat-wave": {
+        "name": "heat-wave",
+        "displayName": "Heat Wave",
+        "cost": 3
+    },
+    "zen-headbutt": {
+        "name": "zen-headbutt",
+        "displayName": "Zen Headbutt",
+        "cost": 3
+    },
+    "leaf-blade": {
+        "name": "leaf-blade",
+        "displayName": "Leaf Blade",
+        "cost": 3
+    },
+    "weather-ball": {
+        "name": "weather-ball",
+        "displayName": "Weather Ball",
+        "cost": 3
+    },
+    "air-slash": {
+        "name": "air-slash",
+        "displayName": "Air Slash",
+        "cost": 3
+    },
+    "sacred-sword": {
+        "name": "sacred-sword",
+        "displayName": "Sacred Sword",
+        "cost": 3
+    },
+    "frost-breath": {
+        "name": "frost-breath",
+        "displayName": "Frost Breath",
+        "cost": 3
+    },
+    "magic-room": {
+        "name": "magic-room",
+        "displayName": "Magic Room",
+        "cost": 3
+    },
+    "discharge": {
+        "name": "discharge",
+        "displayName": "Discharge",
+        "cost": 3
+    },
+    "petal-blizzard": {
+        "name": "petal-blizzard",
+        "displayName": "Petal Blizzard",
+        "cost": 3
+    },
+    "slack-off": {
+        "name": "slack-off",
+        "displayName": "Slack Off",
+        "cost": 3
+    },
+    "power-gem": {
+        "name": "power-gem",
+        "displayName": "Power Gem",
+        "cost": 3
+    },
+    "meteor-mash": {
+        "name": "meteor-mash",
+        "displayName": "Meteor Mash",
+        "cost": 3
+    },
+    "storm-throw": {
+        "name": "storm-throw",
+        "displayName": "Storm Throw",
+        "cost": 3
+    },
+    "earth-power": {
+        "name": "earth-power",
+        "displayName": "Earth Power",
+        "cost": 3
+    },
+    "giga-drain": {
+        "name": "giga-drain",
+        "displayName": "Giga Drain",
+        "cost": 3
+    },
+    "dragon-pulse": {
+        "name": "dragon-pulse",
+        "displayName": "Dragon Pulse",
+        "cost": 3
+    },
+    "aura-sphere": {
+        "name": "aura-sphere",
+        "displayName": "Aura Sphere",
+        "cost": 3
+    },
+    "pursuit": {
+        "name": "pursuit",
+        "displayName": "Pursuit",
+        "cost": 3
+    },
+    "revenge": {
+        "name": "revenge",
+        "displayName": "Revenge",
+        "cost": 3
+    },
+    "tri-attack": {
+        "name": "tri-attack",
+        "displayName": "Tri Attack",
+        "cost": 3
+    },
+    "rock-climb": {
+        "name": "rock-climb",
+        "displayName": "Rock Climb",
+        "cost": 3
+    },
+    "hex": {
+        "name": "hex",
+        "displayName": "Hex",
+        "cost": 3
+    },
+    "nasty-plot": {
+        "name": "nasty-plot",
+        "displayName": "Nasty Plot",
+        "cost": 3
+    },
+    "foul-play": {
+        "name": "foul-play",
+        "displayName": "Foul Play",
+        "cost": 3
+    },
+    "synchronoise": {
+        "name": "synchronoise",
+        "displayName": "Synchronoise",
+        "cost": 3
+    },
+    "burn-up": {
+        "name": "burn-up",
+        "displayName": "Burn Up",
+        "cost": 3
+    },
+    "leech-life": {
+        "name": "leech-life",
+        "displayName": "Leech Life",
+        "cost": 3
+    },
+    "avalanche": {
+        "name": "avalanche",
+        "displayName": "Avalanche",
+        "cost": 3
+    },
+    "stealth-rock": {
+        "name": "stealth-rock",
+        "displayName": "Stealth Rock",
+        "cost": 3
+    },
+    "dragon-rage": {
+        "name": "dragon-rage",
+        "displayName": "Dragon Rage",
+        "cost": 3
+    },
+    "bug-buzz": {
+        "name": "bug-buzz",
+        "displayName": "Bug Buzz",
+        "cost": 3
+    },
+    "drain-punch": {
+        "name": "drain-punch",
+        "displayName": "Drain Punch",
+        "cost": 3
+    },
+    "psychic-fangs": {
+        "name": "psychic-fangs",
+        "displayName": "Psychic Fangs",
+        "cost": 3
+    },
+    "throat-chop": {
+        "name": "throat-chop",
+        "displayName": "Throat Chop",
+        "cost": 3
+    },
+    "liquidation": {
+        "name": "liquidation",
+        "displayName": "Liquidation",
+        "cost": 3
+    },
+    "hyper-voice": {
+        "name": "hyper-voice",
+        "displayName": "Hyper Voice",
+        "cost": 3
+    },
+    "dark-pulse": {
+        "name": "dark-pulse",
+        "displayName": "Dark Pulse",
+        "cost": 3
+    },
+    "dragon-hammer": {
+        "name": "dragon-hammer",
+        "displayName": "Dragon Hammer",
+        "cost": 3
+    },
+    "blaze-kick": {
+        "name": "blaze-kick",
+        "displayName": "Blaze Kick",
+        "cost": 3
+    },
+    "sky-uppercut": {
+        "name": "sky-uppercut",
+        "displayName": "Sky Uppercut",
+        "cost": 3
+    },
+    "dual-wingbeat": {
+        "name": "dual-wingbeat",
+        "displayName": "Dual Wingbeat",
+        "cost": 3
+    },
+    "scorching-sands": {
+        "name": "scorching-sands",
+        "displayName": "Scorching Sands",
+        "cost": 3
+    },
+    "scale-shot": {
+        "name": "scale-shot",
+        "displayName": "Scale Shot",
+        "cost": 3
+    },
+    "triple-axel": {
+        "name": "triple-axel",
+        "displayName": "Triple Axel",
+        "cost": 3
+    },
+    "terrain-pulse": {
+        "name": "terrain-pulse",
+        "displayName": "Terrain Pulse",
+        "cost": 3
+    },
+    "petal-dance": {
+        "name": "petal-dance",
+        "displayName": "Petal Dance",
+        "cost": 4
+    },
+    "water-spout": {
+        "name": "water-spout",
+        "displayName": "Water Spout",
+        "cost": 4
+    },
+    "healing-wish": {
+        "name": "healing-wish",
+        "displayName": "Healing Wish",
+        "cost": 4
+    },
+    "moonblast": {
+        "name": "moonblast",
+        "displayName": "Moonblast",
+        "cost": 4
+    },
+    "last-resort": {
+        "name": "last-resort",
+        "displayName": "Last Resort",
+        "cost": 4
+    },
+    "baton-pass": {
+        "name": "baton-pass",
+        "displayName": "Baton Pass",
+        "cost": 4
+    },
+    "final-gambit": {
+        "name": "final-gambit",
+        "displayName": "Final Gambit",
+        "cost": 4
+    },
+    "thrash": {
+        "name": "thrash",
+        "displayName": "Thrash",
+        "cost": 4
+    },
+    "double-edge": {
+        "name": "double-edge",
+        "displayName": "Double-Edge",
+        "cost": 4
+    },
+    "cross-chop": {
+        "name": "cross-chop",
+        "displayName": "Cross Chop",
+        "cost": 4
+    },
+    "raging-fury": {
+        "name": "raging-fury",
+        "displayName": "Raging Fury",
+        "cost": 4
+    },
+    "head-smash": {
+        "name": "head-smash",
+        "displayName": "Head Smash",
+        "cost": 4
+    },
+    "muddy-water": {
+        "name": "muddy-water",
+        "displayName": "Muddy Water",
+        "cost": 4
+    },
+    "knock-off": {
+        "name": "knock-off",
+        "displayName": "Knock Off",
+        "cost": 4
+    },
+    "dynamic-punch": {
+        "name": "dynamic-punch",
+        "displayName": "Dynamic Punch",
+        "cost": 4
+    },
+    "hammer-arm": {
+        "name": "hammer-arm",
+        "displayName": "Hammer Arm",
+        "cost": 4
+    },
+    "zap-cannon": {
+        "name": "zap-cannon",
+        "displayName": "Zap Cannon",
+        "cost": 4
+    },
+    "sky-attack": {
+        "name": "sky-attack",
+        "displayName": "Sky Attack",
+        "cost": 4
+    },
+    "high-jump-kick": {
+        "name": "high-jump-kick",
+        "displayName": "High Jump Kick",
+        "cost": 4
+    },
+    "focus-punch": {
+        "name": "focus-punch",
+        "displayName": "Focus Punch",
+        "cost": 4
+    },
+    "extreme-speed": {
+        "name": "extreme-speed",
+        "displayName": "Extreme Speed",
+        "cost": 4
+    },
+    "megahorn": {
+        "name": "megahorn",
+        "displayName": "Megahorn",
+        "cost": 4
+    },
+    "brave-bird": {
+        "name": "brave-bird",
+        "displayName": "Brave Bird",
+        "cost": 4
+    },
+    "destiny-bond": {
+        "name": "destiny-bond",
+        "displayName": "Destiny Bond",
+        "cost": 4
+    },
+    "self-destruct": {
+        "name": "self-destruct",
+        "displayName": "Self-Destruct",
+        "cost": 4
+    },
+    "close-combat": {
+        "name": "close-combat",
+        "displayName": "Close Combat",
+        "cost": 4
+    },
+    "inferno": {
+        "name": "inferno",
+        "displayName": "Inferno",
+        "cost": 4
+    },
+    "aurora-veil": {
+        "name": "aurora-veil",
+        "displayName": "Aurora Veil",
+        "cost": 4
+    },
+    "outrage": {
+        "name": "outrage",
+        "displayName": "Outrage",
+        "cost": 4
+    },
+    "hydro-pump": {
+        "name": "hydro-pump",
+        "displayName": "Hydro Pump",
+        "cost": 4
+    },
+    "first-impression": {
+        "name": "first-impression",
+        "displayName": "First Impression",
+        "cost": 4
+    },
+    "tailwind": {
+        "name": "tailwind",
+        "displayName": "Tailwind",
+        "cost": 4
+    },
+    "gunk-shot": {
+        "name": "gunk-shot",
+        "displayName": "Gunk Shot",
+        "cost": 4
+    },
+    "shell-smash": {
+        "name": "shell-smash",
+        "displayName": "Shell Smash",
+        "cost": 4
+    },
+    "superpower": {
+        "name": "superpower",
+        "displayName": "Superpower",
+        "cost": 4
+    },
+    "flare-blitz": {
+        "name": "flare-blitz",
+        "displayName": "Flare Blitz",
+        "cost": 4
+    },
+    "boomburst": {
+        "name": "boomburst",
+        "displayName": "Boomburst",
+        "cost": 4
+    },
+    "quiver-dance": {
+        "name": "quiver-dance",
+        "displayName": "Quiver Dance",
+        "cost": 4
+    },
+    "power-whip": {
+        "name": "power-whip",
+        "displayName": "Power Whip",
+        "cost": 4
+    },
+    "crabhammer": {
+        "name": "crabhammer",
+        "displayName": "Crabhammer",
+        "cost": 4
+    },
+    "ice-hammer": {
+        "name": "ice-hammer",
+        "displayName": "Ice Hammer",
+        "cost": 4
+    },
+    "tail-glow": {
+        "name": "tail-glow",
+        "displayName": "Tail Glow",
+        "cost": 4
+    },
+    "wood-hammer": {
+        "name": "wood-hammer",
+        "displayName": "Wood Hammer",
+        "cost": 4
+    },
+    "skull-bash": {
+        "name": "skull-bash",
+        "displayName": "Skull Bash",
+        "cost": 4
+    },
+    "leaf-storm": {
+        "name": "leaf-storm",
+        "displayName": "Leaf Storm",
+        "cost": 4
+    },
+    "hurricane": {
+        "name": "hurricane",
+        "displayName": "Hurricane",
+        "cost": 4
+    },
+    "eruption": {
+        "name": "eruption",
+        "displayName": "Eruption",
+        "cost": 4
+    },
+    "mega-kick": {
+        "name": "mega-kick",
+        "displayName": "Mega Kick",
+        "cost": 4
+    },
     "frustration": {
         "name": "frustration",
         "displayName": "Frustration",
         "cost": 4
+    },
+    "expanding-force": {
+        "name": "expanding-force",
+        "displayName": "Expanding Force",
+        "cost": 4
+    },
+    "meteor-beam": {
+        "name": "meteor-beam",
+        "displayName": "Meteor Beam",
+        "cost": 4
+    },
+    "poltergeist": {
+        "name": "poltergeist",
+        "displayName": "Poltergeist",
+        "cost": 4
+    },
+    "steel-beam": {
+        "name": "steel-beam",
+        "displayName": "Steel Beam",
+        "cost": 4
+    },
+    "draco-meteor": {
+        "name": "draco-meteor",
+        "displayName": "Draco Meteor",
+        "cost": 4
+    },
+    "rising-voltage": {
+        "name": "rising-voltage",
+        "displayName": "Rising Voltage",
+        "cost": 4
+    },
+    "explosion": {
+        "name": "explosion",
+        "displayName": "Explosion",
+        "cost": 5
     }
 }
