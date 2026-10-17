@@ -895,7 +895,7 @@ class BasePlayer:
         # Whirlpool teleport
         if 5 <= gamestate.turn <= 9 and updatedPlayer.currentTile.getCoordsString() == '13,7':
             updatedPlayer.currentTile = Tile.fromCoords('6,9')
-        if 5 <= gamestate.turn <= 9 and updatedPlayer.currentTile.getCoordsString() == '6,9':
+        elif 5 <= gamestate.turn <= 9 and updatedPlayer.currentTile.getCoordsString() == '6,9':
             updatedPlayer.currentTile = Tile.fromCoords('13,7')
 
         # Update 4-turn battle history and study history
