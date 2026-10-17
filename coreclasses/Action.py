@@ -476,16 +476,16 @@ class RatedBattleAction(PlayerAction):
             return f"Lost to {self.opponent_name} in a rated battle"
 
     def updatePlayer(self, player):
+        aceLevel = player.aceTrainerLevel
+        # If the player's Ace Trainer Level is less than 5, the second rated battle of a turn costs 5 movement
+        if self.second_battle and aceLevel < 5:
+            player.useAnyMovement(5)
+
         if self.result != ResultReport.Unreported:
-            aceLevel = player.aceTrainerLevel
             # Give out stipend if this is the player's first battle this turn
             stipend = player.stipendPayout
             player.currency[Currency.LeaguePoints] += stipend
             player.stipend = True
-
-            # If the player's Ace Trainer Level is less than 5, the second rated battle of a turn costs 5 movement
-            if self.second_battle and aceLevel < 5:
-                player.movement -= 5
 
             # Level up the trainer and their pokemon
             player.level += 1
