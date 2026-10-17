@@ -1488,6 +1488,25 @@ async def card_market(ctx: SlashContext, card: str):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""angler_store"""
+
+
+@shop.subcommand(sub_cmd_name="angler_store",
+                 sub_cmd_description="Spend Angler Coins from the fishing event to buy fabulous prizes")
+@slash_option(name="item", description="What would you like to buy today?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="quantity", description="Buying in bulk? How many would you like to buy?",
+              opt_type=OptionType.INTEGER, required=False)
+@command_handler
+async def angler_store(ctx: SlashContext, item: str, quantity: int = 1):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = shop_backend(userid=str(ctx.author_id), shop=Shop.Fishing, item=item, quantity=quantity)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """redeem_heart_scales"""
 
 
@@ -2753,6 +2772,15 @@ def autocomplete_card_market_inventory(ctx: AutocompleteContext):
     """Fetch a list of all the cards one can buy from the Card Market."""
 
     items = shopInventory4autocomplete(shop=Shop.Card, userid=str(ctx.author_id))
+
+    return items
+
+@autocomplete_field(angler_store, "item")
+@autocomplete_handler()
+def autocomplete_angler_store_inventory(ctx: AutocompleteContext):
+    """Fetch a list of all the cards one can buy from the Angler Store."""
+
+    items = shopInventory4autocomplete(shop=Shop.Fishing, userid=str(ctx.author_id))
 
     return items
 

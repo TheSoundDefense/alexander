@@ -4,6 +4,24 @@ from enums.player import Currency
 
 card_shop = {}
 
+fishing_shop = {}
+
+bug_shop = {}
+
+fossil_shop = {}
+
+fishing_shop_onlyOne = []
+
+bug_shop_onlyOne = []
+
+fossil_shop_onlyOne = []
+
+fishing_shop_untradeables = [
+    'heavy-duty-boots',
+    'terrain-extender',
+    'clear-amulet'
+]
+
 item_shop_list = [
     'destiny-knot',
     'metal-powder',
@@ -147,9 +165,9 @@ shopInventory = {
     Shop.Item: item_shop,
     Shop.Wilds: wilds_shop,
     Shop.Card: card_shop,
-    Shop.Fishing: None,
-    Shop.Bug: None,
-    Shop.Fossil: None
+    Shop.Fishing: fishing_shop,
+    Shop.Bug: bug_shop,
+    Shop.Fossil: fossil_shop
 }
 
 shopCurrency = {
@@ -159,6 +177,12 @@ shopCurrency = {
     Shop.Fishing: Currency.AnglerCoins,
     Shop.Bug: Currency.BugCatcherPoints,
     Shop.Fossil: Currency.ArchaeologicalCredit
+}
+
+shopUniqueList = {
+    Shop.Fishing: fishing_shop_onlyOne,
+    Shop.Bug: bug_shop_onlyOne,
+    Shop.Fossil: fossil_shop_onlyOne
 }
 
 basic_ex_cards = [

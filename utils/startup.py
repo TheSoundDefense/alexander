@@ -17,7 +17,8 @@ from info.pokemon import legendaries, subLegendaries, mythicals, ultraBeasts, He
 from hooks.profession_prize_hook import ProfessionPrizeHook
 from hooks.shinx_rookie_move_hook import ShinxRookieMoveHook
 from info.pokemon import MoveNameMap
-from info.shops import item_shop, item_shop_list, wilds_shop, wilds_shop_list, card_shop, basic_ex_cards
+from info.shops import item_shop, item_shop_list, wilds_shop, wilds_shop_list, card_shop, basic_ex_cards, fishing_shop, \
+    bug_shop, fossil_shop, fishing_shop_onlyOne, bug_shop_onlyOne, fossil_shop_onlyOne
 from info.state_files import ALL_STATE_FILES
 from info.world import AltCatchRates, AltSurveyChances, CatchRates, EventFishingChances, FishingChances, SearchTable, SurveyChances
 from utils.hooks import registerHook
@@ -257,4 +258,20 @@ def populateShops():
             card_shop[f"{name} | {code}"] = 1000
         elif not name.endswith(' BREAK'):
             card_shop[f"{name} | {code}"] = 2500
-
+    eventsFile = Path("gamedata") / "event_rewards.json"
+    with GetFileLock(str(eventsFile)):
+        with open(eventsFile, "r") as f:
+            eventsFile = json.load(f)
+    for item, itemInfo in eventsFile['fishing'].items():
+        fishing_shop[item] = itemInfo['purchaseCost']
+        if 'maximum' in itemInfo:
+            fishing_shop_onlyOne.append(item)
+    for item, itemInfo in eventsFile['bug'].items():
+        bug_shop[item] = itemInfo['purchaseCost']
+        if 'maximum' in itemInfo:
+            fishing_shop_onlyOne.append(item)
+    for item, itemInfo in eventsFile['fossil'].items():
+        if 'purchaseCost' in itemInfo:
+            fossil_shop[item] = itemInfo['purchaseCost']
+        if 'maximum' in itemInfo:
+            fishing_shop_onlyOne.append(item)

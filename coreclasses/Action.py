@@ -18,7 +18,7 @@ from info.gyms import badge_info
 from info.pokemon import MoveNameMap
 from info.professions import breakTitle, aceBattles2Level, aceWins2Level
 from info.rewards import vouchers
-from info.shops import shopInventory, shopCurrency
+from info.shops import shopInventory, shopCurrency, shopUniqueList
 from utils.message_utils import format_list_with_and, unreachableCodeException
 
 # Every player action class must inherit from this class.
@@ -2717,7 +2717,7 @@ class ShopAction(PlayerAction):
         else:
             price = int(self.item.quantity * shopInventory[self.shop][self.item.name] * (100 - self.discount)/100)
             card_string = ''
-        return (f"Bought {self.item.quantity} {self.item.displayName}{'s' if self.item.quantity > 1 else ''} "
+        return (f"Bought {self.item.quantity} {self.item.displayName}{'s' if self.item.quantity > 1 else ''}"
                 f"{card_string} from the {self.shop.value} for "
                 f"{price} "
                 f"{shopCurrency[self.shop].value}")
@@ -2740,6 +2740,13 @@ class ShopAction(PlayerAction):
         # If what they bought was an ex card, raise the price of future ex purchases
         if self.item.card and not self.item.cardName.endswith(' BREAK'):
             player.exCardsBought += 1
+
+        # If the item is something you can only buy once from that shop, add it to the player's file
+        if self.item.name in shopUniqueList[self.shop]:
+            if self.shop in player.uniqueShopBuys:
+                player.uniqueShopBuys[self.shop].append(self.item.name)
+            else:
+                player.uniqueShopBuys[self.shop] = [self.item.name]
 
     def toJson(self) -> dict:
         return {

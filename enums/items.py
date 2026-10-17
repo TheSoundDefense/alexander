@@ -76,7 +76,7 @@ class Shop(StrEnum):
     Item = "Item Market"
     Wilds = "Wilds Shop"
     Card = "Card Market"
-    Fishing = "Fishing Event Shop"
+    Fishing = "Angler Store"
     Bug = "Bug Catching Event Shop"
     Fossil = "Fossil Hunt Event Shop"
 
