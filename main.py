@@ -1370,8 +1370,8 @@ async def haul_callback(ctx: ComponentContext, normalizedCoords: str, profession
     await process_return_fields(ctx, return_fields)
 
 
-@base_admin_command.subcommand(sub_cmd_name="finish_wild_battle",
-                               sub_cmd_description="Report the results of a battle with a wild Pokemon.")
+@base_admin_command.subcommand(sub_cmd_name="deep_blue",
+                               sub_cmd_description="Deep. Blue.")
 @slash_option(name="player", description="Which player is battling?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @slash_option(name="success", description="Did they defeat the Gyarados?",
