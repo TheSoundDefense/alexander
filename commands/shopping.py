@@ -62,7 +62,7 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
         return error_embed("You must have a Team Break level of 2 or above to access the Card Market.")
 
     # If it's an item that can only be bought once, make sure it's their first time buying it
-    if item in shopUniqueList[shop]:
+    if shop in shopUniqueList and item in shopUniqueList[shop]:
         if shop in currentPlayer.uniqueShopBuys and item in currentPlayer.uniqueShopBuys[shop]:
             return error_embed(f"You're limited to buying just one {specs.displayName} at the {shop.value} -- "
                                f"and you've already bought yours!")
