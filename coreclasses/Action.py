@@ -485,7 +485,7 @@ class RatedBattleAction(PlayerAction):
 
             # If the player's Ace Trainer Level is less than 5, the second rated battle of a turn costs 5 movement
             if self.second_battle and aceLevel < 5:
-                player.movement -= 5
+                player.useAnyMovement(5)
 
             # Level up the trainer and their pokemon
             player.level += 1
