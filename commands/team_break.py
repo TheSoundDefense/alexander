@@ -259,6 +259,10 @@ def refund_gimmick_cards_backend(userid: str, card1: str, card2: str, card3: str
     basePlayer.save()
 
     # Create an embed to report back to the user
+    packsNow = 1
+    playerPacks = currentPlayer.getItem('booster-pack')
+    if playerPacks:
+        packsNow += playerPacks.quantity
     resembed = Embed(title="Gather round, everyone",
                      description=f"You tell a story of great legends of the past and present. Pokemon so powerful, "
                                  f"their very presence shook the land itself. There's only a few children and "
@@ -268,7 +272,7 @@ def refund_gimmick_cards_backend(userid: str, card1: str, card2: str, card3: str
                                  f"You traded in:\n"
                                  f"{'\n'.join(cards)}\n\n"
                                  f"You got a booster pack!\n"
-                                 f"You now have {currentPlayer.getItem('booster-pack').quantity + 1} booster packs.",
+                                 f"You now have {packsNow} booster packs.",
                      color=CardType.Trainer)
     resembed.set_thumbnail('https://media.discordapp.net/attachments/1457436938456928431/1561800249582948572/'
                            'image.psd38.png?ex=6ad7ab54&is=6ad659d4&hm=5b1da482f530186b9704d3d67ba63594751dee'
