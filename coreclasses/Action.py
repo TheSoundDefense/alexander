@@ -1322,7 +1322,7 @@ class CompletedChallengeAction(PlayerAction):
     @property
     def displayString(self) -> str:
         if self.result == ResultReport.Win:
-            message = f"Got the {self.badge.name} Badge from {badge_info[self.badge]['leader']}!"
+            message = f"Got the {self.badge.value} from {badge_info[self.badge]['leader']}!"
             if self.plushies:
                 if len(self.plushies) == 1:
                     message += f" Got a {self.plushies[0].value}!"
