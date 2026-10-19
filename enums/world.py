@@ -73,3 +73,8 @@ class Terrain(StrEnum):
     Tundra = "Tundra"
     Whirlpool = "Whirlpool"
     WildGrasslands = "Wild Grasslands"
+
+class TransportationType(StrEnum):
+    DodrioTaxi = "Dodrio Taxi"
+    Flyway = "Flyway"
+    Ferry = "Ferry"

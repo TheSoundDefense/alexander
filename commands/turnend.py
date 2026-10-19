@@ -74,7 +74,8 @@ def endturn_confirmed():
 
         # Award start-of turn money from professions
         endPlayer.currency[Currency.LeaguePoints] += 40 * endPlayer.internTaskCount
-        endPlayer.currency[Currency.LeaguePoints] += 60 * endPlayer.ratedWins
+        if endPlayer.aceTrainerLevel >= 3:
+            endPlayer.currency[Currency.LeaguePoints] += 60 * endPlayer.ratedWins
         endPlayer.currency[Currency.LeaguePoints] += 50 * endPlayer.aceNewStarCount
 
         endPlayers[userid] = endPlayer

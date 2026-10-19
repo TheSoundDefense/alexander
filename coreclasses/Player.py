@@ -686,13 +686,28 @@ class BasePlayer:
         items_string = '\n'.join([f"{item.quantity} {item.displayName}" for item in items])
 
         # Create a string for listing level caps (verbose iff the trainer has a handicap)
+        handicaps = self.gymHandicap
+        losses = [action for action in self.queuedActions
+                  if action.actionType == ActionType.CompletedChallenge and action.result == ResultReport.Loss]
+        if losses:
+            badge = losses[0].badge
+            handicap = 1
+            if self.gymTrainerLevel >= 3:
+                handicap += 1
+            if self.gymTrainerLevel >= 6:
+                handicap += 1
+            if badge in handicaps:
+                handicaps[badge] += handicap
+            else:
+                handicaps[badge] = handicap
+
         baseLevelCap = badge_level_caps[len(self.badges) + 1]
         if not self.gymHandicap:
             levelCap_string = f"Level {baseLevelCap}"
         else:
             levelCap_string = '\n'.join([f"{badge_info[badge]['city']}: "
-                                         f"{baseLevelCap + (self.gymHandicap[badge] 
-                                                            if badge in self.gymHandicap else 0)}"
+                                         f"{baseLevelCap + (handicaps[badge] 
+                                                            if badge in handicaps else 0)}"
                                          for badge in Badge])
 
         # Create the embed, which summarizes the trainer's status

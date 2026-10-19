@@ -13,7 +13,7 @@ from enums.items import Badge, Plushie, Shop, VoucherType
 from enums.pokemon import EnergyType, PkmnRegStatus
 from enums.player import Currency, BreakPromotionReq
 from enums.task import TaskType, TaskDifficulty
-from enums.world import Terrain
+from enums.world import Terrain, TransportationType
 from info.gyms import badge_info
 from info.pokemon import MoveNameMap
 from info.professions import breakTitle, aceBattles2Level, aceWins2Level
@@ -145,6 +145,8 @@ class PlayerAction(ABC):
             return DaycareAction.fromJson(jsonObj)
         if actionType == ActionType.Haul:
             return HaulAction.fromJson(jsonObj)
+        if actionType == ActionType.RefundGimmick:
+            return RefundGimmickAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -1322,7 +1324,7 @@ class CompletedChallengeAction(PlayerAction):
     @property
     def displayString(self) -> str:
         if self.result == ResultReport.Win:
-            message = f"Got the {self.badge.name} Badge from {badge_info[self.badge]['leader']}!"
+            message = f"Got the {self.badge.value} from {badge_info[self.badge]['leader']}!"
             if self.plushies:
                 if len(self.plushies) == 1:
                     message += f" Got a {self.plushies[0].value}!"
@@ -1364,6 +1366,8 @@ class CompletedChallengeAction(PlayerAction):
         if self.result == ResultReport.Loss:
             handicap = 1
             if player.gymTrainerLevel >= 3:
+                handicap += 1
+            if player.gymTrainerLevel >= 6:
                 handicap += 1
             if self.badge in player.gymHandicap:
                 player.gymHandicap[self.badge] += handicap
@@ -1967,12 +1971,18 @@ class TransitAction(PlayerAction):
     def __init__(self,
                  turn: int,
                  destination: str,
-                 taxi: bool,
+                 transportation: TransportationType = None,
+                 taxi: bool = None,  # This is how things were done before
                  actionId: str = None):
         super().__init__(turn, actionId)
+        if taxi:
+            transportation = TransportationType.DodrioTaxi
+        elif taxi == False:
+            transportation = TransportationType.Ferry
         self.destination = destination
-        self.taxi = taxi
+        self.transportation = transportation
         self.actionType = ActionType.Transit
+
 
     @property
     def actionCost(self) -> int:
@@ -1992,9 +2002,12 @@ class TransitAction(PlayerAction):
 
     @property
     def displayString(self) -> str:
-        disp = "Took a ferry to "
-        if self.taxi:
-            disp = "Rode a Pokemon to "
+        if self.transportation == TransportationType.Ferry:
+            disp = "Took a ferry to "
+        elif self.transportation == TransportationType.DodrioTaxi:
+            disp = "Rode a Dodrio to "
+        elif self.transportation == TransportationType.Flyway:
+            disp = "Flew to "
         place = Tile.fromCoords(self.destination).getDisplayString()
         return disp + place
 
@@ -2006,19 +2019,16 @@ class TransitAction(PlayerAction):
         player.currentTile = Tile.fromCoords(self.destination)
 
         # Take away their money
-        if self.taxi:
+        if self.transportation == TransportationType.DodrioTaxi:
             player.currency[Currency.LeaguePoints] -= player.taxiPrice
-        else:
+        elif self.transportation == TransportationType.Ferry:
             player.currency[Currency.LeaguePoints] -= 400
 
         # Take away their movement
-        if player.movement > 0:
-            player.movement -= 1
-        else:
-            player.routeMovement -= 1
+        player.useAnyMovement(1)
 
         # If it's a taxi, record the ride in the player's file
-        if self.taxi:
+        if self.transportation == TransportationType.DodrioTaxi:
             player.taxisRidden += 1
 
     def toJson(self) -> dict:
@@ -2026,7 +2036,10 @@ class TransitAction(PlayerAction):
         jsonObj["actionType"] = self.actionType
         jsonObj["actionId"] = self.actionId
         jsonObj["destination"] = self.destination
-        jsonObj["taxi"] = self.taxi
+        if hasattr(self, 'taxi'):
+            jsonObj["taxi"] = self.taxi
+        else:
+            jsonObj["transportation"] = self.transportation.value
         jsonObj["turn"] = self.turn
         return jsonObj
 
@@ -2036,11 +2049,17 @@ class TransitAction(PlayerAction):
         if "actionId" in jsonObj:
             actionId = jsonObj["actionId"]
         destination = jsonObj["destination"]
-        taxi = jsonObj["taxi"]
+        if 'taxi' in jsonObj:
+            taxi = jsonObj["taxi"]
+            transportation = None
+        else:
+            transportation = TransportationType(jsonObj["transportation"])
+            taxi = None
         turn = jsonObj["turn"]
         return cls(actionId=actionId,
                    destination=destination,
                    taxi=taxi,
+                   transportation=transportation,
                    turn=turn)
 
 # Investigate
@@ -3293,4 +3312,61 @@ class HaulAction(PlayerAction):
                    professionAction=professionAction,
                    success=success,
                    resolved=resolved,
+                   actionId=actionId)
+
+
+# Refund Gimmick Cards
+
+class RefundGimmickAction(PlayerAction):
+    def __init__(self,
+                 cards: list[str],
+                 turn: int,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.cards = cards
+        self.actionType = ActionType.RefundGimmick
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 1
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        return (f"Traded in {format_list_with_and(self.cards)} for a booster pack")
+
+    def updatePlayer(self, player):
+        for card in self.cards:
+            cardObj = Item(name='trading-card', quantity=1, card=card)
+            player.removeItem(cardObj)
+        player.addItem(Item(name='booster-pack', quantity=1))
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["cards"] = self.cards
+        jsonObj["actionId"] = self.actionId
+        jsonObj["turn"] = self.turn
+        jsonObj["actionType"] = self.actionType
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
+        cards = jsonObj["cards"]
+        turn = jsonObj["turn"]
+        return cls(cards=cards,
+                   turn=turn,
                    actionId=actionId)

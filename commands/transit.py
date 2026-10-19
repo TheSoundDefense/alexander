@@ -6,12 +6,9 @@ from coreclasses.Player import CurrentPlayer, BasePlayer
 from coreclasses.Tile import Tile
 from enums.messages import CardType, ReturnField
 from enums.player import Currency
+from enums.world import TransportationType
 from info.world import Flyways, Ferries, TaxiRoutes
 from utils.message_utils import clean_and_split, error_embed, unreachable_code_embed
-
-dodrio_global = 'Dodrio'
-flyway_global = 'flyway'
-ferry_global = 'ferry'
 
 
 def transit_backend(userid: str, destination: str):
@@ -20,17 +17,18 @@ def transit_backend(userid: str, destination: str):
     gamestate = GameState.load()
     destination, transport = destination.split('|', 1)
     destinationName = Tile.fromCoords(destination).getDisplayString()
+    transport = TransportationType(transport)
 
     # Get info on the transportation system and cost
-    if transport == dodrio_global:
+    if transport == TransportationType.DodrioTaxi:
         network = TaxiRoutes
         price = currentPlayer.taxiPrice
         taxi = True
-    elif transport == flyway_global:
+    elif transport == TransportationType.Flyway:
         network = Flyways
-        price = currentPlayer.taxiPrice
-        taxi = True
-    elif transport == ferry_global:
+        price = 0
+        taxi = False
+    elif transport == TransportationType.Ferry:
         network = Ferries
         price = 400
         taxi = False
@@ -44,18 +42,18 @@ def transit_backend(userid: str, destination: str):
 
     # Make sure the route is feasible
     if not currentPlayer.currentTile.getCoordsString() in network:
-        return error_embed(f"{currentPlayer.currentTile.getDisplayString()} is not in the {transport} network.")
+        return error_embed(f"{currentPlayer.currentTile.getDisplayString()} is not in the {transport.value} network.")
     if destination not in network[currentPlayer.currentTile.getCoordsString()]:
-        return error_embed(f"{destinationName} is not a valid {transport} "
+        return error_embed(f"{destinationName} is not a valid {transport.value} "
                            f"destination from {currentPlayer.currentTile.getDisplayString()}.")
 
     # For flyways, make sure the player can fly
-    if transport == flyway_global and not player.fly:
+    if transport == TransportationType.Flyway and not player.fly:
         return error_embed("You can only use flyways if you have a Pokemon that can fly!")
 
     # Make sure the player has enough money
     if currentPlayer.currency[Currency.LeaguePoints] < price:
-        return error_embed(f"You can't pay the {transport} fare :(\n"
+        return error_embed(f"You can't pay the {transport.value} fare :(\n"
                            f"This route costs {price} LP, and you only have "
                            f"{currentPlayer.currency[Currency.LeaguePoints]} LP.")
 
@@ -65,7 +63,7 @@ def transit_backend(userid: str, destination: str):
 
     # Create and queue the action
     action = TransitAction(destination=destination,
-                           taxi=taxi,
+                           transportation=transport, # Older version had taxi attribute = False only for ferries
                            turn=gamestate.turn)
     player.queueAction(action)
     player.save()
@@ -108,17 +106,16 @@ def transit_destinations4autocomplete(userid):
             price = player.taxiPrice
             tile_title = Tile.fromCoords(coords).getDisplayString()
             option = {'name': f"{tile_title} - {price} LP by Dodrio taxi",
-                      'value': f"{coords}|{dodrio_global}",
+                      'value': f"{coords}|{TransportationType.DodrioTaxi.value}",
                       'match_words': clean_and_split(tile_title)}
             options.append(option)
 
     # Add flyway routes
     if currentCoords in Flyways:
         for coords in Flyways[currentCoords]:
-            price = player.taxiPrice
             tile_title = Tile.fromCoords(coords).getDisplayString()
-            option = {'name': f"{tile_title} - {price} LP by flyway",
-                      'value': f"{coords}|{flyway_global}",
+            option = {'name': f"{tile_title} - 0 LP by flyway",
+                      'value': f"{coords}|{TransportationType.Flyway.value}",
                       'match_words': clean_and_split(tile_title)}
             options.append(option)
 
@@ -127,7 +124,7 @@ def transit_destinations4autocomplete(userid):
         for coords in Ferries[currentCoords]:
             tile_title = Tile.fromCoords(coords).getDisplayString()
             option = {'name': f"{tile_title} - 400 LP by ferry",
-                      'value': f"{coords}|{ferry_global}",
+                      'value': f"{coords}|{TransportationType.Ferry.value}",
                       'match_words': clean_and_split(tile_title)}
             options.append(option)
 

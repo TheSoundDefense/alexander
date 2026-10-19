@@ -39,7 +39,8 @@ from commands.tasks import (turn_in_task_backend, create_survey_search_task_back
                             create_craft_task_backend, availableTasks4autocomplete, allOwnedPokemon4autocomplete,
                             allItems4autocomplete, allTiles4autocomplete, allTerrains4autocomplete)
 from commands.team_break import (open_pack_backend, promotion_duel_backend, complete_promotion_duel_backend,
-                                 view_card_backend, breakchallengers4autocomplete, ownedCards4autocomplete)
+                                 view_card_backend, breakchallengers4autocomplete, ownedCards4autocomplete,
+                                 refund_gimmick_cards_backend)
 from commands.trade import (trade_item_backend, trade_item_confirmed, trade_money_backend, trade_money_confirmed, trade_pokemon_backend,
                             trade_pokemon_confirmed, receive_pokemon_backend, receive_pokemon_confirmed, receive_pokemon_rejected,
                             tradeableitems4autocomplete, trade_card_backend, trade_card_confirmed, tradeablecards4autocomplete,
@@ -1657,6 +1658,33 @@ async def open_pack(ctx: SlashContext, draft_code: str):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""refund_gimmick_cards"""
+
+
+@dtd.subcommand(sub_cmd_name="refund_gimmick_cards",
+                sub_cmd_description="Turn in illegal gimmick cards you'd like to refund for an extra pack")
+@slash_option(name="card1", description="Pick a gimmick card to submit",
+              opt_type=OptionType.STRING, required=True)
+@slash_option(name="card2", description="Pick a gimmick card to submit",
+              opt_type=OptionType.STRING, required=True)
+@slash_option(name="card3", description="Pick a gimmick card to submit",
+              opt_type=OptionType.STRING, required=True)
+@slash_option(name="card4", description="Pick a gimmick card to submit",
+              opt_type=OptionType.STRING, required=True)
+@command_handler
+async def refund_gimmick_cards(ctx: SlashContext, card1: str, card2: str, card3: str, card4: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = refund_gimmick_cards_backend(userid=str(ctx.author_id),
+                                                 card1=card1,
+                                                 card2=card2,
+                                                 card3=card3,
+                                                 card4=card4)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """mycards"""
 
 
@@ -2799,6 +2827,18 @@ def autocomplete_owned_cards(ctx: AutocompleteContext):
     """Fetch a list of all cards the player owns."""
 
     cards = ownedCards4autocomplete(str(ctx.author_id))
+
+    return cards
+
+@autocomplete_field(refund_gimmick_cards, "card1")
+@autocomplete_field(refund_gimmick_cards, "card2")
+@autocomplete_field(refund_gimmick_cards, "card3")
+@autocomplete_field(refund_gimmick_cards, "card4")
+@autocomplete_handler()
+def autocomplete_owned_gimmick_cards(ctx: AutocompleteContext):
+    """Fetch a list of all cards the player owns."""
+
+    cards = ownedCards4autocomplete(str(ctx.author_id), gimmicksOnly=True)
 
     return cards
 

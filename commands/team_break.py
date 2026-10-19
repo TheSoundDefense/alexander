@@ -1,17 +1,70 @@
 from interactions import Embed
 
-from coreclasses.Action import OpenPackAction, PromotionDuelAction
+from coreclasses.Action import OpenPackAction, PromotionDuelAction, RefundGimmickAction
 from coreclasses.GameState import GameState
 from coreclasses.Item import Item
 from coreclasses.Player import BasePlayer, CurrentPlayer
 from enums.actions import ActionType
 from enums.battle import ResultReport
 from enums.player import BreakPromotionReq
+from info.pokemon import legendaries, subLegendaries, mythicals
 from info.professions import breakTitle
+from info.shops import basic_ex_cards
 from utils.action_guards import execute_single_player_checks, ActionGuard
-from utils.item_utils import itemizeCards
+from utils.item_utils import itemizeCards, addItem2List
 from utils.message_utils import error_embed, CardType, ReturnField, clean_and_split, PlayerMessage
 from utils.registry import PlayerRegistry
+
+
+def is_illegal_gimmick(card: str) -> bool:
+    cardName = card.split(' | ')[0]
+    if cardName.endswith(' ex'):
+        if any(pokemon in cardName for pokemon in legendaries):
+            return True
+        if any(pokemon in cardName for pokemon in subLegendaries):
+            return True
+        if any(pokemon in cardName for pokemon in mythicals):
+            return True
+        if any(card in cardName for card in basic_ex_cards):
+            return True
+        if cardName.startswith('Mega '):
+            return True
+    if cardName.endswith('-EX'):
+        return True
+    if cardName.endswith(' V'):
+        return True
+    if cardName.endswith(' VMAX'):
+        return True
+    if cardName.endswith(' VSTAR'):
+        return True
+    if cardName.endswith(' V-UNION'):
+        return True
+    if cardName.endswith('-GX'):
+        return True
+    if cardName.endswith(' FB'):
+        return True
+    if cardName.endswith(' G'):
+        return True
+    if cardName.endswith(' GL'):
+        return True
+    if cardName.endswith(' E4'):
+        return True
+    if cardName.endswith(' C'):
+        return True
+    if cardName.endswith(' LV.X'):
+        return True
+    if cardName.endswith(' Star'):
+        return True
+    if cardName.endswith(' δ'):
+        return True
+    if cardName.endswith(' LEGEND'):
+        return True
+    if cardName.startswith('Shining '):
+        return True
+    if cardName.startswith('Radiant '):
+        return True
+
+    return False
 
 
 def open_pack_backend(userid: str, draft_code: str):
@@ -177,6 +230,55 @@ def complete_promotion_duel_backend(challengeId: str, success: bool):
     return return_fields
 
 
+def refund_gimmick_cards_backend(userid: str, card1: str, card2: str, card3: str, card4: str) -> dict:
+    basePlayer = BasePlayer.load(userid)
+    currentPlayer = CurrentPlayer.load(userid)
+    gamestate = GameState.load()
+    cards = [card1, card2, card3, card4]
+    cardObjs = []
+    for card in cards:
+        cardObj = Item(name='trading-card', quantity=1, card=card)
+        cardObjs = addItem2List(cardObjs, cardObj)
+
+    # Make sure the player owns all these cards
+    for card in cardObjs:
+        playerQuant = currentPlayer.getCard(card.code).quantity
+        if playerQuant < card.quantity:
+            return error_embed(f"You tried to turn in {card.quantity} copies of {card.card}, "
+                               f"but you only have {playerQuant}.")
+
+    # Make sure these cards are all valid for turn-ins
+    for card in cards:
+        if not is_illegal_gimmick(card):
+            return error_embed(f"{card} is not eligible to be turned in for an extra pack.")
+
+    # Apply the action
+    action = RefundGimmickAction(cards=cards,
+                                 turn=gamestate.turn)
+    basePlayer.queueAction(action)
+    basePlayer.save()
+
+    # Create an embed to report back to the user
+    resembed = Embed(title="Gather round, everyone",
+                     description=f"You tell a story of great legends of the past and present. Pokemon so powerful, "
+                                 f"their very presence shook the land itself. There's only a few children and "
+                                 f"Pokemon listening at first, but as the story develops, so does your audience. "
+                                 f"By the time you're finished, a sizeable crowd is listening to you, eager to "
+                                 f"get to know you.\n\n"
+                                 f"You traded in:\n"
+                                 f"{'\n'.join(cards)}\n\n"
+                                 f"You got a booster pack!\n"
+                                 f"You now have {currentPlayer.getItem('booster-pack').quantity + 1} booster packs.",
+                     color=CardType.Trainer)
+    resembed.set_thumbnail('https://media.discordapp.net/attachments/1457436938456928431/1561800249582948572/'
+                           'image.psd38.png?ex=6ad7ab54&is=6ad659d4&hm=5b1da482f530186b9704d3d67ba63594751dee'
+                           'e0b8b1a1a1876e84f1e7019521&=&format=webp&quality=lossless')
+
+    return_fields = {ReturnField.Embeds: resembed}
+
+    return return_fields
+
+
 def view_card_backend(card) -> dict:
     cardObj = Item(name='trading-card', quantity=1, card=card)
     return_fields = {ReturnField.Message: cardObj.cardImageURL}
@@ -212,11 +314,13 @@ def breakchallengers4autocomplete() -> list[dict]:
     return options + processedOptions
 
 
-def ownedCards4autocomplete(userid: str):
+def ownedCards4autocomplete(userid: str, gimmicksOnly: bool = False):
     currentPlayer = CurrentPlayer.load(userid)
     options = []
     for item in currentPlayer.inventory:
         if item.name != "trading-card":
+            continue
+        if gimmicksOnly and not is_illegal_gimmick(item.card):
             continue
         itemName = f"{item.displayName} ({item.quantity})"
         value = item.card
