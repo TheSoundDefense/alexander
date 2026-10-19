@@ -53,7 +53,8 @@ from commands.choose_second_specialization import choose_second_specialization
 from coreclasses.Tile import WorldMap
 from data_private import (gm_userid, cogm_userids, private_bot_token, leader_alerts_channel, leader_userids_dict,
                           gm_alerts_channel, announcements_channel, lab_assistant_alerts_channel, players_role,
-                          backup_admin_userids, developer_ids, break_admin_alerts_channel, break_admin_userids)
+                          backup_admin_userids, developer_ids, break_admin_alerts_channel, break_admin_userids,
+                          spreadsheeters)
 from enums.battle import BattleType
 from enums.items import Badge, Plushie, Shop
 from enums.messages import CardType, ReturnField
@@ -559,7 +560,7 @@ async def leaderboard(ctx: SlashContext):
 @base_admin_command.subcommand(sub_cmd_name="challenge_history",
                                sub_cmd_description="Check all the challenges that have ever happened")
 @check(is_member_of(developer_ids, cogm_userids, list(leader_userids_dict.values()), backup_admin_userids,
-       [gm_userid, 1561191432390189157]))
+       [gm_userid], spreadsheeters))
 @command_handler
 async def challenge_history(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
