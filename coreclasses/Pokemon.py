@@ -204,10 +204,29 @@ class Species:
         """Returns a multiline string of all moves that can be learned."""
         pass
 
+    def getEvolutionMoves(self) -> list[str]:
+        """Returns all moves learned on evolution or form change."""
+        return [m.name for m in self.moves
+                if m.move_learn_method in [MoveSource.Evolution, MoveSource.FormChange]]
+
     def getNewMoves(self, oldLevel: int, newLevel: int) -> list[str]:
         return [moveData.name for moveData in self.moves
                 if moveData.move_learn_method in [MoveSource.Level, MoveSource.LevelOneOf]
                 and oldLevel < moveData.level_learned_at <= newLevel]
+
+    def getLevelEvolutions(self, level: int) -> list[tuple[str, int]]:
+        """Return all evolutions this Pokemon could reach by the
+        provided level.
+        """
+        if not self.evolutions:
+            return []
+        validEvolutions = []
+        for evo in self.evolutions:
+            if (evo.evolution_type == EvolutionMethod.LevelUp and
+                evo.evolution_level <= level):
+                validEvolutions.append((evo.evolves_into, evo.evolution_level))
+                validEvolutions += SpeciesMap[evo.evolves_into].getLevelEvolutions(level)
+        return validEvolutions
 
     def toJson(self):
         jsonObj = {}
@@ -416,10 +435,17 @@ class Pokemon:
 
     def getHeartScaleMoves(self) -> list[Move]:
         """Returns all Egg, Tutor and Remembered moves."""
-        return SpeciesMap[self.species].getHeartScaleMoves()
+        speciesHeartScaleMoves = SpeciesMap[self.species].getHeartScaleMoves()
+        lowLevelMoves = [m for m in SpeciesMap[self.species].moves
+                         if m.move_learn_method == EvolutionMethod.LevelUp and
+                         m.level_learned_at <= self.level]
+        for move in lowLevelMoves:
+            if move not in speciesHeartScaleMoves:
+                speciesHeartScaleMoves.append(move)
+        return speciesHeartScaleMoves
 
-    def getBaseSpecies(self) -> Species:
-        return SpeciesMap[self.species].getBaseForm()
+    def getLevelEvolutions(self, level: int) -> list[str]:
+        return SpeciesMap[self.species].getLevelEvolutions(level)
 
     # # This returns a list of tuples with the following:
     # # - (str) The key name of the species being evolved into.
@@ -433,13 +459,6 @@ class Pokemon:
     #              evoMethod.canEvolve(self, trainerItems, trainerTile, trainerInCave),
     #              evoMethod)
     #             for evo, evoMethod in self.evolutions.items()]
-
-    def getLevelEvolutions(self) -> list[tuple[str, int]]:
-        """Return all evolutions that do not depend on items or
-        methods that aren't turns/tiles. This is for the sake of
-        allowing players to specify when caught Pokemon evolved.
-        """
-        return SpeciesMap[self.species].getLevelEvolutions()
 
     def learnMove(self, move):
         """Adds a move to the Pokemon's move list if it's not already there."""

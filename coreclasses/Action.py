@@ -1557,6 +1557,9 @@ class CatchAction(PlayerAction):
                  remainingCatches: int,
                  caughtPokemon: Pokemon | None = None,
                  secondSpecialization: EnergyType | None = None,
+                 movesOverride: list[str] | None = None,
+                 evoSpecified: bool = True,
+                 evoLevelsSpecified: bool = True,
                  locked: bool = False,
                  actionId: str = None):
         super().__init__(turn, actionId)
@@ -1567,6 +1570,9 @@ class CatchAction(PlayerAction):
         self.remainingCatches = remainingCatches
         self.caughtPokemon = caughtPokemon
         self.secondSpecialization = secondSpecialization
+        self.movesOverride = movesOverride if movesOverride else []
+        self.evoSpecified = evoSpecified
+        self.evoLevelsSpecified = evoLevelsSpecified
         self.locked = locked
         self.actionType = ActionType.Catch
 
@@ -1625,6 +1631,9 @@ class CatchAction(PlayerAction):
             # The Pokemon's level should be set here, to the trainer's
             # current level, because it may have retroactively changed.
             self.caughtPokemon.level = player.level
+            # If the Pokemon's moves are being overridden, do so here.
+            if self.movesOverride:
+                self.caughtPokemon.moves = self.movesOverride
             if self.caughtPokemon.registration == PkmnRegStatus.Battle:
                 if player.openBattlePartySlots > 0:
                     player.team.append(self.caughtPokemon)
@@ -1662,6 +1671,12 @@ class CatchAction(PlayerAction):
             jsonObj["caughtPokemon"] = self.caughtPokemon.toJson()
         if self.secondSpecialization:
             jsonObj["secondSpecialization"] = self.secondSpecialization.value
+        if self.movesOverride:
+            jsonObj["movesOverride"] = self.movesOverride.copy()
+        if not self.evoSpecified:
+            jsonObj["evoSpecified"] = self.evoSpecified
+        if not self.evoLevelsSpecified:
+            jsonObj["evoLevelsSpecified"] = self.evoLevelsSpecified
         jsonObj["locked"] = self.locked
         return jsonObj
 
@@ -1680,6 +1695,15 @@ class CatchAction(PlayerAction):
         secondSpecialization = None
         if "secondSpecialization" in jsonObj:
             secondSpecialization = EnergyType(jsonObj["secondSpecialization"])
+        movesOverride = []
+        if "movesOverride" in jsonObj:
+            movesOverride = jsonObj["movesOverride"]
+        evoSpecified = True
+        if "evoSpecified" in jsonObj:
+            evoSpecified = jsonObj["evoSpecified"]
+        evoLevelsSpecified = True
+        if "evoLevelsSpecified" in jsonObj:
+            evoLevelsSpecified = jsonObj["evoLevelsSpecified"]
         locked = jsonObj["locked"]
         return cls(actionId=actionId,
                    turn=turn,
@@ -1690,6 +1714,9 @@ class CatchAction(PlayerAction):
                    remainingCatches=remainingCatches,
                    caughtPokemon=caughtPokemon,
                    secondSpecialization=secondSpecialization,
+                   movesOverride=movesOverride,
+                   evoSpecified=evoSpecified,
+                   evoLevelsSpecified=evoLevelsSpecified,
                    locked=locked)
 
 

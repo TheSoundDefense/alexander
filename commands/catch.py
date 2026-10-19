@@ -17,6 +17,7 @@ from info.world import AltCatchRates, CatchRates
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.confirmation import createConfirmationMessage
 from utils.easy_button import build_easy_button
+from utils.ez_modal import ModalBuilder
 from utils.locks import GetStateLock
 from utils.message_utils import error_embed, unreachable_code_embed
 
@@ -156,6 +157,19 @@ def catch_backend(userid: str, pokemon: str, ball: str):
             break
 
     if lastCatchAction:
+        # Does the player need to select an evolution for the
+        # Pokemon?
+        if not lastCatchAction.evoSpecified:
+            currentPlayer = CurrentPlayer.load(userid)
+            level = currentPlayer.level + 1
+            evolutions = SpeciesMap[lastCatchAction.species].getLevelEvolutions(level)
+            return catch_prompt_for_evolution(action=lastCatchAction,
+                                              evolutions=evolutions)
+        # Does the player need to specify evolution levels for the
+        # Pokemon?
+        if not lastCatchAction.evoLevelsSpecified:
+            return catch_prompt_for_evo_levels(userid=userid,
+                                               action=lastCatchAction)
         # Does the player still need to select a function for the
         # Pokemon?
         if not lastCatchAction.caughtPokemon:
@@ -238,6 +252,8 @@ def catch_confirmed(userid: str, pokemon: str, ball: str):
                          ball=ball,
                          remainingCatches=0,
                          caughtPokemon=None,
+                         evoSpecified=False,
+                         evoLevelsSpecified=False,
                          locked=True)
     basePlayer.queueAction(action)
     basePlayer.save()
@@ -250,7 +266,172 @@ def catch_confirmed(userid: str, pokemon: str, ball: str):
             gameState.catchUniquePokemon(pokemon)
             gameState.save()
 
+    # Get possible evolution information.
+    pkmnLevel = currentPlayer.level + 1
+    possibleEvolutions = SpeciesMap[pokemon].getLevelEvolutions(pkmnLevel)
+
+    # If this Pokemon could have multiple evolutions, prompt the player
+    # to choose one.
+    if possibleEvolutions:
+        return catch_prompt_for_evolution(action=action,
+                                          evolutions=possibleEvolutions)
+    # Otherwise, mark those choices as made.
+    action.evoSpecified = True
+    action.evoLevelsSpecified = True
+    basePlayer.save()
+
     return catch_prompt_for_slot(userid, action)
+
+def catch_prompt_for_evolution(action: CatchAction,
+                               evolutions: list[tuple[str, int]]):
+    # The user can choose an evolution, or they can choose to keep it
+    # in its base form.
+    displayName = SpeciesMap[action.species].displayName
+    possibleSpecies = [action.species] + [e[0] for e in evolutions]
+    buttons = []
+    for species in possibleSpecies:
+        evoDisplayName = SpeciesMap[species].displayName
+        normalizedSpecies = species.replace("-","_")
+        buttons.append(build_easy_button("catchevolution",
+                                         evoDisplayName,
+                                         normalizedSpecies))
+    buttonMsg = (f"This {displayName} is at a high enough level to "
+                 "be caught in an evolved form!\n\n"
+                 "Which species would you like to catch it as?")
+    return {
+        ReturnField.Message: buttonMsg,
+        ReturnField.Components: spread_to_rows(*buttons)
+    }
+
+def catch_evolution_selected(userid: str, evolution: str):
+    basePlayer = BasePlayer.load(userid)
+    # Look for the unresolved CatchAction.
+    lastCatchAction = None
+    for action in reversed(basePlayer.queuedActions):
+        if isinstance(action, CatchAction) and not action.resolved:
+            lastCatchAction = action
+            break
+    if not lastCatchAction:
+        return error_embed("You have no unresolved catch actions.")
+    lastCatchAction.species = evolution
+    lastCatchAction.evoSpecified = True
+    basePlayer.save()
+
+    # If they chose an evolution of the base species, we need to prompt
+    # the player to specify which levels they evolved at.
+    if SpeciesMap[evolution].evolvesFrom:
+        return catch_prompt_for_evo_levels(userid, lastCatchAction)
+    # Otherwise, mark this choice as made.
+    lastCatchAction.evoLevelsSpecified = True
+    basePlayer.save()
+
+    return catch_prompt_for_slot(userid, lastCatchAction)
+
+def catch_prompt_for_evo_levels(userid: str, action: CatchAction):
+    currentPlayer = CurrentPlayer.load(userid)
+    pkmnLevel = currentPlayer.level + 1
+    species = action.species
+
+    # Determine how many evolutionary stages are in this chain.
+    evoStages = [species]
+    currSpecies = species
+    while SpeciesMap[currSpecies].evolvesFrom:
+        currSpecies = SpeciesMap[currSpecies].evolvesFrom
+        evoStages.insert(0, currSpecies)
+
+    # Get the evolutionary levels of all the non-base stages.
+    evoLevels = []
+    for preEvo, postEvo in zip(evoStages, evoStages[1:]):
+        preEvoSpecies = SpeciesMap[preEvo]
+        evoLevel = [e.evolution_level for e in preEvoSpecies.evolutions
+                    if e.evolves_into == postEvo][0]
+        evoLevels.append((postEvo, evoLevel))
+
+    # Build the modal.
+    displayName = SpeciesMap[species].displayName
+    modalBuilder = ModalBuilder("catchevolevels",
+                                f"When did {displayName} evolve?")
+    for i, evoData in enumerate(evoLevels):
+        evoSpecies, evoLevel = evoData
+        evoDisplayName = SpeciesMap[evoSpecies].displayName
+        modalBuilder.addShortText(f"{evoDisplayName} lv. (max {pkmnLevel}):",
+                                  f"evolevel{i+1}",
+                                  placeholder=str(evoLevel))
+    evoModal = modalBuilder.build()
+
+    return {ReturnField.Modal: evoModal}
+
+def catch_evo_levels_selected(userid: str, evoLevels: list[int]):
+    basePlayer = BasePlayer.load(userid)
+    # Look for the unresolved CatchAction.
+    lastCatchAction = None
+    for action in reversed(basePlayer.queuedActions):
+        if isinstance(action, CatchAction) and not action.resolved:
+            lastCatchAction = action
+            break
+    if not lastCatchAction:
+        return error_embed("You have no unresolved catch actions.")
+    species = lastCatchAction.species
+    finalLevel = CurrentPlayer.load(userid).level + 1
+
+    # Determine how many evolutionary stages are in this chain.
+    evoStages = [species]
+    currSpecies = species
+    while SpeciesMap[currSpecies].evolvesFrom:
+        currSpecies = SpeciesMap[currSpecies].evolvesFrom
+        evoStages.insert(0, currSpecies)
+
+    # Get the evolutionary levels of all the non-base stages.
+    standardEvoLevels = []
+    for preEvo, postEvo in zip(evoStages, evoStages[1:]):
+        preEvoSpecies = SpeciesMap[preEvo]
+        evoLevel = [e.evolution_level for e in preEvoSpecies.evolutions
+                    if e.evolves_into == postEvo][0]
+        standardEvoLevels.append((postEvo, evoLevel))
+
+    # Validate the player inputs.
+    for specifiedLevel, evoLevelData in zip(evoLevels, standardEvoLevels):
+        evoSpecies, evoLevel = evoLevelData
+        if specifiedLevel < evoLevel:
+            evoDisplayName = SpeciesMap[evoSpecies].displayName
+            return error_embed(f"{evoDisplayName} cannot evolve earlier than "
+                               f"level {evoLevel}! Use the `/catch` command "
+                               "to try inputting levels again.")
+        if specifiedLevel > finalLevel:
+            return error_embed(f"You can't make {evoDisplayName} evolve at "
+                               f"a level any higher than {finalLevel}! Use "
+                               "the `/catch` command to try inputting levels "
+                               "again.")
+    if len(evoLevels) == 2:
+        if evoLevels[0] > evoLevels[1]:
+            return error_embed("You can't have a higher evolutionary stage "
+                               "evolve at a lower level than a lower "
+                               "evolutionary stage! Use the `/catch` command "
+                               "to try inputting levels again.")
+
+    startingLevel = 0
+    moveList = []
+    # Obtain the moves at each evolutionary stage.
+    for evoStage, evoLevel in zip(evoStages, evoLevels):
+        newMoves = SpeciesMap[evoStage].getEvolutionMoves()
+        newMoves += SpeciesMap[evoStage].getNewMoves(startingLevel, evoLevel)
+        for newMove in newMoves:
+            if newMove not in moveList:
+                moveList.append(newMove)
+        startingLevel = evoLevel
+    # Then cover the final evolutionary stage.
+    newMoves = SpeciesMap[evoStage].getEvolutionMoves()
+    newMoves += SpeciesMap[evoStages[-1]].getNewMoves(startingLevel, finalLevel)
+    for newMove in newMoves:
+        if newMove not in moveList:
+            moveList.append(newMove)
+
+    lastCatchAction.movesOverride = moveList
+    lastCatchAction.evoLevelsSpecified = True
+    basePlayer.save()
+
+    return catch_prompt_for_slot(userid=userid,
+                                 action=lastCatchAction)
 
 def catch_prompt_for_slot(userid: str, action: CatchAction):
     currentPlayer = CurrentPlayer.load(userid)

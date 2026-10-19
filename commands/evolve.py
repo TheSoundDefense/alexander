@@ -32,7 +32,8 @@ def pokemonCanEvolve(pkmn: Pokemon, evo: EvolutionData, player: CurrentPlayer):
             return False
     elif evo.evolution_type == EvolutionMethod.TurnsOnTeam:
         turnsRequired = evo.evolution_turns
-        if not not player.getItem("soothe-bell"):
+        sootheBell = not not player.getItem("soothe-bell")
+        if sootheBell:
             turnsRequired = turnsRequired // 2
         if pkmn.ball == "friend-ball":
             turnsRequired -= 1
@@ -40,6 +41,10 @@ def pokemonCanEvolve(pkmn: Pokemon, evo: EvolutionData, player: CurrentPlayer):
             turnsRequired = 1
         # Implement a minimum 1-turn requirement.
         turnsRequired = max(turnsRequired, 1)
+        # Override the minimum if the player has the Soothe Bell and
+        # used the Luxury Ball.
+        if pkmn.ball == "luxury-ball" and sootheBell:
+            turnsRequired = 0
         if pkmn.turnsInParty < turnsRequired:
             return False
     elif evo.evolution_type == EvolutionMethod.IvanEvent:

@@ -19,6 +19,8 @@ class ModalBuilder():
     """A class for easily building a modal."""
     def __init__(self, id: str, title: str, *args: str):
         filteredArgs = [a if a else NO_VALUE for a in args]
+        if len(args) == 0:
+            filteredArgs = [NO_VALUE]
         argString = DELIMETER.join(filteredArgs)
         self.id = f"{id}_{argString}"
         self.title = title
@@ -56,10 +58,9 @@ class ModalBuilder():
         easyModal = Modal(*self.texts, title=self.title, custom_id=self.id)
         return easyModal
 
-def easy_modal_callback(modalName: str, *args: str):
+def easy_modal_callback(modalName: str):
     def easy_modal_decorator(callbackFn):
-        matchStr = DELIMETER.join([r"(\w+)" for _ in args])
-        modalRegex = re.compile(f"^{modalName}_{matchStr}$")
+        modalRegex = re.compile(fr"^{modalName}_(\w+)$")
 
         @modal_callback(modalRegex)
         @general_exception_handler
@@ -73,23 +74,11 @@ def easy_modal_callback(modalName: str, *args: str):
             if not match:
                 await ctx.send("Invalid selection.",components=[])
                 return
-            matches = []
-            for i in range(1, len(args)+1):
-                matchValue = match.group(i)
-                if matchValue == NO_VALUE:
-                    matches.append("")
-                else:
-                    matches.append(match.group(i))
+            matchString = match.group(1)
+            matches = (matchString.split(DELIMETER)
+                       if matchString != NO_VALUE
+                       else [])
             
-            try:
-                await callbackFn(ctx, *matches, **responses)
-            except CacheItemLockedException:
-                embed = Embed(title="This file is locked.",
-                              description=("If you're seeing this message, the bot owner "
-                                           "is probably making direct edits to a key game "
-                                           "file. You have been prevented from issuing "
-                                           "this command as a safety precaution. Please "
-                                           "try again in a few minutes."))
-                await ctx.send(content="",components=[],embeds=[embed])
+            await callbackFn(ctx, *matches, **responses)
         return wrapper
     return easy_modal_decorator
