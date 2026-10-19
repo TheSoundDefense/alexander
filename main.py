@@ -20,7 +20,7 @@ from commands.craft import craft_backend, available_crafts4autocomplete, mats_in
 from commands.daycare import daycare_backend
 from commands.evolve import evolve_backend, evolve_chosen_evolution
 from commands.heart_scale import heart_scale_backend, heartscalemoves4autocomplete
-from commands.informative import leaderboard_backend, get_user_json
+from commands.informative import leaderboard_backend, get_user_json, get_all_challenges
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lock_all_players_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
 from commands.move import move_backend, movedestinations4autocomplete
 from commands.inventory import inventory_display, mycards_backend
@@ -190,7 +190,7 @@ def is_contributor():
     return check
 
 
-def is_member_of(*player_groups: list[str]):
+def is_member_of(*player_groups: list[int]):
     """This command may only be run by a member of any of the provided groups."""
 
     async def check(ctx: BaseContext) -> bool:
@@ -548,6 +548,23 @@ async def leaderboard(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
 
     return_fields = leaderboard_backend()
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""challenge_history"""
+
+
+@base_admin_command.subcommand(sub_cmd_name="challenge_history",
+                               sub_cmd_description="Check all the challenges that have ever happened")
+@check(is_member_of(developer_ids, cogm_userids, list(leader_userids_dict.values()), backup_admin_userids,
+       [gm_userid, 1561191432390189157]))
+@command_handler
+async def challenge_history(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = get_all_challenges()
 
     await process_return_fields(ctx, return_fields)
 
