@@ -16,6 +16,10 @@ bug_shop_onlyOne = []
 
 fossil_shop_onlyOne = []
 
+ace_shop_limited = {
+    'heart-scale': 5
+}
+
 fishing_shop_untradeables = [
     'heavy-duty-boots'
 ]
@@ -159,13 +163,16 @@ item_shop = {}
 
 wilds_shop = {}
 
+ace_shop = {}
+
 shopInventory = {
     Shop.Item: item_shop,
     Shop.Wilds: wilds_shop,
     Shop.Card: card_shop,
     Shop.Fishing: fishing_shop,
     Shop.Bug: bug_shop,
-    Shop.Fossil: fossil_shop
+    Shop.Fossil: fossil_shop,
+    Shop.Ace: ace_shop
 }
 
 shopCurrency = {
@@ -174,13 +181,18 @@ shopCurrency = {
     Shop.Card: Currency.LeaguePoints,
     Shop.Fishing: Currency.AnglerCoins,
     Shop.Bug: Currency.BugCatcherPoints,
-    Shop.Fossil: Currency.ArchaeologicalCredit
+    Shop.Fossil: Currency.ArchaeologicalCredit,
+    Shop.Ace: Currency.LeaguePoints
 }
 
 shopUniqueList = {
     Shop.Fishing: fishing_shop_onlyOne,
     Shop.Bug: bug_shop_onlyOne,
     Shop.Fossil: fossil_shop_onlyOne
+}
+
+shopLimitedList = {
+    Shop.Ace: ace_shop_limited
 }
 
 basic_ex_cards = [

@@ -73,39 +73,9 @@ def inventory_display(userid):
 def mycards_backend(userid) -> dict:
     currentPlayer = CurrentPlayer.load(userid)
     cards = [item for item in currentPlayer.inventory if item.name == 'trading-card']
-    cardStrings = [f"{card.quantity} {card.cardName} {card.code}" for card in cards]
-    embedCardsList = []
-    embedStrings = []
-    characters = 0
-    for card in cardStrings:
-        embedStrings.append(card)
-        characters += len(card)
-        if characters > 3600:
-            embedCardsList.append(embedStrings)
-            if card != cardStrings[-1]:
-                embedStrings = []
-                characters = 0
-    embedCardsList.append(embedStrings)
-    cardEmbed = Embed(
-        title="Your Cards:",
-        description='\n'.join(embedCardsList[0]),
-        color=CardType.Trainer)
-    cardEmbed.set_thumbnail("https://thumb.wikimedia.org/wikipedia/en/thumb/3/36/"
-                            "Pokemon_Trading_Card_Game_cardback.png/250px-Pokemon_Trading_Card_Game_cardback.png?"
-                            "utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail")
-    embeds = [cardEmbed]
-    for stringsList in embedCardsList[1:]:
-        embed = Embed(
-            description='\n'.join(stringsList),
-            color=CardType.Trainer)
-        embeds.append(embed)
+    sorted_cards = sorted(cards, key=lambda x: x.card)
+    cardStrings = [f"{card.quantity} {card.cardName} {card.code}" for card in sorted_cards]
+    message = '\n'.join(cardStrings)
 
-    return_fields = {ReturnField.Embeds: embeds}
+    return_fields = {ReturnField.Message: message}
     return return_fields
-
-
-    
-
-
-
-

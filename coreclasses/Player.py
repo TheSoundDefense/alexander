@@ -107,7 +107,8 @@ class BasePlayer:
                  freeSearches: int = 0,
                  bankrupt: bool = False,
                  fishingContestData: FishingContestData = None,
-                 uniqueShopBuys: dict[Shop, list[str]] = None):
+                 uniqueShopBuys: dict[Shop, list[str]] = None,
+                 limitedShopBuys: dict[Shop, dict[str, int]] = None):
         if currency is None:
             currency = {
                 Currency.LeaguePoints: 0,
@@ -154,6 +155,8 @@ class BasePlayer:
             searchHistory = []
         if uniqueShopBuys == None:
             uniqueShopBuys = {}
+        if limitedShopBuys == None:
+            limitedShopBuys = {}
         self.discordId = discordId
         self.discordName = discordName
         self.playerName = playerName
@@ -211,6 +214,7 @@ class BasePlayer:
         self.bankrupt = bankrupt
         self.fishingContestData = fishingContestData
         self.uniqueShopBuys = uniqueShopBuys
+        self.limitedShopBuys = limitedShopBuys
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):
@@ -894,7 +898,7 @@ class BasePlayer:
                 updatedPlayer.challenge.result = ResultReport.Loss
                 newAction = CompletedChallengeAction(badge=updatedPlayer.challenge.badge,
                                                      result=ResultReport.Loss,
-                                                     turn=updatedPlayer.challenge.turn)
+                                                     turn=updatedPlayer.challenge.turn + 1)
                 updatedPlayer.queuedActions.append(newAction)
             updatedPlayer.challenge = None
 
@@ -1107,6 +1111,8 @@ class BasePlayer:
             jsonObj["fishingContestData"] = self.fishingContestData.toJson()
         if self.uniqueShopBuys:
             jsonObj["uniqueShopBuys"] = {shop.value: [i for i in items] for shop, items in self.uniqueShopBuys.items()}
+        if self.limitedShopBuys:
+            jsonObj["limitedShopBuys"] = {shop.value: items.copy() for shop, items in self.limitedShopBuys.items()}
         return jsonObj
     
     @classmethod
@@ -1274,6 +1280,9 @@ class BasePlayer:
         uniqueShopBuys = {}
         if 'uniqueShopBuys' in jsonObj:
             uniqueShopBuys = {Shop(shop): items for shop, items in jsonObj["uniqueShopBuys"].items()}
+        limitedShopBuys = {}
+        if 'limitedShopBuys' in jsonObj:
+            limitedShopBuys = {Shop(shop): items for shop, items in jsonObj["limitedShopBuys"].items()}
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
@@ -1330,7 +1339,8 @@ class BasePlayer:
                    freeSearches=freeSearches,
                    bankrupt=bankrupt,
                    fishingContestData=fishingContestData,
-                   uniqueShopBuys=uniqueShopBuys)
+                   uniqueShopBuys=uniqueShopBuys,
+                   limitedShopBuys=limitedShopBuys)
 
 
 class CurrentPlayer(BasePlayer):

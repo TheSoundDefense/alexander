@@ -7,7 +7,8 @@ from coreclasses.Player import BasePlayer, CurrentPlayer
 from enums.items import Shop, ItemType
 from enums.messages import CardType
 from enums.world import Terrain
-from info.shops import shopInventory, shopCurrency, card_shop, fishing_shop_untradeables, shopUniqueList
+from info.shops import shopInventory, shopCurrency, card_shop, fishing_shop_untradeables, shopUniqueList, \
+    shopLimitedList
 from utils.action_guards import execute_single_player_checks, ActionGuard
 from utils.message_utils import error_embed, ReturnField, PlayerMessage, format_list_with_and, unreachable_code_embed, \
     clean_and_split
@@ -60,6 +61,8 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
         return error_embed("You must have a lab assistant level of 2 or above to access the Item Market.")
     if shop == Shop.Card and currentPlayer.teamBreakLevel < 2:
         return error_embed("You must have a Team Break level of 2 or above to access the Card Market.")
+    if shop == Shop.Ace and currentPlayer.aceTrainerLevel < 3:
+        return error_embed("You must have an Ace Trainer level of 3 or above to shop at ACE Battleware.")
 
     # If it's an item that can only be bought once, make sure it's their first time buying it
     if shop in shopUniqueList and item in shopUniqueList[shop]:
@@ -70,6 +73,16 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
         # And make sure they're not buying more than one right now
         if quantity > 1:
             return error_embed(f"You're limited to buying just one {specs.displayName} at the {shop.value}.")
+
+    # If it's otherwise an item that you can only buy a limited number of from that shop, enforce that limit
+    if shop in shopLimitedList and item in shopLimitedList[shop]:
+        alreadyBought = 0
+        if shop in currentPlayer.limitedShopBuys and item in currentPlayer.limitedShopBuys[shop]:
+            alreadyBought = currentPlayer.limitedShopBuys[shop][item]
+        if alreadyBought + quantity > shopLimitedList[shop][item]:
+            return error_embed(f"You're limited to buying just {shopLimitedList[shop][item]} {specs.displayName}s "
+                               f"at the {shop.value}. You've already bought {alreadyBought}, so you can't buy "
+                               f"{quantity} more.")
 
     # If the player bought an ex card, make sure they're a high enough break level
     if shop == Shop.Card and not card.split(' | ')[0].endswith(' BREAK') and player.teamBreakLevel < 4:
@@ -131,17 +144,28 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
 
 
 def shopInventory4autocomplete(shop: Shop, userid: str = None):
+    currentPlayer = CurrentPlayer.load(userid)
     options = []
     for item, price in shopInventory[shop].items():
         if shop == Shop.Card:
             itemName = item
             if not item.split(' | ')[0].endswith(' BREAK'):
-                currentPlayer = CurrentPlayer.load(userid)
                 price += 500 * currentPlayer.exCardsBought
         else:
             itemName = ItemCatalog[item].displayName
-        option = {'name': f"{itemName}: {price} {shopCurrency[shop].value}",
+        limit_string = ''
+        if shop in shopUniqueList and item in shopUniqueList[shop]:
+            alreadyBought = 0
+            if shop in currentPlayer.uniqueShopBuys and item in currentPlayer.uniqueShopBuys[shop]:
+                alreadyBought = 1
+            limit_string = f" ({alreadyBought}/1 bought)"
+        elif shop in shopLimitedList and item in shopLimitedList[shop]:
+            alreadyBought = 0
+            if shop in currentPlayer.limitedShopBuys and item in currentPlayer.limitedShopBuys[shop]:
+                alreadyBought = currentPlayer.limitedShopBuys[shop][item]
+            limit_string = f" ({alreadyBought}/{shopLimitedList[shop][item]} bought)"
+        option = {'name': f"{itemName}: {price} {shopCurrency[shop].value}{limit_string}",
                   'value': item,
-                  'match_words': clean_and_split(itemName + ' ' +  str(price))}
+                  'match_words': clean_and_split(itemName + ' ' +  str(price) + ' ' + limit_string)}
         options.append(option)
     return options

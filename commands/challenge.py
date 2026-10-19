@@ -104,8 +104,8 @@ def challenge_confirmed(userid, challengeCoords: str):
 
     # Create an embed to send back to the user
     handicap = 0
-    if badge in Player.gymHandicap:
-        handicap = Player.gymHandicap[badge]
+    if badge in currentPlayer.gymHandicap:
+        handicap = currentPlayer.gymHandicap[badge]
     challenge_level = len(currentPlayer.badges) + 1
     resembed = Embed(title="The die is cast!",
                      description=f"{badge_info[badge]['leader']} has been notified of your challenge. Make sure to "
