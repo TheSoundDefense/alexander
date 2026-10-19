@@ -1365,6 +1365,8 @@ class CompletedChallengeAction(PlayerAction):
             handicap = 1
             if player.gymTrainerLevel >= 3:
                 handicap += 1
+            if player.gymTrainerLevel >= 6:
+                handicap += 1
             if self.badge in player.gymHandicap:
                 player.gymHandicap[self.badge] += handicap
             else:
