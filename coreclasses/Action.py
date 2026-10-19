@@ -18,7 +18,7 @@ from info.gyms import badge_info
 from info.pokemon import MoveNameMap
 from info.professions import breakTitle, aceBattles2Level, aceWins2Level
 from info.rewards import vouchers
-from info.shops import shopInventory, shopCurrency, shopUniqueList
+from info.shops import shopInventory, shopCurrency, shopUniqueList, shopLimitedList
 from utils.message_utils import format_list_with_and, unreachableCodeException
 
 # Every player action class must inherit from this class.
@@ -2793,6 +2793,13 @@ class ShopAction(PlayerAction):
                 player.uniqueShopBuys[self.shop].append(self.item.name)
             else:
                 player.uniqueShopBuys[self.shop] = [self.item.name]
+
+        # If the item is otherwise something you can only a certain # of from that shop, add it to the player's file
+        if self.shop in shopLimitedList and self.item.name in shopLimitedList[self.shop]:
+            if self.shop in player.limitedShopBuys:
+                player.limitedShopBuys[self.shop][self.item.name] += self.item.quantity
+            else:
+                player.limitedShopBuys[self.shop] = {self.item.name: self.item.quantity}
 
     def toJson(self) -> dict:
         return {

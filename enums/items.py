@@ -79,6 +79,7 @@ class Shop(StrEnum):
     Fishing = "Angler Store"
     Bug = "Bug Catching Event Shop"
     Fossil = "Fossil Hunt Event Shop"
+    Ace = "ACE Battleware"
 
 class VoucherType(StrEnum):
     Bike = "bike-voucher"

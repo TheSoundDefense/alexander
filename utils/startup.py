@@ -18,7 +18,7 @@ from hooks.profession_prize_hook import ProfessionPrizeHook
 from hooks.shinx_rookie_move_hook import ShinxRookieMoveHook
 from info.pokemon import MoveNameMap
 from info.shops import item_shop, item_shop_list, wilds_shop, wilds_shop_list, card_shop, basic_ex_cards, fishing_shop, \
-    bug_shop, fossil_shop, fishing_shop_onlyOne, bug_shop_onlyOne, fossil_shop_onlyOne
+    bug_shop, fossil_shop, fishing_shop_onlyOne, bug_shop_onlyOne, fossil_shop_onlyOne, ace_shop
 from info.state_files import ALL_STATE_FILES
 from info.world import AltCatchRates, AltSurveyChances, CatchRates, EventFishingChances, FishingChances, SearchTable, SurveyChances
 from utils.hooks import registerHook
@@ -273,3 +273,4 @@ def populateShops():
             fossil_shop[item] = itemInfo['purchaseCost']
         if 'maximum' in itemInfo:
             fishing_shop_onlyOne.append(item)
+    ace_shop['heart-scale'] = 1500

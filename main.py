@@ -1580,6 +1580,26 @@ async def angler_store(ctx: SlashContext, item: str, quantity: int = 1):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""ace_battleware"""
+
+
+@shop.subcommand(sub_cmd_name="ace_battleware",
+                 sub_cmd_description="ACE Battleware is an exclusive shop serving only proven ACE trainers. "
+                                     "Spend your League Points here!")
+@slash_option(name="item", description="What would you like to buy today?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="quantity", description="Buying in bulk? How many would you like to buy?",
+              opt_type=OptionType.INTEGER, required=False)
+@command_handler
+async def ace_battleware(ctx: SlashContext, item: str, quantity: int = 1):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = shop_backend(userid=str(ctx.author_id), shop=Shop.Ace, item=item, quantity=quantity)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """redeem_heart_scales"""
 
 
@@ -2865,7 +2885,7 @@ def autocomplete_received_pkmn_trades(ctx: AutocompleteContext):
 def autocomplete_item_market_inventory(ctx: AutocompleteContext):
     """Fetch a list of all the things one can buy from the Item Market."""
 
-    items = shopInventory4autocomplete(shop=Shop.Item)
+    items = shopInventory4autocomplete(shop=Shop.Item, userid=str(ctx.author_id))
 
     return items
 
@@ -2874,7 +2894,7 @@ def autocomplete_item_market_inventory(ctx: AutocompleteContext):
 def autocomplete_wilds_shop_inventory(ctx: AutocompleteContext):
     """Fetch a list of all the things one can buy from the Wilds Shop."""
 
-    items = shopInventory4autocomplete(shop=Shop.Wilds)
+    items = shopInventory4autocomplete(shop=Shop.Wilds, userid=str(ctx.author_id))
 
     return items
 
@@ -2893,6 +2913,15 @@ def autocomplete_angler_store_inventory(ctx: AutocompleteContext):
     """Fetch a list of all the items one can buy from the Angler Store."""
 
     items = shopInventory4autocomplete(shop=Shop.Fishing, userid=str(ctx.author_id))
+
+    return items
+
+@autocomplete_field(ace_battleware, "item")
+@autocomplete_handler()
+def autocomplete_ace_battleware_inventory(ctx: AutocompleteContext):
+    """Fetch a list of all the items one can buy from the Angler Store."""
+
+    items = shopInventory4autocomplete(shop=Shop.Ace, userid=str(ctx.author_id))
 
     return items
 
