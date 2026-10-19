@@ -1387,8 +1387,8 @@ async def haul_callback(ctx: ComponentContext, normalizedCoords: str, profession
     await process_return_fields(ctx, return_fields)
 
 
-@base_admin_command.subcommand(sub_cmd_name="finish_gyarados_battle",
-                               sub_cmd_description="Report the results of a battle with a Gyarados.")
+@base_admin_command.subcommand(sub_cmd_name="deep_blue",
+                               sub_cmd_description="Deep. Blue.")
 @slash_option(name="player", description="Which player is battling?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @slash_option(name="success", description="Did they defeat the Gyarados?",
@@ -1397,7 +1397,7 @@ async def haul_callback(ctx: ComponentContext, normalizedCoords: str, profession
                        SlashCommandChoice(name="No", value="False")])
 @check(is_gym_leader())
 @command_handler
-async def finish_gyarados_battle_command(ctx: SlashContext, player: str, success: str):
+async def finish_wild_battle_command(ctx: SlashContext, player: str, success: str):
     await ctx.defer(ephemeral=True)
 
     success = True if success == "True" else False
@@ -2870,7 +2870,7 @@ def autocomplete_promotion_duel_challenges(ctx: AutocompleteContext):
 
     return challenges
 
-@autocomplete_field(finish_gyarados_battle_command, "player")
+@autocomplete_field(finish_wild_battle_command, "player")
 @autocomplete_handler()
 def autocomplete_gyarados_battles(ctx: AutocompleteContext):
     """Fetch a list of all players battling a Gyarados."""

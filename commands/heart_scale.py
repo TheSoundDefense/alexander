@@ -2,6 +2,7 @@ from interactions import Embed
 
 from coreclasses.Action import HeartScaleAction
 from coreclasses.GameState import GameState
+from coreclasses.Item import TMCatalog
 from coreclasses.Player import BasePlayer, CurrentPlayer, PokemonNotFoundException
 from enums.messages import CardType, ReturnField
 from info.pokemon import HeartScaleMoves, MoveNameMap
@@ -9,6 +10,10 @@ from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.message_utils import clean_and_split, error_embed
 
 def getMoveCost(move: str):
+    tmMove = f"{move}-tm"
+    if tmMove in TMCatalog:
+        tmTier = TMCatalog[tmMove].tier
+        return max(1, tmTier-1)
     if move in HeartScaleMoves:
         return HeartScaleMoves[move].cost
     return 3
