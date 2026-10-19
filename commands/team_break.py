@@ -231,6 +231,10 @@ def complete_promotion_duel_backend(challengeId: str, success: bool):
 
 
 def refund_gimmick_cards_backend(userid: str, card1: str, card2: str, card3: str, card4: str) -> dict:
+    ok, err = execute_single_player_checks(userid, [])
+    if not ok:
+        return error_embed(err)
+    
     basePlayer = BasePlayer.load(userid)
     currentPlayer = CurrentPlayer.load(userid)
     gamestate = GameState.load()
