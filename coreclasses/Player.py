@@ -1112,7 +1112,7 @@ class BasePlayer:
         if self.uniqueShopBuys:
             jsonObj["uniqueShopBuys"] = {shop.value: [i for i in items] for shop, items in self.uniqueShopBuys.items()}
         if self.limitedShopBuys:
-            jsonObj["limitedShopBuys"] = {shop.value: items for shop, items in self.limitedShopBuys.items()}
+            jsonObj["limitedShopBuys"] = {shop.value: items.copy() for shop, items in self.limitedShopBuys.items()}
         return jsonObj
     
     @classmethod
