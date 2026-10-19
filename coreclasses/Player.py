@@ -894,7 +894,7 @@ class BasePlayer:
                 updatedPlayer.challenge.result = ResultReport.Loss
                 newAction = CompletedChallengeAction(badge=updatedPlayer.challenge.badge,
                                                      result=ResultReport.Loss,
-                                                     turn=updatedPlayer.challenge.turn)
+                                                     turn=updatedPlayer.challenge.turn + 1)
                 updatedPlayer.queuedActions.append(newAction)
             updatedPlayer.challenge = None
 
