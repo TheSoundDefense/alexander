@@ -1325,9 +1325,9 @@ class CompletedChallengeAction(PlayerAction):
             message = f"Got the {self.badge.name} Badge from {badge_info[self.badge]['leader']}!"
             if self.plushies:
                 if len(self.plushies) == 1:
-                    message += f" Got a {self.plushies[0].value} plushie!"
+                    message += f" Got a {self.plushies[0].value}!"
                 else:
-                    message += f" Got {format_list_with_and([str(p.value) for p in self.plushies])} plushies!"
+                    message += f" Got a {format_list_with_and([str(p.value) for p in self.plushies])}!"
             return message
         if self.result == ResultReport.Loss:
             return f"Lost your gym battle against {badge_info[self.badge]['leader']} of the {badge_info[self.badge]['city']} Gym"
