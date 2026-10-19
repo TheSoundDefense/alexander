@@ -2,8 +2,10 @@ from interactions import Embed, File
 from io import BytesIO
 from json import dumps
 
+from coreclasses.Action import PlayerAction
 from coreclasses.GameState import GameState
 from coreclasses.Player import BasePlayer, CurrentPlayer
+from enums.actions import ActionType
 from enums.messages import ReturnField
 from utils.registry import PlayerRegistry
 
@@ -54,4 +56,20 @@ def get_user_json(userid: str, current: bool = False) -> dict:
     playerJsonFile = File(file=playerJson, file_name=f"{player.playerName}.json")
 
     return_fields = {ReturnField.File: playerJsonFile}
+    return return_fields
+
+def get_all_challenges() -> dict:
+    # Get player registry
+    playerRegistry = PlayerRegistry.load()
+    challenges = []
+    for discordId, registryEntry in playerRegistry:
+        player = BasePlayer.load(discordId)
+        history = player.readActionHistory()
+        for action in history:
+            if ActionType(action.actionType) != ActionType.CompletedChallenge:
+                continue
+            actionstring = f"{player.playerName} turn {action.turn}: {action.displayString}"
+            challenges.append(actionstring)
+    message = '\n'.join(challenges)
+    return_fields = {ReturnField.Message: message}
     return return_fields

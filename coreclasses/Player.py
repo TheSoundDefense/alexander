@@ -1004,8 +1004,8 @@ class BasePlayer:
             if os.path.isfile(filePath):
                 with open(filePath, "r", encoding="utf-8") as f:
                     actionHistoryJson = json.load(f)
-        actionHistory = [PlayerAction.fromJson(a) for a in actionHistoryJson]
-        return actionHistory
+                actionHistory = [PlayerAction.fromJson(a) for a in actionHistoryJson]
+                return actionHistory
 
     def toJson(self) -> dict:
         jsonObj = {}
