@@ -13,7 +13,8 @@ from commands.battle_management import (battle_backend, respond_backend, cancel_
                                         report_results_backend, close_rated_signups_backend, leader_rated_input_backend,
                                         trainers4autocomplete, mybattles4autocomplete, reset_rated_signups_backend)
 from commands.catch import (catch_backend, catch_confirmed, catch_select_slot, catch_select_specialization, catch_status_backend,
-                            catchablepokemon4autocomplete, catchesinprogress4autocomplete, pokeballs4autocomplete)
+                            catchablepokemon4autocomplete, catchesinprogress4autocomplete, pokeballs4autocomplete,
+                            catch_evolution_selected, catch_evo_levels_selected)
 from commands.challenge import (challenge_backend, complete_gym_challenge_backend, gymchallengers4autocomplete,
                                 plushies4autocomplete, challenge_confirmed)
 from commands.craft import craft_backend, available_crafts4autocomplete, mats_in_this_craft4autocomplete
@@ -1271,11 +1272,12 @@ async def investigate_remove_item_callback(ctx: ComponentContext, normalizedItem
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def catch_command(ctx: SlashContext, pokemon: str, ball: str):
-    await ctx.defer(ephemeral=True)
-
+    # Don't defer until after the function returns.
     return_fields = catch_backend(userid=str(ctx.author_id),
                                   pokemon=pokemon,
                                   ball=ball)
+    if ReturnField.Modal not in return_fields:
+        await ctx.defer(ephemeral=True)
 
     await process_return_fields(ctx, return_fields)
 
@@ -1290,6 +1292,31 @@ async def catch_callback(ctx: ComponentContext, normalizedPokemon: str, normaliz
     return_fields = catch_confirmed(userid=str(ctx.author_id),
                                     pokemon=pokemon,
                                     ball=ball)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_button_callback("catchevolution")
+async def catch_evolution_callback(ctx: ComponentContext, evolution: str):
+    # Do not defer immediately, as modals don't work well with deferring.
+    evoSpecies = evolution.replace("_","-")
+    return_fields = catch_evolution_selected(userid=str(ctx.author_id),
+                                             evolution=evoSpecies)
+    # Now determine if we defer.
+    if ReturnField.Modal not in return_fields:
+        await ctx.defer(edit_origin=True)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_modal_callback("catchevolevels")
+async def catch_evo_modal_callback(ctx: ModalContext, evolevel1: str, evolevel2: str = ""):
+    evoLevels = [int(evolevel1)]
+    if evolevel2:
+        evoLevels.append(int(evolevel2))
+
+    return_fields = catch_evo_levels_selected(userid=str(ctx.author_id),
+                                              evoLevels=evoLevels)
 
     await process_return_fields(ctx, return_fields)
 
