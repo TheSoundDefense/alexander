@@ -13,7 +13,7 @@ from enums.items import Badge, Plushie, Shop, VoucherType
 from enums.pokemon import EnergyType, PkmnRegStatus
 from enums.player import Currency, BreakPromotionReq
 from enums.task import TaskType, TaskDifficulty
-from enums.world import Terrain
+from enums.world import Terrain, TransportationType
 from info.gyms import badge_info
 from info.pokemon import MoveNameMap
 from info.professions import breakTitle, aceBattles2Level, aceWins2Level
@@ -1940,12 +1940,18 @@ class TransitAction(PlayerAction):
     def __init__(self,
                  turn: int,
                  destination: str,
-                 taxi: bool,
+                 transportation: TransportationType = None,
+                 taxi: bool = None,  # This is how things were done before
                  actionId: str = None):
         super().__init__(turn, actionId)
+        if taxi:
+            transportation = TransportationType.DodrioTaxi
+        elif taxi == False:
+            transportation = TransportationType.Ferry
         self.destination = destination
-        self.taxi = taxi
+        self.transportation = transportation
         self.actionType = ActionType.Transit
+
 
     @property
     def actionCost(self) -> int:
@@ -1965,9 +1971,12 @@ class TransitAction(PlayerAction):
 
     @property
     def displayString(self) -> str:
-        disp = "Took a ferry to "
-        if self.taxi:
-            disp = "Rode a Pokemon to "
+        if self.transportation == TransportationType.Ferry:
+            disp = "Took a ferry to "
+        elif self.transportation == TransportationType.DodrioTaxi:
+            disp = "Rode a Dodrio to "
+        elif self.transportation == TransportationType.Flyway:
+            disp = "Flew to "
         place = Tile.fromCoords(self.destination).getDisplayString()
         return disp + place
 
@@ -1979,19 +1988,16 @@ class TransitAction(PlayerAction):
         player.currentTile = Tile.fromCoords(self.destination)
 
         # Take away their money
-        if self.taxi:
+        if self.transportation == TransportationType.DodrioTaxi:
             player.currency[Currency.LeaguePoints] -= player.taxiPrice
-        else:
+        elif self.transportation == TransportationType.Ferry:
             player.currency[Currency.LeaguePoints] -= 400
 
         # Take away their movement
-        if player.movement > 0:
-            player.movement -= 1
-        else:
-            player.routeMovement -= 1
+        player.useAnyMovement(1)
 
         # If it's a taxi, record the ride in the player's file
-        if self.taxi:
+        if self.transportation == TransportationType.DodrioTaxi:
             player.taxisRidden += 1
 
     def toJson(self) -> dict:
@@ -1999,7 +2005,10 @@ class TransitAction(PlayerAction):
         jsonObj["actionType"] = self.actionType
         jsonObj["actionId"] = self.actionId
         jsonObj["destination"] = self.destination
-        jsonObj["taxi"] = self.taxi
+        if hasattr(self, 'taxi'):
+            jsonObj["taxi"] = self.taxi
+        else:
+            jsonObj["transportation"] = self.transportation.value
         jsonObj["turn"] = self.turn
         return jsonObj
 
@@ -2009,11 +2018,17 @@ class TransitAction(PlayerAction):
         if "actionId" in jsonObj:
             actionId = jsonObj["actionId"]
         destination = jsonObj["destination"]
-        taxi = jsonObj["taxi"]
+        if 'taxi' in jsonObj:
+            taxi = jsonObj["taxi"]
+            transportation = None
+        else:
+            transportation = TransportationType(jsonObj["transportation"])
+            taxi = None
         turn = jsonObj["turn"]
         return cls(actionId=actionId,
                    destination=destination,
                    taxi=taxi,
+                   transportation=transportation,
                    turn=turn)
 
 # Investigate
