@@ -248,8 +248,6 @@ def populateShops():
             continue
         if any(pokemon in name for pokemon in mythicals):
             continue
-        if any(pokemon in name for pokemon in ultraBeasts):
-            continue
         if any(card in name for card in basic_ex_cards):
             continue
         if 'Mega ' in name:

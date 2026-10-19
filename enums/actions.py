@@ -36,3 +36,4 @@ class ActionType(StrEnum):
     DeleteMove = "Delete Move"
     Daycare = "Daycare"
     Haul = "Haul"
+    RefundGimmick = "Refund Gimmick Cards"

@@ -145,6 +145,8 @@ class PlayerAction(ABC):
             return DaycareAction.fromJson(jsonObj)
         if actionType == ActionType.Haul:
             return HaulAction.fromJson(jsonObj)
+        if actionType == ActionType.RefundGimmick:
+            return RefundGimmickAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -3310,4 +3312,61 @@ class HaulAction(PlayerAction):
                    professionAction=professionAction,
                    success=success,
                    resolved=resolved,
+                   actionId=actionId)
+
+
+# Refund Gimmick Cards
+
+class RefundGimmickAction(PlayerAction):
+    def __init__(self,
+                 cards: list[str],
+                 turn: int,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.cards = cards
+        self.actionType = ActionType.RefundGimmick
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 1
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        return (f"Traded in {format_list_with_and(self.cards)} for a booster pack")
+
+    def updatePlayer(self, player):
+        for card in self.cards:
+            cardObj = Item(name='trading-card', quantity=1, card=card)
+            player.removeItem(cardObj)
+        player.addItem(Item(name='booster-pack', quantity=1))
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["cards"] = self.cards
+        jsonObj["actionId"] = self.actionId
+        jsonObj["turn"] = self.turn
+        jsonObj["actionType"] = self.actionType
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
+        cards = jsonObj["cards"]
+        turn = jsonObj["turn"]
+        return cls(cards=cards,
+                   turn=turn,
                    actionId=actionId)
