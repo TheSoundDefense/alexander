@@ -123,7 +123,9 @@ UniqueCatches = {
                    "The canine eventually gives you a curt nod, and bounds off, looking back to see if you follow.\n\n"
                    "You don't know what test you were just given, but somehow, you passed. You have been given the blessing of this creature, and everything it represents.\n\n"
                    "You, and you alone, may `/catch` Zygarde."),
-    "nihilego": ("As you search the Mirror Zone, a strange, white creature floats across the edge of your vision.\n\n"
+    "nihilego": ("As you search the Mirror Zone, "
+                 "\u0258\u027f\u03c5\u0248\u0252\u0258\u027f\u0254 \u0258\u0248i\u029cw ,\u0258\u03f1n\u0252\u027f\u0248\u01a8 \u0252"
+                 " floats across the edge of your vision.\n\n"
                  "Taking a closer look, you spot something resembling a flying jellyfish, with stars adorning its translucent cranium. The creature seems vaguely dangerous, somewhat curious - but more than anything else, it feels _wrong_.\n\n"
                  "Something about this creature, though you aren't sure what, tells you that it is not of this world.\n\n"
                  "You don't have long to study it before it begins spinning in place, and in a flash of light, the creature vanishes - though not entirely. As your eyes adjust to the Refractions, you can see a faint trail of energy in the air. Should you dare to follow it, you know what awaits you at the end.\n\n"
