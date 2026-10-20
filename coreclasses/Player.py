@@ -772,9 +772,9 @@ class BasePlayer:
         else:
             advanceds2nextRank = '/' + str([k for k, v in labAdvancedTasks2Level.items() if v == labLevel+1][0])
         tasks_completed = f"**[B]** {', '.join(self.basicTasksCompleted)}"
-        if self.basicTasksCompleted:
+        if self.intermediateTasksCompleted:
             tasks_completed += f" **[I]** {', '.join(self.intermediateTasksCompleted)}"
-        if self.basicTasksCompleted:
+        if self.advancedTasksCompleted:
             tasks_completed += f" **[A]** {', '.join(self.advancedTasksCompleted)}"
         labAssistant_string = (f"Rank {labLevel} - {lab}\n"
                                f"Basic tasks: {basic}{basics2nextRank}\n"
