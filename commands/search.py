@@ -120,10 +120,6 @@ def getBonuses(userid: str):
     return bonusPoints
 
 def search_backend(userid: str, freeAction: bool):
-    ok, err = search_checks(userid, freeAction)
-    if not ok:
-        return error_embed(err)
-
     # Look for an unresolved SearchAction. If one exists, send out the
     # buttons again.
     basePlayer = BasePlayer.load(userid)
