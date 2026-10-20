@@ -142,7 +142,7 @@
         },
         {
             "pokemon": "gyarados",
-            "chance": 0.025
+            "chance": 0.1083
         },
         {
             "pokemon": "wailord",

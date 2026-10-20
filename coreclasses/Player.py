@@ -57,6 +57,7 @@ class BasePlayer:
                  start: Start,
                  currentTile: Tile,
                  types: list[EnergyType],
+                 showdownName: str = "",
                  level: int = 5,
                  pokemonLevel: int = 5,
                  movement: int = 6,
@@ -160,6 +161,7 @@ class BasePlayer:
         self.discordId = discordId
         self.discordName = discordName
         self.playerName = playerName
+        self.showdownName = showdownName
         self.start = start
         self.currentTile = currentTile
         self.types = types
@@ -677,8 +679,10 @@ class BasePlayer:
 
     def generateBattleCard(self) -> Embed:
         location = self.currentTile.getDisplayString()
+        showdown_string = f"Showdown: {self.showdownName}\n\n" if self.showdownName else ""
 
-        descriptionString = (f"Bond Level {self.pokemonLevel}\n"
+        descriptionString = (f"{showdown_string}"
+                             f"Bond Level {self.pokemonLevel}\n"
                              f"{location} - Win/Loss: {self.totalWins}/{self.totalLosses}")
 
         # Create a string for listing available held items (including consumables iff they've been consumed)
@@ -1037,6 +1041,7 @@ class BasePlayer:
         jsonObj["discordId"] = self.discordId
         jsonObj["discordName"] = self.discordName
         jsonObj["playerName"] = self.playerName
+        jsonObj["showdownName"] = self.showdownName
         jsonObj["start"] = self.start.value
         jsonObj["currentTile"] = self.currentTile.getCoordsString()
         jsonObj["types"] = [t.value for t in self.types]
@@ -1166,6 +1171,7 @@ class BasePlayer:
         discordId = jsonObj["discordId"]
         discordName = jsonObj["discordName"]
         playerName = jsonObj["playerName"]
+        showdownName = jsonObj.get("showdownName", "")
         start = Start(jsonObj["start"])
         currentTile = Tile.fromCoords(jsonObj["currentTile"])
         types = [EnergyType(t) for t in jsonObj["types"]]
@@ -1292,6 +1298,7 @@ class BasePlayer:
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
+                   showdownName=showdownName,
                    start=start,
                    currentTile=currentTile,
                    types=types,
