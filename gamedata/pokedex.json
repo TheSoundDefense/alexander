@@ -45670,7 +45670,7 @@
                 "move_learn_method": "evolution"
             },
             {
-                "name": " seed-bomb",
+                "name": "seed-bomb",
                 "level_learned_at": 1,
                 "move_learn_method": "remember"
             },
@@ -46127,7 +46127,7 @@
                 "move_learn_method": "evolution"
             },
             {
-                "name": " seed-bomb",
+                "name": "seed-bomb",
                 "level_learned_at": 1,
                 "move_learn_method": "remember"
             },
