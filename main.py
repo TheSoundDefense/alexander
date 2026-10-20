@@ -2171,12 +2171,22 @@ async def create_survey_search_task(ctx: SlashContext, survey_or_search:str, tas
 @slash_option(name="type5", description="Specify a type of pokemon trainers can turn in to complete this quest",
               opt_type=OptionType.STRING, required=False,
               choices=[SlashCommandChoice(name=str(t.value), value=t.name) for t in EnergyType])
+@slash_option(name="force_one_of_each_type", description="Force players to specifically submit one Pokemon "
+                                                          "of each of the listed types",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes, they need one Pokemon of each type", value="yes"),
+                       SlashCommandChoice(name="No, anything's fine as long as the Pokemon are all of the right types", value="no")])
 @check(is_admin())
 @command_handler
 async def create_catch_task(ctx: SlashContext, task_id: str, turn_available: int, difficulty: str, quantity: int,
-                            type1: str, instructions: str = None,
+                            type1: str, instructions: str = None, force_one_of_each_type: str = "no",
                             type2: str = None, type3: str = None, type4: str = None, type5: str = None):
     await ctx.defer(ephemeral=True)
+
+    if force_one_of_each_type == "yes":
+        force_one_of_each_type = True
+    else:
+        force_one_of_each_type = False
 
     return_fields = create_catch_task_backend(taskId=task_id,
                                               turn_available=turn_available,
@@ -2187,7 +2197,8 @@ async def create_catch_task(ctx: SlashContext, task_id: str, turn_available: int
                                               type2=EnergyType(type2) if type2 else None,
                                               type3=EnergyType(type3) if type3 else None,
                                               type4=EnergyType(type4) if type4 else None,
-                                              type5=EnergyType(type5) if type5 else None)
+                                              type5=EnergyType(type5) if type5 else None,
+                                              oneOfEachType=force_one_of_each_type)
 
     await process_return_fields(ctx, return_fields)
 
