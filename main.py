@@ -8,7 +8,8 @@ from commands.register import register_backend, finalize_registration, cancel_re
 from commands.card import trainer_card_backend
 from commands.shopping import shop_backend, shopInventory4autocomplete
 from commands.user_updates import (nickname_backend, sprite_override_backend, my_actions_backend, players_backend,
-                                   change_portrait_backend, party4autocomplete, currentparty4autocomplete, currentpokemon4autocomplete)
+                                   change_portrait_backend, party4autocomplete, currentparty4autocomplete, currentpokemon4autocomplete,
+                                   showdown_name_backend)
 from commands.battle_management import (battle_backend, respond_backend, cancel_backend, cancel_rated_backend,
                                         report_results_backend, close_rated_signups_backend, leader_rated_input_backend,
                                         trainers4autocomplete, mybattles4autocomplete, reset_rated_signups_backend)
@@ -568,6 +569,24 @@ async def challenge_history(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
 
     return_fields = get_all_challenges()
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""showdown_name"""
+
+
+@dtd.subcommand(sub_cmd_name="showdown_name",
+                sub_cmd_description="Specify your username on Showdown.")
+@slash_option(name="username", description="What is your Showdown username?",
+              opt_type=OptionType.STRING, required=True)
+@command_handler
+async def showdown_command(ctx: SlashContext, username):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = showdown_name_backend(userid=str(ctx.author_id),
+                                          showdownName=username)
 
     await process_return_fields(ctx, return_fields)
 

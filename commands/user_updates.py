@@ -46,6 +46,18 @@ def nickname_backend(userid, pokemon_id, new_name) -> dict:
     }
 
 
+def showdown_name_backend(userid, showdownName) -> dict:
+    ok, errMessage = game_end_check()
+    if not ok:
+        return error_embed(errMessage)
+    player = BasePlayer.load(userid)
+    player.showdownName = showdownName
+    player.save()
+
+    message = f"Your Showdown user name has been set to {showdownName}."
+    return {ReturnField.Message: message}
+
+
 def sprite_override_backend(userid, pokemon_id, image_url) -> dict:
     ok, errMessage = game_end_check()
     if not ok:
@@ -117,12 +129,16 @@ def my_actions_backend(userid):
 
 
 def players_backend():
+    def getPlayerString(player: BasePlayer) -> str:
+        showdownStr = f" | SD: {player.showdownName}" if player.showdownName else ""
+        return f"**{player.playerName}** | {player.discordName}{showdownStr}"
+    
     ok, errMessage = game_end_check()
     if not ok:
         return error_embed(errMessage)
     registry = PlayerRegistry.load()
     players = [BasePlayer.load(user[0]) for user in registry]
-    players_string = '\n'.join([f"**{p.playerName}** | {p.discordName}" for p in players])
+    players_string = '\n'.join([getPlayerString(p) for p in players])
     description = ''
     if players_string:
         description = '**__All players__:**\n' + players_string
