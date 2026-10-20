@@ -3339,7 +3339,7 @@ class RefundGimmickAction(PlayerAction):
 
     @property
     def professionActionCost(self) -> int:
-        return 1
+        return 0
 
     @property
     def skippable(self) -> bool:
