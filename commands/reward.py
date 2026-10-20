@@ -89,7 +89,7 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
 
     # Create the prize pokemon
     pokemonObj = None
-    if pokemon:
+    if not wantsInfo:
         pokemonObj = Pokemon.createNewCatch(species=pokemon,
                                             level=currentPlayer.level,
                                             trainerName=player.playerName,
@@ -105,7 +105,7 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
             return error_embed("The player's gone too far forward in time! If you want to change their prize, "
                                "they'll need to undo all the actions they've taken since you gave them their "
                                "prize pokemon.")
-        oldAction[0].pokemon = pokemonObj if not wantsInfo else ''
+        oldAction[0].pokemon = pokemonObj if not wantsInfo else None
     else:
         newAction = RewardPokemonAction(turn=gamestate.turn,
                                         pokemon=pokemonObj,
