@@ -581,7 +581,7 @@ def haul_confirmed(userid: str, coords: str, profession: bool):
                         description=gmDesc)
         gmEmbed.set_thumbnail("https://mir-s3-cdn-cf.behance.net/projects/404/dc7322202702517.Y3JvcCwyNDgwLDE5MzksMCww.jpg")
         gmMessage = PlayerMessage(playerEmbeds=[gmEmbed])
-        return_fields[ReturnField.LeaderMessages] = [gmMessage]
+        return_fields[ReturnField.AdminMessages] = [gmMessage]
 
     return return_fields
 
