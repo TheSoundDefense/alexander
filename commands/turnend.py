@@ -197,7 +197,17 @@ def endturn_confirmed():
                            "Emerald Bugle has only this to say;\n\n"
                            "Good luck! You're going to need it!*")
         elif gamestate.turn == 7:
-            description = "FISHING UPDATE"
+            description = ("**Celebrity Fishing Event Facing Legal Action**\n\n"
+                           "Local celebrity T. Hunt is facing legal action after a lawsuit was filed in "
+                           "Laurum jurisdiction after a fishing contest went awry.)\n\n"
+                           "Reporters from the Emerald Bugle spoke to the victim in question. He had this to say;\n\n"
+                           "\"it was horrible... so many gyarados... why didn't they attack anyone else...\"\n\n"
+                           "Unfortunately for the safety of the contest's other participants, our local victim "
+                           "has been airlifted to hospital, and will no longer be able to attract "
+                           "all Gyarados attacks to himself.\n\n"
+                           "**Edit:**\n\n"
+                           "The Emerald Bugle would like to apologise for "
+                           "calling the timely rescue of Bruce 'unfortunate'.")
         elif gamestate.turn == 8:
             description = ("FISHING UPDATE"
                            "\n\n------------------------------------------------------------\n\n"
