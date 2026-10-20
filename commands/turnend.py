@@ -199,7 +199,7 @@ def endturn_confirmed():
         elif gamestate.turn == 7:
             description = ("**Celebrity Fishing Event Facing Legal Action**\n\n"
                            "Local celebrity T. Hunt is facing legal action after a lawsuit was filed in "
-                           "Laurum jurisdiction after a fishing contest went awry.)\n\n"
+                           "Laurum jurisdiction after a fishing contest went awry.\n\n"
                            "Reporters from the Emerald Bugle spoke to the victim in question. He had this to say;\n\n"
                            "\"it was horrible... so many gyarados... why didn't they attack anyone else...\"\n\n"
                            "Unfortunately for the safety of the contest's other participants, our local victim "
