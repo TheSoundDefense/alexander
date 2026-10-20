@@ -233,8 +233,9 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
                             f"you that pokemon. If the pokemon is from a 2nd type specialization, make sure "
                             f"that specialization is locked in or else {leaderName} won't be able to give you "
                             f"that pokemon.\n"
-                            f"If none of the pokemon on offer interest you, you may instead ask the gym leader for "
-                            f"the location of any pokemon and they will tell you what tile it can be found on.")
+                            f"If none of the pokemon on offer interest you, you may instead ask the Gym Leader for "
+                            f"the location of any pokemon within their three specializations "
+                            f"and they will tell you what tile it can be found on.")
         if professionPrize:
             prizesString += (f"\n\nOh my, and you also get *another* reward for making it to level 2 "
                              f"in a profession for the first time! You can pick any pokemon from the "
