@@ -771,10 +771,16 @@ class BasePlayer:
             advanceds2nextRank = ''
         else:
             advanceds2nextRank = '/' + str([k for k, v in labAdvancedTasks2Level.items() if v == labLevel+1][0])
+        tasks_completed = f"**[B]** {', '.join(self.basicTasksCompleted)}"
+        if self.basicTasksCompleted:
+            tasks_completed += f" **[I]** {', '.join(self.intermediateTasksCompleted)}"
+        if self.basicTasksCompleted:
+            tasks_completed += f" **[A]** {', '.join(self.advancedTasksCompleted)}"
         labAssistant_string = (f"Rank {labLevel} - {lab}\n"
                                f"Basic tasks: {basic}{basics2nextRank}\n"
                                f"Intermediate tasks: {med}{meds2nextRank}\n"
-                               f"Advanced tasks: {advanced}{advanceds2nextRank}")
+                               f"Advanced tasks: {advanced}{advanceds2nextRank}\n"
+                               f"Tasks: {tasks_completed}")
 
         # Create string for Gym Trainer info
         gymTrainer_string = (f"Rank {gymLevel} - {gym}\n" + f"Challenges: {self.challengeCount}\n"
@@ -830,11 +836,11 @@ class BasePlayer:
             title=f"{title} {self.playerName}",
             description=f"{location} - Win/Loss: {self.totalWins}/{self.totalLosses}",
             color=CardType.Profession)
-        trainer_embed.add_field(name='Lab Assistant', value=labAssistant_string+' ', inline=True)
         trainer_embed.add_field(name='Explorer', value=explorer_string+' ', inline=True)
+        trainer_embed.add_field(name='Ace Trainer', value=aceTrainer_string+' ', inline=True)
         trainer_embed.add_field(name='Team Break', value=teamBreak_string+' ', inline=True)
         trainer_embed.add_field(name='Gym Trainer', value=gymTrainer_string+' ', inline=True)
-        trainer_embed.add_field(name='Ace Trainer', value=aceTrainer_string+' ', inline=True)
+        trainer_embed.add_field(name='Lab Assistant', value=labAssistant_string+' ', inline=True)
 
         if self.portrait_url:
             trainer_embed.set_thumbnail(self.portrait_url)
