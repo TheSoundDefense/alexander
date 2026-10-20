@@ -1402,7 +1402,8 @@ class CompletedChallengeAction(PlayerAction):
         turn = jsonObj["turn"]
         plushies = []
         if 'plushies' in jsonObj:
-            plushies = [Plushie(p) for p in jsonObj["plushies"]]
+            plushies = [(Plushie.Treecko if p == "Treeko Plushie" else Plushie(p))
+                        for p in jsonObj["plushies"]]
         return cls(actionId=actionId,
                    badge=badge,
                    result=result,
