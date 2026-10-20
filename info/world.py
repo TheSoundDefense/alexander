@@ -141,7 +141,9 @@ UniqueCatches = {
                  ", the creature vanishes - though not entirely. As your eyes adjust to the Refractions, you can see a faint trail of energy in the air. Should you dare to follow it, you know what "
                  ".bn\u0258 \u0258\u029c\u0248 \u0248\u0252 \u03c5o\u03b3 \u01a8\u0248i\u0252w\u0252"
                  "\n\n"
-                 "You, and you alone, may `/catch` Nihilego."),
+                 "You, and you alone, may `/catch` "
+                 "o\u03f1\u0258li\u029ci\u0418"
+                 "."),
     "brute-bonnet": ("As you venture deeper into the Hollow World, the walls slowly turn green with thick, heavy moss. You reach out to touch it, but the feel of it under your fingers causes your hand to recoil. It's almost as if the moss was feeling you in return.\n\n"
                      "Soon, the moss spreads to cover the ceiling, and after that, the floor. As you step carefully, feeling the moss squish under your feet, the cave opens up into a large, green chamber. Moss covers every surface, with plentiful mushrooms dotting the points where the floor and wall meet.\n\n"
                      "In the center sits a Pokemon, looking like a more monstrous version of an Amoongus. The symbol on its parasol-like head, and its shield-like hands, clearly resembles a Poke Ball. You don't have time to appreciate the moss hanging from its head before it spots you, diving into the moss and out of sight.\n\n"
