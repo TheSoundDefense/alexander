@@ -1,4 +1,5 @@
 from interactions import Embed
+from itertools import permutations
 
 from coreclasses.Action import TaskAction
 from coreclasses.GameState import GameState
@@ -13,6 +14,7 @@ from enums.task import TaskType, TaskDifficulty
 from enums.world import Terrain
 from info.world import MovementCostMap
 from utils.action_guards import execute_single_player_checks, ActionGuard
+from utils.compare import matchFound
 from utils.message_utils import error_embed, ReturnField, PlayerMessage, format_list_with_and, unreachable_code_embed, \
     clean_and_split
 
@@ -81,6 +83,22 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
                 return error_embed(f"{pokemon.displayName} isn't any of the accepted types! Please submit "
                                    f"only pokemon of the following types: {format_list_with_and(task.types)}")
 
+        # If it's enforced that it has to be one pokemon of each type requested, enforce that
+        if task.oneOfEachType:
+            oneOfEachTypeSatisfied = False
+            for typesPerm in permutations(task.types):
+                matches = 0
+                for i, type in enumerate(typesPerm):
+                    if type in toRemove[i].types:
+                        matches += 1
+                if matches == len(task.types):
+                    oneOfEachTypeSatisfied = True
+                    break
+            if not oneOfEachTypeSatisfied:
+                return error_embed(f"Please make sure to bring one Pokemon of each of the following types: "
+                                   f"{format_list_with_and(task.types)}.\n"
+                                   f"If you think you are seeing this message in "
+                                   f"error, please contact the bot dev team.")
         # Make sure the player doesn't give away every Pokemon in their party.
         remainingMons = [p for p in currentPlayer.battleParty
                          if p.id not in pokemonList]
@@ -216,21 +234,28 @@ def create_survey_search_task_backend(surveySearch: TaskType, taskId: str, turn_
 
 
 def create_catch_task_backend(taskId: str, turn_available: int, difficulty: TaskDifficulty, quantity: int,
-                              type1: EnergyType, instructions: str = None,
+                              type1: EnergyType, instructions: str = None, oneOfEachType: bool = False,
                               type2: EnergyType = None, type3: EnergyType = None,
                               type4: EnergyType = None, type5: EnergyType = None):
+    types = [type for type in [type1, type2, type3, type4, type5] if type]
 
     # Make sure the ID isn't taken
     activeTasks = ActiveTasks.load()
     if taskId in [task.taskId for task in activeTasks.tasks]:
         return error_embed(f"A task with the ID {taskId} already exists! Please choose a different ID.")
 
+    # If one of each type, make sure the quantity matches the number of types
+    if quantity != len(types):
+        return error_embed(f"You asked for the task to require one of each type, but you asked for {quantity} "
+                           f"Pokemon and {len(types)} types.")
+
     # Create the task
     task = CatchTask(taskId=taskId,
                      instructions=instructions,
                      turnAvailable=turn_available,
                      difficulty=difficulty,
-                     types=[type for type in [type1, type2, type3, type4, type5] if type],
+                     oneOfEachType=oneOfEachType,
+                     types=types,
                      quantity=quantity)
     task.save()
 

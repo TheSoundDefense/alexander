@@ -143,6 +143,8 @@ class Task(ABC):
             data["quantity"] = jsonObj["quantity"]
         if 'items' in jsonObj:
             data["items"] = [Item.fromJson(item) for item in jsonObj["items"]]
+        if 'oneOfEachType' in jsonObj:
+            data["oneOfEachType"] = jsonObj["oneOfEachType"]
 
         if cls is Task:
             if not taskType or taskType not in cls._registry:
@@ -252,10 +254,12 @@ class CatchTask(Task):
                  types: list[EnergyType],
                  quantity: int,
                  instructions: str = None,
+                 oneOfEachType: bool = False,
                  taskId: str = None):
         super().__init__(turnAvailable, difficulty, taskId, instructions)
         self.types = types
         self.quantity = quantity
+        self.oneOfEachType = oneOfEachType
         if self.instructions == None:
             self.instructions = self.autoInstructions
 
@@ -269,8 +273,12 @@ class CatchTask(Task):
         if len(self.types) == 1:
             msg += f"Please catch & submit {self.quantity} {self.types[0].name}-type Pokemon"
         else:
-            msg += (f"Please catch & submit {self.quantity} pokemon spread as you like among any of the "
-                    f"following types {', '.join([t.name + '-' for t in self.types[:-1]])} or {self.types[-1].name}.")
+            if self.oneOfEachType:
+                msg += (f"Please catch and submit 1 Pokemon each of the following types: "
+                        f"{', '.join([t.name + '-' for t in self.types[:-1]])} and {self.types[-1].name}.")
+            else:
+                msg += (f"Please catch & submit {self.quantity} pokemon spread as you like among any of the "
+                        f"following types {', '.join([t.name + '-' for t in self.types[:-1]])} or {self.types[-1].name}.")
         return msg
 
     def checkCompletion(self, player) -> bool:
@@ -288,13 +296,19 @@ class CatchTask(Task):
         if len(self.types) == 1:
             inst = f"Catch & submit {self.quantity} {self.types[0].name}-type Pokemon"
         else:
-            inst = f"Catch & submit {self.quantity} {', '.join([t.name + '-' for t in self.types[:-1]])} or {self.types[-1].name}-type Pokemon"
+            if self.oneOfEachType:
+                inst = (f"Catch & submit 1 each of {', '.join([t.name + '-' for t in self.types[:-1]])} "
+                        f"and {self.types[-1].name}-type Pokemon")
+            else:
+                inst = (f"Catch & submit {self.quantity} {', '.join([t.name + '-' for t in self.types[:-1]])} "
+                        f"or {self.types[-1].name}-type Pokemon")
         return inst
 
     def toJson(self) -> dict:
         jsonObj = super().toJson()
         jsonObj["types"] = [type.value for type in self.types]
         jsonObj["quantity"] = self.quantity
+        jsonObj["oneOfEachType"] = self.oneOfEachType
         return jsonObj
 
 
