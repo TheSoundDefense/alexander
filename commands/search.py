@@ -131,6 +131,10 @@ def search_backend(userid: str, freeAction: bool):
         if isinstance(action, SearchAction) and not action.resolved:
             return search_create_buttons(action.foundItems, action.actionId)
 
+    ok, err = search_checks(userid, freeAction)
+    if not ok:
+        return error_embed(err)
+
     searchCoords = CurrentPlayer.load(userid).currentTile.getCoordsString()
     normalizedCoords = searchCoords.replace(",","__").replace("-","_")
 
