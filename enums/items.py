@@ -50,7 +50,7 @@ class Plushie(StrEnum):
     Chikorita = "Chikorita Plushie"
     Totodile = "Totodile Plushie"
     Cyndaquil = "Cyndaquil Plushie"
-    Treeko = "Treeko Plushie"
+    Treecko = "Treecko Plushie"
     Mudkip = "Mudkip Plushie"
     Torchic = "Torchic Plushie"
     Turtwig = "Turtwig Plushie"

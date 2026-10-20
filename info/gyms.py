@@ -95,7 +95,7 @@ plushie_dict = {
     },
     Badge.Antonio:{
         'plushie1': {
-            'plushie': Plushie.Treeko,
+            'plushie': Plushie.Treecko,
             'achievement': "KOed a gym pokemon that had an offensive type advantage"},
         'plushie2': {
             'plushie': Plushie.Totodile,
