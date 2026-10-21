@@ -397,7 +397,7 @@ class CraftTask(Task):
             ownedItem = player.getItem(item.name)
             if not ownedItem:
                 return False
-            if ownedItem.quantity < item.quantity:
+            if ownedItem.quantity - ownedItem.untradeableQuantity < item.quantity:
                 return False
         return True
 
