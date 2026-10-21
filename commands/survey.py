@@ -618,10 +618,14 @@ def resolve_gyarados_backend(actionAndUser: str, success: bool):
                    f"You got 1 Trainer level{bondLevelMessage}, {action.wildPoints} "
                    f"Wild Points and {action.anglerCoins} Angler Coins.{recordString}")
     else:
+        bondLevelMessage = ", 1 Bond level" if action.professionAction else ""
         message = (f"You managed to calm the Gyarados enough to weigh it, but it made a mess out of everything, "
                    f"scale included. You're pretty sure that monster of a fish actually weighed weight more than "
                    f"{action.weight:.2f} kg! No choice but to fetch a new scale -- that Gyarados will just have to "
-                   f"be recorded at the weight you got.")
+                   f"be recorded at the weight you got.\n\n"
+                   f"You got 1 Trainer level{bondLevelMessage}, 0 "
+                   f"Wild Points and {action.anglerCoins//2} Angler Coins.{recordString}")
+
     playerMsg = Embed(title="And so the Gyarados' rage was quelled",
                       description=message,
                       color=CardType.Battle)
