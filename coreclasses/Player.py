@@ -1362,7 +1362,7 @@ class CurrentPlayer(BasePlayer):
     or have actions queued onto it.
     """
     @classmethod
-    def load(cls, discordId: str):
+    def load(cls, discordId: str) -> 'CurrentPlayer':
         """Obtain the CurrentPlayer based on the Discord ID.
         
         This function will attempt to find the player in the cache. If it
@@ -1378,7 +1378,7 @@ class CurrentPlayer(BasePlayer):
         return CurrentPlayer.fromBasePlayer(basePlayer)
 
     @classmethod
-    def fromBasePlayer(cls, basePlayer: BasePlayer):
+    def fromBasePlayer(cls, basePlayer: BasePlayer) -> 'CurrentPlayer':
         """Generate from the BasePlayer, bypassing the cache."""
         # Deep copy the base player object.
         currentPlayer = cls.fromJson(basePlayer.toJson())

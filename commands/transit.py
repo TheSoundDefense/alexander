@@ -47,7 +47,7 @@ def transit_backend(userid: str, destination: str):
                            f"destination from {currentPlayer.currentTile.getDisplayString()}.")
 
     # For flyways, make sure the player can fly
-    if transport == TransportationType.Flyway and not player.fly:
+    if transport == TransportationType.Flyway and not currentPlayer.fly:
         return error_embed("You can only use flyways if you have a Pokemon that can fly!")
 
     # Make sure the player has enough money
