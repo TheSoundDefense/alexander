@@ -29,6 +29,12 @@ class GameState:
         self.uniqueCatchesCaught: list[str] = []
         if "uniqueCatchesCaught" in jsonObj:
             self.uniqueCatchesCaught = jsonObj["uniqueCatchesCaught"]
+        self.newFlyways = {}
+        if "newFlyways" in jsonObj:
+            self.newFlyways = jsonObj["newFlyways"]
+        self.newFerries = {}
+        if "newFerries" in jsonObj:
+            self.newFerries = jsonObj["newFerries"]
         self.taskMoneyAwarded = False
         if "taskMoneyAwarded" in jsonObj:
             self.taskMoneyAwarded = jsonObj["taskMoneyAwarded"]
@@ -139,6 +145,8 @@ class GameState:
         jsonObj["hiddenDiscoveries"] = self.hiddenDiscoveries.copy()
         jsonObj["uniqueCatchesFound"] = self.uniqueCatchesFound.copy()
         jsonObj["uniqueCatchesCaught"] = self.uniqueCatchesCaught.copy()
+        jsonObj["newFlyways"] = self.newFlyways.copy()
+        jsonObj["newFerries"] = self.newFerries.copy()
         jsonObj["taskMoneyAwarded"] = self.taskMoneyAwarded
         jsonObj["extraBikeRemoved"] = self.extraBikeRemoved
         return jsonObj

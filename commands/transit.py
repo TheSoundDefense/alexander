@@ -23,15 +23,14 @@ def transit_backend(userid: str, destination: str):
     if transport == TransportationType.DodrioTaxi:
         network = TaxiRoutes
         price = currentPlayer.taxiPrice
-        taxi = True
     elif transport == TransportationType.Flyway:
         network = Flyways
+        network.update(gamestate.newFlyways)
         price = 0
-        taxi = False
     elif transport == TransportationType.Ferry:
         network = Ferries
+        network.update(gamestate.newFerries)
         price = 400
-        taxi = False
     else:
         return unreachable_code_embed()
 
@@ -97,6 +96,7 @@ def transit_backend(userid: str, destination: str):
 
 def transit_destinations4autocomplete(userid):
     player = CurrentPlayer.load(userid)
+    gamestate = GameState.load()
     options = []
     currentCoords = player.currentTile.getCoordsString()
 
@@ -111,8 +111,10 @@ def transit_destinations4autocomplete(userid):
             options.append(option)
 
     # Add flyway routes
-    if currentCoords in Flyways:
-        for coords in Flyways[currentCoords]:
+    flywayRoutes = Flyways
+    flywayRoutes.update(gamestate.newFlyways)
+    if currentCoords in flywayRoutes:
+        for coords in flywayRoutes[currentCoords]:
             tile_title = Tile.fromCoords(coords).getDisplayString()
             option = {'name': f"{tile_title} - 0 LP by flyway",
                       'value': f"{coords}|{TransportationType.Flyway.value}",
@@ -120,8 +122,10 @@ def transit_destinations4autocomplete(userid):
             options.append(option)
 
     # Add ferry routes
-    if currentCoords in Ferries:
-        for coords in Ferries[currentCoords]:
+    ferryRoutes = Ferries
+    ferryRoutes.update(gamestate.newFerries)
+    if currentCoords in ferryRoutes:
+        for coords in ferryRoutes[currentCoords]:
             tile_title = Tile.fromCoords(coords).getDisplayString()
             option = {'name': f"{tile_title} - 400 LP by ferry",
                       'value': f"{coords}|{TransportationType.Ferry.value}",
