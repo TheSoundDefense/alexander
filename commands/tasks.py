@@ -116,7 +116,7 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
             else:
                 gamestate.newFlyways[task.tiles[0]] = [task.tiles[1]]
                 flywayCreated = True
-        if not (task.tiles[1] in gamestate.newFlyways and task.tiles[0] in gamestate.newFlyways[task.tiles[0]]):
+        if not (task.tiles[1] in gamestate.newFlyways and task.tiles[0] in gamestate.newFlyways[task.tiles[1]]):
             if task.tiles[1] in gamestate.newFlyways:
                 gamestate.newFlyways[task.tiles[1]].append(task.tiles[0])
             else:
@@ -130,7 +130,7 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
             else:
                 gamestate.newFerries[task.tiles[0]] = [task.tiles[1]]
                 ferryCreated = True
-        if not (task.tiles[1] in gamestate.newFerries and task.tiles[0] in gamestate.newFerries[task.tiles[0]]):
+        if not (task.tiles[1] in gamestate.newFerries and task.tiles[0] in gamestate.newFerries[task.tiles[1]]):
             if task.tiles[1] in gamestate.newFerries:
                 gamestate.newFerries[task.tiles[1]].append(task.tiles[0])
             else:
