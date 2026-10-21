@@ -6,7 +6,7 @@ from coreclasses.Action import PlayerAction
 from coreclasses.GameState import GameState
 from coreclasses.Player import BasePlayer, CurrentPlayer
 from enums.actions import ActionType
-from enums.messages import ReturnField
+from enums.messages import ReturnField, CardType
 from utils.registry import PlayerRegistry
 
 
@@ -72,4 +72,20 @@ def get_all_challenges() -> dict:
             challenges.append(actionstring)
     message = '\n'.join(challenges)
     return_fields = {ReturnField.Message: message}
+    return return_fields
+
+def commands_backend(commands: dict) -> dict:
+    embedsList = []
+    for commandGroupName in commands:
+        if commandGroupName == 'dtdadmin' or commandGroupName == 'dtdbot':
+            continue
+        commandsText = ""
+        for subcommandName in commands[commandGroupName]:
+            subcommand = commands[commandGroupName][subcommandName]
+            description = f"`/{commandGroupName} {subcommandName}`: {subcommand.sub_cmd_description}\n"
+            commandsText += description
+        embedsList.append(Embed(title=commandGroupName,
+                                description=commandsText,
+                                color=CardType.Trainer))
+    return_fields = {ReturnField.Embeds: embedsList}
     return return_fields

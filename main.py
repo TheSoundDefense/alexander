@@ -22,7 +22,7 @@ from commands.craft import craft_backend, available_crafts4autocomplete, mats_in
 from commands.daycare import daycare_backend
 from commands.evolve import evolve_backend, evolve_chosen_evolution
 from commands.heart_scale import heart_scale_backend, heartscalemoves4autocomplete
-from commands.informative import leaderboard_backend, get_user_json, get_all_challenges
+from commands.informative import leaderboard_backend, get_user_json, get_all_challenges, commands_backend
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lock_all_players_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
 from commands.move import move_backend, movedestinations4autocomplete
 from commands.inventory import inventory_display, mycards_backend
@@ -552,6 +552,21 @@ async def leaderboard(ctx: SlashContext):
     await ctx.defer(ephemeral=True)
 
     return_fields = leaderboard_backend()
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""commands"""
+
+
+@info.subcommand(sub_cmd_name="commands",
+                 sub_cmd_description="See all that Alexander can do!")
+@command_handler
+async def commands(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = commands_backend(ctx.bot.interaction_tree[0])
 
     await process_return_fields(ctx, return_fields)
 
