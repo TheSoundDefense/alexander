@@ -7,11 +7,12 @@ from coreclasses.Item import Item, ItemCatalog
 from coreclasses.Player import BasePlayer, CurrentPlayer
 from coreclasses.Pokemon import SpeciesMap
 from coreclasses.Task import Task, SurveyTask, SearchTask, CatchTask, CraftTask, ActiveTasks
-from coreclasses.Tile import WorldMap
+from coreclasses.Tile import WorldMap, Tile
 from enums.messages import CardType
 from enums.pokemon import EnergyType
 from enums.task import TaskType, TaskDifficulty
 from enums.world import Terrain
+from info.professions import explorerTitle
 from info.world import MovementCostMap
 from utils.action_guards import execute_single_player_checks, ActionGuard
 from utils.compare import matchFound
@@ -106,6 +107,36 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
             return error_embed("You can't hand in your entire battle party for a task! "
                                "You need to leave yourself with at least one Pokemon on hand.")
 
+    # Create a new transit route if relevant
+    flywayCreated = False
+    if hasattr(task, 'generateFlyway') and task.generateFlyway:
+        if not (task.tiles[0] in gamestate.newFlyways and task.tiles[1] in gamestate.newFlyways[task.tiles[0]]):
+            if task.tiles[0] in gamestate.newFlyways:
+                gamestate.newFlyways[task.tiles[0]].append(task.tiles[1])
+            else:
+                gamestate.newFlyways[task.tiles[0]] = [task.tiles[1]]
+                flywayCreated = True
+        if not (task.tiles[1] in gamestate.newFlyways and task.tiles[0] in gamestate.newFlyways[task.tiles[0]]):
+            if task.tiles[1] in gamestate.newFlyways:
+                gamestate.newFlyways[task.tiles[1]].append(task.tiles[0])
+            else:
+                gamestate.newFlyways[task.tiles[1]] = [task.tiles[0]]
+                flywayCreated = True
+    ferryCreated = False
+    if hasattr(task, 'generateFerry') and task.generateFerry:
+        if not (task.tiles[0] in gamestate.newFerries and task.tiles[1] in gamestate.newFerries[task.tiles[0]]):
+            if task.tiles[0] in gamestate.newFerries:
+                gamestate.newFerries[task.tiles[0]].append(task.tiles[1])
+            else:
+                gamestate.newFerries[task.tiles[0]] = [task.tiles[1]]
+                ferryCreated = True
+        if not (task.tiles[1] in gamestate.newFerries and task.tiles[0] in gamestate.newFerries[task.tiles[0]]):
+            if task.tiles[1] in gamestate.newFerries:
+                gamestate.newFerries[task.tiles[1]].append(task.tiles[0])
+            else:
+                gamestate.newFerries[task.tiles[1]] = [task.tiles[0]]
+                ferryCreated = True
+
     # Create a TaskAction and add it to the player's queue
     action = TaskAction(taskType=task.taskType,
                         taskId=task.taskId,
@@ -114,6 +145,8 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
                         turn=gamestate.turn)
     player.queueAction(action)
     player.save()
+    if flywayCreated or ferryCreated:
+        gamestate.save()
 
     # Create an embed to send back to the user
     basic = len(currentPlayer.basicTasksCompleted)
@@ -148,7 +181,33 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
                            "image.png?ex=6abbcfcb&is=6aba7e4b&hm=e7788a834457ce316740fd5d2fb1d17ed508b8f51baf"
                            "53e1148938635a63d242&=&format=webp&quality=lossless")
 
+    # Create an announcement if a new transit route has been created
+    if flywayCreated or ferryCreated:
+        if flywayCreated:
+            route_string = ("With the trail blazed, it's become clear that it's safe and convenient to fly between "
+                            "these two locations, and the Pokemon League has now approved it as an officially "
+                            "sanctioned flyway. ")
+        else:
+            route_string = ("With the information gathered, the Pokemon League has been able to establish a ferry "
+                            "between these two locations, expediting travel throughout the region! ")
+        ancmnt = Embed(title="New transit route established!",
+                       description=f"One of Laurum's finest explorers has been very busy getting the lay of the land "
+                                   f"between {Tile.fromCoords(task.tiles[0]).getDisplayString()} and "
+                                   f"{Tile.fromCoords(task.tiles[1]).getDisplayString()}. "
+                                   f"{route_string}\n\n"
+                                   f"So you all know who to thank, this discovery was made by none other than "
+                                   f"{explorerTitle[player.explorerLevel]} {player.playerName}! If you know "
+                                   f"this industrious trailblazer, don't forget to give them a hand -- and if you "
+                                   f"don't, be sure to think of them every time you use this new route.",
+                       color=CardType.Explorer)
+        ancmnt.set_thumbnail("https://media.discordapp.net/attachments/1457436938456928431/1562289533444169859/"
+                             "image.psd39.png?ex=6ad97302&is=6ad82182&hm=2f671b1954c228f7fe9d2d27c151befa97ef4a"
+                             "8123cf25d74b6f46b8510128c2&=&format=webp&quality=lossless&width=384&height=384")
+        announcementMessage = PlayerMessage(playerEmbeds=ancmnt)
+
     return_fields = {ReturnField.Embeds: resembed}
+    if flywayCreated or ferryCreated:
+        return_fields[ReturnField.Announcement] = [announcementMessage]
     return return_fields
 
 
@@ -157,7 +216,8 @@ def create_survey_search_task_backend(surveySearch: TaskType, taskId: str, turn_
                                       terrain1: str = '', terrain2: str = '', terrain3: str = '',
                                       min_move_cost: int = None, max_move_cost: int = None,
                                       specific_tile1: str = '', specific_tile2: str = '', specific_tile3: str = '',
-                                      specific_tile4: str = '', specific_tile5: str = ''):
+                                      specific_tile4: str = '', specific_tile5: str = '', oneAtEach: bool = False,
+                                      generateFlyway: bool = False, generateFerry: bool = False):
 
     # Make sure the ID isn't taken
     activeTasks = ActiveTasks.load()
@@ -205,6 +265,23 @@ def create_survey_search_task_backend(surveySearch: TaskType, taskId: str, turn_
     if not tiles:
         return error_embed("You didn't select any tiles.")
 
+    # If the player has to survey/search once in each place, make sure the number of tiles matches the # of actions
+    if oneAtEach:
+        if not quantity == len(tiles):
+            return error_embed(f"You asked for the players to go to {len(tiles)} different tiles and do {quantity} "
+                               f"actions. You also said they should do actions in each tile once.\n"
+                               f"To use the `oneAtEach` option, the number of tiles "
+                               f"and the number of actions should match.")
+
+    # If the player opted to make a new transit route, make sure there are just two tiles and oneAtEach == True
+    if generateFlyway or generateFerry:
+        if not len(tiles) == 2:
+            return error_embed(f"This task involves {len(tiles)} tiles. To have this task make a transit route, "
+                               f"it has to involve exactly 2 tiles (or get the bot teams to change this)")
+        if not oneAtEach:
+            return error_embed("To have this task establish a transit route, you must select the optional `oneAtEach` "
+                               "option. If you want this changed, please talk to the bot team.")
+
     # Create the task
     if surveySearch == TaskType.Survey:
         task = SurveyTask(taskId=taskId,
@@ -212,14 +289,20 @@ def create_survey_search_task_backend(surveySearch: TaskType, taskId: str, turn_
                           turnAvailable=turn_available,
                           difficulty=difficulty,
                           tiles=tiles,
-                          quantity=quantity)
+                          quantity=quantity,
+                          oneAtEach=oneAtEach,
+                          generateFlyway=generateFlyway,
+                          generateFerry=generateFerry)
     elif surveySearch == TaskType.Search:
         task = SearchTask(taskId=taskId,
                           instructions=instructions,
                           turnAvailable=turn_available,
                           difficulty=difficulty,
                           tiles=tiles,
-                          quantity=quantity)
+                          quantity=quantity,
+                          oneAtEach=oneAtEach,
+                          generateFlyway=generateFlyway,
+                          generateFerry=generateFerry)
     else:
         return unreachable_code_embed()
     task.save()

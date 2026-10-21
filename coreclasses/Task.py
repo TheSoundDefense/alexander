@@ -145,6 +145,12 @@ class Task(ABC):
             data["items"] = [Item.fromJson(item) for item in jsonObj["items"]]
         if 'oneOfEachType' in jsonObj:
             data["oneOfEachType"] = jsonObj["oneOfEachType"]
+        if 'oneAtEach' in jsonObj:
+            data["oneAtEach"] = jsonObj["oneAtEach"]
+        if 'generateFlyway' in jsonObj:
+            data["generateFlyway"] = jsonObj["generateFlyway"]
+        if 'generateFerry' in jsonObj:
+            data["generateFerry"] = jsonObj["generateFerry"]
 
         if cls is Task:
             if not taskType or taskType not in cls._registry:
@@ -164,10 +170,16 @@ class SurveyTask(Task):
                  tiles: list[str],
                  quantity: int,
                  instructions: str = None,
-                 taskId: str = None):
+                 taskId: str = None,
+                 oneAtEach: bool = False,
+                 generateFlyway: bool = False,
+                 generateFerry: bool = False):
         super().__init__(turnAvailable, difficulty, taskId, instructions)
         self.tiles = tiles
         self.quantity = quantity
+        self.oneAtEach = oneAtEach
+        self.generateFlyway = generateFlyway
+        self.generateFerry = generateFerry
         if self.instructions == None:
             self.instructions = self.autoInstructions
 
@@ -177,28 +189,45 @@ class SurveyTask(Task):
 
     @property
     def uncompleteableTaskConfirmation(self) -> str:
-        return (f"You cannot turn this task in yet. Please complete {self.quantity} "
-                f"{'survey' if self.quantity == 1 else 'surveys'} spread however you like among the following tiles: "
-                f"{format_list_with_and([WorldMap[tile].getDisplayString(spoilerProof=True) for tile in self.tiles])}")
+        if self.oneAtEach:
+            return (f"You cannot turn this task in yet. Please Survey each of the following tiles: "
+                    f"{format_list_with_and(self.tiles)}.")
+        else:
+            return (f"You cannot turn this task in yet. Please complete {self.quantity} "
+                    f"{'Survey' if self.quantity == 1 else 'Surveys'} spread however you like among the following tiles: "
+                    f"{format_list_with_and([WorldMap[tile].getDisplayString(spoilerProof=True) for tile in self.tiles])}")
 
     def checkCompletion(self, player) -> bool:
-        count = 0
-        for turn, tile in player.surveyHistory:
-            if tile in self.tiles and turn >= self.turnAvailable:
-                count += 1
-            if count >= self.quantity:
-                return True
-        return False
+        if self.oneAtEach:
+            for tile in self.tiles:
+                if not any(True for turn, surveyTile in player.surveyHistory
+                           if surveyTile == tile and turn >= self.turnAvailable):
+                    return False
+            return True
+        else:
+            count = 0
+            for turn, tile in player.surveyHistory:
+                if tile in self.tiles and turn >= self.turnAvailable:
+                    count += 1
+                if count >= self.quantity:
+                    return True
+            return False
 
     @property
     def autoInstructions(self) -> str:
-        inst = f"Survey {self.quantity} times within: {format_list_with_and(self.tiles)}."
+        if self.oneAtEach:
+            inst = f"Survey each of the following tiles: {format_list_with_and(self.tiles)}."
+        else:
+            inst = f"Survey {self.quantity} times within: {format_list_with_and(self.tiles)}."
         return inst
 
     def toJson(self) -> dict:
         jsonObj = super().toJson()
         jsonObj["tiles"] = self.tiles
         jsonObj["quantity"] = self.quantity
+        jsonObj["oneAtEach"] = self.oneAtEach
+        jsonObj["generateFlyway"] = self.generateFlyway
+        jsonObj["generateFerry"] = self.generateFerry
         return jsonObj
 
 
@@ -209,10 +238,16 @@ class SearchTask(Task):
                  tiles: list[str],
                  quantity: int,
                  instructions: str = None,
-                 taskId: str = None):
+                 taskId: str = None,
+                 oneAtEach: bool = False,
+                 generateFlyway: bool = False,
+                 generateFerry: bool = False):
         super().__init__(turnAvailable, difficulty, taskId, instructions)
         self.tiles = tiles
         self.quantity = quantity
+        self.oneAtEach = oneAtEach
+        self.generateFlyway = generateFlyway
+        self.generateFerry = generateFerry
         if self.instructions == None:
             self.instructions = self.autoInstructions
 
@@ -222,28 +257,45 @@ class SearchTask(Task):
 
     @property
     def uncompleteableTaskConfirmation(self) -> str:
-        return (f"You cannot turn this task in yet. Please complete {self.quantity} search "
+        if self.oneAtEach:
+            return (f"You cannot turn this task in yet. Please Search in each of the following tiles: "
+                    f"{format_list_with_and(self.tiles)}.")
+        else:
+            return (f"You cannot turn this task in yet. Please complete {self.quantity} Search "
                 f"{'action' if self.quantity == 1 else 'actions'} spread however you like among the following tiles: "
                 f"{format_list_with_and([WorldMap[tile].getDisplayString(spoilerProof=True) for tile in self.tiles])}")
 
     def checkCompletion(self, player) -> bool:
-        count = 0
-        for turn, tile in player.searchHistory:
-            if tile in self.tiles and turn >= self.turnAvailable:
-                count += 1
-            if count >= self.quantity:
-                return True
-        return False
+        if self.oneAtEach:
+            for tile in self.tiles:
+                if not any(True for turn, searchTile in player.searchHistory
+                           if searchTile == tile and turn >= self.turnAvailable):
+                    return False
+            return True
+        else:
+            count = 0
+            for turn, tile in player.searchHistory:
+                if tile in self.tiles and turn >= self.turnAvailable:
+                    count += 1
+                if count >= self.quantity:
+                    return True
+            return False
 
     @property
     def autoInstructions(self) -> str:
-        inst = f"Survey {self.quantity} times within: {format_list_with_and(self.tiles)}."
+        if self.oneAtEach:
+            inst = f"Search each of the following tiles: {format_list_with_and(self.tiles)}."
+        else:
+            inst = f"Search {self.quantity} times within: {format_list_with_and(self.tiles)}."
         return inst
 
     def toJson(self) -> dict:
         jsonObj = super().toJson()
         jsonObj["tiles"] = self.tiles
         jsonObj["quantity"] = self.quantity
+        jsonObj["oneAtEach"] = self.oneAtEach
+        jsonObj["generateFlyway"] = self.generateFlyway
+        jsonObj["generateFerry"] = self.generateFerry
         return jsonObj
 
 

@@ -2106,6 +2106,18 @@ async def turn_in_task(ctx: SlashContext, task: str, pokemon1: str = None, pokem
               opt_type=OptionType.STRING, required=False, autocomplete=True)
 @slash_option(name="specific_tile5", description="Specify a tile players can search/survey in to complete this quest",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="force_once_on_each_tile", description="Force players to specifically survey/search each tile once",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes, they need to search/survey once on each tile", value="yes"),
+                       SlashCommandChoice(name="No, as long as they survey within these tiles the details don't matter", value="no")])
+@slash_option(name="generate_flyway", description="The first time this task gets turned in, it will create a flyway",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes, this task generates a flyway", value="yes"),
+                       SlashCommandChoice(name="No, this task has nothing to do with flyways", value="no")])
+@slash_option(name="generate_ferry", description="The first time this task gets turned in, it will create a ferry route",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes, this task generates a ferry route", value="yes"),
+                       SlashCommandChoice(name="No, this task has nothing to do with ferry routes", value="no")])
 @check(is_admin())
 @command_handler
 async def create_survey_search_task(ctx: SlashContext, survey_or_search:str, task_id: str, turn_available: int,
@@ -2113,8 +2125,25 @@ async def create_survey_search_task(ctx: SlashContext, survey_or_search:str, tas
                                     terrain1: str = '', terrain2: str = '', terrain3: str = '',
                                     min_movement_cost: int = None, max_movement_cost: int = None,
                                     specific_tile1: str = '', specific_tile2: str = '', specific_tile3: str = '',
-                                    specific_tile4: str = '', specific_tile5: str = ''):
+                                    specific_tile4: str = '', specific_tile5: str = '',
+                                    force_once_on_each_tile: str = 'no',
+                                    generate_flyway: str = 'no', generate_ferry: str = 'no'):
     await ctx.defer(ephemeral=True)
+
+    if force_once_on_each_tile == "yes":
+        force_once_on_each_tile = True
+    else:
+        force_once_on_each_tile = False
+
+    if generate_flyway == "yes":
+        generate_flyway = True
+    else:
+        generate_flyway = False
+
+    if generate_ferry == "yes":
+        generate_ferry = True
+    else:
+        generate_ferry = False
 
     return_fields = create_survey_search_task_backend(surveySearch=TaskType(survey_or_search),
                                                       taskId=task_id,
@@ -2131,7 +2160,10 @@ async def create_survey_search_task(ctx: SlashContext, survey_or_search:str, tas
                                                       specific_tile2=specific_tile2,
                                                       specific_tile3=specific_tile3,
                                                       specific_tile4=specific_tile4,
-                                                      specific_tile5=specific_tile5)
+                                                      specific_tile5=specific_tile5,
+                                                      oneAtEach=force_once_on_each_tile,
+                                                      generateFlyway=generate_flyway,
+                                                      generateFerry=generate_ferry)
 
     await process_return_fields(ctx, return_fields)
 
