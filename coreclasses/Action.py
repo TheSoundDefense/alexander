@@ -428,8 +428,8 @@ class RatedBattleAction(PlayerAction):
                  battleId: str = '',
                  opponent_id: str = '',
                  opponent_name: str = '',
-                 player_mons_left: int|None = None,
-                 opp_mons_left: int|None = None,
+                 player_mons_left: int = 0,
+                 opp_mons_left: int = 0,
                  result: ResultReport = ResultReport.Unreported,
                  lossStanding_inc: int = None,
                  following_inc: int = None):
@@ -548,7 +548,11 @@ class RatedBattleAction(PlayerAction):
         opponent_id = jsonObj["opponentID"]
         opponent_name = jsonObj["opponentName"]
         player_mons_left = jsonObj["playerMonsLeft"]
+        if not player_mons_left:
+            player_mons_left = 0
         opp_mons_left = jsonObj["oppMonsLeft"]
+        if not opp_mons_left:
+            opp_mons_left = 0
         second_battle = jsonObj["secondBattle"]
         turn = jsonObj["turn"]
         battleId = jsonObj["battleId"]
