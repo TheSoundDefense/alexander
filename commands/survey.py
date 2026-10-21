@@ -599,10 +599,10 @@ def resolve_gyarados_backend(actionAndUser: str, success: bool):
     # Update the player's action
     action.success = success
     action.resolved = True
-    if not success and currentPlayer.fishingContestData:
-        action.weight = action.weight / currentPlayer.fishingContestData.getWeightMultiplier()
     basePlayer.save()
 
+    if not success and currentPlayer.fishingContestData:
+        action.weight = action.weight / currentPlayer.fishingContestData.getWeightMultiplier()
     previousWeight = (currentPlayer.fishingContestData.heaviestWeight
                       if currentPlayer.fishingContestData
                       else 0)
