@@ -3271,16 +3271,22 @@ class HaulAction(PlayerAction):
             if self.professionAction:
                 player.addPokemonLevel()
             player.surveyHistory.append((self.turn, self.coords))
+            if not player.fishingContestData:
+                player.fishingContestData = FishingContestData()
             if self.success:
                 player.currency[Currency.WildsPoints] += self.wildPoints
                 player.currency[Currency.AnglerCoins] += self.anglerCoins
-                if not player.fishingContestData:
-                    player.fishingContestData = FishingContestData()
                 player.fishingContestData.waterRouteMovement = 0
                 player.fishingContestData.oceanMovement = 0
                 player.fishingContestData.whirlpoolMovement = 0
                 if self.weight > player.fishingContestData.heaviestWeight:
                     player.fishingContestData.heaviestWeight = self.weight
+            else:
+                player.currency[Currency.AnglerCoins] += self.anglerCoins//2
+                reduced_weight = self.weight / player.fishingContestData.getWeightMultiplier()
+                if reduced_weight > player.fishingContestData.heaviestWeight:
+                    player.fishingContestData.heaviestWeight = reduced_weight
+
 
     def toJson(self) -> dict:
         jsonObj = {}
