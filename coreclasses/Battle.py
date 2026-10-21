@@ -453,7 +453,7 @@ class RatedBattle(Battle):
             standingInc = 5 + (5*currentPlayer.streamerFollowing//100)
             if aceLevel >= 3:
                 hotshot_string = "\nYour win brings you fame, and your fame brings you money -- 60 LP more per turn!"
-            if aceLevel >= 4:
+            if aceLevel >= 4 and action.player_mons_left:
                 unfainted_string = (f"\nYou won, and what's more -- at the end, you had pokemon still standing.\n"
                                     f"Your brand grows as a result: {50 * action.player_mons_left} LP more per turn!")
         else:
