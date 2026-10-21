@@ -145,6 +145,8 @@ class Task(ABC):
             data["items"] = [Item.fromJson(item) for item in jsonObj["items"]]
         if 'oneOfEachType' in jsonObj:
             data["oneOfEachType"] = jsonObj["oneOfEachType"]
+        if 'oneAtEach' in jsonObj:
+            data["oneAtEach"] = jsonObj["oneAtEach"]
         if 'generateFlyway' in jsonObj:
             data["generateFlyway"] = jsonObj["generateFlyway"]
         if 'generateFerry' in jsonObj:
