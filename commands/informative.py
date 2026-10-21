@@ -87,5 +87,6 @@ def commands_backend(commands: dict) -> dict:
         embedsList.append(Embed(title=commandGroupName,
                                 description=commandsText,
                                 color=CardType.Trainer))
+    embedsList.sort(key=lambda m: m.title)
     return_fields = {ReturnField.Embeds: embedsList}
     return return_fields
