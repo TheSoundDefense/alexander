@@ -35,12 +35,6 @@ class GameState:
         self.newFerries = {}
         if "newFerries" in jsonObj:
             self.newFerries = jsonObj["newFerries"]
-        self.taskMoneyAwarded = False
-        if "taskMoneyAwarded" in jsonObj:
-            self.taskMoneyAwarded = jsonObj["taskMoneyAwarded"]
-        self.extraBikeRemoved = False
-        if "extraBikeRemoved" in jsonObj:
-            self.extraBikeRemoved = jsonObj["extraBikeRemoved"]
 
     def getTurn(self) -> int:
         return self.turn
@@ -147,8 +141,6 @@ class GameState:
         jsonObj["uniqueCatchesCaught"] = self.uniqueCatchesCaught.copy()
         jsonObj["newFlyways"] = self.newFlyways.copy()
         jsonObj["newFerries"] = self.newFerries.copy()
-        jsonObj["taskMoneyAwarded"] = self.taskMoneyAwarded
-        jsonObj["extraBikeRemoved"] = self.extraBikeRemoved
         return jsonObj
     
     def save(self):

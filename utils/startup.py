@@ -26,40 +26,11 @@ from utils.locks import GetFileLock
 from utils.registry import PlayerRegistry
 from utils.state_io import read_state_json, StateCache
 
-def removeExtraBike():
-    registry = PlayerRegistry.load()
-    for userid, _ in registry:
-        player = BasePlayer.load(userid)
-        player.queuedActions = [a for a in player.queuedActions
-                                if not isinstance(a, VoucherAction)]
-        player.removeItem(Item(name="bike-voucher", quantity=1))
-        player.save()
-
-def awardTaskMoney():
-    registry = PlayerRegistry.load()
-    for userid, _ in registry:
-        player = BasePlayer.load(userid)
-        actionHistory = player.readActionHistory()
-        money = 0
-        for action in actionHistory:
-            if isinstance(action, TaskAction) and action.turn <= 3:
-                money += 500
-        player.currency[Currency.LeaguePoints] += money
-        player.save()
-
 def startup_cleanup():
     """Run any special, one-time cleanup tasks that must be
     done on startup.
     """
     gameState = GameState.load()
-    if gameState.turn >= 4 and not gameState.taskMoneyAwarded:
-        awardTaskMoney()
-        gameState.taskMoneyAwarded = True
-        gameState.save()
-    if not gameState.extraBikeRemoved:
-        removeExtraBike()
-        gameState.extraBikeRemoved = True
-        gameState.save()
 
 def initialize_caches():
     """Initialize the BasePlayerCache and the CurrentPlayerCache with
