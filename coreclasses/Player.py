@@ -962,7 +962,7 @@ class BasePlayer:
 
         # Add any start-of-turn free explore actions.
         updatedPlayer.freeExplores = 0
-        if updatedPlayer.explorerLevel >= 7:
+        if updatedPlayer.explorerLevel >= 5:
             updatedPlayer.freeExplores = 1
 
         # Subtract box fees

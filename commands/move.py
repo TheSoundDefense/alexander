@@ -38,6 +38,9 @@ def getMovementCost(player: CurrentPlayer, destTile: Tile) -> tuple[int, int]:
 
     if acroBike:
         movementCost = max(1, movementCost - 1)
+    if player.explorerLevel >= 6:
+        movementCost = min(3, movementCost)
+
     return (movementCost, routeMovementCost)
 
 def move_backend(userid: str, directionInt: int, forceNormal: bool):

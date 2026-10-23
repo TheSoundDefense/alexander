@@ -151,10 +151,10 @@ def getBonuses(userid: str):
         bonusPoints += 1
     if explorerLevel >= 3:
         bonusPoints += 1
-    if explorerLevel >= 5:
-        bonusPoints += 3
     if explorerLevel >= 6:
         bonusPoints += 1
+    if explorerLevel >= 7:
+        bonusPoints += 3
 
     return bonusPoints
 
@@ -256,11 +256,11 @@ def survey_confirmed(userid: str, coords: str, freeAction: bool):
     # differently.
     if surveyTile.terrain == Terrain.SafariPark:
         surveyChances = getSafariChances()
-    # If the user is explorer rank 5 or higher, their first survey is
+    # If the user is explorer rank 7 or higher, their first survey is
     # guaranteed to return a new Pokemon if one exists in this biome.
     basePlayer = BasePlayer.load(userid)
     forceNew = False
-    if currentPlayer.explorerLevel >= 5:
+    if currentPlayer.explorerLevel >= 7:
         forceNew = True
         for action in basePlayer.queuedActions:
             if isinstance(action, SurveyAction) or isinstance(action, InvestigateAction):
@@ -383,11 +383,11 @@ def fishing_confirmed(userid: str, coords: str, freeAction: bool):
 
     currentPlayer = CurrentPlayer.load(userid)
     surveyChances = FishingChances[fishingTile.terrain]
-    # If the user is explorer rank 5 or higher, their first survey is
+    # If the user is explorer rank 7 or higher, their first survey is
     # guaranteed to return a new Pokemon if one exists in this biome.
     basePlayer = BasePlayer.load(userid)
     forceNew = False
-    if currentPlayer.explorerLevel >= 5:
+    if currentPlayer.explorerLevel >= 7:
         forceNew = True
         for action in basePlayer.queuedActions:
             if isinstance(action, SurveyAction):
