@@ -209,7 +209,14 @@ def endturn_confirmed():
                            "The Emerald Bugle would like to apologise for "
                            "calling the timely rescue of Bruce 'unfortunate'.")
         elif gamestate.turn == 8:
-            description = ("FISHING UPDATE"
+            description = ("**Murder on the Orient Yacht**\n\n"
+                           "In grim news from the west coast of Laurum, the chief of police of Torne has announced "
+                           "the death of Lysen's Gym Leader, Florence Augustine, in suspicious circumstances.\n\n"
+                           "Found aboard a private room within the privately-owned yacht of famed celebrity T. Hunt, "
+                           "the Gym Leader was found to have suffered from a severe case of poisoning.\n\n"
+                           "At the moment, the police have announced no leads on the murder- but everyone out "
+                           "in the whirlpool in the past month should make themselves available to the nearest "
+                           "police station to establish an alibi, just in case."
                            "\n\n------------------------------------------------------------\n\n"
                            "Pokemon-related incidents are on the rise. Analysis of incident data "
                            "indicates clearly that this spike is composed almost entirely of incidents "
