@@ -1614,6 +1614,25 @@ async def angler_store(ctx: SlashContext, item: str, quantity: int = 1):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""bugcatcher_emporium"""
+
+
+@shop.subcommand(sub_cmd_name="bugcatcher_emporium",
+                 sub_cmd_description="Spend Bug Catcher Points from the bug catching event to buy fabulous prizes")
+@slash_option(name="item", description="What would you like to buy today?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="quantity", description="Buying in bulk? How many would you like to buy?",
+              opt_type=OptionType.INTEGER, required=False)
+@command_handler
+async def bugcatcher_emporium(ctx: SlashContext, item: str, quantity: int = 1):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = shop_backend(userid=str(ctx.author_id), shop=Shop.Bug, item=item, quantity=quantity)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """ace_battleware"""
 
 
@@ -2990,6 +3009,15 @@ def autocomplete_angler_store_inventory(ctx: AutocompleteContext):
     """Fetch a list of all the items one can buy from the Angler Store."""
 
     items = shopInventory4autocomplete(shop=Shop.Fishing, userid=str(ctx.author_id))
+
+    return items
+
+@autocomplete_field(bugcatcher_emporium, "item")
+@autocomplete_handler()
+def autocomplete_bugcatcher_emporium_inventory(ctx: AutocompleteContext):
+    """Fetch a list of all the items one can buy from the Bug Catcher Emporium."""
+
+    items = shopInventory4autocomplete(shop=Shop.Bug, userid=str(ctx.author_id))
 
     return items
 
