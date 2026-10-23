@@ -53356,6 +53356,11 @@
                 "name": "hydro-pump",
                 "level_learned_at": 61,
                 "move_learn_method": "level-up"
+            },
+            {
+                "name": "flip-turn",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
             }
         ]
     },
@@ -93989,7 +93994,7 @@
                 "evolves_into": "porygon-z",
                 "evolution_type": "use-item",
                 "evolution_level": 0,
-                "evolution_item": "dubious-disk"
+                "evolution_item": "dubious-disc"
             }
         ],
         "weight": 325,
@@ -104051,6 +104056,11 @@
                 "name": "electroweb",
                 "level_learned_at": 0,
                 "move_learn_method": "tutor"
+            },
+            {
+                "name": "snore",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
             }
         ]
     },
@@ -104374,6 +104384,11 @@
             },
             {
                 "name": "electroweb",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "snore",
                 "level_learned_at": 0,
                 "move_learn_method": "tutor"
             }
@@ -105746,7 +105761,7 @@
                 "move_learn_method": "level-up"
             },
             {
-                "name": "hydrop-ump",
+                "name": "hydro-pump",
                 "level_learned_at": 69,
                 "move_learn_method": "level-up"
             },
@@ -116301,9 +116316,29 @@
                 "move_learn_method": "level-up"
             },
             {
+                "name": "snore",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "icy-wind",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "heal-bell",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
                 "name": "baton-pass",
                 "level_learned_at": 0,
                 "move_learn_method": "egg"
+            },
+            {
+                "name": "iron-tail",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
             },
             {
                 "name": "fake-out",
@@ -116313,7 +116348,17 @@
             {
                 "name": "uproar",
                 "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "uproar",
+                "level_learned_at": 0,
                 "move_learn_method": "egg"
+            },
+            {
+                "name": "helping-hand",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
             },
             {
                 "name": "helping-hand",
@@ -116324,6 +116369,11 @@
                 "name": "wish",
                 "level_learned_at": 0,
                 "move_learn_method": "egg"
+            },
+            {
+                "name": "hyper-voice",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
             },
             {
                 "name": "fake-tears",
@@ -116339,6 +116389,26 @@
                 "name": "cosmic-power",
                 "level_learned_at": 0,
                 "move_learn_method": "egg"
+            },
+            {
+                "name": "covet",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "shock-wave",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "water-pulse",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "last-resort",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
             },
             {
                 "name": "last-resort",
@@ -116359,6 +116429,11 @@
                 "name": "zen-headbutt",
                 "level_learned_at": 0,
                 "move_learn_method": "egg"
+            },
+            {
+                "name": "zen-headbutt",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
             },
             {
                 "name": "captivate",
@@ -139883,6 +139958,11 @@
                 "move_learn_method": "egg"
             },
             {
+                "name": "iron-defense",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
                 "name": "water-pulse",
                 "level_learned_at": 0,
                 "move_learn_method": "egg"
@@ -140205,6 +140285,11 @@
                 "name": "muddy-water",
                 "level_learned_at": 0,
                 "move_learn_method": "egg"
+            },
+            {
+                "name": "iron-defense",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
             },
             {
                 "name": "water-pulse",
@@ -149727,6 +149812,11 @@
                 "name": "life-dew",
                 "level_learned_at": 0,
                 "move_learn_method": "egg"
+            },
+            {
+                "name": "grassy-glide",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
             }
         ]
     },
@@ -184270,12 +184360,72 @@
             {
                 "name": "low-kick",
                 "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "low-kick",
+                "level_learned_at": 0,
                 "move_learn_method": "egg"
+            },
+            {
+                "name": "snore",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "giga-drain",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "iron-tail",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "synthesis",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "uproar",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "focus-punch",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "helping-hand",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "role-play",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
             },
             {
                 "name": "role-play",
                 "level_learned_at": 0,
                 "move_learn_method": "egg"
+            },
+            {
+                "name": "recycle",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "knock-off",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "endeavor",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
             },
             {
                 "name": "astonish",
@@ -184300,12 +184450,32 @@
             {
                 "name": "covet",
                 "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "covet",
+                "level_learned_at": 0,
                 "move_learn_method": "egg"
             },
             {
                 "name": "magical-leaf",
                 "level_learned_at": 0,
                 "move_learn_method": "egg"
+            },
+            {
+                "name": "gastro-acid",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "worry-seed",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "seed-bomb",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
             },
             {
                 "name": "nasty-plot",
@@ -184316,6 +184486,16 @@
                 "name": "leaf-storm",
                 "level_learned_at": 0,
                 "move_learn_method": "egg"
+            },
+            {
+                "name": "gunk-shot",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "grass-pledge",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
             },
             {
                 "name": "disarming-voice",
@@ -185024,6 +185204,16 @@
                 "move_learn_method": "egg"
             },
             {
+                "name": "fire-punch",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "low-kick",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
                 "name": "low-kick",
                 "level_learned_at": 0,
                 "move_learn_method": "egg"
@@ -185034,9 +185224,29 @@
                 "move_learn_method": "egg"
             },
             {
+                "name": "snore",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
                 "name": "sleep-talk",
                 "level_learned_at": 0,
                 "move_learn_method": "egg"
+            },
+            {
+                "name": "iron-tail",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "uproar",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "heat-wave",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
             },
             {
                 "name": "heat-wave",
@@ -185044,9 +185254,39 @@
                 "move_learn_method": "egg"
             },
             {
+                "name": "focus-punch",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "helping-hand",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "role-play",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
                 "name": "role-play",
                 "level_learned_at": 0,
                 "move_learn_method": "egg"
+            },
+            {
+                "name": "recycle",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "knock-off",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "endeavor",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
             },
             {
                 "name": "astonish",
@@ -185061,7 +185301,17 @@
             {
                 "name": "covet",
                 "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "covet",
+                "level_learned_at": 0,
                 "move_learn_method": "egg"
+            },
+            {
+                "name": "gastro-acid",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
             },
             {
                 "name": "flare-blitz",
@@ -185072,6 +185322,16 @@
                 "name": "nasty-plot",
                 "level_learned_at": 0,
                 "move_learn_method": "egg"
+            },
+            {
+                "name": "gunk-shot",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "fire-pledge",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
             },
             {
                 "name": "belch",
@@ -185775,6 +186035,11 @@
                 "move_learn_method": "level-up"
             },
             {
+                "name": "ice-punch",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
                 "name": "hydro-pump",
                 "level_learned_at": 0,
                 "move_learn_method": "egg"
@@ -185785,9 +186050,64 @@
                 "move_learn_method": "egg"
             },
             {
+                "name": "low-kick",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "snore",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "icy-wind",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "iron-tail",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "uproar",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "focus-punch",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "helping-hand",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
                 "name": "role-play",
                 "level_learned_at": 0,
                 "move_learn_method": "egg"
+            },
+            {
+                "name": "role-play",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "recycle",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "knock-off",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "endeavor",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
             },
             {
                 "name": "mud-sport",
@@ -185810,6 +186130,21 @@
                 "move_learn_method": "egg"
             },
             {
+                "name": "covet",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "water-pulse",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "gastro-acid",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
                 "name": "aqua-ring",
                 "level_learned_at": 0,
                 "move_learn_method": "egg"
@@ -185820,9 +186155,24 @@
                 "move_learn_method": "egg"
             },
             {
+                "name": "aqua-tail",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
                 "name": "nasty-plot",
                 "level_learned_at": 0,
                 "move_learn_method": "egg"
+            },
+            {
+                "name": "gunk-shot",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
+            },
+            {
+                "name": "water-pledge",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
             },
             {
                 "name": "disarming-voice",
@@ -186445,6 +186795,11 @@
                 "name": "healing-wish",
                 "level_learned_at": 0,
                 "move_learn_method": "egg"
+            },
+            {
+                "name": "expanding-force",
+                "level_learned_at": 0,
+                "move_learn_method": "tutor"
             }
         ]
     },
