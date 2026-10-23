@@ -37,3 +37,4 @@ class ActionType(StrEnum):
     Daycare = "Daycare"
     Haul = "Haul"
     RefundGimmick = "Refund Gimmick Cards"
+    SellCard = "Sell Card"

@@ -41,7 +41,7 @@ from commands.tasks import (turn_in_task_backend, create_survey_search_task_back
                             allItems4autocomplete, allTiles4autocomplete, allTerrains4autocomplete)
 from commands.team_break import (open_pack_backend, promotion_duel_backend, complete_promotion_duel_backend,
                                  view_card_backend, breakchallengers4autocomplete, ownedCards4autocomplete,
-                                 refund_gimmick_cards_backend)
+                                 refund_gimmick_cards_backend, sell_card_backend)
 from commands.trade import (trade_item_backend, trade_item_confirmed, trade_money_backend, trade_money_confirmed, trade_pokemon_backend,
                             trade_pokemon_confirmed, receive_pokemon_backend, receive_pokemon_confirmed, receive_pokemon_rejected,
                             tradeableitems4autocomplete, trade_card_backend, trade_card_confirmed, tradeablecards4autocomplete,
@@ -1614,6 +1614,25 @@ async def angler_store(ctx: SlashContext, item: str, quantity: int = 1):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""bugcatcher_emporium"""
+
+
+@shop.subcommand(sub_cmd_name="bugcatcher_emporium",
+                 sub_cmd_description="Spend Bug Catcher Points from the bug catching event to buy fabulous prizes")
+@slash_option(name="item", description="What would you like to buy today?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="quantity", description="Buying in bulk? How many would you like to buy?",
+              opt_type=OptionType.INTEGER, required=False)
+@command_handler
+async def bugcatcher_emporium(ctx: SlashContext, item: str, quantity: int = 1):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = shop_backend(userid=str(ctx.author_id), shop=Shop.Bug, item=item, quantity=quantity)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """ace_battleware"""
 
 
@@ -1650,6 +1669,25 @@ async def heart_scale_command(ctx: SlashContext, pokemon: str, move: str):
     return_fields = heart_scale_backend(userid=str(ctx.author_id),
                                         pkmnId=pokemon,
                                         move=move)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""sell_card"""
+
+
+@shop.subcommand(sub_cmd_name="sell_card",
+                 sub_cmd_description="Sell cards you don't need for 10 LP per copy")
+@slash_option(name="card", description="What card you like to sell?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="quantity", description="Selling in bulk? How many copies would you like to sell?",
+              opt_type=OptionType.INTEGER, required=False)
+@command_handler
+async def sell_card(ctx: SlashContext, card: str, quantity: int = 1):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = sell_card_backend(userid=str(ctx.author_id), card=card, quantity=quantity)
 
     await process_return_fields(ctx, return_fields)
 
@@ -2919,6 +2957,7 @@ def autocomplete_tradeable_cards(ctx: AutocompleteContext):
     return cards
 
 @autocomplete_field(view_card, "card")
+@autocomplete_field(sell_card, "card")
 @autocomplete_handler()
 def autocomplete_owned_cards(ctx: AutocompleteContext):
     """Fetch a list of all cards the player owns."""
@@ -2990,6 +3029,15 @@ def autocomplete_angler_store_inventory(ctx: AutocompleteContext):
     """Fetch a list of all the items one can buy from the Angler Store."""
 
     items = shopInventory4autocomplete(shop=Shop.Fishing, userid=str(ctx.author_id))
+
+    return items
+
+@autocomplete_field(bugcatcher_emporium, "item")
+@autocomplete_handler()
+def autocomplete_bugcatcher_emporium_inventory(ctx: AutocompleteContext):
+    """Fetch a list of all the items one can buy from the Bug Catcher Emporium."""
+
+    items = shopInventory4autocomplete(shop=Shop.Bug, userid=str(ctx.author_id))
 
     return items
 

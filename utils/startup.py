@@ -238,7 +238,7 @@ def populateShops():
     for item, itemInfo in eventsFile['bug'].items():
         bug_shop[item] = itemInfo['purchaseCost']
         if 'maximum' in itemInfo:
-            fishing_shop_onlyOne.append(item)
+            bug_shop_onlyOne.append(item)
     for item, itemInfo in eventsFile['fossil'].items():
         if 'purchaseCost' in itemInfo:
             fossil_shop[item] = itemInfo['purchaseCost']

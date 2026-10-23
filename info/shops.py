@@ -24,6 +24,10 @@ fishing_shop_untradeables = [
     'heavy-duty-boots'
 ]
 
+bug_shop_untradeables = [
+    'heavy-duty-boots'
+]
+
 item_shop_list = [
     'destiny-knot',
     'metal-powder',
@@ -189,6 +193,11 @@ shopUniqueList = {
     Shop.Fishing: fishing_shop_onlyOne,
     Shop.Bug: bug_shop_onlyOne,
     Shop.Fossil: fossil_shop_onlyOne
+}
+
+shopUntradeablesList = {
+    Shop.Fishing: fishing_shop_untradeables,
+    Shop.Bug: bug_shop_untradeables
 }
 
 shopLimitedList = {

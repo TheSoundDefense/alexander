@@ -32,10 +32,11 @@ class Tile:
         """Returns a nicely-formatted name for the tile. If spoilerProof, hide the coordinates."""
         coordsString = f"{self.column},{self.row}"
         if spoilerProof:
+            if self.isHidden:
+                return f"REDACTED ({self.terrain.value})"
             if self.name:
                 return f"{self.name} ({self.terrain.value})"
-            else:
-                return f"REDACTED ({self.terrain.value})"
+            return f"{coordsString} ({self.terrain.value})"
         if self.name:
             return f"{self.name} ({coordsString})"
         else:

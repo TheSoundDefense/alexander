@@ -8,7 +8,7 @@ from enums.items import Shop, ItemType
 from enums.messages import CardType
 from enums.world import Terrain
 from info.shops import shopInventory, shopCurrency, card_shop, fishing_shop_untradeables, shopUniqueList, \
-    shopLimitedList
+    shopLimitedList, shopUntradeablesList
 from utils.action_guards import execute_single_player_checks, ActionGuard
 from utils.message_utils import error_embed, ReturnField, PlayerMessage, format_list_with_and, unreachable_code_embed, \
     clean_and_split
@@ -112,7 +112,7 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
 
     # Create the item being bought
     itemObj = Item(name=item, quantity=quantity, card=card)
-    if discount or (shop == Shop.Fishing and item in fishing_shop_untradeables):
+    if discount or (shop in shopUntradeablesList and item in shopUntradeablesList[shop]):
         itemObj.untradeableQuantity = quantity
 
     # Create a ShopAction and add it to the player's queue
