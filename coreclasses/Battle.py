@@ -298,6 +298,8 @@ class Battle(ABC):
         jsonObj["confirmedParticipants"] = self.confirmedParticipants
         if self.resultReports:
             jsonObj["resultReports"] = {id: report.name for id, report in self.resultReports.items()}
+        if hasattr(self, 'scoreReports') and self.scoreReports:
+            jsonObj["scoreReports"] = {id: report for id, report in self.scoreReports.items()}
         return jsonObj
 
     @classmethod
@@ -320,6 +322,8 @@ class Battle(ABC):
         data["confirmedParticipants"] = jsonObj["confirmedParticipants"]
         if 'resultReports' in jsonObj:
             data["resultReports"] = {id: ResultReport[report] for id, report in jsonObj["resultReports"].items()}
+        if 'scoreReports' in jsonObj:
+            data["scoreReports"] = {id: report for id, report in jsonObj["scoreReports"].items()}
 
         if cls is Battle:
             if not battleType or battleType not in cls._registry:
@@ -377,9 +381,10 @@ class RatedBattle(Battle):
                  turn: int,
                  battleId: str = None,
                  confirmedParticipants: list[str] = None,
-                 resultReports: dict[str, ResultReport] = None):
+                 resultReports: dict[str, ResultReport] = None,
+                 scoreReports: dict[str, tuple[int, int]] = None):
         super().__init__(senderId, senderName, opponentId, opponentName, turn, battleId, confirmedParticipants, resultReports)
-        self.scoreReports: dict[str, tuple[int, int]] = {}
+        self.scoreReports = scoreReports
 
     @property
     def battleType(self) -> BattleType:
@@ -395,7 +400,7 @@ class RatedBattle(Battle):
     @property
     def scoresAgree(self):
         if self.allReported:
-            if self.scoreReports[self.sender] == reversed(self.resultReports[self.opponent]):
+            if list(self.scoreReports[self.sender]) == list(self.scoreReports[self.opponent])[::-1]:
                 return True
         return False
 
@@ -426,7 +431,8 @@ class RatedBattle(Battle):
                       description=f"A group of players held a {self.battleType.value} on turn {self.turn}. When "
                                   f"they filled out their result reports, however, they disagreed on just how many "
                                   f"pokemon were left standing on each side:"
-                                  f"\n{self.reportsString}"
+                                  f"\n{self.reportsString}\n"
+                                  f"{self.scoreReportsString}\n\n"
                                   f"Could someone please step in to sort this out? This can be solved by "
                                   f"just having the player who misreported fill out their report again but correctly.",
                       color=CardType.Battle)
