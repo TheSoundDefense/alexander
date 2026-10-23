@@ -1,6 +1,6 @@
 from interactions import Embed
 
-from coreclasses.Action import OpenPackAction, PromotionDuelAction, RefundGimmickAction
+from coreclasses.Action import OpenPackAction, PromotionDuelAction, RefundGimmickAction, SellCardAction
 from coreclasses.GameState import GameState
 from coreclasses.Item import Item
 from coreclasses.Player import BasePlayer, CurrentPlayer
@@ -292,6 +292,38 @@ def view_card_backend(card) -> dict:
     return_fields = {ReturnField.Message: cardObj.cardImageURL}
     return return_fields
 
+
+def sell_card_backend(userid: str, card: str, quantity: int = 1) -> dict:
+    basePlayer = BasePlayer.load(userid)
+    currentPlayer = CurrentPlayer.load(userid)
+    gamestate = GameState.load()
+
+    # Make sure the player actually owns this card
+    ownedCard = [item for item in currentPlayer.inventory if item.card == card]
+    if not ownedCard:
+        return error_embed(f"You don't seem to have a card called {card} in your inventory")
+
+    # Make sure the player has enough instances of this card
+    ownedCard = ownedCard[0]
+    if ownedCard.quantity - ownedCard.untradeableQuantity < quantity:
+        return error_embed(f"You tried to sell {quantity} {'copy' if quantity == 1 else 'copies'} of {card}, "
+                           f"but you only have {ownedCard.quantity} in your inventory"
+                           f"{f", and {ownedCard.untradeableQuantity} of them are untradeable" 
+                           if ownedCard.untradeableQuantity else ''}.")
+
+    # Apply the action to the player
+    action = SellCardAction(card=card, quantity=quantity, turn=gamestate.turn)
+    basePlayer.queueAction(action)
+    basePlayer.save()
+
+    # Create an embed to send back to the user
+    embed = Embed(title="Card sold successfully",
+                  description=f"You sold {quantity} {'copy' if quantity == 1 else 'copies'} of {card}. "
+                              f"Just like that, you're {quantity*10} LP richer.",
+                  color=CardType.Trainer)
+
+    return_fields = {ReturnField.Embeds: embed}
+    return return_fields
 
 def breakchallengers4autocomplete() -> list[dict]:
     registry = PlayerRegistry.load()
