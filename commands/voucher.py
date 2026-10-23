@@ -1,8 +1,8 @@
 from interactions import Embed
 
-from coreclasses.Action import VoucherAction
+from coreclasses.Action import RedeemVoucherAction
 from coreclasses.GameState import GameState
-from coreclasses.Item import Item, ItemCatalog
+from coreclasses.Item import Item, ItemCatalog, Voucher, BikeVoucher, CompetitiveItemVoucher
 from coreclasses.Player import CurrentPlayer, BasePlayer
 from enums.items import VoucherType, ItemType
 from enums.messages import CardType, ReturnField
@@ -27,7 +27,7 @@ def voucher_backend(userid: str, voucher: str, reward: str):
     except ValueError:
         return error_embed(f"{voucher} is not a valid voucher. Please contact a bot dev if this is mistaken.")
     voucherObj = vouchers[VoucherType(voucher)](quantity=1)
-
+    
     # Make sure the chosen reward is one of the ones available for this voucher
     if reward not in voucherObj.redeemablePool:
         return error_embed(f"{ItemCatalog[voucher].displayName}s are not redeemable for a {reward}. Please "
@@ -39,10 +39,12 @@ def voucher_backend(userid: str, voucher: str, reward: str):
             return error_embed(f"Could not redeem your {ItemCatalog[voucher].displayName} Voucher because you do not have a(n) "
                                f"{item.displayName}.")
 
+    voucherObj.reward = voucherObj.redeemablePool[reward]
+    
+    #voucherObj.reward = voucherObj.redeemablePool[reward]
+
     # Apply voucher action to player
-    action = VoucherAction(voucher=voucher,
-                           reward=[Item.fromJson(item.toJson()) for item in voucherObj.redeemablePool[reward]],
-                           toRemove=[Item.fromJson(item.toJson()) for item in voucherObj.toRemove()],
+    action = RedeemVoucherAction(voucher=voucherObj,
                            turn=gamestate.turn)
     player.queueAction(action)
     player.save()
@@ -57,7 +59,6 @@ def voucher_backend(userid: str, voucher: str, reward: str):
 
     return return_fields
 
-
 def vouchers4autocomplete(userid):
     player = CurrentPlayer.load(userid)
     options = [{'name': item.displayName,
@@ -71,6 +72,7 @@ def voucher_rewards4autocomplete(voucher):
     if voucher not in [type.value for type in VoucherType]:
         return []
     voucherObj = vouchers[VoucherType(voucher)](quantity=1)
+    
     options = [{'name': items2string(items),
                 'value': reward,
                 'match_words': clean_and_split(items2string(items))}

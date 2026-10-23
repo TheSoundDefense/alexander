@@ -31,7 +31,7 @@ class ActionType(StrEnum):
     Shop = "Shop"
     UseTM = "Use TM"
     UseConsumable = "Use Consumable"
-    Voucher = "Voucher"
+    RedeemVoucher = "Redeem Voucher"
     HeartScale = "Heart Scale"
     DeleteMove = "Delete Move"
     Daycare = "Daycare"

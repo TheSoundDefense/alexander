@@ -1098,7 +1098,7 @@ async def prize_pokemon(ctx: SlashContext, pokemon: str):
 """voucher"""
 
 
-@dtd.subcommand(sub_cmd_name="voucher",
+@dtd.subcommand(sub_cmd_name="redeem_voucher",
                 sub_cmd_description="Redeem a voucher for a reward")
 @slash_option(name="voucher", description="Which of your vouchers would you like to redeem?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
@@ -3079,7 +3079,7 @@ def autocomplete_vouchers(ctx: AutocompleteContext):
 @autocomplete_field(voucher, "reward")
 @autocomplete_handler()
 def autocomplete_voucher_rewards(ctx: AutocompleteContext):
-    """Fetch a list of all the vouchers the player has in their inventory."""
+    """Fetch a list of all the possible rewards for a voucher"""
     rewards = voucher_rewards4autocomplete(ctx.args[0])
 
     return rewards

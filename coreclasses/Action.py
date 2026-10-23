@@ -4,7 +4,7 @@ from random import randint
 from uuid import uuid1
 
 from coreclasses.Contest import FishingContestData
-from coreclasses.Item import Item, ItemCatalog
+from coreclasses.Item import Item, ItemCatalog, Voucher
 from coreclasses.Pokemon import Pokemon, SpeciesMap
 from coreclasses.Tile import Tile
 from enums.actions import ActionType
@@ -135,8 +135,8 @@ class PlayerAction(ABC):
             return UseTMAction.fromJson(jsonObj)
         if actionType == ActionType.UseConsumable:
             return UseConsumableAction.fromJson(jsonObj)
-        if actionType == ActionType.Voucher:
-            return VoucherAction.fromJson(jsonObj)
+        if actionType == ActionType.RedeemVoucher:
+            return RedeemVoucherAction.fromJson(jsonObj)
         if actionType == ActionType.HeartScale:
             return HeartScaleAction.fromJson(jsonObj)
         if actionType == ActionType.DeleteMove:
@@ -2951,18 +2951,14 @@ class UseConsumableAction(PlayerAction):
 
 # Voucher
 
-class VoucherAction(PlayerAction):
+class RedeemVoucherAction(PlayerAction):
     def __init__(self,
                  turn: int,
-                 voucher: str,
-                 reward: list[Item],
-                 toRemove: list[Item],
+                 voucher: Voucher,
                  actionId: str = None):
         super().__init__(turn, actionId)
         self.voucher = voucher
-        self.reward = reward
-        self.toRemove = toRemove
-        self.actionType = ActionType.Voucher
+        self.actionType = ActionType.RedeemVoucher
 
     @property
     def actionCost(self) -> int:
@@ -2985,14 +2981,15 @@ class VoucherAction(PlayerAction):
         return f"Redeemed a {VoucherType(self.voucher).name} Voucher"
 
     def updatePlayer(self, player):
-        for item in self.reward:
+        for item in self.voucher.reward:
             player.addItem(item)
 
-        for item in self.toRemove:
+        toRemoveItemList = self.voucher.toRemove()
+        for item in toRemoveItemList:
             player.removeItem(item)
 
         # QUICK FIX: give player extra movement if they got a mach bike
-        if self.voucher == 'bike-voucher' and any(item.name == 'mach-bike' for item in self.reward):
+        if self.voucher == 'bike-voucher' and any(item.name == 'mach-bike' for item in self.voucher.reward):
             player.movement += 1
             player.routeMovement += 2
 
@@ -3001,23 +2998,17 @@ class VoucherAction(PlayerAction):
             "actionType": self.actionType,
             "actionId": self.actionId,
             "turn": self.turn,
-            "voucher": self.voucher,
-            "reward": [item.toJson() for item in self.reward],
-            "toRemove": [item.toJson() for item in self.toRemove]
+            "voucher": self.voucher.toJson()
         }
 
     @classmethod
     def fromJson(cls, jsonObj: dict):
         actionId = jsonObj["actionId"]
         turn = jsonObj["turn"]
-        voucher = jsonObj["voucher"]
-        reward = [Item.fromJson(item) for item in jsonObj["reward"]]
-        toRemove = [Item.fromJson(item) for item in jsonObj["toRemove"]]
+        voucher = Voucher.fromJson(jsonObj["voucher"])
         return cls(actionId=actionId,
                    turn=turn,
-                   voucher=voucher,
-                   reward=reward,
-                   toRemove=toRemove)
+                   voucher=voucher)
 
 # Heart Scale
 
