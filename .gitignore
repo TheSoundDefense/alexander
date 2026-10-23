@@ -13,6 +13,9 @@ players/
 backups/
 api-data-master/
 
+#Debugging
+#launch.json
+
 # Scripts
 Scripts/
 
