@@ -384,6 +384,8 @@ class RatedBattle(Battle):
                  resultReports: dict[str, ResultReport] = None,
                  scoreReports: dict[str, tuple[int, int]] = None):
         super().__init__(senderId, senderName, opponentId, opponentName, turn, battleId, confirmedParticipants, resultReports)
+        if not scoreReports:
+            scoreReports = {}
         self.scoreReports = scoreReports
 
     @property
