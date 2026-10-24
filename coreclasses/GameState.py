@@ -35,6 +35,7 @@ class GameState:
         self.newFerries = {}
         if "newFerries" in jsonObj:
             self.newFerries = jsonObj["newFerries"]
+        self.bugCatches: list[str] = jsonObj.get("bugCatches", [])
 
     def getTurn(self) -> int:
         return self.turn
@@ -130,6 +131,17 @@ class GameState:
                 pokedexCopy[pokemonName] = set()
         return len(pokedexCopy)
 
+    def registerBugCatch(self, species):
+        self.bugCatches.insert(0, species)
+        if len(self.bugCatches) > 10:
+            self.bugCatches = self.bugCatches[:10]
+
+    def getBugRecency(self, species) -> int:
+        for i, bug in enumerate(self.bugCatches):
+            if bug == species:
+                return i + 1
+        return 0
+
     def toJson(self):
         jsonObj = {}
         jsonObj["turn"] = self.turn
@@ -141,6 +153,7 @@ class GameState:
         jsonObj["uniqueCatchesCaught"] = self.uniqueCatchesCaught.copy()
         jsonObj["newFlyways"] = self.newFlyways.copy()
         jsonObj["newFerries"] = self.newFerries.copy()
+        jsonObj["bugCatches"] = self.bugCatches.copy()
         return jsonObj
     
     def save(self):

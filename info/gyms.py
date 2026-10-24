@@ -59,6 +59,17 @@ badge_info = {
         'minorType': EnergyType.Normal},
 }
 
+cities_to_badges = {
+    "18,10": Badge.Morgan,
+    "22,10": Badge.Daphne,
+    "16,4": Badge.Frederick,
+    "11,14": Badge.Antonio,
+    "33,14": Badge.Ivan,
+    "28,9": Badge.Eloise,
+    "29,6": Badge.Callum,
+    "16,16": Badge.Florence
+}
+
 plushie_dict = {
     Badge.Morgan:{
         'plushie1': {

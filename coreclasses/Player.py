@@ -63,6 +63,7 @@ class BasePlayer:
                  movement: int = 6,
                  routeMovement: int = 2,
                  rideBonusUsed: bool = False,
+                 bonusGymMovementReceived: bool = False,
                  taxisRidden: int = 0,
                  currency = None,
                  team: list[Pokemon] = None,
@@ -171,6 +172,7 @@ class BasePlayer:
         self.movement = movement
         self.routeMovement = routeMovement
         self.rideBonusUsed = rideBonusUsed
+        self.bonusGymMovementReceived = bonusGymMovementReceived
         self.taxisRidden = taxisRidden
         self.team = team
         self.box = box
@@ -1050,6 +1052,7 @@ class BasePlayer:
         jsonObj["movement"] = self.movement
         jsonObj["routeMovement"] = self.routeMovement
         jsonObj["rideBonusUsed"] = self.rideBonusUsed
+        jsonObj["bonusGymMovementReceived"] = self.bonusGymMovementReceived
         jsonObj["taxisRidden"] = self.taxisRidden
         jsonObj["currency"] = {k.value: v for k, v in self.currency.items()}
         jsonObj["team"] = [pkmn.toJson() for pkmn in self.team]
@@ -1182,6 +1185,7 @@ class BasePlayer:
         movement = jsonObj["movement"]
         routeMovement = jsonObj["routeMovement"]
         rideBonusUsed = jsonObj["rideBonusUsed"]
+        bonusGymMovementReceived = jsonObj.get("bonusGymMovementReceived", False)
         taxisRidden = jsonObj["taxisRidden"] if 'taxisRidden' in jsonObj else 0
         currency = {Currency(k): v for k, v in jsonObj["currency"].items()}
         team = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["team"]]
@@ -1308,6 +1312,7 @@ class BasePlayer:
                    movement=movement,
                    routeMovement=routeMovement,
                    rideBonusUsed=rideBonusUsed,
+                   bonusGymMovementReceived=bonusGymMovementReceived,
                    taxisRidden=taxisRidden,
                    team=team,
                    box=box,

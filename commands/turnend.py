@@ -108,6 +108,8 @@ def endturn_confirmed():
         # Reset movement
         endPlayer.movement = endPlayer.getBaseMovement(gamestate)
         endPlayer.routeMovement = endPlayer.baseRouteMovement
+        endPlayer.rideBonusUsed = False
+        endPlayer.bonusGymMovementReceived = False
         endPlayer.taxisRidden = 0
 
     # Save everything

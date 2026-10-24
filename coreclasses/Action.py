@@ -14,11 +14,12 @@ from enums.pokemon import EnergyType, PkmnRegStatus
 from enums.player import Currency, BreakPromotionReq
 from enums.task import TaskType, TaskDifficulty
 from enums.world import Terrain, TransportationType
-from info.gyms import badge_info
+from info.gyms import badge_info, cities_to_badges
 from info.pokemon import MoveNameMap
 from info.professions import breakTitle, aceBattles2Level, aceWins2Level
 from info.rewards import vouchers
 from info.shops import shopInventory, shopCurrency, shopUniqueList, shopLimitedList
+from info.world import Cities
 from utils.message_utils import format_list_with_and, unreachableCodeException
 
 # Every player action class must inherit from this class.
@@ -942,6 +943,12 @@ class MoveAction(PlayerAction):
             player.useRouteMovement(self.routeMovementUsed)
         if self.turn >= 5:
             player.currency[Currency.WildsPoints] += 1
+        if not player.bonusGymMovementReceived:
+            if len(player.badges) >= 3:
+                if self.destTile.getCoordsString() in cities_to_badges:
+                    if cities_to_badges[self.destTile.getCoordsString()] not in player.badges:
+                        player.movement += 1
+                        player.bonusGymMovementReceived = True
         if 6 <= self.turn <= 9:
             # Track movement for the fishing contest.
             if not player.fishingContestData:
