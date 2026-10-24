@@ -5,12 +5,12 @@ from coreclasses.Action import RewardPokemonAction
 from coreclasses.GameState import GameState
 from coreclasses.Player import BasePlayer, CurrentPlayer
 from coreclasses.Pokemon import SpeciesMap, Pokemon, PkmnRegStatus
-from coreclasses.Tile import WorldMap
+from coreclasses.Tile import WorldMap, Tile
 from enums.actions import ActionType
 from enums.items import Badge
 from info.gyms import badge_info
 from info.rewards import badge3_reward_pkmn, profession_lv2_reward_pkmn
-from info.world import CatchRates, hiddenBiomeOnly
+from info.world import CatchRates, hiddenBiomeOnly, HiddenBiomes
 from utils.message_utils import error_embed, ReturnField, CardType, PlayerMessage, format_list_with_and, clean_and_split
 
 
@@ -19,6 +19,7 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
     currentPlayer = CurrentPlayer.load(trainerId)
     gamestate = GameState.load()
     pokemonName = SpeciesMap[pokemon].displayName
+    location = ''
 
     # Narrow down which types this gym leader can give out or give out information on
     eligibleTypes = badge_info[badge]['types'].copy()
@@ -114,11 +115,13 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
     player.save()
 
     # Make a confirmation message for the gym leader
+    if location and location in HiddenBiomes:
+        location = HiddenBiomes[location]
     if wantsInfo:
         ldrmsg = (f"You offered {player.playerName} a partner as congratulations for getting your third badge, "
                   f"but they asked for "
                   f"information instead. They asked you where to find {pokemonName}, and "
-                  f"you told them they could be found at {location}.")
+                  f"you told them they could be found at {Tile.fromCoords(location).getDisplayString(spoilerProof=True)}.")
     else:
         ldrmsg = (f"As congratulations for getting their third badge, you granted {player.playerName} a new pokemon: "
                   f"their very own {pokemonName}.")
@@ -132,7 +135,7 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
         message = (f"{badge_info[badge]['leader']} offered you a partner as congratulations for getting your third "
                    f"badge, but you asked for information instead. And so they told you, as you asked, where to find "
                    f"{pokemonName}...\n\n"
-                   f"They said you could find it at {location}.")
+                   f"They said you could find it at {Tile.fromCoords(location).getDisplayString(spoilerProof=True)}.")
     else:
         message = (f"As congratulations for getting your third badge, {badge_info[badge]['leader']} has granted you "
                    f"a new pokemon: your very own {pokemonName}!\n "

@@ -148,6 +148,8 @@ class PlayerAction(ABC):
             return HaulAction.fromJson(jsonObj)
         if actionType == ActionType.RefundGimmick:
             return RefundGimmickAction.fromJson(jsonObj)
+        if actionType == ActionType.SellCard:
+            return SellCardAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -3393,5 +3395,66 @@ class RefundGimmickAction(PlayerAction):
         cards = jsonObj["cards"]
         turn = jsonObj["turn"]
         return cls(cards=cards,
+                   turn=turn,
+                   actionId=actionId)
+
+
+# Sell Card
+
+class SellCardAction(PlayerAction):
+    def __init__(self,
+                 card: str,
+                 quantity: int,
+                 turn: int,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.card = card
+        self.quantity = quantity
+        self.actionType = ActionType.SellCard
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        return f"Sold {self.quantity} {'copy' if self.quantity == 1 else 'copies'} of {self.card}"
+
+    def updatePlayer(self, player):
+        cardObj = Item(name='trading-card', quantity=self.quantity, card=self.card)
+        player.removeItem(cardObj)
+        player.currency[Currency.LeaguePoints] += 10 * self.quantity
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["card"] = self.card
+        jsonObj["quantity"] = self.quantity
+        jsonObj["actionId"] = self.actionId
+        jsonObj["turn"] = self.turn
+        jsonObj["actionType"] = self.actionType
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
+        card = jsonObj["card"]
+        quantity = jsonObj["quantity"]
+        turn = jsonObj["turn"]
+        return cls(card=card,
+                   quantity=quantity,
                    turn=turn,
                    actionId=actionId)
