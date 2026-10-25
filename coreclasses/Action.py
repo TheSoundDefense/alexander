@@ -3231,8 +3231,8 @@ class DaycareAction(PlayerAction):
         pokemon: Pokemon = player.getPokemon(self.pokemonId)
         oldLevel = pokemon.level
         newLevel = player.pokemonLevel
-        pokemon.level = player.pokemonLevel
         pokemon.updateMoves(oldLevel, newLevel - oldLevel)
+        pokemon.level = newLevel
         player.currency[Currency.LeaguePoints] -= 1000
 
     def toJson(self) -> dict:
