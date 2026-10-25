@@ -1125,14 +1125,20 @@ async def voucher(ctx: SlashContext, voucher: str, reward: str):
               opt_type=OptionType.STRING, required=False,
               choices=[SlashCommandChoice(name="Yes", value="True"),
                        SlashCommandChoice(name="No", value="False")])
+@slash_option(name="force_route_movement", description="Would you like to use route movement, even if normal movement is available?",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes", value="True"),
+                       SlashCommandChoice(name="No", value="False")])
 @command_handler
-async def travel_command(ctx: SlashContext, destination: int, force_normal_movement: str = "False"):
+async def travel_command(ctx: SlashContext, destination: int, force_normal_movement: str = "False", force_route_movement: str = "False"):
     await ctx.defer(ephemeral=True)
 
     forceNormal = True if force_normal_movement == "True" else False
+    forceRoute = True if force_route_movement == "True" else False
     return_fields = move_backend(userid=str(ctx.author_id),
                                  directionInt=destination,
-                                 forceNormal=forceNormal)
+                                 forceNormal=forceNormal,
+                                 forceRoute=forceRoute)
 
     await process_return_fields(ctx, return_fields)
 
