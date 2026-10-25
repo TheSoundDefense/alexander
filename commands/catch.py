@@ -37,8 +37,9 @@ def getCatchRate(userid: str, ball: str, species: str = "") -> int:
     if ball == "repeat-ball":
         if not species:
             return 2
+        baseSpecies = SpeciesMap[species].getBaseForm().name
         pokemonFound = any([p for p in currentPlayer.team + currentPlayer.box + currentPlayer.pendingFromBox
-                            if p.species == species])
+                            if p.getBaseForm().name == baseSpecies])
         return 5 if pokemonFound else 2
     if ball in ["nest-ball", "ultra-ball", "luxury-ball"]:
         return 3
