@@ -5817,5 +5817,15 @@
             "Unique",
             "KeyItem"
         ]
+    },
+    "contest-ball": {
+        "name": "contest-ball",
+        "displayName": "Contest Ball",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "PokeBall",
+            "Untradeable"
+        ]
     }
 }

@@ -15,9 +15,6 @@ class GameState:
         self.queuedPokedex: dict[str, set[Terrain]] = {}
         if "queuedPokedex" in jsonObj:
             self.queuedPokedex = {p: {Terrain(b) for b in bl} for p, bl in jsonObj["queuedPokedex"].items()}
-        self.bugContestComplete = False
-        if "bugContestComplete" in jsonObj:
-            self.bugContestComplete = jsonObj["bugContestComplete"]
         # This maps coordinates to the Discord ID of the discoverer.
         self.hiddenDiscoveries: dict[str, str] = {}
         if "hiddenDiscoveries" in jsonObj:
@@ -131,12 +128,24 @@ class GameState:
                 pokedexCopy[pokemonName] = set()
         return len(pokedexCopy)
 
-    def registerBugCatch(self, species):
+    @property
+    def bugContestActive(self) -> bool:
+        return 9 <= self.turn <= 11
+
+    @property
+    def bugContestComplete(self) -> bool:
+        return self.turn > 11
+
+    @property
+    def fossilContestActive(self) -> bool:
+        return 11 <= self.turn <= 13
+
+    def registerBugCatch(self, species: str):
         self.bugCatches.insert(0, species)
         if len(self.bugCatches) > 10:
             self.bugCatches = self.bugCatches[:10]
 
-    def getBugRecency(self, species) -> int:
+    def getBugRecency(self, species: str) -> int:
         for i, bug in enumerate(self.bugCatches):
             if bug == species:
                 return i + 1
@@ -147,7 +156,6 @@ class GameState:
         jsonObj["turn"] = self.turn
         jsonObj["pokedex"] = {p: [b.value for b in bl] for p, bl in self.pokedex.items()}
         jsonObj["queuedPokedex"] = {p: [b.value for b in bl] for p, bl in self.queuedPokedex.items()}
-        jsonObj["bugContestComplete"] = self.bugContestComplete
         jsonObj["hiddenDiscoveries"] = self.hiddenDiscoveries.copy()
         jsonObj["uniqueCatchesFound"] = self.uniqueCatchesFound.copy()
         jsonObj["uniqueCatchesCaught"] = self.uniqueCatchesCaught.copy()

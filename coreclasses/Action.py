@@ -3,7 +3,7 @@ from enum import auto, StrEnum
 from random import randint
 from uuid import uuid1
 
-from coreclasses.Contest import FishingContestData
+from coreclasses.Contest import BugContestData, FishingContestData
 from coreclasses.Item import Item, ItemCatalog
 from coreclasses.Pokemon import Pokemon, SpeciesMap
 from coreclasses.Tile import Tile
@@ -1578,6 +1578,9 @@ class CatchAction(PlayerAction):
                  movesOverride: list[str] | None = None,
                  evoSpecified: bool = True,
                  evoLevelsSpecified: bool = True,
+                 contest: bool = False,
+                 freeAction: bool = False,
+                 contestPoints: int = 0,
                  locked: bool = False,
                  actionId: str = None):
         super().__init__(turn, actionId)
@@ -1591,12 +1594,15 @@ class CatchAction(PlayerAction):
         self.movesOverride = movesOverride if movesOverride else []
         self.evoSpecified = evoSpecified
         self.evoLevelsSpecified = evoLevelsSpecified
+        self.contest = contest
+        self.freeAction = freeAction
+        self.contestPoints = contestPoints
         self.locked = locked
         self.actionType = ActionType.Catch
 
     @property
     def actionCost(self) -> int:
-        return 1
+        return 0 if self.freeAction else 1
 
     @property
     def professionActionCost(self) -> int:
@@ -1614,7 +1620,7 @@ class CatchAction(PlayerAction):
     def displayString(self) -> str:
         article = "an" if self.species[0] in ["a","e","i","o","u"] else "a"
         verbString = ("to successfully catch"
-                      if self.caughtPokemon
+                      if self.caughtPokemon or self.contestPoints
                       else "to make progress on catching")
         ball = ItemCatalog[self.ball].displayName
         ballArticle = "an" if self.ball[0] in ["a","e","i","o","u"] else "a"
@@ -1622,26 +1628,29 @@ class CatchAction(PlayerAction):
         species = SpeciesMap[self.species].displayName
         biome = self.biome.value
         remaining = "" if self.remainingCatches == 0 else f" ({self.remainingCatches} remaining)"
+        contest = " for the Bug Catching contest" if self.contest else ""
         specString = (f" and chose {self.secondSpecialization.value} as a second specialization"
                       if self.secondSpecialization
                       else "")
-        return f"Used {ballStr} {verbString} {article} {species} in the {biome} biome{remaining}{specString}"
+        return (f"Used {ballStr} {verbString} {article} {species} in the {biome} biome"
+                f"{remaining}{contest}{specString}")
 
     def updatePlayer(self, player):
         if not self.resolved:
             return
+        catchDict = player.contestCatches if self.contest else player.catches
         if self.remainingCatches > 0:
-            if self.species not in player.catches:
-                player.catches[self.species] = {}
-            player.catches[self.species][self.biome] = self.remainingCatches
+            if self.species not in catchDict:
+                catchDict[self.species] = {}
+            catchDict[self.species][self.biome] = self.remainingCatches
         else:
             # Remove this biome from this species's catches.
-            if self.species in player.catches:
-                player.catches[self.species] = {b: n for b, n in player.catches[self.species].items()
-                                                if b != self.biome}
+            if self.species in catchDict:
+                catchDict[self.species] = {b: n for b, n in catchDict[self.species].items()
+                                           if b != self.biome}
             # Remove any species with no catch data.
-            player.catches = {s: b for s, b in player.catches.items()
-                              if not not b}
+            catchDict = {s: b for s, b in catchDict.items()
+                         if not not b}
         # Increment the player level.
         player.level += 1
         # Add the Pokemon, if it was caught.
@@ -1674,6 +1683,12 @@ class CatchAction(PlayerAction):
         # If a Heavy Ball was used, use 5 movement.
         if self.ball == "heavy-ball":
             player.useAnyMovement(5)
+        # If this catch gave the player contest points, add them.
+        if self.contestPoints:
+            player.currency[Currency.BugCatcherPoints] += self.contestPoints
+            if not player.bugContestData:
+                player.bugContestData = BugContestData([])
+            player.bugContestData.addCatch(self.species, self.contestPoints)
 
     def toJson(self) -> dict:
         jsonObj = {}
@@ -1695,6 +1710,12 @@ class CatchAction(PlayerAction):
             jsonObj["evoSpecified"] = self.evoSpecified
         if not self.evoLevelsSpecified:
             jsonObj["evoLevelsSpecified"] = self.evoLevelsSpecified
+        if self.contest:
+            jsonObj["contest"] = self.contest
+        if self.freeAction:
+            jsonObj["freeAction"] = self.freeAction
+        if self.contestPoints:
+            jsonObj["contestPoints"] = self.contestPoints
         jsonObj["locked"] = self.locked
         return jsonObj
 
@@ -1722,6 +1743,9 @@ class CatchAction(PlayerAction):
         evoLevelsSpecified = True
         if "evoLevelsSpecified" in jsonObj:
             evoLevelsSpecified = jsonObj["evoLevelsSpecified"]
+        contest = jsonObj.get("contest", False)
+        freeAction = jsonObj.get("freeAction", False)
+        contestPoints = jsonObj.get("contestPoints", 0)
         locked = jsonObj["locked"]
         return cls(actionId=actionId,
                    turn=turn,
@@ -1735,6 +1759,9 @@ class CatchAction(PlayerAction):
                    movesOverride=movesOverride,
                    evoSpecified=evoSpecified,
                    evoLevelsSpecified=evoLevelsSpecified,
+                   contest=contest,
+                   freeAction=freeAction,
+                   contestPoints=contestPoints,
                    locked=locked)
 
 
