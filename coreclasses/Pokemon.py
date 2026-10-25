@@ -177,6 +177,11 @@ class Species:
             out = self.types
         return out
 
+    def getBaseForm(self) -> 'Species':
+        if not self.evolvesFrom:
+            return self
+        return SpeciesMap[self.evolvesFrom].getBaseForm()
+
     def canLearn(self, moveName: str) -> Move | None:
         """Returns move data if this species can learn the given move."""
         for move in self.moves:
@@ -422,6 +427,9 @@ class Pokemon:
     @property
     def uniqueCatch(self) -> bool:
         return SpeciesMap[self.species].uniqueCatch
+
+    def getBaseForm(self) -> Species:
+        return SpeciesMap[self.species].getBaseForm()
 
     def getAllTypes(self) -> list[EnergyType]:
         return SpeciesMap[self.species].getAllTypes()

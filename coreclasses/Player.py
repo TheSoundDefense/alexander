@@ -7,7 +7,7 @@ from coreclasses.Item import Item, InsufficientItemException, NegativeNumberExce
 from coreclasses.Pokemon import Pokemon, SpeciesMap
 from coreclasses.Action import PlayerAction, RatedBattleAction, ChallengeAction, CompletedChallengeAction
 from coreclasses.Battle import BattleResult, ResultReport
-from coreclasses.Contest import FishingContestData
+from coreclasses.Contest import BugContestData, FishingContestData
 from coreclasses.GameState import GameState
 from coreclasses.Tile import Tile
 from enums.actions import ActionType
@@ -63,6 +63,7 @@ class BasePlayer:
                  movement: int = 6,
                  routeMovement: int = 2,
                  rideBonusUsed: bool = False,
+                 bonusGymMovementReceived: bool = False,
                  taxisRidden: int = 0,
                  currency = None,
                  team: list[Pokemon] = None,
@@ -72,6 +73,7 @@ class BasePlayer:
                  queuedActions: list[PlayerAction] = None,
                  inventory: list[Item] = None,
                  catches: dict[str, dict[Terrain, int]] = None,
+                 contestCatches: dict[str, dict[Terrain, int]] = None,
                  basicTasksCompleted: list[str] = None,
                  intermediateTasksCompleted: list[str] = None,
                  advancedTasksCompleted: list[str] = None,
@@ -108,6 +110,7 @@ class BasePlayer:
                  freeSearches: int = 0,
                  bankrupt: bool = False,
                  fishingContestData: FishingContestData = None,
+                 bugContestData: BugContestData = None,
                  uniqueShopBuys: dict[Shop, list[str]] = None,
                  limitedShopBuys: dict[Shop, dict[str, int]] = None):
         if currency is None:
@@ -171,6 +174,7 @@ class BasePlayer:
         self.movement = movement
         self.routeMovement = routeMovement
         self.rideBonusUsed = rideBonusUsed
+        self.bonusGymMovementReceived = bonusGymMovementReceived
         self.taxisRidden = taxisRidden
         self.team = team
         self.box = box
@@ -179,6 +183,7 @@ class BasePlayer:
         self.queuedActions = queuedActions if queuedActions else []
         self.inventory = inventory if inventory else []
         self.catches = catches if catches else {}
+        self.contestCatches = contestCatches if contestCatches else {}
         self.basicTasksCompleted = basicTasksCompleted
         self.intermediateTasksCompleted = intermediateTasksCompleted
         self.advancedTasksCompleted = advancedTasksCompleted
@@ -215,6 +220,7 @@ class BasePlayer:
         self.freeSearches = freeSearches
         self.bankrupt = bankrupt
         self.fishingContestData = fishingContestData
+        self.bugContestData = bugContestData
         self.uniqueShopBuys = uniqueShopBuys
         self.limitedShopBuys = limitedShopBuys
 
@@ -668,6 +674,12 @@ class BasePlayer:
             else:
                 contest_string = "No catches yet!"
             trainer_embed.add_field(name='Fishing Contest', value=contest_string)
+        if gameState.bugContestActive:
+            if self.bugContestData:
+                bug_contest_string = self.bugContestData.displayString()
+            else:
+                bug_contest_string = "No catches yet!"
+            trainer_embed.add_field(name='Bug Catching Contest', value=bug_contest_string)
         trainer_embed.add_field(name='Currencies', value=currency_string+' ', inline=True)
         trainer_embed.add_field(name='Professions', value=professions_string+' ', inline=True)
         trainer_embed.add_field(name='Badges', value=badges_string+' ')
@@ -1050,6 +1062,7 @@ class BasePlayer:
         jsonObj["movement"] = self.movement
         jsonObj["routeMovement"] = self.routeMovement
         jsonObj["rideBonusUsed"] = self.rideBonusUsed
+        jsonObj["bonusGymMovementReceived"] = self.bonusGymMovementReceived
         jsonObj["taxisRidden"] = self.taxisRidden
         jsonObj["currency"] = {k.value: v for k, v in self.currency.items()}
         jsonObj["team"] = [pkmn.toJson() for pkmn in self.team]
@@ -1060,6 +1073,7 @@ class BasePlayer:
         jsonObj["queuedActions"] = [a.toJson() for a in self.queuedActions]
         jsonObj["inventory"] = [i.toJson() for i in self.inventory]
         jsonObj["catches"] = {p: {t.value: n for t, n in c.items()} for p, c in self.catches.items()}
+        jsonObj["contestCatches"] = {p: {t.value: n for t, n in c.items()} for p, c in self.contestCatches.items()}
         jsonObj["basicTasksCompleted"] = self.basicTasksCompleted.copy()
         jsonObj["intermediateTasksCompleted"] = self.intermediateTasksCompleted.copy()
         jsonObj["advancedTasksCompleted"] = self.advancedTasksCompleted.copy()
@@ -1120,6 +1134,8 @@ class BasePlayer:
             jsonObj["bankrupt"] = self.bankrupt
         if self.fishingContestData:
             jsonObj["fishingContestData"] = self.fishingContestData.toJson()
+        if self.bugContestData:
+            jsonObj["bugContestData"] = self.bugContestData.toJson()
         if self.uniqueShopBuys:
             jsonObj["uniqueShopBuys"] = {shop.value: [i for i in items] for shop, items in self.uniqueShopBuys.items()}
         if self.limitedShopBuys:
@@ -1182,6 +1198,7 @@ class BasePlayer:
         movement = jsonObj["movement"]
         routeMovement = jsonObj["routeMovement"]
         rideBonusUsed = jsonObj["rideBonusUsed"]
+        bonusGymMovementReceived = jsonObj.get("bonusGymMovementReceived", False)
         taxisRidden = jsonObj["taxisRidden"] if 'taxisRidden' in jsonObj else 0
         currency = {Currency(k): v for k, v in jsonObj["currency"].items()}
         team = [Pokemon.fromJson(pkmn) for pkmn in jsonObj["team"]]
@@ -1195,6 +1212,9 @@ class BasePlayer:
         catches = {}
         if "catches" in jsonObj:
             catches = {p: {Terrain(t): n for t, n in c.items()} for p, c in jsonObj["catches"].items()}
+        contestCatches = {}
+        if "contestCatches" in jsonObj:
+            contestCatches = {p: {Terrain(t): n for t, n in c.items()} for p, c in jsonObj["contestCatches"].items()}
         basicTasksCompleted = jsonObj["basicTasksCompleted"]
         intermediateTasksCompleted = jsonObj["intermediateTasksCompleted"]
         advancedTasksCompleted = jsonObj["advancedTasksCompleted"]
@@ -1289,6 +1309,9 @@ class BasePlayer:
         fishingContestData = None
         if 'fishingContestData' in jsonObj:
             fishingContestData = FishingContestData.fromJson(jsonObj["fishingContestData"])
+        bugContestData = None
+        if 'bugContestData' in jsonObj:
+            bugContestData = BugContestData.fromJson(jsonObj["bugContestData"])
         uniqueShopBuys = {}
         if 'uniqueShopBuys' in jsonObj:
             uniqueShopBuys = {Shop(shop): items for shop, items in jsonObj["uniqueShopBuys"].items()}
@@ -1308,6 +1331,7 @@ class BasePlayer:
                    movement=movement,
                    routeMovement=routeMovement,
                    rideBonusUsed=rideBonusUsed,
+                   bonusGymMovementReceived=bonusGymMovementReceived,
                    taxisRidden=taxisRidden,
                    team=team,
                    box=box,
@@ -1316,6 +1340,7 @@ class BasePlayer:
                    queuedActions=queuedActions,
                    inventory=inventory,
                    catches=catches,
+                   contestCatches=contestCatches,
                    basicTasksCompleted=basicTasksCompleted,
                    intermediateTasksCompleted=intermediateTasksCompleted,
                    advancedTasksCompleted=advancedTasksCompleted,
@@ -1352,6 +1377,7 @@ class BasePlayer:
                    freeSearches=freeSearches,
                    bankrupt=bankrupt,
                    fishingContestData=fishingContestData,
+                   bugContestData=bugContestData,
                    uniqueShopBuys=uniqueShopBuys,
                    limitedShopBuys=limitedShopBuys)
 

@@ -100,6 +100,12 @@ def endturn_confirmed():
     # Update the gamestate turn
     gamestate.advanceTurn()
 
+    # If the bug catching contest just started, give every
+    # player 15 Contest Balls.
+    if gamestate.turn == 9:
+        for endPlayer in endPlayers.values():
+            endPlayer.addItem(Item('contest-ball', 15))
+
     # Update player movement.
     for endPlayer in endPlayers.values():
         # Reset stipend status
@@ -108,6 +114,8 @@ def endturn_confirmed():
         # Reset movement
         endPlayer.movement = endPlayer.getBaseMovement(gamestate)
         endPlayer.routeMovement = endPlayer.baseRouteMovement
+        endPlayer.rideBonusUsed = False
+        endPlayer.bonusGymMovementReceived = False
         endPlayer.taxisRidden = 0
 
     # Save everything

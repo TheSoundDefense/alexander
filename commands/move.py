@@ -6,6 +6,7 @@ from coreclasses.Player import BasePlayer, CurrentPlayer
 from coreclasses.Tile import Tile, WorldMap
 from enums.messages import CardType, ReturnField
 from enums.world import Direction, Terrain
+from info.gyms import cities_to_badges
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.message_utils import error_embed
 
@@ -126,10 +127,20 @@ def move_backend(userid: str, directionInt: int, forceNormal: bool):
     wildsPoint_str = ''
     if GameState.load().turn >= 5:
         wildsPoint_str = '\nYou got 1 Wilds Point!'
+    gymMovementStr = ""
+    if not currentPlayer.bonusGymMovementReceived:
+        if len(currentPlayer.badges) >= 3:
+            if destTile.getCoordsString() in cities_to_badges:
+                if cities_to_badges[destTile.getCoordsString()] not in currentPlayer.badges:
+                    gymMovementStr = ("\n\nSetting foot into a city with a new gym... "
+                                    "it fills you with determination. You get "
+                                    "+1 movement!")
+                    remainingMovement += 1
     description = (f"{trekMessage}, you have arrived at {destTile.getDisplayString()}!\n\n"
                    f"You have {remainingMovement} movement and "
                    f"{remainingRouteMovement} route movement remaining."
-                   f"{wildsPoint_str}")
+                   f"{wildsPoint_str}"
+                   f"{gymMovementStr}")
     embed = Embed(title="You made it!",
                   description=description,
                   color=CardType.Trainer)
