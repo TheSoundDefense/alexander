@@ -117,7 +117,7 @@ def my_actions_backend(userid):
         actionsLeft += f"**{currentPlayer.freeSearches}** free search action{'s' if currentPlayer.freeSearches > 1 else ''} remaining\n"
     if currentPlayer.freeRatedBattleAvailable:
         actionsLeft += f"**1** free rated battle action remaining\n"
-    if currentPlayer.freeBugActionAvailable:
+    if player.freeBugActionAvailable:
         actionsLeft += f"**1** free bug catching action remaining\n"
     if currentPlayer.freeFossilActionAvailable:
         actionsLeft += f"**1** free excavation action remaining\n"
