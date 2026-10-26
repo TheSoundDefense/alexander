@@ -435,7 +435,8 @@ class RatedBattleAction(PlayerAction):
                  opp_mons_left: int = 0,
                  result: ResultReport = ResultReport.Unreported,
                  lossStanding_inc: int = None,
-                 following_inc: int = None):
+                 following_inc: int = None,
+                 bonus: bool = False):
         super().__init__(turn, actionId)
         self.opponent_id = opponent_id
         self.opponent_name = opponent_name
@@ -451,6 +452,7 @@ class RatedBattleAction(PlayerAction):
         if following_inc == None:
             self.following_inc = randint(5, 9)
         self.actionType = ActionType.RatedBattle
+        self.bonus = bonus
 
 
     @property
@@ -459,6 +461,8 @@ class RatedBattleAction(PlayerAction):
 
     @property
     def professionActionCost(self) -> int:
+        if self.bonus:
+            return 0
         return 1
 
     @property
@@ -471,20 +475,23 @@ class RatedBattleAction(PlayerAction):
 
     @property
     def displayString(self) -> str:
+        bonusString = " (no actions paid)" if self.bonus else ''
         if self.result == ResultReport.Unreported:
             if not self.opponent_name:
-                return f"Signed up for a rated battle"
-            return f"Matched up against {self.opponent_name} for a rated battle"
+                return f"Signed up for a rated battle{bonusString}"
+            return f"Matched up against {self.opponent_name} for a rated battle{bonusString}"
         if self.result == ResultReport.Win:
-            return f"Beat {self.opponent_name} in a rated battle"
+            return f"Beat {self.opponent_name} in a rated battle{bonusString}"
         if self.result == ResultReport.Loss:
-            return f"Lost to {self.opponent_name} in a rated battle"
+            return f"Lost to {self.opponent_name} in a rated battle{bonusString}"
 
     def updatePlayer(self, player):
         aceLevel = player.aceTrainerLevel
-        # If the player's Ace Trainer Level is less than 5, the second rated battle of a turn costs 5 movement
-        if self.second_battle and aceLevel < 5:
-            player.useAnyMovement(5)
+        # Second battles (bonus battles aside) cost 5 movement (before level 5) and 5 WP
+        if self.second_battle:
+            player.currency[Currency.WildsPoints] -= 5
+            if aceLevel < 5:
+                player.useAnyMovement(5)
 
         if self.result != ResultReport.Unreported:
             # Give out stipend if this is the player's first battle this turn
@@ -492,9 +499,10 @@ class RatedBattleAction(PlayerAction):
             player.currency[Currency.LeaguePoints] += stipend
             player.stipend = True
 
-            # Level up the trainer and their pokemon
-            player.level += 1
-            player.addPokemonLevel()
+            # Level up the trainer and their pokemon unless this didn't cost any actions
+            if not self.bonus:
+                player.level += 1
+                player.addPokemonLevel()
 
             # Add Ace Standing
             if self.result == ResultReport.Loss:
@@ -506,7 +514,7 @@ class RatedBattleAction(PlayerAction):
             if aceLevel >= 2:
                 player.streamerFollowing += self.following_inc
 
-            # If it's a win, add to the counter that gives 60LP per turn
+            # If it's a win, add to the counter that gives 60LP per turn (edit: turns out we use rated wins instead)
             if aceLevel >= 3:
                 if self.result == ResultReport.Win:
                     player.aceHotshotWins += 1
@@ -540,7 +548,8 @@ class RatedBattleAction(PlayerAction):
             "battleId": self.battleId,
             "result": self.result,
             "lossStanding_inc": self.lossStanding_inc,
-            "following_inc": self.following_inc
+            "following_inc": self.following_inc,
+            "bonus": self.bonus
         }
 
     @classmethod
@@ -562,6 +571,7 @@ class RatedBattleAction(PlayerAction):
         result = jsonObj["result"]
         lossStanding_inc = jsonObj["lossStanding_inc"]
         following_inc = jsonObj["following_inc"]
+        bonus = jsonObj.get("bonus", False)
         return cls(opponent_id=opponent_id,
                    opponent_name=opponent_name,
                    player_mons_left=player_mons_left,
@@ -572,7 +582,8 @@ class RatedBattleAction(PlayerAction):
                    result=result,
                    lossStanding_inc=lossStanding_inc,
                    following_inc=following_inc,
-                   actionId=actionId)
+                   actionId=actionId,
+                   bonus=bonus)
 
 
 # Duel

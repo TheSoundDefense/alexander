@@ -262,6 +262,8 @@ class BasePlayer:
 
     @property
     def freeRatedBattleAvailable(self) -> bool:
+        if self.aceTrainerLevel < 3:
+            return False
         ratedBattleActions = [action for action in self.queuedActions if action.actionType == ActionType.RatedBattle]
         if not ratedBattleActions:
             return False
