@@ -78,8 +78,8 @@ labAdvancedTasks2Level = {
 
 aceBattles2Level = {
     7: 8,
-    5: 3,
-    3: 2,
+    4: 3,
+    2: 2,
     0: 1}
 
 aceWins2Level = {
@@ -88,7 +88,6 @@ aceWins2Level = {
     14: 6,
     8: 5,
     3: 4,
-    2: 3,
     1: 2,
     0: 1}
 
