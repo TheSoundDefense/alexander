@@ -1356,8 +1356,8 @@ class CompletedChallengeAction(PlayerAction):
             if player.gymTrainerLevel >= 2:
                 player.movement += 2
 
-            # Give the player a voucher for a competitive item if they're Gym trainer level 5 or above
-            if player.gymTrainerLevel >= 5:
+            # Give the player a voucher for a competitive item if they're Gym trainer level 6 or above
+            if player.gymTrainerLevel >= 6:
                 player.addItem(item='competitive-item-voucher', quantity='1')
 
             # Grant the Gym's badge
@@ -1378,9 +1378,9 @@ class CompletedChallengeAction(PlayerAction):
         # Give out a handicap if they lost
         if self.result == ResultReport.Loss:
             handicap = 1
-            if player.gymTrainerLevel >= 3:
+            if player.gymTrainerLevel >= 4:
                 handicap += 1
-            if player.gymTrainerLevel >= 6:
+            if player.gymTrainerLevel >= 7:
                 handicap += 1
             if self.badge in player.gymHandicap:
                 player.gymHandicap[self.badge] += handicap

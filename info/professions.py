@@ -12,12 +12,13 @@ labTitle = {
 gymTitle = {
     1: "Beginner Trainer",
     2: "Jr. Trainer",
-    3: "Apprentice Trainer",
-    4: "Pokemon Trainer",
-    5: "Cool Trainer",
-    6: "Super Trainer",
-    7: "Elite Trainer",
-    8: "Master Trainer"
+    3: "Fledgling Trainer",
+    4: "Apprentice Trainer",
+    5: "Pokemon Trainer",
+    6: "Cool Trainer",
+    7: "Super Trainer",
+    8: "Elite Trainer",
+    9: "Master Trainer"
 }
 
 aceTitle = {
@@ -103,7 +104,7 @@ exploreActions2Level = {
     -3: 0}
 
 stipends = {
-    5: 1000,
-    3: 750,
+    6: 1000,
+    4: 750,
     0: 500
 }
