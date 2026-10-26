@@ -248,10 +248,26 @@ class BasePlayer:
         return 2
 
     @property
-    def baseEventActions(self) -> int:
-        if 6 <= GameState.load().turn <= 13:
-            return 1
-        return 0
+    def freeBugActionAvailable(self) -> bool:
+        if not GameState.load().bugContestActive:
+            return False
+        for action in self.queuedActions:
+            if action.actionType == ActionType.Catch and action.freeAction:
+                return False
+        return True
+
+    @property
+    def freeFossilActionAvailable(self) -> bool:
+        pass
+
+    @property
+    def freeRatedBattleAvailable(self) -> bool:
+        ratedBattleActions = [action for action in self.queuedActions if action.actionType == ActionType.RatedBattle]
+        if not ratedBattleActions:
+            return False
+        if any(action.bonus == True for action in ratedBattleActions):
+            return False
+        return True
     
     @property
     def actionsRemaining(self) -> int:

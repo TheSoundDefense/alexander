@@ -114,7 +114,13 @@ def my_actions_backend(userid):
     if currentPlayer.freeExplores:
         actionsLeft += f"**{currentPlayer.freeExplores}** free full survey or search actions remaining\n"
     if currentPlayer.freeSearches:
-        actionsLeft += f"**{currentPlayer.freeSearches}** free search actions remaining\n"
+        actionsLeft += f"**{currentPlayer.freeSearches}** free search action{'s' if currentPlayer.freeSearches > 1 else ''} remaining\n"
+    if currentPlayer.freeRatedBattleAvailable:
+        actionsLeft += f"**1** free rated battle action remaining\n"
+    if currentPlayer.freeBugActionAvailable:
+        actionsLeft += f"**1** free bug catching action remaining\n"
+    if currentPlayer.freeFossilActionAvailable:
+        actionsLeft += f"**1** free excavation action remaining\n"
     if currentPlayer.ride:
         movement = (f"**{currentPlayer.movement + (1 if currentPlayer.rideBonusAvailable else 0)}**/"
                     f"{currentPlayer.getBaseMovement(gamestate) + 1} movement remaining (adjusted for ride Pokemon)\n")
