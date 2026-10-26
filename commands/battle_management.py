@@ -43,15 +43,6 @@ def create_battle(battleType: BattleType, turn: int, senderId: str, senderName: 
 
 def battle_backend(battleType: BattleType, senderId: str, opponentId: str = None,
                    allyId: str = None, opponent2Id: str = None):
-    # Perform basic checks.
-    checks = [ActionGuard.MidAction()]
-    if battleType == BattleType.Rated or battleType == BattleType.Duel:
-        checks += [ActionGuard.ProfessionActionsRemaining,
-                   ActionGuard.ActionsRemaining]
-    ok, err = execute_single_player_checks(senderId, checks)
-    if not ok:
-        return error_embed(err)
-
     # Sanitize inputs and gather basic info
     if senderId == opponentId:
         return error_embed("You can't battle yourself!")
@@ -59,6 +50,15 @@ def battle_backend(battleType: BattleType, senderId: str, opponentId: str = None
     if not opponentId and battleType != BattleType.Rated:
         return error_embed("An opponent must be selected for all battles except rated battles.")
     sender = BasePlayer.load(senderId)
+
+    checks = [ActionGuard.MidAction()]
+    if (battleType == BattleType.Rated and not sender.freeRatedBattleAvailable) or battleType == BattleType.Duel:
+        checks += [ActionGuard.ProfessionActionsRemaining,
+                   ActionGuard.ActionsRemaining]
+    ok, err = execute_single_player_checks(senderId, checks)
+    if not ok:
+        return error_embed(err)
+
     if battleType != BattleType.Rated:
         try:
             opponent = BasePlayer.load(opponentId)
@@ -447,7 +447,8 @@ def close_rated_signups_backend():
                          color=CardType.Battle)
     announcement.set_image("https://encrypted-tbn0.gstatic.com/images?q=tbn:"
                            "ANd9GcRiZ3sUBJd5KPRtkbVm6ovG42LUzGKB-MIdv0ZfqjYqvQ&s=10")
-    announcementObj = [PlayerMessage(playerEmbeds=[announcement])]
+    mentions = '|| ' + ' '.join([f"<@{signup['userid']}>" for signup in pool.signups]) + ' ||'
+    announcementObj = [PlayerMessage(playerMessage=mentions, playerEmbeds=[announcement])]
 
     # Let the user know the operation was successful
     confirmation = Embed(title="Operation successful",

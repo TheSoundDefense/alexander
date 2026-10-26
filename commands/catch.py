@@ -139,7 +139,7 @@ def catch_checks(userid: str, pokemon: str, ball: str, contest: bool = False, pr
             return False, ("You can only use a Heavy Ball if you have at "
                            "least 5 movement remaining this turn.")
     if ball == "quick-ball":
-        if currentPlayer.movement < currentPlayer.getBaseMovement(gameState):
+        if any(isinstance(action, MoveAction) and action.movementUsed > 0 for action in basePlayer.queuedActions):
             return False, ("You can only use a Quick Ball if you have not "
                            "used any regular movement this turn.")
 
