@@ -20,7 +20,7 @@ from info.pokemon import MoveNameMap
 from info.shops import item_shop, item_shop_list, wilds_shop, wilds_shop_list, card_shop, basic_ex_cards, fishing_shop, \
     bug_shop, fossil_shop, fishing_shop_onlyOne, bug_shop_onlyOne, fossil_shop_onlyOne, ace_shop
 from info.state_files import ALL_STATE_FILES
-from info.world import AltCatchRates, AltSurveyChances, CatchRates, EventFishingChances, FishingChances, SearchTable, SurveyChances
+from info.world import AltCatchRates, AltInvestigateSearchTable, AltSurveyChances, CatchRates, EventFishingChances, FishingChances, SearchTable, SurveyChances
 from utils.hooks import registerHook
 from utils.locks import GetFileLock
 from utils.registry import PlayerRegistry
@@ -159,6 +159,15 @@ def loadSearchTable():
     for biomeStr, chances in searchTable.items():
         biome = Terrain(biomeStr)
         SearchTable[biome] = chances
+
+    bonusSearchTableFile = Path("gamedata") / "search_table_bonus.json"
+    with GetFileLock(str(bonusSearchTableFile)):
+        with open(bonusSearchTableFile, "r") as f:
+            bonusSearchTable = json.load(f)
+
+    for biomeStr, chances in bonusSearchTable.items():
+        biome = Terrain(biomeStr)
+        AltInvestigateSearchTable[biome] = chances
 
 def loadCatchRates():
     catchRatesFile = Path("gamedata") / "catch_rates.json"

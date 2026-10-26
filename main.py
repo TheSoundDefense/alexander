@@ -15,7 +15,7 @@ from commands.battle_management import (battle_backend, respond_backend, cancel_
                                         trainers4autocomplete, mybattles4autocomplete, reset_rated_signups_backend)
 from commands.catch import (catch_backend, catch_confirmed, catch_select_slot, catch_select_specialization, catch_status_backend,
                             catchablepokemon4autocomplete, catchesinprogress4autocomplete, pokeballs4autocomplete,
-                            catch_evolution_selected, catch_evo_levels_selected)
+                            catch_evolution_selected, catch_evo_levels_selected, bug_contest_history_backend)
 from commands.challenge import (challenge_backend, complete_gym_challenge_backend, gymchallengers4autocomplete,
                                 plushies4autocomplete, challenge_confirmed)
 from commands.craft import craft_backend, available_crafts4autocomplete, mats_in_this_craft4autocomplete
@@ -1125,14 +1125,20 @@ async def voucher(ctx: SlashContext, voucher: str, reward: str):
               opt_type=OptionType.STRING, required=False,
               choices=[SlashCommandChoice(name="Yes", value="True"),
                        SlashCommandChoice(name="No", value="False")])
+@slash_option(name="force_route_movement", description="Would you like to use route movement, even if normal movement is available?",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes", value="True"),
+                       SlashCommandChoice(name="No", value="False")])
 @command_handler
-async def travel_command(ctx: SlashContext, destination: int, force_normal_movement: str = "False"):
+async def travel_command(ctx: SlashContext, destination: int, force_normal_movement: str = "False", force_route_movement: str = "False"):
     await ctx.defer(ephemeral=True)
 
     forceNormal = True if force_normal_movement == "True" else False
+    forceRoute = True if force_route_movement == "True" else False
     return_fields = move_backend(userid=str(ctx.author_id),
                                  directionInt=destination,
-                                 forceNormal=forceNormal)
+                                 forceNormal=forceNormal,
+                                 forceRoute=forceRoute)
 
     await process_return_fields(ctx, return_fields)
 
@@ -1317,16 +1323,43 @@ async def catch_command(ctx: SlashContext, pokemon: str, ball: str):
     await process_return_fields(ctx, return_fields)
 
 
+@contest.subcommand(sub_cmd_name="bug_catch",
+                    sub_cmd_description="Make progress toward catching a Bug Pokemon for the contest.")
+@slash_option(name="pokemon", description="Which Pokemon are you trying to catch?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="profession", description="Will you use a profession action to get +1 Trainer and +1 Bond level?",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes", value="True"),
+                       SlashCommandChoice(name="No", value="False")])
+@command_handler
+async def bug_catch_command(ctx: SlashContext, pokemon: str, profession: str = "False"):
+    # Don't defer until after the function returns.
+    profession = True if profession == "True" else False
+    return_fields = catch_backend(userid=str(ctx.author_id),
+                                  pokemon=pokemon,
+                                  ball="contest-ball",
+                                  contest=True,
+                                  profession=profession)
+    if ReturnField.Modal not in return_fields:
+        await ctx.defer(ephemeral=True)
+
+    await process_return_fields(ctx, return_fields)
+
+
 @confirmation_message_callback("catchconfirmation")
-async def catch_callback(ctx: ComponentContext, normalizedPokemon: str, normalizedBall: str):
+async def catch_callback(ctx: ComponentContext, normalizedPokemon: str, normalizedBall: str, contest: str, profession: str):
     await ctx.defer(edit_origin=True)
 
     pokemon = normalizedPokemon.replace("_","-")
     ball = normalizedBall.replace("_","-")
+    contest = True if contest == "True" else False
+    profession = True if profession == "True" else False
 
     return_fields = catch_confirmed(userid=str(ctx.author_id),
                                     pokemon=pokemon,
-                                    ball=ball)
+                                    ball=ball,
+                                    contest=contest,
+                                    profession=profession)
 
     await process_return_fields(ctx, return_fields)
 
@@ -1372,6 +1405,17 @@ async def catch_specialization_callback(ctx: ComponentContext, selection: str):
 
     return_fields = catch_select_specialization(userid=str(ctx.author_id),
                                                 selection=selection)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@contest.subcommand(sub_cmd_name="bug_contest_catches",
+                    sub_cmd_description="See the most recent catches for the Bug Catching Contest.")
+@command_handler
+async def bug_contest_catches_command(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = bug_contest_history_backend()
 
     await process_return_fields(ctx, return_fields)
 
@@ -2795,6 +2839,17 @@ def autocomplete_catchable_pokemon(ctx: AutocompleteContext):
     """Fetch a list of Pokemon to be caught on this tile."""
 
     pokemon = catchablepokemon4autocomplete(str(ctx.author_id))
+
+    return pokemon
+
+@autocomplete_field(bug_catch_command, "pokemon")
+@autocomplete_handler()
+def autocomplete_catchable_bug_pokemon(ctx: AutocompleteContext):
+    """Fetch a list of Bug Pokemon to be caught on this tile."""
+
+    pokemon = catchablepokemon4autocomplete(str(ctx.author_id),
+                                            contest=True,
+                                            types=[EnergyType.Bug])
 
     return pokemon
 

@@ -8,6 +8,7 @@ from coreclasses.Action import (NormalBattleAction, NormalMultiBattleAction, Rat
 from enums.battle import BattleType, ResultReport
 from enums.actions import ActionType
 from enums.messages import ReturnField
+from enums.player import Currency
 from utils.action_guards import execute_single_player_checks, ActionGuard
 from utils.message_utils import error_embed, CardType, PlayerMessage, format_list_with_and
 from utils.registry import PlayerRegistry
@@ -83,30 +84,39 @@ def battle_backend(battleType: BattleType, senderId: str, opponentId: str = None
     # Rated battle requests are sent to the rated battle pool for later matchmaking.
     # This can't be done if matchmaking is closed
     if battleType == BattleType.Rated:
-        moveCost_string = ""
+        currentPlayer = CurrentPlayer.load(senderId)
+        extraCost_string = ""
         aceLevel = sender.aceTrainerLevel
+        bonus = False
         second_battle = False
         battles_done = sum([1 for action in sender.queuedActions if isinstance(action, RatedBattleAction)])
-        if battles_done > 1:
-            return error_embed("Woah there, hot shot! You've already signed up for two rated battles this turn. "
-                               "You can't sign up for any more.")
-        if battles_done == 1:
-            second_battle = True
-            if aceLevel < 3:
-                return error_embed("You've already signed up for a rated battle this turn. You must have an "
-                                   "Ace Trainer Level of 3 or more to sign up for two rated battles in one turn.")
-            if aceLevel < 5:
-                if CurrentPlayer.load(senderId).totalMovement < 5:
-                    return error_embed("You must have at least 5 movement available to spend to sign up "
-                                   "for a second rated battle. This cost is lifted at Ace Trainer Level 5.")
-                else:
-                    moveCost_string = "\n\nYou have lost 5 movement."
+        if battles_done > 0:
+            if sender.freeRatedBattleAvailable:
+                bonus = True
+            elif not any(action.second_battle for action in sender.queuedActions if isinstance(action, RatedBattleAction)):
+                second_battle = True
+                extraCost_string = "\n\nYou have lost 5 Wilds Points."
+                if aceLevel < 4:
+                    return error_embed("You've already signed up for a rated battle this turn. You must have an "
+                                       "Ace Trainer Level of 4 or more to sign up for two rated battles in one turn.")
+                if currentPlayer.currency[Currency.WildsPoints] < 5:
+                    return error_embed("You must have at least 5 Wilds Points available to spend to sign up "
+                                       "for a second rated battle.")
+                if aceLevel < 5:
+                    if currentPlayer.totalMovement < 5:
+                        return error_embed("You must have at least 5 movement available to spend to sign up "
+                                       "for a second rated battle. This cost is lifted at Ace Trainer Level 5.")
+                    extraCost_string += "\nYou have lost 5 movement."
+            else:
+                return error_embed(f"Woah there, speedy! You've already signed up for {battles_done} "
+                                   f"rated battle{'s' if battles_done != 1 else ''} this turn. "
+                                   f"You can't sign up for any more.")
         pool = RatedPool.load()
         if not pool.openForSignups:
             return error_embed("Apologies, you've missed the deadline to register for rated battles for this turn. "
                                "Please try again next turn.")
         pool.register(userid=senderId, playerName=sender.playerName, wins=sender.ratedWins, battles=sender.ratedBattles)
-        action = RatedBattleAction(second_battle=second_battle, turn=gameState.turn)
+        action = RatedBattleAction(second_battle=second_battle, bonus=bonus, turn=gameState.turn)
         sender.queueAction(action)
         sender.save()
         pool.save()
@@ -115,7 +125,7 @@ def battle_backend(battleType: BattleType, senderId: str, opponentId: str = None
         embed = Embed(title="Registration successful",
                       description=f"Thank you for registering for an official Laurum Ace Battle™. We will contact "
                                   f"you anon with your matchup. We -- and your fans -- expect great things from you!"
-                                  f"{moveCost_string}",
+                                  f"{extraCost_string}",
                       color=CardType.Battle)
         return_fields = {ReturnField.Embeds: embed}
         return return_fields

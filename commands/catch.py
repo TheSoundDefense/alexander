@@ -25,7 +25,7 @@ def getCatchRate(userid: str, ball: str, species: str = "") -> int:
     currentPlayer = CurrentPlayer.load(userid)
     if ball == "poke-ball":
         return 1
-    if ball in ["great-ball", "friend-ball"]:
+    if ball in ["great-ball", "friend-ball", "contest-ball"]:
         return 2
     if ball in ["heavy-ball", "level-ball"]:
         return 4
@@ -37,8 +37,9 @@ def getCatchRate(userid: str, ball: str, species: str = "") -> int:
     if ball == "repeat-ball":
         if not species:
             return 2
+        baseSpecies = SpeciesMap[species].getBaseForm().name
         pokemonFound = any([p for p in currentPlayer.team + currentPlayer.box + currentPlayer.pendingFromBox
-                            if p.species == species])
+                            if p.getBaseForm().name == baseSpecies])
         return 5 if pokemonFound else 2
     if ball in ["nest-ball", "ultra-ball", "luxury-ball"]:
         return 3
@@ -70,15 +71,19 @@ def getCatchRate(userid: str, ball: str, species: str = "") -> int:
         return 5
     raise ValueError(f"Invalid ball type: {ball}")
 
-def getRemainingCatches(currentPlayer: CurrentPlayer, pokemon: str) -> int:
-    currentBiome = currentPlayer.currentTile.terrain
-    catches = currentPlayer.catches
+def getBaseCatchRate(currentBiome: Terrain, pokemon: str) -> int:
     gameState = GameState.load()
     catchRates = AltCatchRates if gameState.bugContestComplete else CatchRates
     if currentBiome == Terrain.SafariPark:
         catchesLeft = 6
     else:
         catchesLeft = catchRates[currentBiome][pokemon]
+    return catchesLeft
+
+def getRemainingCatches(currentPlayer: CurrentPlayer, pokemon: str, contest: bool) -> int:
+    currentBiome = currentPlayer.currentTile.terrain
+    catches = currentPlayer.contestCatches if contest else currentPlayer.catches
+    catchesLeft = getBaseCatchRate(currentBiome, pokemon)
     # For Coastal and Ocean catches, the base catch rate is reduced by
     # 1 if the player has the Good Rod.
     if (currentBiome in [Terrain.Coastal, Terrain.Ocean] and
@@ -95,16 +100,27 @@ def getPokemonLevel(currentPlayer: CurrentPlayer, ball: str) -> int:
     # Add a level, because the trainer will gain a level from this.
     return currentPlayer.level+1
 
-def catch_checks(userid: str, pokemon: str, ball: str):
-    checks = [
-        ActionGuard.ActionsRemaining,
-        ActionGuard.MidAction(exceptFor=ActionType.Catch)
-    ]
+def catch_checks(userid: str, pokemon: str, ball: str, contest: bool = False, profession: bool = False):
+    basePlayer = BasePlayer.load(userid)
+    freeAction = isFreeCatchAction(basePlayer, contest, profession)
+    checks = [ActionGuard.MidAction(exceptFor=ActionType.Catch)]
+    if not freeAction:
+        checks.append(ActionGuard.ActionsRemaining)
+    if profession:
+        checks.append(ActionGuard.ProfessionActionsRemaining)
     ok, err = execute_single_player_checks(userid, checks)
     if not ok:
         return False, err
 
     gameState = GameState.load()
+    if contest and not gameState.bugContestActive:
+        return False, "The Bug Catching Contest is not currently active."
+    if contest and pokemon == "slither-wing":
+        return False, ("You want to catch this lost, paradoxical, one-of-a-kind "
+                       "Pokemon for a _contest?!_ No! Absolutely not! The contest "
+                       "officiators wouldn't even know what to _do_ with this! "
+                       "Just catch it yourself! Sheesh!")
+    
     currentPlayer = CurrentPlayer.load(userid)
     biome = currentPlayer.currentTile.terrain
     catchablePokemon = []
@@ -147,7 +163,17 @@ def getPokemonInBiome(biome: Terrain) -> list[str]:
                 catchablePokemon.add(pokemon)
     return list(catchablePokemon)
 
-def catch_backend(userid: str, pokemon: str, ball: str):
+def isFreeCatchAction(player: BasePlayer, contest: bool, profession: bool):
+    if not contest:
+        return False
+    if profession:
+        return False
+    for action in player.queuedActions:
+        if isinstance(action, CatchAction) and action.freeAction:
+            return False
+    return True
+
+def catch_backend(userid: str, pokemon: str, ball: str, contest: bool = False, profession: bool = False):
     basePlayer = BasePlayer.load(userid)
     # Look for an unresolved CatchAction.
     lastCatchAction = None
@@ -182,12 +208,12 @@ def catch_backend(userid: str, pokemon: str, ball: str):
             return catch_select_slot(userid=userid,
                                      regStatus=regStatus)
 
-    ok, err = catch_checks(userid, pokemon, ball)
+    ok, err = catch_checks(userid, pokemon, ball, contest, profession)
     if not ok:
         return error_embed(err)
 
     currentPlayer = CurrentPlayer.load(userid)
-    catchesLeft = getRemainingCatches(currentPlayer, pokemon)
+    catchesLeft = getRemainingCatches(currentPlayer, pokemon, contest)
     catchRate = getCatchRate(userid, ball, pokemon)
 
     # If the Pokemon would be caught this turn, we need to
@@ -196,16 +222,26 @@ def catch_backend(userid: str, pokemon: str, ball: str):
         normalizedPokemon = pokemon.replace("-","_")
         normalizedBall = ball.replace("-","_")
         pokemonName = SpeciesMap[pokemon].displayName
+        contestStr = ""
+        if GameState.load().bugContestActive:
+            contestStr = ("**This catch will not count for the Bug Catching contest.** "
+                          "To participate in that, use `/dtdcontest bug_catch`.\n\n"
+                          if not contest else
+                          "This catch will count toward the Bug Catching Contest.\n\n")
         confText = ("You are about to catch this Pokemon. If you proceed, all "
                     "of your actions up to this point will be locked in.\n\n"
+                    f"{contestStr}"
                     f"Are you sure you want to catch this {pokemonName}?")
         confMessage = createConfirmationMessage("catchconfirmation",
                                                 confText,
                                                 normalizedPokemon,
-                                                normalizedBall)
+                                                normalizedBall,
+                                                "True" if contest else "False",
+                                                "True" if profession else "False")
         return confMessage
 
     # Otherwise, we can create an Action right away.
+    freeAction = isFreeCatchAction(basePlayer, contest, profession)
     remainingCatches = catchesLeft - catchRate
     action = CatchAction(resolved=True,
                          turn=GameState.load().turn,
@@ -214,6 +250,9 @@ def catch_backend(userid: str, pokemon: str, ball: str):
                          ball=ball,
                          remainingCatches=remainingCatches,
                          caughtPokemon=None,
+                         contest=contest,
+                         profession=profession,
+                         freeAction=freeAction,
                          locked=False)
     basePlayer.queueAction(action)
     basePlayer.save()
@@ -222,31 +261,65 @@ def catch_backend(userid: str, pokemon: str, ball: str):
     pokemonName = SpeciesMap[pokemon].displayName
     biome = currentPlayer.currentTile.terrain.value
     catchPlural = "catches" if remainingCatches > 1 else "catch"
+    contestStr = ""
+    if GameState.load().bugContestActive:
+        contestStr = ("\n\nThis catch will count for the Bug Catching contest."
+                      if contest else
+                      "\n\n**This catch will not count for the Bug Catching contest.** "
+                      "You may `undo` this action and use `/dtdcontest bug_catch` "
+                      "if you want this catch to count for the contest.")
     description = (f"With your {ballName}, you came closer to catching "
                    f"your sought-after {pokemonName}!\n\n"
                    f"You have {remainingCatches} {catchPlural} left in "
-                   f"the {biome} biome before you catch this Pokemon.")
+                   f"the {biome} biome before you catch this Pokemon."
+                   f"{contestStr}")
     embed = Embed(title="One step closer!",
                   description=description,
                   color=CardType.Trainer)
     return {ReturnField.Embeds: [embed]}
 
-def catch_confirmed(userid: str, pokemon: str, ball: str):
-    ok, err = catch_checks(userid, pokemon, ball)
+def catch_confirmed(userid: str, pokemon: str, ball: str, contest: bool = False, profession: bool = False):
+    ok, err = catch_checks(userid, pokemon, ball, contest, profession)
     if not ok:
         return error_embed(err)
 
     currentPlayer = CurrentPlayer.load(userid)
-    catchesLeft = getRemainingCatches(currentPlayer, pokemon)
+    catchesLeft = getRemainingCatches(currentPlayer, pokemon, contest)
     catchRate = getCatchRate(userid, ball, pokemon)
+    gameState = GameState.load()
 
     if catchesLeft > catchRate:
         return unreachable_code_embed()
 
-    # Create an unresolved action and save it. Do not create a Pokemon.
     basePlayer = BasePlayer.load(userid)
+
+    # For the contest: is this a free action, and will they get points?
+    freeAction = isFreeCatchAction(basePlayer, contest, profession)
+    finalScore = 0
+    if contest:
+        basePointsDict = {
+            1: 1,
+            2: 2,
+            3: 5,
+            4: 7,
+            5: 9,
+            6: 15
+        }
+        baseCatchRate = getBaseCatchRate(currentPlayer.currentTile.terrain, pokemon)
+        basePoints = basePointsDict[baseCatchRate]
+        recency = gameState.getBugRecency(pokemon)
+        uniqueBonus = 0
+        if recency == 0:
+            uniqueBonus = 2
+        elif recency > 5:
+            uniqueBonus = 1
+        if uniqueBonus > 0 and baseCatchRate >= 3:
+            uniqueBonus += 1
+        finalScore = basePoints + uniqueBonus
+
+    # Create an unresolved action and save it. Do not create a Pokemon.
     action = CatchAction(resolved=False,
-                         turn=GameState.load().turn,
+                         turn=gameState.turn,
                          species=pokemon,
                          biome=currentPlayer.currentTile.terrain,
                          ball=ball,
@@ -254,9 +327,19 @@ def catch_confirmed(userid: str, pokemon: str, ball: str):
                          caughtPokemon=None,
                          evoSpecified=False,
                          evoLevelsSpecified=False,
+                         contest=contest,
+                         profession=profession,
+                         freeAction=freeAction,
+                         contestPoints=finalScore,
                          locked=True)
     basePlayer.queueAction(action)
     basePlayer.save()
+
+    # If this catch was for the contest, skip right to the end.
+    if contest:
+        action.resolved = True
+        basePlayer.save()
+        return catch_finalize(action)
 
     # If this was a unique catch, register in the GameState that it
     # was caught, so it can never be caught again.
@@ -579,26 +662,40 @@ def catch_select_specialization(userid: str, selection: str):
 
 def catch_finalize(action: CatchAction):
     # Assume all of the checks pass at this point.
+    species = action.species
     caughtPokemon = action.caughtPokemon
-    regStatus = caughtPokemon.registration
-    shiny = caughtPokemon.shiny
     ball = ItemCatalog[action.ball].displayName
     specialized = action.secondSpecialization
+    contest = action.contest
+    contestPoints = action.contestPoints
 
-    description = (f"You caught a {caughtPokemon.displayName} in a {ball}! "
-                   f"You have designated it as a {regStatus.value} Pokemon.")
-    if caughtPokemon.uniqueCatch:
-        description += ("\n\nThis Pokemon you have caught is rarer than rare, "
-                        "that much you know - possibly even unique. **Nobody, "
-                        "not even you, will ever catch a second Pokemon of this "
-                        "species.**")
-    if shiny:
-        description += ("\n\nWhat's this?! These colors! You've caught a "
-                        "**shiny** Pokemon! What incredible luck!")
-    if specialized:
-        description += ("\n\nIn catching this Pokemon, you have chosen "
-                        f"**{specialized.name}** as your second type "
-                        "specialization.")
+    if contest:
+        gameState = GameState.load()
+        gameState.registerBugCatch(species)
+        gameState.save()
+
+    displayName = (caughtPokemon.displayName if caughtPokemon
+                   else SpeciesMap[species].displayName)
+    description = f"You caught a {displayName} in a {ball}!"
+
+    if caughtPokemon:
+        regStatus = caughtPokemon.registration
+        description += f" You have designated it as a {regStatus.value} Pokemon."
+        if caughtPokemon.uniqueCatch:
+            description += ("\n\nThis Pokemon you have caught is rarer than rare, "
+                            "that much you know - possibly even unique. **Nobody, "
+                            "not even you, will ever catch a second Pokemon of this "
+                            "species.**")
+        if caughtPokemon.shiny:
+            description += ("\n\nWhat's this?! These colors! You've caught a "
+                            "**shiny** Pokemon! What incredible luck!")
+        if specialized:
+            description += ("\n\nIn catching this Pokemon, you have chosen "
+                            f"**{specialized.name}** as your second type "
+                            "specialization.")
+    if contest:
+        description += (f"\n\nThis catch has awarded you {contestPoints} Bug "
+                        "Catcher Points in the Bug Catching Contest!")
 
     embed = Embed(title="You caught a Pokemon!",
                   description=description,
@@ -610,7 +707,22 @@ def catch_finalize(action: CatchAction):
 def catch_status_backend(userid: str, pokemon: str):
     pass
 
-def catchablepokemon4autocomplete(userid: str) -> list[dict]:
+def bug_contest_history_backend():
+    gameState = GameState.load()
+    recentCatches = gameState.bugCatches
+    if not recentCatches:
+        return {
+            ReturnField.Message: ("No Pokemon have been caught. Get out there and be the "
+                                  "first to participate in the contest!")
+        }
+    catchString = "\n".join([f"{i+1}. {SpeciesMap[pkmn].displayName}"
+                             for i, pkmn in enumerate(recentCatches)])
+    msg = f"The most recent contest catches:\n\n{catchString}"
+    return {ReturnField.Message: msg}
+
+def catchablepokemon4autocomplete(userid: str,
+                                  contest: bool = False,
+                                  types: list[EnergyType] = None) -> list[dict]:
     # If the player is mid-catch, only show the Pokemon they are
     # catching.
     for action in reversed(BasePlayer.load(userid).queuedActions):
@@ -632,9 +744,20 @@ def catchablepokemon4autocomplete(userid: str) -> list[dict]:
         if currentBiome in biomes:
             if pokemon not in catchablePokemon:
                 catchablePokemon.append(pokemon)
+    # Filter out any Pokemon that aren't type matches.
+    filteredCatchablePokemon = []
+    if types:
+        typeSet = set(types) if types else None
+        for pokemon in catchablePokemon:
+            pokeTypes = SpeciesMap[pokemon].types
+            if typeSet.isdisjoint(pokeTypes):
+                continue
+            filteredCatchablePokemon.append(pokemon)
+    else:
+        filteredCatchablePokemon = catchablePokemon
     gameState = GameState.load()
     options = []
-    for pokemon in catchablePokemon:
+    for pokemon in filteredCatchablePokemon:
         # If this Pokemon is a unique catch, only show it under
         # certain circumstances.
         if SpeciesMap[pokemon].uniqueCatch:
@@ -647,7 +770,7 @@ def catchablepokemon4autocomplete(userid: str) -> list[dict]:
             if pokemon in gameState.uniqueCatchesCaught:
                 continue
         pokemonName = SpeciesMap[pokemon].displayName
-        catchesLeft = getRemainingCatches(currentPlayer, pokemon)
+        catchesLeft = getRemainingCatches(currentPlayer, pokemon, contest)
         name = f"{pokemonName} (catches remaining: {catchesLeft})"
         options.append({
             "name": name,
@@ -674,6 +797,8 @@ def pokeballs4autocomplete(userid: str, species: str = "") -> list[dict]:
     options = []
     for item in currentPlayer.inventory:
         if ItemType.PokeBall in item.types:
+            if item.name == "contest-ball":
+                continue
             catchRate = getCatchRate(userid, item.name, species)
             name = f"{item.displayName} (catch rate: {catchRate}, balls remaining: {item.quantity})"
             value = item.name

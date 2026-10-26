@@ -1,0 +1,1739 @@
+{
+    "Empty Desert": [],
+    "Coastal Cliffs": [
+        {
+            "item": "360-lp",
+            "findRate": 0.5
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.07
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.07
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.03
+        },
+        {
+            "item": "t5-tm-disc",
+            "findRate": 0.01
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "charti-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "roseli-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "salac-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Coastal Desert": [
+        {
+            "item": "180-lp",
+            "findRate": 0.56
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "charti-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "occa-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "rawst-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Coral Reef": [
+        {
+            "item": "180-lp",
+            "findRate": 0.56
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "passho-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "wacan-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "cheri-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Deep Desert": [
+        {
+            "item": "240-lp",
+            "findRate": 0.54
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.02
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "occa-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "kasib-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "liechi-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Desert Route": [
+        {
+            "item": "60-lp",
+            "findRate": 0.6
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.03
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.03
+        },
+        {
+            "item": "chilan-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "chople-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "chesto-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Desiccated Mountains": [
+        {
+            "item": "360-lp",
+            "findRate": 0.5
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.07
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.07
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.03
+        },
+        {
+            "item": "t5-tm-disc",
+            "findRate": 0.01
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "wacan-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "chople-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "ganlon-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Foothills": [
+        {
+            "item": "300-lp",
+            "findRate": 0.52
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.02
+        },
+        {
+            "item": "t5-tm-disc",
+            "findRate": 0.01
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "chilan-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "kasib-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "salac-berry",
+            "findRate": 0.06
+        }
+    ],
+    "Forest Hills": [
+        {
+            "item": "300-lp",
+            "findRate": 0.52
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.02
+        },
+        {
+            "item": "t5-tm-disc",
+            "findRate": 0.01
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "haban-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "passho-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "petaya-berry",
+            "findRate": 0.06
+        }
+    ],
+    "Green Mountains": [
+        {
+            "item": "360-lp",
+            "findRate": 0.5
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.07
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.07
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.03
+        },
+        {
+            "item": "t5-tm-disc",
+            "findRate": 0.01
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "rindo-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "yache-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "apicot-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Lush Hills": [
+        {
+            "item": "300-lp",
+            "findRate": 0.52
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.02
+        },
+        {
+            "item": "t5-tm-disc",
+            "findRate": 0.01
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "rindo-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "chople-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "lansat-berry",
+            "findRate": 0.06
+        }
+    ],
+    "Marshlands": [
+        {
+            "item": "180-lp",
+            "findRate": 0.56
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "wacan-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "kebia-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "pecha-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Dried Forest": [
+        {
+            "item": "120-lp",
+            "findRate": 0.58
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.04
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.03
+        },
+        {
+            "item": "rindo-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "kebia-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "persim-berry",
+            "findRate": 0.06
+        }
+    ],
+    "Desiccated Forest": [
+        {
+            "item": "120-lp",
+            "findRate": 0.58
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.04
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.03
+        },
+        {
+            "item": "chilan-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "shuca-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "rawst-berry",
+            "findRate": 0.06
+        }
+    ],
+    "Pine Forest": [
+        {
+            "item": "120-lp",
+            "findRate": 0.58
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.04
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.03
+        },
+        {
+            "item": "coba-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "tanga-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "rawst-berry",
+            "findRate": 0.06
+        }
+    ],
+    "Rainforest": [
+        {
+            "item": "120-lp",
+            "findRate": 0.58
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.04
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.03
+        },
+        {
+            "item": "coba-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "payapa-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "chesto-berry",
+            "findRate": 0.06
+        }
+    ],
+    "Dense Rainforest": [
+        {
+            "item": "120-lp",
+            "findRate": 0.58
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.04
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.03
+        },
+        {
+            "item": "payapa-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "charti-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "cheri-berry",
+            "findRate": 0.06
+        }
+    ],
+    "Rocky Shores": [
+        {
+            "item": "240-lp",
+            "findRate": 0.54
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.02
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "kasib-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "haban-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "starf-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Sand Dunes": [
+        {
+            "item": "300-lp",
+            "findRate": 0.52
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.02
+        },
+        {
+            "item": "t5-tm-disc",
+            "findRate": 0.01
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "occa-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "colbur-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "enigma-berry",
+            "findRate": 0.06
+        }
+    ],
+    "Sandstorm": [
+        {
+            "item": "240-lp",
+            "findRate": 0.54
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.02
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "shuca-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "babiri-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "micle-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Sacred Site": [
+        {
+            "item": "240-lp",
+            "findRate": 0.54
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.02
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "coba-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "roseli-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "custap-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Snowcaps": [
+        {
+            "item": "360-lp",
+            "findRate": 0.5
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.07
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.07
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.03
+        },
+        {
+            "item": "t5-tm-disc",
+            "findRate": 0.01
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "yache-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "haban-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "jaboca-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Steelix Hive": [
+        {
+            "item": "300-lp",
+            "findRate": 0.52
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.02
+        },
+        {
+            "item": "t5-tm-disc",
+            "findRate": 0.01
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "shuca-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "tanga-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "rowap-berry",
+            "findRate": 0.06
+        }
+    ],
+    "Swamp": [
+        {
+            "item": "180-lp",
+            "findRate": 0.56
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "kebia-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "occa-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "pecha-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Docile Grasslands": [
+        {
+            "item": "60-lp",
+            "findRate": 0.6
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.03
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.03
+        },
+        {
+            "item": "passho-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "wacan-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "aspear-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Tamed Grasslands": [
+        {
+            "item": "60-lp",
+            "findRate": 0.6
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.03
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.03
+        },
+        {
+            "item": "rindo-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "yache-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "persim-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Temperate Rainforest": [
+        {
+            "item": "120-lp",
+            "findRate": 0.58
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.04
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.03
+        },
+        {
+            "item": "chople-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "kebia-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "aspear-berry",
+            "findRate": 0.06
+        }
+    ],
+    "Town": [
+        {
+            "item": "60-lp",
+            "findRate": 0.6
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.03
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.03
+        },
+        {
+            "item": "colbur-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "shuca-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "rawst-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Tropical Rainforest": [
+        {
+            "item": "120-lp",
+            "findRate": 0.58
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.04
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.03
+        },
+        {
+            "item": "tanga-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "coba-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "cheri-berry",
+            "findRate": 0.06
+        }
+    ],
+    "Tundra": [
+        {
+            "item": "180-lp",
+            "findRate": 0.56
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "yache-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "payapa-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "aspear-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Polar Tundra": [
+        {
+            "item": "180-lp",
+            "findRate": 0.56
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "babiri-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "charti-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "aspear-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Whirlpool": [
+        {
+            "item": "240-lp",
+            "findRate": 0.54
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.02
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "passho-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "kasib-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "custap-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Wild Grasslands": [
+        {
+            "item": "60-lp",
+            "findRate": 0.6
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.03
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.03
+        },
+        {
+            "item": "babiri-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "haban-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "chesto-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Misty Glade": [
+        {
+            "item": "300-lp",
+            "findRate": 0.52
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.02
+        },
+        {
+            "item": "t5-tm-disc",
+            "findRate": 0.01
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "payapa-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "roseli-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "jaboca-berry",
+            "findRate": 0.06
+        }
+    ],
+    "City": [
+        {
+            "item": "60-lp",
+            "findRate": 0.6
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.03
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.03
+        },
+        {
+            "item": "colbur-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "chilan-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "pecha-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Ocean": [
+        {
+            "item": "300-lp",
+            "findRate": 0.52
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.02
+        },
+        {
+            "item": "t5-tm-disc",
+            "findRate": 0.01
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "yache-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "coba-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "liechi-berry",
+            "findRate": 0.06
+        }
+    ],
+    "Coastal": [
+        {
+            "item": "240-lp",
+            "findRate": 0.54
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.02
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "rindo-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "roseli-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "petaya-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Hollow World": [
+        {
+            "item": "500-lp",
+            "findRate": 0.5
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.07
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.07
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.03
+        },
+        {
+            "item": "t5-tm-disc",
+            "findRate": 0.01
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "colbur-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "charti-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "rowap-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Hidden Realm": [
+        {
+            "item": "500-lp",
+            "findRate": 0.5
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.07
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.07
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.03
+        },
+        {
+            "item": "t5-tm-disc",
+            "findRate": 0.01
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "colbur-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "kasib-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "micle-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Tangled Nest": [
+        {
+            "item": "500-lp",
+            "findRate": 0.58
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.04
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.03
+        },
+        {
+            "item": "tanga-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "wacan-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "cheri-berry",
+            "findRate": 0.06
+        }
+    ],
+    "Ascendant Plane": [
+        {
+            "item": "500-lp",
+            "findRate": 0.54
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.02
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "roseli-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "babiri-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "starf-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Boneyard": [
+        {
+            "item": "500-lp",
+            "findRate": 0.6
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.06
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.03
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.03
+        },
+        {
+            "item": "occa-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "passho-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "persim-berry",
+            "findRate": 0.05
+        }
+    ],
+    "Mirror Zone": [
+        {
+            "item": "500-lp",
+            "findRate": 0.5
+        },
+        {
+            "item": "t1-tm-disc",
+            "findRate": 0.05
+        },
+        {
+            "item": "t2-tm-disc",
+            "findRate": 0.07
+        },
+        {
+            "item": "t3-tm-disc",
+            "findRate": 0.07
+        },
+        {
+            "item": "t4-tm-disc",
+            "findRate": 0.03
+        },
+        {
+            "item": "t5-tm-disc",
+            "findRate": 0.01
+        },
+        {
+            "item": "pokeball",
+            "findRate": 0.06
+        },
+        {
+            "item": "great-ball",
+            "findRate": 0.04
+        },
+        {
+            "item": "kebia-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "payapa-berry",
+            "findRate": 0.06
+        },
+        {
+            "item": "enigma-berry",
+            "findRate": 0.05
+        }
+    ]
+}

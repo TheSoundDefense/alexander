@@ -12,12 +12,13 @@ labTitle = {
 gymTitle = {
     1: "Beginner Trainer",
     2: "Jr. Trainer",
-    3: "Apprentice Trainer",
-    4: "Pokemon Trainer",
-    5: "Cool Trainer",
-    6: "Super Trainer",
-    7: "Elite Trainer",
-    8: "Master Trainer"
+    3: "Fledgling Trainer",
+    4: "Apprentice Trainer",
+    5: "Pokemon Trainer",
+    6: "Cool Trainer",
+    7: "Super Trainer",
+    8: "Elite Trainer",
+    9: "Master Trainer"
 }
 
 aceTitle = {
@@ -77,8 +78,8 @@ labAdvancedTasks2Level = {
 
 aceBattles2Level = {
     7: 8,
-    5: 3,
-    3: 2,
+    4: 3,
+    2: 2,
     0: 1}
 
 aceWins2Level = {
@@ -87,14 +88,13 @@ aceWins2Level = {
     14: 6,
     8: 5,
     3: 4,
-    2: 3,
     1: 2,
     0: 1}
 
 exploreActions2Level = {
-    36: 8,
-    32: 7,
-    28: 6,
+    44: 8,
+    35: 7,
+    30: 6,
     22: 5,
     15: 4,
     8: 3,
@@ -103,7 +103,7 @@ exploreActions2Level = {
     -3: 0}
 
 stipends = {
-    5: 1000,
-    3: 750,
+    6: 1000,
+    4: 750,
     0: 500
 }

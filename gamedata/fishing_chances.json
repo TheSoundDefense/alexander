@@ -38,11 +38,11 @@
         },
         {
             "pokemon": "relicanth",
-            "chance": 0.13
+            "chance": 0.11
         },
         {
             "pokemon": "carvanha",
-            "chance": 0.13
+            "chance": 0.12
         },
         {
             "pokemon": "finneon",
@@ -54,7 +54,7 @@
         },
         {
             "pokemon": "goldeen",
-            "chance": 0.04
+            "chance": 0.07
         }
     ],
     "Coastal": [

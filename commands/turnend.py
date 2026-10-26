@@ -100,6 +100,12 @@ def endturn_confirmed():
     # Update the gamestate turn
     gamestate.advanceTurn()
 
+    # If the bug catching contest just started, give every
+    # player 15 Contest Balls.
+    if gamestate.turn == 9:
+        for endPlayer in endPlayers.values():
+            endPlayer.addItem(Item('contest-ball', 15))
+
     # Update player movement.
     for endPlayer in endPlayers.values():
         # Reset stipend status
@@ -108,6 +114,8 @@ def endturn_confirmed():
         # Reset movement
         endPlayer.movement = endPlayer.getBaseMovement(gamestate)
         endPlayer.routeMovement = endPlayer.baseRouteMovement
+        endPlayer.rideBonusUsed = False
+        endPlayer.bonusGymMovementReceived = False
         endPlayer.taxisRidden = 0
 
     # Save everything
@@ -224,7 +232,21 @@ def endturn_confirmed():
                            "Trainers, if your journey takes you through woodlands, please take extra precautions.\n\n"
                            "-Laurum Branch of the Global Society of Pokemon Rangers")
         elif gamestate.turn == 9:
-            description = ("LAST TURN OF FISHING"
+            description = ("**Fishing Contest Update**\n\n"
+                           "Official report from the Laurum Pokemon League.\n\n"
+                           "Please be notified that after an extended period of interrogation, new information has "
+                           "come to light that has cleared all participating Trainers aboard the Orient of suspicion. "
+                           "All Trainers are free to exit and return to the Orient as they desire- though please "
+                           "note that League officials have now taken over the investigation, and all "
+                           "Trainers should cooperate if requested.\n\n"
+                           "A school of Gyarados has been spotted in the area. Though these Gyarados have not shown "
+                           "any interest in attacking trainers aboard the yacht, please note that interrupting their "
+                           "mourning rituals may result in violent retribution.\n\n"
+                           "Please see alternate channel ->LA49281 for new requests regarding the recruitment and "
+                           "catching of species of Bug-types for our local Professors.\n\n"
+                           "Thank you for your time,\n"
+                           "Roland,\n"
+                           "Champion of Laurum."
                            "\n\n------------------------------------------------------------\n\n"
                            "Bug-type Pokemon throughout the Laurum Region are exhibiting signs of extreme behavioral "
                            "modification. This discrepancy is significantly disrupting many ecosystems, including "
