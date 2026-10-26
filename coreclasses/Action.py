@@ -475,7 +475,7 @@ class RatedBattleAction(PlayerAction):
 
     @property
     def displayString(self) -> str:
-        bonusString = " (no actions paid)" if self.bonus else ''
+        bonusString = " (no action paid)" if self.bonus else ''
         if self.result == ResultReport.Unreported:
             if not self.opponent_name:
                 return f"Signed up for a rated battle{bonusString}"
