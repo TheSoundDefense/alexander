@@ -126,14 +126,18 @@ def challenge_confirmed(userid, challengeCoords: str):
     # Make an embed to send to the Gym leader who's been challenged
     showdown_string = f"\nShowdown username: {Player.showdownName}" if Player.showdownName else ""
     leader_embed = Embed(title="Badge challenge alert",
-                         description=f"Heads up <@{leader_id}>, a new challenger approaches!\n"
+                         description=f"Heads up {badge_info[badge]['leader']}, "
+                                     f"a new challenger approaches the {badge_info[badge]['city']} Gym!\n"
                                      f"{trainer_string} wants to take you on for their "
-                                     f"{badge_count_string} badge on Turn {gamestate.turn + 1}!\n\n"
-                                     f"Player level cap: {badge_level_caps[challenge_level] + handicap}\n"
-                                     f"Format: {badge_usable_pokemon[challenge_level]} on {badge_usable_pokemon[challenge_level]}"
+                                     f"{ordinal[challenge_level]} (possibly {ordinal[challenge_level + 1]}) badge "
+                                     f"on Turn {gamestate.turn + 1}!\n\n"
+                                     f"Player level handicap: +{handicap} levels above cap\n"
+                                     f"Format (assuming {ordinal[challenge_level]} badge): "
+                                     f"{badge_usable_pokemon[challenge_level]} on {badge_usable_pokemon[challenge_level]}"
                                      f"{showdown_string}",
                          color=CardType.Battle)
-    leader_message = PlayerMessage(playerEmbeds=[leader_embed])
+    leader_mention = f"<@{leader_id}>"
+    leader_message = PlayerMessage(playerMessage=leader_mention, playerEmbeds=[leader_embed])
 
     return_fields = {ReturnField.Embeds: resembed,
                      ReturnField.LeaderMessages: [leader_message]}
