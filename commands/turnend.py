@@ -76,7 +76,7 @@ def endturn_confirmed():
         endPlayer.currency[Currency.LeaguePoints] += 40 * endPlayer.internTaskCount
         if endPlayer.aceTrainerLevel >= 3:
             endPlayer.currency[Currency.LeaguePoints] += 60 * endPlayer.ratedWins
-        endPlayer.currency[Currency.LeaguePoints] += 50 * endPlayer.aceNewStarCount
+        endPlayer.currency[Currency.LeaguePoints] += 20 * endPlayer.aceNewStarCount
 
         endPlayers[userid] = endPlayer
 
