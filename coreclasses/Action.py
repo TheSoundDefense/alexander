@@ -1350,8 +1350,11 @@ class CompletedChallengeAction(PlayerAction):
             raise unreachableCodeException()
 
     def updatePlayer(self, player):
-        if self.result == ResultReport.Win:
+        # Give the player 150 LP per gym challenge level
+        challengeLevel = min(len(player.badges) + 1, 8)
+        player.currency[Currency.LeaguePoints] += 150 * challengeLevel
 
+        if self.result == ResultReport.Win:
             # Give the player extra movement if it's not their first badge
             if player.gymTrainerLevel >= 2:
                 player.movement += 2
