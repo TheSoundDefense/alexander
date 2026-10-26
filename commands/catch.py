@@ -310,11 +310,9 @@ def catch_confirmed(userid: str, pokemon: str, ball: str, contest: bool = False,
         recency = gameState.getBugRecency(pokemon)
         uniqueBonus = 0
         if recency == 0:
-            uniqueBonus = 2
+            uniqueBonus = 3 if baseCatchRate < 3 else 5
         elif recency > 5:
-            uniqueBonus = 1
-        if uniqueBonus > 0 and baseCatchRate >= 3:
-            uniqueBonus += 1
+            uniqueBonus = 1 if baseCatchRate < 3 else 2
         finalScore = basePoints + uniqueBonus
 
     # Create an unresolved action and save it. Do not create a Pokemon.
