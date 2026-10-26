@@ -100,12 +100,14 @@ def getPokemonLevel(currentPlayer: CurrentPlayer, ball: str) -> int:
     # Add a level, because the trainer will gain a level from this.
     return currentPlayer.level+1
 
-def catch_checks(userid: str, pokemon: str, ball: str, contest: bool = False):
+def catch_checks(userid: str, pokemon: str, ball: str, contest: bool = False, profession: bool = False):
     basePlayer = BasePlayer.load(userid)
-    freeAction = isFreeCatchAction(basePlayer, contest)
+    freeAction = isFreeCatchAction(basePlayer, contest, profession)
     checks = [ActionGuard.MidAction(exceptFor=ActionType.Catch)]
     if not freeAction:
         checks.append(ActionGuard.ActionsRemaining)
+    if profession:
+        checks.append(ActionGuard.ProfessionActionsRemaining)
     ok, err = execute_single_player_checks(userid, checks)
     if not ok:
         return False, err
@@ -161,15 +163,17 @@ def getPokemonInBiome(biome: Terrain) -> list[str]:
                 catchablePokemon.add(pokemon)
     return list(catchablePokemon)
 
-def isFreeCatchAction(player: BasePlayer, contest: bool):
+def isFreeCatchAction(player: BasePlayer, contest: bool, profession: bool):
     if not contest:
+        return False
+    if profession:
         return False
     for action in player.queuedActions:
         if isinstance(action, CatchAction) and action.freeAction:
             return False
     return True
 
-def catch_backend(userid: str, pokemon: str, ball: str, contest: bool = False):
+def catch_backend(userid: str, pokemon: str, ball: str, contest: bool = False, profession: bool = False):
     basePlayer = BasePlayer.load(userid)
     # Look for an unresolved CatchAction.
     lastCatchAction = None
@@ -204,7 +208,7 @@ def catch_backend(userid: str, pokemon: str, ball: str, contest: bool = False):
             return catch_select_slot(userid=userid,
                                      regStatus=regStatus)
 
-    ok, err = catch_checks(userid, pokemon, ball, contest)
+    ok, err = catch_checks(userid, pokemon, ball, contest, profession)
     if not ok:
         return error_embed(err)
 
@@ -232,11 +236,12 @@ def catch_backend(userid: str, pokemon: str, ball: str, contest: bool = False):
                                                 confText,
                                                 normalizedPokemon,
                                                 normalizedBall,
-                                                "True" if contest else "False")
+                                                "True" if contest else "False",
+                                                "True" if profession else "False")
         return confMessage
 
     # Otherwise, we can create an Action right away.
-    freeAction = isFreeCatchAction(basePlayer, contest)
+    freeAction = isFreeCatchAction(basePlayer, contest, profession)
     remainingCatches = catchesLeft - catchRate
     action = CatchAction(resolved=True,
                          turn=GameState.load().turn,
@@ -246,6 +251,7 @@ def catch_backend(userid: str, pokemon: str, ball: str, contest: bool = False):
                          remainingCatches=remainingCatches,
                          caughtPokemon=None,
                          contest=contest,
+                         profession=profession,
                          freeAction=freeAction,
                          locked=False)
     basePlayer.queueAction(action)
@@ -272,8 +278,8 @@ def catch_backend(userid: str, pokemon: str, ball: str, contest: bool = False):
                   color=CardType.Trainer)
     return {ReturnField.Embeds: [embed]}
 
-def catch_confirmed(userid: str, pokemon: str, ball: str, contest: bool = False):
-    ok, err = catch_checks(userid, pokemon, ball, contest)
+def catch_confirmed(userid: str, pokemon: str, ball: str, contest: bool = False, profession: bool = False):
+    ok, err = catch_checks(userid, pokemon, ball, contest, profession)
     if not ok:
         return error_embed(err)
 
@@ -288,7 +294,7 @@ def catch_confirmed(userid: str, pokemon: str, ball: str, contest: bool = False)
     basePlayer = BasePlayer.load(userid)
 
     # For the contest: is this a free action, and will they get points?
-    freeAction = isFreeCatchAction(basePlayer, contest)
+    freeAction = isFreeCatchAction(basePlayer, contest, profession)
     finalScore = 0
     if contest:
         basePointsDict = {
@@ -322,6 +328,7 @@ def catch_confirmed(userid: str, pokemon: str, ball: str, contest: bool = False)
                          evoSpecified=False,
                          evoLevelsSpecified=False,
                          contest=contest,
+                         profession=profession,
                          freeAction=freeAction,
                          contestPoints=finalScore,
                          locked=True)

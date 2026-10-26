@@ -1593,6 +1593,7 @@ class CatchAction(PlayerAction):
                  evoSpecified: bool = True,
                  evoLevelsSpecified: bool = True,
                  contest: bool = False,
+                 profession: bool = False,
                  freeAction: bool = False,
                  contestPoints: int = 0,
                  locked: bool = False,
@@ -1609,6 +1610,7 @@ class CatchAction(PlayerAction):
         self.evoSpecified = evoSpecified
         self.evoLevelsSpecified = evoLevelsSpecified
         self.contest = contest
+        self.profession = profession
         self.freeAction = freeAction
         self.contestPoints = contestPoints
         self.locked = locked
@@ -1616,11 +1618,11 @@ class CatchAction(PlayerAction):
 
     @property
     def actionCost(self) -> int:
-        return 0 if self.freeAction else 1
+        return 0 if self.freeAction or self.profession else 1
 
     @property
     def professionActionCost(self) -> int:
-        return 0
+        return 1 if self.profession else 0
 
     @property
     def skippable(self) -> bool:
@@ -1667,6 +1669,9 @@ class CatchAction(PlayerAction):
                          if not not b}
         # Increment the player level.
         player.level += 1
+        # If this was a profession action, increment the bond level.
+        if self.profession:
+            player.addPokemonLevel()
         # Add the Pokemon, if it was caught.
         if self.caughtPokemon:
             # The Pokemon's level should be set here, to the trainer's
@@ -1726,6 +1731,8 @@ class CatchAction(PlayerAction):
             jsonObj["evoLevelsSpecified"] = self.evoLevelsSpecified
         if self.contest:
             jsonObj["contest"] = self.contest
+        if self.profession:
+            jsonObj["profession"] = self.profession
         if self.freeAction:
             jsonObj["freeAction"] = self.freeAction
         if self.contestPoints:
@@ -1758,6 +1765,7 @@ class CatchAction(PlayerAction):
         if "evoLevelsSpecified" in jsonObj:
             evoLevelsSpecified = jsonObj["evoLevelsSpecified"]
         contest = jsonObj.get("contest", False)
+        profession = jsonObj.get("profession", False)
         freeAction = jsonObj.get("freeAction", False)
         contestPoints = jsonObj.get("contestPoints", 0)
         locked = jsonObj["locked"]
@@ -1774,6 +1782,7 @@ class CatchAction(PlayerAction):
                    evoSpecified=evoSpecified,
                    evoLevelsSpecified=evoLevelsSpecified,
                    contest=contest,
+                   profession=profession,
                    freeAction=freeAction,
                    contestPoints=contestPoints,
                    locked=locked)
@@ -2160,7 +2169,7 @@ class InvestigateAction(PlayerAction):
     def displayString(self) -> str:
         results = []
         for item in self.foundItems:
-            if item:
+            if item and not item.endswith("-lp"):
                 results.append(ItemCatalog[item].displayName)
         results.append(ItemCatalog[self.typeShard].displayName)
         results.append("an Oran Berry")

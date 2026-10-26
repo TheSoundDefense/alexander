@@ -12,7 +12,7 @@ from enums.actions import ActionType
 from enums.messages import CardType, ReturnField
 from enums.world import Terrain
 from info.state_files import GAME_STATE_FILE
-from info.world import AltCatchRates, AltSurveyChances, CatchRates, FishingChances, SearchTable, SurveyChances, UniqueCatches
+from info.world import AltCatchRates, AltInvestigateSearchTable, AltSurveyChances, CatchRates, FishingChances, SearchTable, SurveyChances, UniqueCatches
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.confirmation import createConfirmationMessage
 from utils.easy_button import build_easy_button
@@ -289,6 +289,13 @@ def investigate_confirmed(userid: str, coords: str):
     foundItems, typeShard, wildPoints = getSearchResult(investigateTile,
                                                         searchChances,
                                                         userid)
+    # If the player is explorer rank 5 or higher, they get a single
+    # additional roll from a bonus table.
+    if currentPlayer.explorerLevel >= 5:
+        if investigateTile.terrain != Terrain.EmptyDesert:
+            bonusChances = AltInvestigateSearchTable[investigateTile.terrain]
+            extraItem = rollSearchResult(bonusChances)
+            foundItems.append(extraItem)
 
     basePlayer = BasePlayer.load(userid)
     action = InvestigateAction(coords=coords,
