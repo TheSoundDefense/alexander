@@ -447,7 +447,8 @@ def close_rated_signups_backend():
                          color=CardType.Battle)
     announcement.set_image("https://encrypted-tbn0.gstatic.com/images?q=tbn:"
                            "ANd9GcRiZ3sUBJd5KPRtkbVm6ovG42LUzGKB-MIdv0ZfqjYqvQ&s=10")
-    announcementObj = [PlayerMessage(playerEmbeds=[announcement])]
+    mentions = '|| ' + ' '.join([f"<@{signup['userid']}>" for signup in pool.signups]) + ' ||'
+    announcementObj = [PlayerMessage(playerMessage=mentions, playerEmbeds=[announcement])]
 
     # Let the user know the operation was successful
     confirmation = Embed(title="Operation successful",
