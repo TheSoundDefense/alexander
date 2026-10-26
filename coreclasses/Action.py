@@ -16,7 +16,7 @@ from enums.task import TaskType, TaskDifficulty
 from enums.world import Terrain, TransportationType
 from info.gyms import badge_info, cities_to_badges
 from info.pokemon import MoveNameMap
-from info.professions import breakTitle, aceBattles2Level, aceWins2Level
+from info.professions import breakTitle, aceBattles2Level, aceWins2Level, exploreActions2Level
 from info.rewards import vouchers
 from info.shops import shopInventory, shopCurrency, shopUniqueList, shopLimitedList
 from info.world import Cities
@@ -1066,6 +1066,8 @@ class SurveyAction(PlayerAction):
         player.level += 1
         player.currency[Currency.WildsPoints] += self.wildPoints
         player.surveyHistory.append((self.turn, self.coords))
+        if player.exploreCount == [key for key in exploreActions2Level if exploreActions2Level[key] == 5][0]:
+            player.freeExplores += 1
         if self.freeAction:
             player.freeExplores -= 1
         currentTile = Tile.fromCoords(self.coords)
@@ -1191,6 +1193,8 @@ class SearchAction(PlayerAction):
             player.currency[Currency.WildsPoints] += self.wildPoints
             player.addPokemonLevel()
             player.searchHistory.append((self.turn, self.coords))
+            if player.exploreCount == [key for key in exploreActions2Level if exploreActions2Level[key] == 5][0]:
+                player.freeExplores += 1
             if self.freeAction:
                 player.freeExplores -= 1
 
