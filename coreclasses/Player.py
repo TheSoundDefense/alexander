@@ -237,7 +237,7 @@ class BasePlayer:
         actions = 2
         if GameState.load().getPokedexCount() >= 360:
             actions += 1
-        if self.gymTrainerLevel >= 7 and any(action for action in self.queuedActions
+        if self.gymTrainerLevel >= 8 and any(action for action in self.queuedActions
                                              if action.actionType == CompletedChallengeAction
                                                 and action.result == ResultReport.Loss):
             actions += 1
@@ -248,10 +248,28 @@ class BasePlayer:
         return 2
 
     @property
-    def baseEventActions(self) -> int:
-        if 6 <= GameState.load().turn <= 13:
-            return 1
-        return 0
+    def freeBugActionAvailable(self) -> bool:
+        if not GameState.load().bugContestActive:
+            return False
+        for action in self.queuedActions:
+            if action.actionType == ActionType.Catch and action.freeAction:
+                return False
+        return True
+
+    @property
+    def freeFossilActionAvailable(self) -> bool:
+        pass
+
+    @property
+    def freeRatedBattleAvailable(self) -> bool:
+        if self.aceTrainerLevel < 3:
+            return False
+        ratedBattleActions = [action for action in self.queuedActions if action.actionType == ActionType.RatedBattle]
+        if not ratedBattleActions:
+            return False
+        if any(action.bonus == True for action in ratedBattleActions):
+            return False
+        return True
     
     @property
     def actionsRemaining(self) -> int:
@@ -465,17 +483,9 @@ class BasePlayer:
 
     @property
     def gymTrainerLevel(self) -> int:
-        badges = len(self.badges)
-        if badges == 0:
-            level = 1
-        elif badges == 1:
-            level = 2
-        elif badges > 8:
-            level = 8
-        else:
-            level = badges
-        if level > 4 and GameState.load().turn < 11:
-            level = 4
+        level = len(self.badges) + 1
+        if level > 5 and GameState.load().turn < 11:
+            level = 5
         return level
 
     @property
@@ -533,6 +543,8 @@ class BasePlayer:
                 if gymLevel >= tier:
                     payout = stipends[tier]
                     break
+            if self.aceTrainerLevel >= 4:
+                payout = int(payout * 1.5)
         return payout
 
     def queueAction(self, action: PlayerAction):
@@ -706,28 +718,13 @@ class BasePlayer:
         items_string = '\n'.join([f"{item.quantity} {item.displayName}" for item in items])
 
         # Create a string for listing level caps (verbose iff the trainer has a handicap)
-        handicaps = self.gymHandicap
-        losses = [action for action in self.queuedActions
-                  if action.actionType == ActionType.CompletedChallenge and action.result == ResultReport.Loss]
-        if losses:
-            badge = losses[0].badge
-            handicap = 1
-            if self.gymTrainerLevel >= 3:
-                handicap += 1
-            if self.gymTrainerLevel >= 6:
-                handicap += 1
-            if badge in handicaps:
-                handicaps[badge] += handicap
-            else:
-                handicaps[badge] = handicap
-
         baseLevelCap = badge_level_caps[len(self.badges) + 1]
         if not self.gymHandicap:
             levelCap_string = f"Level {baseLevelCap}"
         else:
             levelCap_string = '\n'.join([f"{badge_info[badge]['city']}: "
-                                         f"{baseLevelCap + (handicaps[badge] 
-                                                            if badge in handicaps else 0)}"
+                                         f"{baseLevelCap + (self.gymHandicap[badge] 
+                                                            if badge in self.gymHandicap else 0)}"
                                          for badge in Badge])
 
         # Create the embed, which summarizes the trainer's status
