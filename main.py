@@ -1327,13 +1327,19 @@ async def catch_command(ctx: SlashContext, pokemon: str, ball: str):
                     sub_cmd_description="Make progress toward catching a Bug Pokemon for the contest.")
 @slash_option(name="pokemon", description="Which Pokemon are you trying to catch?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="profession", description="Will you use a profession action to get +1 Trainer and +1 Bond level?",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes", value="True"),
+                       SlashCommandChoice(name="No", value="False")])
 @command_handler
-async def bug_catch_command(ctx: SlashContext, pokemon: str):
+async def bug_catch_command(ctx: SlashContext, pokemon: str, profession: str = "False"):
     # Don't defer until after the function returns.
+    profession = True if profession == "True" else False
     return_fields = catch_backend(userid=str(ctx.author_id),
                                   pokemon=pokemon,
                                   ball="contest-ball",
-                                  contest=True)
+                                  contest=True,
+                                  profession=profession)
     if ReturnField.Modal not in return_fields:
         await ctx.defer(ephemeral=True)
 
@@ -1341,17 +1347,19 @@ async def bug_catch_command(ctx: SlashContext, pokemon: str):
 
 
 @confirmation_message_callback("catchconfirmation")
-async def catch_callback(ctx: ComponentContext, normalizedPokemon: str, normalizedBall: str, contest: str):
+async def catch_callback(ctx: ComponentContext, normalizedPokemon: str, normalizedBall: str, contest: str, profession: str):
     await ctx.defer(edit_origin=True)
 
     pokemon = normalizedPokemon.replace("_","-")
     ball = normalizedBall.replace("_","-")
     contest = True if contest == "True" else False
+    profession = True if profession == "True" else False
 
     return_fields = catch_confirmed(userid=str(ctx.author_id),
                                     pokemon=pokemon,
                                     ball=ball,
-                                    contest=contest)
+                                    contest=contest,
+                                    profession=profession)
 
     await process_return_fields(ctx, return_fields)
 
