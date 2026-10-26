@@ -525,6 +525,8 @@ class BasePlayer:
                 if gymLevel >= tier:
                     payout = stipends[tier]
                     break
+            if self.aceTrainerLevel >= 4:
+                payout = int(payout * 1.5)
         return payout
 
     def queueAction(self, action: PlayerAction):
