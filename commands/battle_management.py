@@ -85,7 +85,7 @@ def battle_backend(battleType: BattleType, senderId: str, opponentId: str = None
     # This can't be done if matchmaking is closed
     if battleType == BattleType.Rated:
         currentPlayer = CurrentPlayer.load(senderId)
-        moveCost_string = ""
+        extraCost_string = ""
         aceLevel = sender.aceTrainerLevel
         bonus = False
         second_battle = False
@@ -95,18 +95,19 @@ def battle_backend(battleType: BattleType, senderId: str, opponentId: str = None
                 bonus = True
             elif not any(action.second_battle for action in sender.queuedActions if isinstance(action, RatedBattleAction)):
                 second_battle = True
-                moveCost_string = "\n\nYou have lost 5 movement."
+                extraCost_string = "\n\nYou have lost 5 Wilds Points."
                 if aceLevel < 4:
                     return error_embed("You've already signed up for a rated battle this turn. You must have an "
                                        "Ace Trainer Level of 4 or more to sign up for two rated battles in one turn.")
                 if currentPlayer.currency[Currency.WildsPoints] < 5:
-                    return error_embed("You must have at least 5 Wild Points available to spend to sign up "
+                    return error_embed("You must have at least 5 Wilds Points available to spend to sign up "
                                        "for a second rated battle.")
                 if aceLevel < 5:
                     if currentPlayer.totalMovement < 5:
                         return error_embed("You must have at least 5 movement available to spend to sign up "
                                        "for a second rated battle. This cost is lifted at Ace Trainer Level 5.")
-            else:
+                    extraCost_string += "\nYou have lost 5 movement."
+        else:
                 return error_embed(f"Woah there, speedy! You've already signed up for {battles_done} "
                                    f"rated battle{'s' if battles_done != 1 else ''} this turn. "
                                    f"You can't sign up for any more.")
@@ -124,7 +125,7 @@ def battle_backend(battleType: BattleType, senderId: str, opponentId: str = None
         embed = Embed(title="Registration successful",
                       description=f"Thank you for registering for an official Laurum Ace Battle™. We will contact "
                                   f"you anon with your matchup. We -- and your fans -- expect great things from you!"
-                                  f"{moveCost_string}",
+                                  f"{extraCost_string}",
                       color=CardType.Battle)
         return_fields = {ReturnField.Embeds: embed}
         return return_fields
