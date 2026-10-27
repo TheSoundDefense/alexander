@@ -447,7 +447,12 @@ def close_rated_signups_backend():
                          color=CardType.Battle)
     announcement.set_image("https://encrypted-tbn0.gstatic.com/images?q=tbn:"
                            "ANd9GcRiZ3sUBJd5KPRtkbVm6ovG42LUzGKB-MIdv0ZfqjYqvQ&s=10")
-    mentions = '|| ' + ' '.join([f"<@{signup['userid']}>" for signup in pool.signups]) + ' ||'
+    uniqueIds = []
+    for signup in pool.signups:
+        uniqueId = signup['userid']
+        if uniqueId not in uniqueIds:
+            uniqueIds.append(uniqueId)
+    mentions = '|| ' + ' '.join([f"<@{uniqueId}>" for uniqueId in uniqueIds]) + ' ||'
     announcementObj = [PlayerMessage(playerMessage=mentions, playerEmbeds=[announcement])]
 
     # Let the user know the operation was successful
