@@ -782,7 +782,7 @@ class RatedPool:
         if not self.signups:
             raise MatchmakingError("Nobody's signed up for rated battles! How are we going to matchmake?")
         orderedPool = deepcopy(self.signups)
-        # shuffle(orderedPool)
+        shuffle(orderedPool)
         orderedPool = sorted(orderedPool, key=lambda player: player["winrate"], reverse=True)
         if len(orderedPool) % 2:
             self.oddOneOut = orderedPool[0]
@@ -791,45 +791,6 @@ class RatedPool:
         runs = 0
         while orderedPool:
             player1 = orderedPool[0]
-            # if len(orderedPool) == 1:
-            #     self.oddOneOut = player1
-            #     break
-            # if len(orderedPool) == 2:
-            #     if orderedPool[0] == orderedPool[-1]:
-            #         if matchups:
-            #             match2 = (player1, self.matchups[-1][1])
-            #             match1 = (player1, self.matchups[-1][0])
-            #             matchups.pop(-1)
-            #             matchups += [match1, match2]
-            #             break
-            #         else:
-            #             matchups = [(orderedPool[1], orderedPool[0])]
-            #             break
-            #     if any([True for match in matchups if player1 in match and orderedPool[1] in match]):
-            #         player2 = orderedPool[1]
-            #         otherMatchIndex = -1
-            #         if player1 in matchups[otherMatchIndex] and player2 in matchups[otherMatchIndex]:
-            #             otherMatchIndex = -2
-            #         match2 = (player2, self.matchups[otherMatchIndex][1])
-            #         match1 = (player1, self.matchups[otherMatchIndex][0])
-            #         matchups[otherMatchIndex] = match1
-            #         matchups.append(match2)
-            #         break
-            # if len(orderedPool) == 4 and len(set([battler['userid'] for battler in orderedPool])) == 2:
-            #     final4 = []
-            #     for battler in orderedPool:
-            #         if battler not in final4:
-            #             final4.append(battler)
-            #     if matchups:
-            #         match3 = (final4[1], final4[0])
-            #         match2 = (self.matchups[-1][1], final4[0])
-            #         match1 = (self.matchups[-1][0], final4[1])
-            #         matchups.pop(-1)
-            #         matchups += [match1, match2, match3]
-            #         break
-            #     else:
-            #         matchups = [(final4[1], final4[0]), (final4[1], final4[0])]
-            #         break
             matchFound = False
             for i, player2 in enumerate(orderedPool[1:]):
                 if player2 != player1 and not any(player1 in match and player2 in match for match in matchups):
