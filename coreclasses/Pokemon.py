@@ -339,7 +339,8 @@ class Pokemon:
                  starter: bool,
                  shiny: bool,
                  ace: bool = False,
-                 ball: str = ""):
+                 ball: str = "",
+                 tmsUsed: int = 0):
         self.name = name
         self.id = id
         self.species = species
@@ -355,6 +356,7 @@ class Pokemon:
         self.shiny = shiny
         self.ace = ace
         self.ball = ball
+        self.tmsUsed = tmsUsed
 
     def __hash__(self):
         return hash(frozenset(self.toJson().items()))
@@ -515,7 +517,8 @@ class Pokemon:
         level_str = f"Level: {moveset_str}"
         battleLevel_str = f"\nBattle Level: {battle_level}"
         battleCount_str = f"\nBattles fought: {self.battles}"
-        description = level_str + battleLevel_str + battleCount_str
+        tms_str = f"\nTMs used: {self.tmsUsed}" if self.tmsUsed else ''
+        description = level_str + battleLevel_str + battleCount_str + tms_str
 
         # Figure out what to call this pokemon
         if self.name:
@@ -567,6 +570,8 @@ class Pokemon:
         jsonObj["ace"] = self.ace
         if self.ball:
             jsonObj["ball"] = self.ball
+        if self.tmsUsed:
+            jsonObj["tmsUsed"] = self.tmsUsed
         return jsonObj
 
     @classmethod
@@ -596,6 +601,7 @@ class Pokemon:
             ball = ""
             if "ball" in jsonObj:
                 ball = jsonObj["ball"]
+            tmsUsed = jsonObj.get("tmsUsed", 0)
             return cls(name=name,
                        id=id,
                        species=species,
@@ -610,7 +616,8 @@ class Pokemon:
                        starter=starter,
                        shiny=shiny,
                        ace=ace,
-                       ball=ball)
+                       ball=ball,
+                       tmsUsed=tmsUsed)
 
     @classmethod
     def createNewCatch(cls,

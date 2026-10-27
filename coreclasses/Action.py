@@ -2930,6 +2930,7 @@ class UseTMAction(PlayerAction):
         pkmn: Pokemon = player.getPokemon(self.pkmnId)
         moveName = self.tm.name.replace("-tm","")
         pkmn.moves.append(moveName)
+        pkmn.tmsUsed += 1
         player.removeItem(self.tm)
 
     def toJson(self) -> dict:
