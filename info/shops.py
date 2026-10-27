@@ -25,7 +25,26 @@ fishing_shop_untradeables = [
 ]
 
 bug_shop_untradeables = [
-    'heavy-duty-boots'
+    'heavy-duty-boots',
+    'black-sludge'
+]
+
+fossil_shop_untradeables = [
+    'rocky-helmet',
+    'safety-goggles',
+    'helix-fossil',
+    'dome-fossil',
+    'old-amber',
+    'root-fossil',
+    'claw-fossil',
+    'skull-fossil',
+    'armor-fossil',
+    'cover-fossil',
+    'plume-fossil',
+    'fossilized-bird',
+    'fossilized-fish',
+    'fossilized-drake',
+    'fossilized-dino'
 ]
 
 item_shop_list = [
