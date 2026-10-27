@@ -61,7 +61,7 @@ from data_private import (gm_userid, cogm_userids, private_bot_token, leader_ale
 from enums.battle import BattleType
 from enums.items import Badge, Plushie, Shop
 from enums.messages import CardType, ReturnField
-from enums.player import Start
+from enums.player import Start, JsonType
 from enums.pokemon import EnergyType
 from enums.task import TaskType, TaskDifficulty
 from enums.world import Terrain
@@ -512,7 +512,8 @@ async def action_history(ctx: SlashContext):
                        SlashCommandChoice(name='Inventory', value='inventory'),
                        SlashCommandChoice(name='Wallet', value='wallet'),
                        SlashCommandChoice(name='Player JSON', value='baseJson'),
-                       SlashCommandChoice(name='Current Player JSON', value='currentJson')])
+                       SlashCommandChoice(name='Current Player JSON', value='currentJson'),
+                       SlashCommandChoice(name='Action History JSON', value='actionHistoryJson')])
 @check(is_contributor())
 @command_handler
 async def peek(ctx: SlashContext, player: str, info_type: str):
@@ -535,9 +536,11 @@ async def peek(ctx: SlashContext, player: str, info_type: str):
     elif info_type == 'wallet':
         return_fields = wallet_display(userid=player)
     elif info_type == 'baseJson':
-        return_fields = get_user_json(userid=player)
+        return_fields = get_user_json(userid=player, type=JsonType.BasePlayer)
     elif info_type == 'currentJson':
-        return_fields = get_user_json(userid=player, current=True)
+        return_fields = get_user_json(userid=player, type=JsonType.CurrentPlayer)
+    elif info_type == 'actionHistoryJson':
+        return_fields = get_user_json(userid=player, type=JsonType.ActionHistory)
     else:
         return_fields = {ReturnField.Message: "Something weird has happened. Contact a bot dev"}
 

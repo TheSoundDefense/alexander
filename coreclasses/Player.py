@@ -1032,7 +1032,7 @@ class BasePlayer:
             with open(filePath, "w", encoding="utf-8") as f:
                 json.dump(actionHistory, f, indent=4)
 
-    def readActionHistory(self) -> list[PlayerAction]:
+    def readActionHistory(self, raw: bool = False) -> list[PlayerAction]:
         filePath = Path("players") / self.discordId / f"{self.discordId}_actionhistory.json"
         with GetFileLock(filePath):
             if not os.path.isdir(Path("players")):
@@ -1042,6 +1042,8 @@ class BasePlayer:
             if os.path.isfile(filePath):
                 with open(filePath, "r", encoding="utf-8") as f:
                     actionHistoryJson = json.load(f)
+                if raw:
+                    return actionHistoryJson
                 actionHistory = [PlayerAction.fromJson(a) for a in actionHistoryJson]
                 return actionHistory
 
