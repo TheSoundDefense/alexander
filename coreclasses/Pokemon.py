@@ -514,8 +514,8 @@ class Pokemon:
 
         level_str = f"Level: {moveset_str}"
         battleLevel_str = f"\nBattle Level: {battle_level}"
-        battleCount_string = f"\nBattles fought: {self.battles}"
-        description = level_str + battleLevel_str + battleCount_string
+        battleCount_str = f"\nBattles fought: {self.battles}"
+        description = level_str + battleLevel_str + battleCount_str
 
         # Figure out what to call this pokemon
         if self.name:
@@ -528,6 +528,10 @@ class Pokemon:
         # If it's a trade pokemon, make it obvious
         if self.registration == PkmnRegStatus.Trade:
             title_str += " - For Trade"
+        if self.starter:
+            title_str += " - Starter"
+        elif self.ace:
+            title_str += " - Ace"
 
         # Find the url for the image that will serve as the pokemon's sprite
         if not self.spriteOverride:
