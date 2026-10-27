@@ -513,8 +513,9 @@ class Pokemon:
         battle_level = max(5, battle_level)
 
         level_str = f"Level: {moveset_str}"
-        battle_str = f"\nBattle Level: {battle_level}"
-        level_str = level_str + battle_str
+        battleLevel_str = f"\nBattle Level: {battle_level}"
+        battleCount_string = f"\nBattles fought: {self.battles}"
+        description = level_str + battleLevel_str + battleCount_string
 
         # Figure out what to call this pokemon
         if self.name:
@@ -537,8 +538,8 @@ class Pokemon:
         moves = [MoveNameMap[m] for m in self.moves]
         pokemon_embed = Embed(
             title=title_str,
-            description=level_str,
-            color=embedColor, )
+            description=description,
+            color=embedColor)
         pokemon_embed.add_field(name='Moves',
                                 value=', '.join(moves) + ' ')
         pokemon_embed.set_thumbnail(sprite_url)
