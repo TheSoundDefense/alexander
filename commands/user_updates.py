@@ -131,7 +131,18 @@ def my_actions_backend(userid):
                f"{actionsLeft}"
                f"{movement}"
                f"{routeMovement}")
-    return {ReturnField.Message: message}  # \n{movementLeft}"
+    return {ReturnField.Message: message}
+
+
+def action_history_backend(userid):
+    ok, errMessage = game_end_check()
+    if not ok:
+        return error_embed(errMessage)
+    player = BasePlayer.load(userid)
+    actionHistory = player.readActionHistory()
+    historyText = (f"**{player.playerName}**\n**Action History**:\n"
+                   + '\n'.join([f"Turn {a.turn}: {a.displayString}" for a in actionHistory]))
+    return {ReturnField.Message: historyText}
 
 
 def players_backend():

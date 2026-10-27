@@ -8,8 +8,8 @@ from commands.register import register_backend, finalize_registration, cancel_re
 from commands.card import trainer_card_backend
 from commands.shopping import shop_backend, shopInventory4autocomplete
 from commands.user_updates import (nickname_backend, sprite_override_backend, my_actions_backend, players_backend,
-                                   change_portrait_backend, party4autocomplete, currentparty4autocomplete, currentpokemon4autocomplete,
-                                   showdown_name_backend)
+                                   change_portrait_backend, action_history_backend, party4autocomplete,
+                                   currentparty4autocomplete, currentpokemon4autocomplete, showdown_name_backend)
 from commands.battle_management import (battle_backend, respond_backend, cancel_backend, cancel_rated_backend,
                                         report_results_backend, close_rated_signups_backend, leader_rated_input_backend,
                                         trainers4autocomplete, mybattles4autocomplete, reset_rated_signups_backend)
@@ -479,6 +479,21 @@ async def actions(ctx: SlashContext):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""action_history"""
+
+
+@dtd.subcommand(sub_cmd_name="action_history",
+                sub_cmd_description="Check all the actions you've ever taken (warning: huge block of text)")
+@command_handler
+async def action_history(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = action_history_backend(userid=str(ctx.author_id))
+
+    await process_return_fields(ctx, return_fields, ephemeral=True)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """peek"""
 
 
@@ -493,6 +508,7 @@ async def actions(ctx: SlashContext):
                        SlashCommandChoice(name='Profession Card', value='professioncard'),
                        SlashCommandChoice(name='Trading Cards', value='tcg'),
                        SlashCommandChoice(name='Actions', value='actions'),
+                       SlashCommandChoice(name='Action History', value='actionHistory'),
                        SlashCommandChoice(name='Inventory', value='inventory'),
                        SlashCommandChoice(name='Wallet', value='wallet'),
                        SlashCommandChoice(name='Player JSON', value='baseJson'),
@@ -512,6 +528,8 @@ async def peek(ctx: SlashContext, player: str, info_type: str):
         return_fields = mycards_backend(userid=player)
     elif info_type == 'actions':
         return_fields = my_actions_backend(userid=player)
+    elif info_type == 'actionHistory':
+        return_fields = action_history_backend(userid=player)
     elif info_type == 'inventory':
         return_fields = inventory_display(userid=player)
     elif info_type == 'wallet':
