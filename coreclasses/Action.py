@@ -3123,6 +3123,7 @@ class HeartScaleAction(PlayerAction):
     def updatePlayer(self, player):
         pkmn: Pokemon = player.getPokemon(self.pkmnId)
         pkmn.moves.append(self.move)
+        pkmn.tmsUsed += 1
         heartScale = Item(name="heart-scale", quantity=self.cost)
         player.removeItem(heartScale)
 
