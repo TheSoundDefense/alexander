@@ -2696,10 +2696,10 @@ def autocomplete_available_starters(ctx: AutocompleteContext):
 
 @autocomplete_field(third_badge_reward, "pokemon")
 @autocomplete_handler()
-def autocomplete_first_stage_pokemon(ctx: AutocompleteContext):
-    """Fetch a list of all pokemon extant in DtD that are in their first stage"""
+def autocomplete_first_stage_pokemon_plus_utility(ctx: AutocompleteContext):
+    """Fetch a list of all pokemon extant in DtD that are in their first stage, PLUS badge 3 utility pokemon"""
 
-    return first_stages4autocomplete()
+    return first_stages4autocomplete(addGymUtilityMons=True)
 
 
 @autocomplete_field(prize_pokemon, "pokemon")

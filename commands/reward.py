@@ -9,7 +9,7 @@ from coreclasses.Tile import WorldMap, Tile
 from enums.actions import ActionType
 from enums.items import Badge
 from info.gyms import badge_info
-from info.rewards import badge3_reward_pkmn, profession_lv2_reward_pkmn
+from info.rewards import badge3_reward_pkmn, profession_lv2_reward_pkmn, badge3_utility_pkmn
 from info.world import CatchRates, hiddenBiomeOnly, HiddenBiomes
 from utils.message_utils import error_embed, ReturnField, CardType, PlayerMessage, format_list_with_and, clean_and_split
 
@@ -37,7 +37,8 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
         return error_embed(f"{player.playerName} did start this turn with 2 badges, so they are ineligible for "
                            f"this prize.")
 
-    # If the user wants a pokemon, it must be from the 3rd badge prize pool and match one of the gym's types.
+    # If the user wants a pokemon, it must be from the 3rd badge prize pool and match one of the gym's types
+    # OR it can be that gym's utility mon
     if not wantsInfo:
         possible_prizes = [badge3_reward_pkmn[t] for t in eligibleTypes]
         for prize_type in possible_prizes:
@@ -45,16 +46,19 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
                 prize_type.remove('oricorio')
                 prize_type += ['oricorio-baile', 'oricorio-pom-pom', 'oricorio-pau', 'oricorio-sensu']
         possible_prizes = [pkmn for t in possible_prizes for pkmn in t]  # flatten list of lists
+        possible_prizes.append(badge3_utility_pkmn[badge])
         if pokemon not in possible_prizes:
             return error_embed(f"{pokemonName} is not an eligible prize. Please select a Pokemon from the "
                                f"badge 3 rewards list that matches one of your gym's types: "
-                               f"{format_list_with_and(eligibleTypes)}.")
+                               f"{format_list_with_and(eligibleTypes)}. OR you can also offer your gym's transport "
+                               f"pokemon, {SpeciesMap[badge3_utility_pkmn[badge]].displayName}, as a utility pokemon.")
 
-        # The pokemon must also match one of the trainer's types.
-        if not any(pkmnType for pkmnType in SpeciesMap[pokemon].getFinalEvoTypes() if pkmnType in currentPlayer.types):
+        # The pokemon must also match one of the trainer's types, unless it's the gym utility mon
+        if (not any(pkmnType for pkmnType in SpeciesMap[pokemon].getFinalEvoTypes() if pkmnType in currentPlayer.types)
+                and not pokemon == badge3_utility_pkmn[badge]):
             return error_embed(f"{pokemonName} is not an eligible prize. Please ask the player to select a Pokemon from "
                                f"the badge 3 rewards list that matches one of their type specializations: "
-                               f"{format_list_with_and(player.types)}.")
+                               f"{format_list_with_and(currentPlayer.types)}.")
 
     # If the user wants info, it must match one of the gym's specializations
     if wantsInfo:
@@ -67,6 +71,8 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
 
     # If the user wants info, figure that info out (what tile is that pokemon found on?)
     if wantsInfo:
+        if SpeciesMap[pokemon].evolvesFrom:
+            return error_embed("You can only give out info about unevolved pokemon!")
         hiddenBiomes = {coords: tile.name for coords, tile in WorldMap.items() if tile.isHidden}
         if pokemon in ['zygarde-10', 'brute-bonnet', 'sandy-shocks', 'slither-wing', 'nihilego']:
             return error_embed("That pokemon is a secret! Shhhhhhhhhhhhhh. Ask them to try again.")
@@ -91,10 +97,12 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
     # Create the prize pokemon
     pokemonObj = None
     if not wantsInfo:
-        pokemonObj = Pokemon.createNewCatch(species=pokemon,
-                                            level=currentPlayer.level,
-                                            trainerName=player.playerName,
-                                            registration=PkmnRegStatus.Battle)
+        pokemonObj = Pokemon.createNewCatch(
+            species=pokemon,
+            level=currentPlayer.level,
+            trainerName=player.playerName,
+            registration=PkmnRegStatus.Battle if pokemon not in badge3_utility_pkmn.values() else PkmnRegStatus.Utility
+        )
 
     # Create the action. If the player already got this prize this turn, edit the action instead
     oldAction = [a for a in player.queuedActions if a.actionType == ActionType.RewardPokemon and a.professionPrize == False]
@@ -222,11 +230,11 @@ def professionLv2_reward_backend(userid: str, pokemon:str):
     return return_fields
 
 
-def first_stages4autocomplete() -> list[dict]:
+def first_stages4autocomplete(addGymUtilityMons: bool = False) -> list[dict]:
     options = []
     for pokemon in SpeciesMap:
         pokemonSpecies = SpeciesMap[pokemon]
-        if pokemonSpecies.evolvesFrom:
+        if pokemonSpecies.evolvesFrom and not (addGymUtilityMons and pokemon in badge3_utility_pkmn.values()):
             continue
         pokemonName = pokemonSpecies.displayName
         option = {
