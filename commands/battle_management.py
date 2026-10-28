@@ -528,7 +528,7 @@ def leader_rated_input_backend(player_won: bool, player_mons_left: int) -> dict:
             hotshot_string = "\nYour win brings you fame, and your fame brings you money -- 60 LP more per turn!"
         if aceLevel >= 4 and action.player_mons_left:
             unfainted_string = (f"\nYou won, and what's more -- at the end, you had pokemon still standing.\n"
-                                f"Your brand grows as a result: {50 * action.player_mons_left} LP more per turn!")
+                                f"Your brand grows as a result: {20 * action.player_mons_left} LP more per turn!")
     else:
         message = ("Well... you lost. Not what you wanted to show your fans, but Gym leaders are, at the end "
                    "of the day, good at what they do. There's no shame in losing to one.\n"

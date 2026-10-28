@@ -339,7 +339,8 @@ class Pokemon:
                  starter: bool,
                  shiny: bool,
                  ace: bool = False,
-                 ball: str = ""):
+                 ball: str = "",
+                 tmsUsed: int = 0):
         self.name = name
         self.id = id
         self.species = species
@@ -355,6 +356,7 @@ class Pokemon:
         self.shiny = shiny
         self.ace = ace
         self.ball = ball
+        self.tmsUsed = tmsUsed
 
     def __hash__(self):
         return hash(frozenset(self.toJson().items()))
@@ -513,8 +515,10 @@ class Pokemon:
         battle_level = max(5, battle_level)
 
         level_str = f"Level: {moveset_str}"
-        battle_str = f"\nBattle Level: {battle_level}"
-        level_str = level_str + battle_str
+        battleLevel_str = f"\nBattle Level: {battle_level}"
+        battleCount_str = f"\nBattles fought: {self.battles}"
+        tms_str = f"\nTMs used: {self.tmsUsed}" if self.tmsUsed else ''
+        description = level_str + battleLevel_str + battleCount_str + tms_str
 
         # Figure out what to call this pokemon
         if self.name:
@@ -527,6 +531,10 @@ class Pokemon:
         # If it's a trade pokemon, make it obvious
         if self.registration == PkmnRegStatus.Trade:
             title_str += " - For Trade"
+        if self.starter:
+            title_str += " - Starter"
+        elif self.ace:
+            title_str += " - Ace"
 
         # Find the url for the image that will serve as the pokemon's sprite
         if not self.spriteOverride:
@@ -537,8 +545,8 @@ class Pokemon:
         moves = [MoveNameMap[m] for m in self.moves]
         pokemon_embed = Embed(
             title=title_str,
-            description=level_str,
-            color=embedColor, )
+            description=description,
+            color=embedColor)
         pokemon_embed.add_field(name='Moves',
                                 value=', '.join(moves) + ' ')
         pokemon_embed.set_thumbnail(sprite_url)
@@ -562,6 +570,8 @@ class Pokemon:
         jsonObj["ace"] = self.ace
         if self.ball:
             jsonObj["ball"] = self.ball
+        if self.tmsUsed:
+            jsonObj["tmsUsed"] = self.tmsUsed
         return jsonObj
 
     @classmethod
@@ -591,6 +601,7 @@ class Pokemon:
             ball = ""
             if "ball" in jsonObj:
                 ball = jsonObj["ball"]
+            tmsUsed = jsonObj.get("tmsUsed", 0)
             return cls(name=name,
                        id=id,
                        species=species,
@@ -605,7 +616,8 @@ class Pokemon:
                        starter=starter,
                        shiny=shiny,
                        ace=ace,
-                       ball=ball)
+                       ball=ball,
+                       tmsUsed=tmsUsed)
 
     @classmethod
     def createNewCatch(cls,

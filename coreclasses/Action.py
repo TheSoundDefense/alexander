@@ -772,11 +772,6 @@ class DuelReceiveAction(PlayerAction):
                 player.currency[Currency.LeaguePoints] += 125
             player.addItem(Item(name='booster-pack', quantity=1))
 
-            # Increase the battle count of all battle pokemon in the player's party
-            for pokemon in player.team:
-                if pokemon.registration == PkmnRegStatus.Battle:
-                    pokemon.battles += 1
-
             # Adjust the player's total win/loss record
             player.duelReceiveWinloss[self.result] += 1
 
@@ -1368,6 +1363,11 @@ class CompletedChallengeAction(PlayerAction):
         # Give the player 150 LP per gym challenge level
         challengeLevel = min(len(player.badges) + 1, 8)
         player.currency[Currency.LeaguePoints] += 150 * challengeLevel
+
+        # Increase the battle count of all battle pokemon in the player's party
+        for pokemon in player.team:
+            if pokemon.registration == PkmnRegStatus.Battle:
+                pokemon.battles += 1
 
         if self.result == ResultReport.Win:
             # Give the player extra movement if it's not their first badge
@@ -2930,6 +2930,7 @@ class UseTMAction(PlayerAction):
         pkmn: Pokemon = player.getPokemon(self.pkmnId)
         moveName = self.tm.name.replace("-tm","")
         pkmn.moves.append(moveName)
+        pkmn.tmsUsed += 1
         player.removeItem(self.tm)
 
     def toJson(self) -> dict:
