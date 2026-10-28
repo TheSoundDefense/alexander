@@ -472,7 +472,7 @@ class RatedBattle(Battle):
         stipend_string = f"\n\nYou have received your stipend of {stipend} LP!" if stipend else '\n'
         standing_string = f"\nYour Ace Standing has increased by {standingInc}!"
         following_string = f"\nThe following for your stream has increased by {followingInc}!" if followingInc else ''
-        level_string = f"\nYou and your pokemon have all gained one level!"
+        level_string = f"\nYou and your pokemon have all gained one level!" if not action.bonus else ''
         embed = Embed(title="Thanks for a good match",
                       description=f"{message}{stipend_string}{standing_string}{following_string}{level_string}"
                                   f"{hotshot_string}{unfainted_string}",
