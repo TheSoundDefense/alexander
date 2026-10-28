@@ -2100,6 +2100,14 @@ class TransitAction(PlayerAction):
         if self.transportation == TransportationType.DodrioTaxi:
             player.taxisRidden += 1
 
+        # Gym trainer level 4 bonus movement restoration
+        if not player.bonusGymMovementReceived:
+            if len(player.badges) >= 3:
+                if self.destTile.getCoordsString() in cities_to_badges:
+                    if cities_to_badges[self.destTile.getCoordsString()] not in player.badges:
+                        player.movement += 1
+                        player.bonusGymMovementReceived = True
+
     def toJson(self) -> dict:
         jsonObj = {}
         jsonObj["actionType"] = self.actionType
