@@ -103,6 +103,8 @@ def thirdBadge_reward_backend(badge: Badge, trainerId: str, pokemon:str, wantsIn
             trainerName=player.playerName,
             registration=PkmnRegStatus.Battle if pokemon not in badge3_utility_pkmn.values() else PkmnRegStatus.Utility
         )
+        if pokemon == 'snom':
+            pokemonObj.ball = 'luxury-ball'
 
     # Create the action. If the player already got this prize this turn, edit the action instead
     oldAction = [a for a in player.queuedActions if a.actionType == ActionType.RewardPokemon and a.professionPrize == False]
