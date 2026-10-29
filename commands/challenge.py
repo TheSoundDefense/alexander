@@ -245,6 +245,8 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
                              f"in a profession for the first time! You can pick any pokemon from the "
                              f"`Profession 2` section in the `Reward Pokemon` tab of the Pokepedia, then use "
                              f"the `/dtd prize_pokemon` action to lock in your choice.")
+        teraString = ("\n\nWith 5 badges, you are now authorized to terastallize your ace or starter pokemon. "
+                      "You got a Tera Blast TM!") if len(player.badges) == 4 else ''
         challengeLevel = min(len(player.badges) + 1, 8)
         challenger_embed = Embed(title=f"{badge.value} get!",
                                  description=f"Congratulations! By beating {leaderName} in a gym "
@@ -252,7 +254,7 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
                                              f"the {badge.value}!\n"
                                              f"You got {150 * challengeLevel} LP!\n"
                                              f"Plus you got a heart scale, too!\n\n"
-                                             f"{plushieString}{prizesString}",
+                                             f"{plushieString}{prizesString}{teraString}",
                                  color=CardType.Trainer)
     else:
         challenger_embed = Embed(title="Defeat...",
