@@ -493,7 +493,7 @@ class BasePlayer:
                 if labAdvancedTasks2Level[tier] < level:
                     level = labAdvancedTasks2Level[tier]
                 break
-        if level > 4 and GameState.load().turn <= 10:
+        if level > 4 and GameState.load().turn < 11:
             level = 4
         return level
 
