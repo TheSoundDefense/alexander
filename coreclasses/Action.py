@@ -1391,6 +1391,10 @@ class CompletedChallengeAction(PlayerAction):
             # Give the player a heart scale
             player.addItem(Item(name='heart-scale', quantity=1))
 
+            # Winning your fifth badge gets you a Tera Blast TM
+            if len(player.badges) == 5:
+                player.addItem(Item(name='tera-blast-tm', quantity=1))
+
             # Reset the player's handicap for this gym
             if self.badge in player.gymHandicap:
                 player.gymHandicap[self.badge] = 0

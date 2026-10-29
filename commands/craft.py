@@ -70,6 +70,10 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
         if len(crafts) > 1:
             return error_embed("You can only craft one berry with your free berry craft.")
 
+    # Tera Blast TMs cannot be crafted
+    if any(craft.name == 'tera-blast-tm' for craft in crafts):
+        return error_embed("Tera Blast TMs cannot be created, even for movesharing.")
+
     # If this is a TM for movesharing they don't need lab levels, and don't pay a shard
     donatedMoves = {}
     for i, craft in enumerate(crafts):

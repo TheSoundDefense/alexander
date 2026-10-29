@@ -36,6 +36,13 @@ def use_tm_backend(userid: str, tmName: str, pkmnId: str):
     ok, err = use_tm_checks(userid, tmName, pkmnId)
     if not ok:
         return error_embed(err)
+    basePlayer = BasePlayer.load(userid)
+
+    # Tera Blast can only be taught to starters and aces
+    if tmName == 'tera-blast-tm':
+        pokemon = basePlayer.getPokemon(pkmnId)
+        if not pokemon.starter and not pokemon.ace:
+            return error_embed("The Tera Blast TM can only be taught to Starters and Ace Pokemon.")
 
     tmItem = Item(name=tmName, quantity=1)
     pkmn = CurrentPlayer.load(userid).getPokemon(pkmnId)
@@ -44,7 +51,6 @@ def use_tm_backend(userid: str, tmName: str, pkmnId: str):
                          tm=tmItem,
                          pkmnId=pkmnId,
                          pkmnName=pkmnName)
-    basePlayer = BasePlayer.load(userid)
     basePlayer.queueAction(action)
     basePlayer.save()
 
