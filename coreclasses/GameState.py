@@ -34,7 +34,8 @@ class GameState:
             self.newFerries = jsonObj["newFerries"]
         self.bugCatches: list[str] = jsonObj.get("bugCatches", [])
         self.challengeCounts: dict[Badge, dict[str, int | bool]] = self.defaultChallengeCounts \
-            if "challengeCounts" not in jsonObj else {Badge(badge): data for badge, data in jsonObj["challengeCounts"]}
+            if "challengeCounts" not in jsonObj \
+            else {Badge(badge): data for badge, data in jsonObj["challengeCounts"].items()}
 
     def getTurn(self) -> int:
         return self.turn

@@ -111,7 +111,7 @@ def challenge_confirmed(userid, challengeCoords: str):
     Player.save()
 
     # Add the challenge to the gym leader's challenge count
-    gamestate.challengeCounts[badge]['counts'] += 1
+    gamestate.challengeCounts[badge]['count'] += 1
     gamestate.save()
 
     # Create an embed to send back to the user
@@ -133,7 +133,6 @@ def challenge_confirmed(userid, challengeCoords: str):
 
     leader_id = str(leader_userids_dict[badge_info[badge]['leader']])
     trainer_string = f"{Player.playerName} ({Player.discordName})"
-    badge_count_string = ordinal[challenge_level]
 
     # Make an embed to send to the Gym leader who's been challenged
     showdown_string = f"\nShowdown username: {Player.showdownName}" if Player.showdownName else ""
@@ -278,6 +277,35 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
 
     return_fields = {ReturnField.Embeds: leader_embed,
                      ReturnField.OtherPlayerMessages: [challenger_message]}
+
+    return return_fields
+
+
+def override_challenge_limit_backend(badge: Badge) -> dict:
+    gamestate = GameState.load()
+    if gamestate.challengeCounts[badge]['override']:
+        gamestate.challengeCounts[badge]['override'] = False
+        toggleOn = False
+    else:
+        gamestate.challengeCounts[badge]['override'] = True
+        toggleOn = True
+
+    gamestate.save()
+
+    onOff = 'on' if toggleOn else 'off'
+    if toggleOn:
+        description = (f"The {badge_info[badge]['city']} Gym will now take challenges beyond its usual limit of 8 "
+                       f"challenges per turn. If you wish to switch the override back off, please use this command "
+                       f"again. Overrides are automatically reset to \"off\" at the end of each turn.")
+    else:
+        description = (f"The {badge_info[badge]['city']} Gym will now NO LONGER challenges beyond its usual limit of 8 "
+                       f"challenges per turn. If you wish to switch the override back on, please use this command "
+                       f"again. Overrides are automatically reset to \"off\" at the end of each turn.")
+    resembed = Embed(title=f"Your challenge limit override has been switched {onOff}",
+                             description=description,
+                             color=CardType.Trainer)
+
+    return_fields = {ReturnField.Embeds: resembed}
 
     return return_fields
 
