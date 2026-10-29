@@ -2103,8 +2103,8 @@ class TransitAction(PlayerAction):
         # Gym trainer level 4 bonus movement restoration
         if not player.bonusGymMovementReceived:
             if len(player.badges) >= 3:
-                if self.destTile.getCoordsString() in cities_to_badges:
-                    if cities_to_badges[self.destTile.getCoordsString()] not in player.badges:
+                if Tile.fromCoords(self.destination).getCoordsString() in cities_to_badges:
+                    if cities_to_badges[Tile.fromCoords(self.destination).getCoordsString()] not in player.badges:
                         player.movement += 1
                         player.bonusGymMovementReceived = True
 
