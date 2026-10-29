@@ -220,7 +220,7 @@ class NormalBattleAction(PlayerAction):
                 else:
                     aceAction = player.getActionByType([ActionType.RatedBattle])
                     aceBattlesToLevel2 = [battles for battles, level in aceBattles2Level.items() if level == 2][0]
-                    aceWinsToLevel2 = [battles for battles, level in aceWins2Level.items() if level == 2][0]
+                    aceWinsToLevel2 = [battles for battles, level in aceWins2Level.items() if level == 3][0]
                     if aceAction.result == ResultReport.Unreported:
                         aced = True
                     elif (aceAction.result == ResultReport.Loss and player.ratedBattles > aceBattlesToLevel2):
@@ -351,7 +351,7 @@ class NormalMultiBattleAction(PlayerAction):
                 else:
                     aceAction = player.getActionByType([ActionType.RatedBattle])
                     aceBattlesToLevel2 = [battles for battles, level in aceBattles2Level.items() if level == 2][0]
-                    aceWinsToLevel2 = [battles for battles, level in aceWins2Level.items() if level == 2][0]
+                    aceWinsToLevel2 = [battles for battles, level in aceWins2Level.items() if level == 3][0]
                     if aceAction.result == ResultReport.Unreported:
                         aced = True
                     elif (aceAction.result == ResultReport.Loss and player.ratedBattles > aceBattlesToLevel2):
