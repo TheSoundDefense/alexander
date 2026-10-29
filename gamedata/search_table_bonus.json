@@ -26,7 +26,7 @@
             "findRate": 0.01
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -64,7 +64,7 @@
             "findRate": 0.06
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -102,7 +102,7 @@
             "findRate": 0.06
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -144,7 +144,7 @@
             "findRate": 0.02
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -182,7 +182,7 @@
             "findRate": 0.03
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -228,7 +228,7 @@
             "findRate": 0.01
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -274,7 +274,7 @@
             "findRate": 0.01
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -320,7 +320,7 @@
             "findRate": 0.01
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -366,7 +366,7 @@
             "findRate": 0.01
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -412,7 +412,7 @@
             "findRate": 0.01
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -450,7 +450,7 @@
             "findRate": 0.06
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -488,7 +488,7 @@
             "findRate": 0.04
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -526,7 +526,7 @@
             "findRate": 0.04
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -564,7 +564,7 @@
             "findRate": 0.04
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -602,7 +602,7 @@
             "findRate": 0.04
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -640,7 +640,7 @@
             "findRate": 0.04
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -682,7 +682,7 @@
             "findRate": 0.02
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -728,7 +728,7 @@
             "findRate": 0.01
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -770,7 +770,7 @@
             "findRate": 0.02
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -812,7 +812,7 @@
             "findRate": 0.02
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -858,7 +858,7 @@
             "findRate": 0.01
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -904,7 +904,7 @@
             "findRate": 0.01
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -942,7 +942,7 @@
             "findRate": 0.06
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -980,7 +980,7 @@
             "findRate": 0.03
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -1018,7 +1018,7 @@
             "findRate": 0.03
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -1056,7 +1056,7 @@
             "findRate": 0.04
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -1094,7 +1094,7 @@
             "findRate": 0.03
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -1132,7 +1132,7 @@
             "findRate": 0.04
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -1170,7 +1170,7 @@
             "findRate": 0.06
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -1208,7 +1208,7 @@
             "findRate": 0.06
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -1250,7 +1250,7 @@
             "findRate": 0.02
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -1288,7 +1288,7 @@
             "findRate": 0.03
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -1334,7 +1334,7 @@
             "findRate": 0.01
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -1372,7 +1372,7 @@
             "findRate": 0.03
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -1418,7 +1418,7 @@
             "findRate": 0.01
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -1460,7 +1460,7 @@
             "findRate": 0.02
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -1506,7 +1506,7 @@
             "findRate": 0.01
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -1552,7 +1552,7 @@
             "findRate": 0.01
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -1590,7 +1590,7 @@
             "findRate": 0.04
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -1632,7 +1632,7 @@
             "findRate": 0.02
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -1670,7 +1670,7 @@
             "findRate": 0.03
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
@@ -1716,7 +1716,7 @@
             "findRate": 0.01
         },
         {
-            "item": "pokeball",
+            "item": "poke-ball",
             "findRate": 0.06
         },
         {
