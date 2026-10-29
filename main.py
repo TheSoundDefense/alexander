@@ -1550,10 +1550,16 @@ async def finish_wild_battle_command(ctx: SlashContext, player: str, success: st
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @slash_option(name="item4", description="What item would you like to craft?",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
-@slash_option(name="free", description="Use free crafting (from tasks completed this turn) instead of spending an action",
+@slash_option(name="task_free_craft", description="Use free crafting earned from tasks completed "
+                                                  "this turn instead of spending an action",
               opt_type=OptionType.STRING, required=False,
               choices=[SlashCommandChoice(name="Yes, I'd like to use my free crafts", value="True"),
-                       SlashCommandChoice(name="No, I'm spending one of my actions on this crafting", value="False")])
+                       SlashCommandChoice(name="No, I'm spending one of my actions or free berry crafts on this crafting", value="False")])
+@slash_option(name="gym_free_berry_craft", description="(only for berries) Use free crafting from gym "
+                                                       "challenges this turn instead of spending an action",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes, I'd like to use my free berry craft", value="True"),
+                       SlashCommandChoice(name="No, I'm spending one of my actions or free crafts from tasks on this crafting", value="False")])
 @slash_option(name="refunded_resource", description="If you're a Researcher (or higher), "
                                                     "you can get one resource refunded",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
@@ -1572,14 +1578,20 @@ async def finish_wild_battle_command(ctx: SlashContext, player: str, success: st
                        SlashCommandChoice(name="No, I'd rather use Type Shards", value="False")])
 @command_handler
 async def craft(ctx: SlashContext, item1: str, item2: str, item3: str, item4: str = None,
-                free: str = "False", refunded_resource: str = None, move_sharing_tms: str = "0",
+                task_free_craft: str = "False", gym_free_berry_craft: str = "False",
+                refunded_resource: str = None, move_sharing_tms: str = "0",
                 prefer_support_shards: str = "False"):
     await ctx.defer(ephemeral=True)
 
-    if free == 'True':
-        free = True
+    if task_free_craft == 'True':
+        task_free_craft = True
     else:
-        free = False
+        task_free_craft = False
+
+    if gym_free_berry_craft == 'True':
+        gym_free_berry_craft = True
+    else:
+        gym_free_berry_craft = False
 
     if prefer_support_shards == 'True':
         prefer_support_shards = True
@@ -1596,7 +1608,8 @@ async def craft(ctx: SlashContext, item1: str, item2: str, item3: str, item4: st
                                   item2=item2,
                                   item3=item3,
                                   item4=item4,
-                                  free=free,
+                                  free=task_free_craft,
+                                  freeBerry=gym_free_berry_craft,
                                   refunded_mat=refunded_resource,
                                   move_sharing=move_sharing_tms,
                                   supportShardsPreferred=prefer_support_shards)
@@ -2696,10 +2709,10 @@ def autocomplete_available_starters(ctx: AutocompleteContext):
 
 @autocomplete_field(third_badge_reward, "pokemon")
 @autocomplete_handler()
-def autocomplete_first_stage_pokemon(ctx: AutocompleteContext):
-    """Fetch a list of all pokemon extant in DtD that are in their first stage"""
+def autocomplete_first_stage_pokemon_plus_utility(ctx: AutocompleteContext):
+    """Fetch a list of all pokemon extant in DtD that are in their first stage, PLUS badge 3 utility pokemon"""
 
-    return first_stages4autocomplete()
+    return first_stages4autocomplete(addGymUtilityMons=True)
 
 
 @autocomplete_field(prize_pokemon, "pokemon")

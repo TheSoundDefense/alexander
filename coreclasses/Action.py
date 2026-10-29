@@ -1488,7 +1488,8 @@ class RewardPokemonAction(PlayerAction):
             # The Pokemon's level should be set here, to the trainer's
             # current level, because it may have retroactively changed.
             self.pokemon.level = player.level
-            if len([True for pkmn in player.team if pkmn.registration == PkmnRegStatus.Battle]) < 6:
+            if (self.pokemon.registration == PkmnRegStatus.Battle and player.openBattlePartySlots
+                    or self.pokemon.registration == PkmnRegStatus.Utility and player.utilitySlotOpen):
                 player.team.append(self.pokemon)
             else:
                 player.box.append(self.pokemon)
@@ -2099,6 +2100,14 @@ class TransitAction(PlayerAction):
         if self.transportation == TransportationType.DodrioTaxi:
             player.taxisRidden += 1
 
+        # Gym trainer level 4 bonus movement restoration
+        if not player.bonusGymMovementReceived:
+            if len(player.badges) >= 3:
+                if self.destTile.getCoordsString() in cities_to_badges:
+                    if cities_to_badges[self.destTile.getCoordsString()] not in player.badges:
+                        player.movement += 1
+                        player.bonusGymMovementReceived = True
+
     def toJson(self) -> dict:
         jsonObj = {}
         jsonObj["actionType"] = self.actionType
@@ -2700,17 +2709,19 @@ class CraftAction(PlayerAction):
                  used: list[Item],
                  cost: int,
                  free: bool = False,
+                 freeBerry: bool = False,
                  actionId: str = None):
         super().__init__(turn, actionId)
         self.created = created
         self.used = used
         self.cost = cost
         self.free = free
+        self.freeBerry = freeBerry
         self.actionType = ActionType.Craft
 
     @property
     def actionCost(self) -> int:
-        if self.free:
+        if self.free or self.freeBerry:
             return 0
         return 1
 
@@ -2729,6 +2740,8 @@ class CraftAction(PlayerAction):
     @property
     def displayString(self) -> str:
         items = []
+        if self.freeBerry:
+            return f"Crafted {ItemCatalog[self.created[0]].displayName}/ies as a free berry craft"
         for item in self.created:
             if ' | untradeable' in item:
                 itemObj = Item(name=item.split(' | ')[0], quantity=1, untradeableQuantity=1)
@@ -2739,12 +2752,14 @@ class CraftAction(PlayerAction):
 
     def updatePlayer(self, player):
         # Raise the player's Trainer Level
-        if not self.free:
+        if not self.free and not self.freeBerry:
             player.level += 1
 
         # Put the created items into the trainer's inventory
         for item in self.created:
-            if ' | untradeable' in item:
+            if self.freeBerry and player.gymTrainerLevel >= 4:
+                itemObj = Item(name=item, quantity=2)
+            elif ' | untradeable' in item:
                 itemObj = Item(name=item.split(' | ')[0], quantity=1, untradeableQuantity=1)
             else:
                 itemObj = Item(name=item, quantity=1)
@@ -2769,7 +2784,8 @@ class CraftAction(PlayerAction):
             "created": self.created,
             "used": [mat.toJson() for mat in self.used],
             "cost": self.cost,
-            "free": self.free}
+            "free": self.free,
+            "freeBerry": self.freeBerry}
 
     @classmethod
     def fromJson(cls, jsonObj: dict):
@@ -2781,12 +2797,14 @@ class CraftAction(PlayerAction):
         free = False
         if 'free' in jsonObj:
             free = jsonObj["free"]
+        freeBerry = jsonObj.get('freeBerry', False)
         return cls(actionId=actionId,
                    turn=turn,
                    created=created,
                    used=used,
                    cost=cost,
-                   free=free)
+                   free=free,
+                   freeBerry=freeBerry)
 
 
 # Shop
@@ -3123,6 +3141,7 @@ class HeartScaleAction(PlayerAction):
     def updatePlayer(self, player):
         pkmn: Pokemon = player.getPokemon(self.pkmnId)
         pkmn.moves.append(self.move)
+        pkmn.tmsUsed += 1
         heartScale = Item(name="heart-scale", quantity=self.cost)
         player.removeItem(heartScale)
 

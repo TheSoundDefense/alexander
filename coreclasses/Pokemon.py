@@ -517,7 +517,7 @@ class Pokemon:
         level_str = f"Level: {moveset_str}"
         battleLevel_str = f"\nBattle Level: {battle_level}"
         battleCount_str = f"\nBattles fought: {self.battles}"
-        tms_str = f"\nTMs used: {self.tmsUsed}" if self.tmsUsed else ''
+        tms_str = f"\nMoves Taught: {self.tmsUsed}" if self.tmsUsed else ''
         description = level_str + battleLevel_str + battleCount_str + tms_str
 
         # Figure out what to call this pokemon

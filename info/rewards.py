@@ -1,5 +1,5 @@
 from coreclasses.Item import BikeVoucher
-from enums.items import VoucherType
+from enums.items import VoucherType, Badge
 from enums.pokemon import EnergyType
 
 
@@ -36,6 +36,18 @@ badge3_reward_pkmn = {
     EnergyType.Dragon: ['applin', 'skrelp', 'drampa'],
     EnergyType.Dark: ['stunky', 'carvanha', 'nickit'],
     EnergyType.Fairy: ['snubbul', 'mawile', 'spritzee']
+}
+
+
+badge3_utility_pkmn = {
+    Badge.Morgan: 'golurk',
+    Badge.Frederick: 'golisopod',
+    Badge.Antonio: 'feraligatr',
+    Badge.Florence: 'azumarill',
+    Badge.Ivan: 'eelektross',
+    Badge.Eloise: 'solrock',
+    Badge.Callum: 'houndoom',
+    Badge.Daphne: 'mantine'
 }
 
 

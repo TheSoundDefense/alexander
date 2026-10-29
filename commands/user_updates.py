@@ -111,6 +111,8 @@ def my_actions_backend(userid):
                    f"**{player.professionActionsRemaining}**/{player.baseProfessionActions} professional actions remaining\n")
     if currentPlayer.freeCrafts:
         actionsLeft += f"**{currentPlayer.freeCrafts}** free crafts remaining\n"
+    if currentPlayer.freeBerryCraftAvailable:
+        actionsLeft += f"**1** free berry craft remaining{" (double yield)" if currentPlayer.gymTrainerLevel >= 4 else ''}\n"
     if currentPlayer.freeExplores:
         actionsLeft += f"**{currentPlayer.freeExplores}** free full survey or search actions remaining\n"
     if currentPlayer.freeSearches:

@@ -270,6 +270,18 @@ class BasePlayer:
         if any(action.bonus == True for action in ratedBattleActions):
             return False
         return True
+
+    @property
+    def freeBerryCraftAvailable(self) -> bool:
+        if self.queuedActions:
+            queuedActions = self.queuedActions
+        else:
+            queuedActions = BasePlayer.load(self.discordId).queuedActions
+        if any(action.actionType == ActionType.CompletedChallenge for action in queuedActions):
+            if self.gymTrainerLevel >= 3:
+                if not any(action.actionType == ActionType.Craft and action.freeBerry for action in queuedActions):
+                    return True
+        return False
     
     @property
     def actionsRemaining(self) -> int:
