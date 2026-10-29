@@ -259,9 +259,29 @@ def endturn_confirmed():
                            "Professor Henessy Acacia,\n"
                            "Laurum Region Pokemon Professor")
         elif gamestate.turn == 10:
-            description = ("BUG CATCHING UPDATE"
-                           "\n\n------------------------------------------------------------\n\n"
-                           "FOSSILS ABOUT TO START")
+            description = ("*From the desk of Roland Byrne.*\n\n"
+                           "I hereby sign this warrant for the arrest of one Thomas Rex Hunt.\n\n"
+                           "After substantive investigative efforts from officers of the League "
+                           "(see corr. reports 1-187912-TRH-IN-1, 1-187912-TRH-IN-2, 1-187912-TRH-IN-3, "
+                           "1-187912-TRH-IN-4, 2-187912-TRH-IN-1, 3-187912-TRH-IN-1 and 3-187912-TRH-IN-2), "
+                           "it has been determined that there is reasonable suspicion of T. Hunt's involvement "
+                           "in the murder of one Florence Augustine.\n\n"
+                           "It is my order that agents of the League proceed immediately to the target's "
+                           "current place of inhabitance and place both the target and all who aid and abet "
+                           "him into the League's custody.\n\n"
+                           "Impounding efforts will proceed shortly. Please notify all non-suspicious persons "
+                           "on board to vacate the vessel immediately. All activities aboard the boat are "
+                           "suspended effective immediately."
+                           "\n\n----\n\n"
+                           "*From the desk of Hennessy Acacia.*\n\n"
+                           "I just can't figure out what's causing all these bugs to grow so aggressive.\n\n"
+                           "We've ruled out invasive species, new Alphas, and even Legendary intervention now. "
+                           "Nothing makes any sense. Why are they acting like this- and why is it only Bug-types? "
+                           "Why is this phenomenon not occurring in Grass-types as well?\n\n"
+                           "Perhaps I'm going to have to ask the Champion to intervene- but no. "
+                           "He's busy investigating a murder. I can handle this on my own. "
+                           "There's still more Bug-types to be sent through regardless; "
+                           "maybe one of them will give me a direction to look in.")
         elif gamestate.turn == 11:
             description = ("LAST TURN OF BUG CATCHING"
                            "\n\n------------------------------------------------------------\n\n"
