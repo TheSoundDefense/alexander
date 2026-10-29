@@ -150,6 +150,8 @@ class PlayerAction(ABC):
             return RefundGimmickAction.fromJson(jsonObj)
         if actionType == ActionType.SellCard:
             return SellCardAction.fromJson(jsonObj)
+        if actionType == ActionType.TurnInStarter:
+            return TurnInStarterAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -3532,3 +3534,67 @@ class SellCardAction(PlayerAction):
                    quantity=quantity,
                    turn=turn,
                    actionId=actionId)
+
+
+# Turn In Starter
+
+class TurnInStarterAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 pokemonName: str,
+                 pokemonId: str,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.pokemonName = pokemonName
+        self.pokemonId = pokemonId
+        self.actionType = ActionType.TurnInStarter
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        return f"Gave {self.pokemonName} back to the Gym"
+
+    def updatePlayer(self, player):
+        pokemon: Pokemon = player.getPokemon(self.pokemonId)
+        if pokemon in player.team:
+            player.team = [p for p in player.team if p.id != pokemon.id]
+        if pokemon in player.box:
+            player.box = [p for p in player.box if p.id != pokemon.id]
+        if pokemon in player.pendingFromBox:
+            player.pendingFromBox = [p for p in player.pendingFromBox if p.id != pokemon.id]
+        player.turnedInStarter = True
+
+    def toJson(self) -> dict:
+        return {
+            "actionType": self.actionType,
+            "actionId": self.actionId,
+            "turn": self.turn,
+            "pokemonName": self.pokemonName,
+            "pokemonId": self.pokemonId,
+        }
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        pokemonName = jsonObj["pokemonName"]
+        pokemonId = jsonObj["pokemonId"]
+        return cls(actionId=actionId,
+                   turn=turn,
+                   pokemonName=pokemonName,
+                   pokemonId=pokemonId)
