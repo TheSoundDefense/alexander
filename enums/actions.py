@@ -38,3 +38,4 @@ class ActionType(StrEnum):
     Haul = "Haul"
     RefundGimmick = "Refund Gimmick Cards"
     SellCard = "Sell Card"
+    TurnInStarter = "Turn In Starter"

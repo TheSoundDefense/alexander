@@ -7,6 +7,7 @@ from interactions.client.errors import HTTPException
 from commands.register import register_backend, finalize_registration, cancel_registration, starters4autocomplete
 from commands.card import trainer_card_backend
 from commands.shopping import shop_backend, shopInventory4autocomplete
+from commands.turn_in_starter import turn_in_starter_backend
 from commands.user_updates import (nickname_backend, sprite_override_backend, my_actions_backend, players_backend,
                                    change_portrait_backend, action_history_backend, party4autocomplete,
                                    currentparty4autocomplete, currentpokemon4autocomplete, showdown_name_backend)
@@ -709,6 +710,23 @@ async def daycare(ctx: SlashContext, pokemon: str):
     await ctx.defer(ephemeral=True)
 
     return_fields = daycare_backend(userid=str(ctx.author_id), pokemonid=pokemon)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""turn_in_starter"""
+
+
+@team.subcommand(sub_cmd_name="turn_in_starter",
+                 sub_cmd_description="For Gym trainers: turn one of your starters in to a Gym that shares its typing")
+@slash_option(name="pokemon", description="Which pokemon would you like to turn in?",
+              opt_type=OptionType.STRING, required=True)
+@command_handler
+async def turn_in_starter(ctx: SlashContext, pokemon: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = turn_in_starter_backend(userid=str(ctx.author_id), pokemonid=pokemon)
 
     await process_return_fields(ctx, return_fields)
 
@@ -2798,6 +2816,7 @@ def autocomplete_currentparty(ctx: AutocompleteContext):
 
 @autocomplete_field(evolve_command, "pokemon")
 @autocomplete_field(release_command, "pokemon")
+@autocomplete_field(turn_in_starter, "pokemon")
 @autocomplete_handler()
 def autocomplete_currentpokemon(ctx: AutocompleteContext):
     """Fetch a list of all Pokemon the player currently has."""

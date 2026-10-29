@@ -112,7 +112,8 @@ class BasePlayer:
                  fishingContestData: FishingContestData = None,
                  bugContestData: BugContestData = None,
                  uniqueShopBuys: dict[Shop, list[str]] = None,
-                 limitedShopBuys: dict[Shop, dict[str, int]] = None):
+                 limitedShopBuys: dict[Shop, dict[str, int]] = None,
+                 turnedInStarter: bool = False):
         if currency is None:
             currency = {
                 Currency.LeaguePoints: 0,
@@ -223,6 +224,7 @@ class BasePlayer:
         self.bugContestData = bugContestData
         self.uniqueShopBuys = uniqueShopBuys
         self.limitedShopBuys = limitedShopBuys
+        self.turnedInStarter = turnedInStarter
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):
@@ -491,6 +493,8 @@ class BasePlayer:
                 if labAdvancedTasks2Level[tier] < level:
                     level = labAdvancedTasks2Level[tier]
                 break
+        if level > 4 and GameState.load().turn < 11:
+            level = 4
         return level
 
     @property
@@ -1151,6 +1155,8 @@ class BasePlayer:
             jsonObj["uniqueShopBuys"] = {shop.value: [i for i in items] for shop, items in self.uniqueShopBuys.items()}
         if self.limitedShopBuys:
             jsonObj["limitedShopBuys"] = {shop.value: items.copy() for shop, items in self.limitedShopBuys.items()}
+        if self.turnedInStarter:
+            jsonObj["turnedInStarter"] = self.turnedInStarter
         return jsonObj
     
     @classmethod
@@ -1329,6 +1335,7 @@ class BasePlayer:
         limitedShopBuys = {}
         if 'limitedShopBuys' in jsonObj:
             limitedShopBuys = {Shop(shop): items for shop, items in jsonObj["limitedShopBuys"].items()}
+        turnedInStarter = jsonObj.get('turnedInStarter', False)
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
@@ -1390,7 +1397,8 @@ class BasePlayer:
                    fishingContestData=fishingContestData,
                    bugContestData=bugContestData,
                    uniqueShopBuys=uniqueShopBuys,
-                   limitedShopBuys=limitedShopBuys)
+                   limitedShopBuys=limitedShopBuys,
+                   turnedInStarter=turnedInStarter)
 
 
 class CurrentPlayer(BasePlayer):
