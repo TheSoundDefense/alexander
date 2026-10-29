@@ -1488,8 +1488,8 @@ class RewardPokemonAction(PlayerAction):
             # The Pokemon's level should be set here, to the trainer's
             # current level, because it may have retroactively changed.
             self.pokemon.level = player.level
-            if (self.pokemon.registration == PkmnRegStatus.Battle and player.openBattlePartySlots
-                    or self.pokemon.registration == PkmnRegStatus.Utility and player.utilitySlotOpen):
+            if ((self.pokemon.registration == PkmnRegStatus.Battle and player.openBattlePartySlots)
+                    or (self.pokemon.registration == PkmnRegStatus.Utility and player.utilitySlotOpen)):
                 player.team.append(self.pokemon)
             else:
                 player.box.append(self.pokemon)
