@@ -52,6 +52,14 @@ def challenge_checks(userid):
     if badge in currentPlayer.badges and Player.gymTrainerLevel < 9:
         return False, ("You already have this gym's badge! What are you challenging them again for?")
 
+    # Cancel the registration if the leader has reached their challenge limit
+    if gamestate.challengeCounts[badge]['count'] >= 8 and not gamestate.challengeCounts[badge]['override']:
+        return False, (f"You went to the {badge_info[badge]['city']} Gym and reception told you the Gym is "
+                       f"over capacity for signups. Their schedule is totally booked! Maybe sign up next turn?\n\n"
+                       f"(Gym leaders only accept up to 8 challenges per turn. You may ask the Gym "
+                       f"leader for an exception, but these limits are in place to prevent burnout; please "
+                       f"accept if they say no.)")
+
     # Warn the player off if they have a pending challenge against this gym leader
     if Player.challenge and badge == Player.challenge.badge and Player.challenge.result == ResultReport.Unreported:
         return False, ("You haven't lost yet! Don't register for your next badge until your current challenge "
@@ -101,6 +109,10 @@ def challenge_confirmed(userid, challengeCoords: str):
                              turn=gamestate.turn)
     Player.queueAction(Action)
     Player.save()
+
+    # Add the challenge to the gym leader's challenge count
+    gamestate.challengeCounts[badge]['counts'] += 1
+    gamestate.save()
 
     # Create an embed to send back to the user
     handicap = 0
