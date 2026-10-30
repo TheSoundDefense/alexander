@@ -84,19 +84,25 @@ def pokedex_backend(species: str):
         moveLists[listIndex].append(move)
         moveSets[listIndex].add(move.name)
 
-    finalLists = [moveLists[0], [], [], [], [], [], []]
-    # Filter out moves from lower-priority groups that exist in
-    # higher-priority groups.
-    for i in range(1, 7):
-        for move in moveLists[i]:
-            moveFound = False
-            for j in range(i):
-                if move.name in moveSets[j]:
-                    moveFound = True
-                    break
-            if moveFound:
-                continue
-            finalLists[i].append(move)
+    finalLists = [
+        moveLists[0],
+        moveLists[1],
+        moveLists[2],
+        moveLists[3],
+        moveLists[4],
+        moveLists[5],
+        []
+    ]
+    # Filter out TM moves that exist in higher-priority groups.
+    for move in moveLists[6]:
+        moveFound = False
+        for j in range(6):
+            if move.name in moveSets[j]:
+                moveFound = True
+                break
+        if moveFound:
+            continue
+        finalLists[6].append(move)
     # Now construct the actual move lists.
     if finalLists[0]:
         # Sort the moves by name.
