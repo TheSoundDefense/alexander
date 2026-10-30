@@ -1635,7 +1635,9 @@ class CatchAction(PlayerAction):
         if self.caughtPokemon:
             # The Pokemon's level should be set here, to the trainer's
             # current level, because it may have retroactively changed.
-            self.caughtPokemon.level = player.level
+            # So long as it wasn't caught with a Nest Ball.
+            if self.ball != "nest-ball":
+                self.caughtPokemon.level = player.level
             # If the Pokemon's moves are being overridden, do so here.
             if self.movesOverride:
                 self.caughtPokemon.moves = self.movesOverride

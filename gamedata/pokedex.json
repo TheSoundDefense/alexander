@@ -176055,6 +176055,11 @@
                 "move_learn_method": "machine"
             },
             {
+                "name": "trailblaze",
+                "level_learned_at": 0,
+                "move_learn_method": "machine"
+            },
+            {
                 "name": "disable",
                 "level_learned_at": 0,
                 "move_learn_method": "egg"
