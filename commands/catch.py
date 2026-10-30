@@ -139,7 +139,7 @@ def catch_checks(userid: str, pokemon: str, ball: str, contest: bool = False, pr
             return False, ("You can only use a Heavy Ball if you have at "
                            "least 5 movement remaining this turn.")
     if ball == "quick-ball":
-        if currentPlayer.movement < currentPlayer.getBaseMovement(gameState):
+        if any(isinstance(action, MoveAction) and action.movementUsed > 0 for action in basePlayer.queuedActions):
             return False, ("You can only use a Quick Ball if you have not "
                            "used any regular movement this turn.")
 
@@ -310,11 +310,9 @@ def catch_confirmed(userid: str, pokemon: str, ball: str, contest: bool = False,
         recency = gameState.getBugRecency(pokemon)
         uniqueBonus = 0
         if recency == 0:
-            uniqueBonus = 2
+            uniqueBonus = 3 if baseCatchRate < 3 else 5
         elif recency > 5:
-            uniqueBonus = 1
-        if uniqueBonus > 0 and baseCatchRate >= 3:
-            uniqueBonus += 1
+            uniqueBonus = 1 if baseCatchRate < 3 else 2
         finalScore = basePoints + uniqueBonus
 
     # Create an unresolved action and save it. Do not create a Pokemon.

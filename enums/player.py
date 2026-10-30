@@ -25,3 +25,8 @@ class Currency(StrEnum):
     AnglerCoins = "Angler Coins"
     BugCatcherPoints = "Bug Catcher Points"
     ArchaeologicalCredit = "Archaeological Credit"
+
+class JsonType(StrEnum):
+    BasePlayer = "Base Player json"
+    CurrentPlayer = "Current Player json"
+    ActionHistory = "Action History json"

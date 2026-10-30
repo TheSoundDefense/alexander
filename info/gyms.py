@@ -53,7 +53,7 @@ badge_info = {
 
     Badge.Florence: {
         'name': Badge.Florence.value,
-        'leader': "Florence",
+        'leader': "Cora",
         'city': "Lysen",
         'types': [EnergyType.Water, EnergyType.Fairy],
         'minorType': EnergyType.Normal},

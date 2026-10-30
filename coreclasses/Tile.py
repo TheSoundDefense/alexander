@@ -107,6 +107,8 @@ class Tile:
                 hiddenNeighbor = self.getHiddenNeighbor(direction)
                 if hiddenNeighbor:
                     neighbors.append((direction, hiddenNeighbor))
+            except KeyError:
+                continue
             except ValueError:
                 continue
         return neighbors

@@ -7,9 +7,10 @@ from interactions.client.errors import HTTPException
 from commands.register import register_backend, finalize_registration, cancel_registration, starters4autocomplete
 from commands.card import trainer_card_backend
 from commands.shopping import shop_backend, shopInventory4autocomplete
+from commands.turn_in_starter import turn_in_starter_backend
 from commands.user_updates import (nickname_backend, sprite_override_backend, my_actions_backend, players_backend,
-                                   change_portrait_backend, party4autocomplete, currentparty4autocomplete, currentpokemon4autocomplete,
-                                   showdown_name_backend)
+                                   change_portrait_backend, action_history_backend, party4autocomplete,
+                                   currentparty4autocomplete, currentpokemon4autocomplete, showdown_name_backend)
 from commands.battle_management import (battle_backend, respond_backend, cancel_backend, cancel_rated_backend,
                                         report_results_backend, close_rated_signups_backend, leader_rated_input_backend,
                                         trainers4autocomplete, mybattles4autocomplete, reset_rated_signups_backend)
@@ -61,7 +62,7 @@ from data_private import (gm_userid, cogm_userids, private_bot_token, leader_ale
 from enums.battle import BattleType
 from enums.items import Badge, Plushie, Shop
 from enums.messages import CardType, ReturnField
-from enums.player import Start
+from enums.player import Start, JsonType
 from enums.pokemon import EnergyType
 from enums.task import TaskType, TaskDifficulty
 from enums.world import Terrain
@@ -479,6 +480,21 @@ async def actions(ctx: SlashContext):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""action_history"""
+
+
+@dtd.subcommand(sub_cmd_name="action_history",
+                sub_cmd_description="Check all the actions you've ever taken (warning: huge block of text)")
+@command_handler
+async def action_history(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = action_history_backend(userid=str(ctx.author_id))
+
+    await process_return_fields(ctx, return_fields, ephemeral=True)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """peek"""
 
 
@@ -493,10 +509,12 @@ async def actions(ctx: SlashContext):
                        SlashCommandChoice(name='Profession Card', value='professioncard'),
                        SlashCommandChoice(name='Trading Cards', value='tcg'),
                        SlashCommandChoice(name='Actions', value='actions'),
+                       SlashCommandChoice(name='Action History', value='actionHistory'),
                        SlashCommandChoice(name='Inventory', value='inventory'),
                        SlashCommandChoice(name='Wallet', value='wallet'),
                        SlashCommandChoice(name='Player JSON', value='baseJson'),
-                       SlashCommandChoice(name='Current Player JSON', value='currentJson')])
+                       SlashCommandChoice(name='Current Player JSON', value='currentJson'),
+                       SlashCommandChoice(name='Action History JSON', value='actionHistoryJson')])
 @check(is_contributor())
 @command_handler
 async def peek(ctx: SlashContext, player: str, info_type: str):
@@ -512,14 +530,18 @@ async def peek(ctx: SlashContext, player: str, info_type: str):
         return_fields = mycards_backend(userid=player)
     elif info_type == 'actions':
         return_fields = my_actions_backend(userid=player)
+    elif info_type == 'actionHistory':
+        return_fields = action_history_backend(userid=player)
     elif info_type == 'inventory':
         return_fields = inventory_display(userid=player)
     elif info_type == 'wallet':
         return_fields = wallet_display(userid=player)
     elif info_type == 'baseJson':
-        return_fields = get_user_json(userid=player)
+        return_fields = get_user_json(userid=player, type=JsonType.BasePlayer)
     elif info_type == 'currentJson':
-        return_fields = get_user_json(userid=player, current=True)
+        return_fields = get_user_json(userid=player, type=JsonType.CurrentPlayer)
+    elif info_type == 'actionHistoryJson':
+        return_fields = get_user_json(userid=player, type=JsonType.ActionHistory)
     else:
         return_fields = {ReturnField.Message: "Something weird has happened. Contact a bot dev"}
 
@@ -688,6 +710,23 @@ async def daycare(ctx: SlashContext, pokemon: str):
     await ctx.defer(ephemeral=True)
 
     return_fields = daycare_backend(userid=str(ctx.author_id), pokemonid=pokemon)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""turn_in_starter"""
+
+
+@team.subcommand(sub_cmd_name="turn_in_starter",
+                 sub_cmd_description="For Gym trainers: turn one of your starters in to a Gym that shares its typing")
+@slash_option(name="pokemon", description="Which pokemon would you like to turn in?",
+              opt_type=OptionType.STRING, required=True)
+@command_handler
+async def turn_in_starter(ctx: SlashContext, pokemon: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = turn_in_starter_backend(userid=str(ctx.author_id), pokemonid=pokemon)
 
     await process_return_fields(ctx, return_fields)
 
@@ -1529,10 +1568,16 @@ async def finish_wild_battle_command(ctx: SlashContext, player: str, success: st
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @slash_option(name="item4", description="What item would you like to craft?",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
-@slash_option(name="free", description="Use free crafting (from tasks completed this turn) instead of spending an action",
+@slash_option(name="task_free_craft", description="Use free crafting earned from tasks completed "
+                                                  "this turn instead of spending an action",
               opt_type=OptionType.STRING, required=False,
               choices=[SlashCommandChoice(name="Yes, I'd like to use my free crafts", value="True"),
-                       SlashCommandChoice(name="No, I'm spending one of my actions on this crafting", value="False")])
+                       SlashCommandChoice(name="No, I'm spending one of my actions or free berry crafts on this crafting", value="False")])
+@slash_option(name="gym_free_berry_craft", description="(only for berries) Use free crafting from gym "
+                                                       "challenges this turn instead of spending an action",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes, I'd like to use my free berry craft", value="True"),
+                       SlashCommandChoice(name="No, I'm spending one of my actions or free crafts from tasks on this crafting", value="False")])
 @slash_option(name="refunded_resource", description="If you're a Researcher (or higher), "
                                                     "you can get one resource refunded",
               opt_type=OptionType.STRING, required=False, autocomplete=True)
@@ -1551,14 +1596,20 @@ async def finish_wild_battle_command(ctx: SlashContext, player: str, success: st
                        SlashCommandChoice(name="No, I'd rather use Type Shards", value="False")])
 @command_handler
 async def craft(ctx: SlashContext, item1: str, item2: str, item3: str, item4: str = None,
-                free: str = "False", refunded_resource: str = None, move_sharing_tms: str = "0",
+                task_free_craft: str = "False", gym_free_berry_craft: str = "False",
+                refunded_resource: str = None, move_sharing_tms: str = "0",
                 prefer_support_shards: str = "False"):
     await ctx.defer(ephemeral=True)
 
-    if free == 'True':
-        free = True
+    if task_free_craft == 'True':
+        task_free_craft = True
     else:
-        free = False
+        task_free_craft = False
+
+    if gym_free_berry_craft == 'True':
+        gym_free_berry_craft = True
+    else:
+        gym_free_berry_craft = False
 
     if prefer_support_shards == 'True':
         prefer_support_shards = True
@@ -1575,7 +1626,8 @@ async def craft(ctx: SlashContext, item1: str, item2: str, item3: str, item4: st
                                   item2=item2,
                                   item3=item3,
                                   item4=item4,
-                                  free=free,
+                                  free=task_free_craft,
+                                  freeBerry=gym_free_berry_craft,
                                   refunded_mat=refunded_resource,
                                   move_sharing=move_sharing_tms,
                                   supportShardsPreferred=prefer_support_shards)
@@ -2675,10 +2727,10 @@ def autocomplete_available_starters(ctx: AutocompleteContext):
 
 @autocomplete_field(third_badge_reward, "pokemon")
 @autocomplete_handler()
-def autocomplete_first_stage_pokemon(ctx: AutocompleteContext):
-    """Fetch a list of all pokemon extant in DtD that are in their first stage"""
+def autocomplete_first_stage_pokemon_plus_utility(ctx: AutocompleteContext):
+    """Fetch a list of all pokemon extant in DtD that are in their first stage, PLUS badge 3 utility pokemon"""
 
-    return first_stages4autocomplete()
+    return first_stages4autocomplete(addGymUtilityMons=True)
 
 
 @autocomplete_field(prize_pokemon, "pokemon")
@@ -2764,6 +2816,7 @@ def autocomplete_currentparty(ctx: AutocompleteContext):
 
 @autocomplete_field(evolve_command, "pokemon")
 @autocomplete_field(release_command, "pokemon")
+@autocomplete_field(turn_in_starter, "pokemon")
 @autocomplete_handler()
 def autocomplete_currentpokemon(ctx: AutocompleteContext):
     """Fetch a list of all Pokemon the player currently has."""

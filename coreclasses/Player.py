@@ -112,7 +112,8 @@ class BasePlayer:
                  fishingContestData: FishingContestData = None,
                  bugContestData: BugContestData = None,
                  uniqueShopBuys: dict[Shop, list[str]] = None,
-                 limitedShopBuys: dict[Shop, dict[str, int]] = None):
+                 limitedShopBuys: dict[Shop, dict[str, int]] = None,
+                 turnedInStarter: bool = False):
         if currency is None:
             currency = {
                 Currency.LeaguePoints: 0,
@@ -223,6 +224,7 @@ class BasePlayer:
         self.bugContestData = bugContestData
         self.uniqueShopBuys = uniqueShopBuys
         self.limitedShopBuys = limitedShopBuys
+        self.turnedInStarter = turnedInStarter
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):
@@ -270,6 +272,18 @@ class BasePlayer:
         if any(action.bonus == True for action in ratedBattleActions):
             return False
         return True
+
+    @property
+    def freeBerryCraftAvailable(self) -> bool:
+        if self.queuedActions:
+            queuedActions = self.queuedActions
+        else:
+            queuedActions = BasePlayer.load(self.discordId).queuedActions
+        if any(action.actionType == ActionType.CompletedChallenge for action in queuedActions):
+            if self.gymTrainerLevel >= 3:
+                if not any(action.actionType == ActionType.Craft and action.freeBerry for action in queuedActions):
+                    return True
+        return False
     
     @property
     def actionsRemaining(self) -> int:
@@ -479,6 +493,8 @@ class BasePlayer:
                 if labAdvancedTasks2Level[tier] < level:
                     level = labAdvancedTasks2Level[tier]
                 break
+        if level > 4 and GameState.load().turn < 11:
+            level = 4
         return level
 
     @property
@@ -1032,7 +1048,7 @@ class BasePlayer:
             with open(filePath, "w", encoding="utf-8") as f:
                 json.dump(actionHistory, f, indent=4)
 
-    def readActionHistory(self) -> list[PlayerAction]:
+    def readActionHistory(self, raw: bool = False) -> list[PlayerAction]:
         filePath = Path("players") / self.discordId / f"{self.discordId}_actionhistory.json"
         with GetFileLock(filePath):
             if not os.path.isdir(Path("players")):
@@ -1042,6 +1058,8 @@ class BasePlayer:
             if os.path.isfile(filePath):
                 with open(filePath, "r", encoding="utf-8") as f:
                     actionHistoryJson = json.load(f)
+                if raw:
+                    return actionHistoryJson
                 actionHistory = [PlayerAction.fromJson(a) for a in actionHistoryJson]
                 return actionHistory
 
@@ -1137,6 +1155,8 @@ class BasePlayer:
             jsonObj["uniqueShopBuys"] = {shop.value: [i for i in items] for shop, items in self.uniqueShopBuys.items()}
         if self.limitedShopBuys:
             jsonObj["limitedShopBuys"] = {shop.value: items.copy() for shop, items in self.limitedShopBuys.items()}
+        if self.turnedInStarter:
+            jsonObj["turnedInStarter"] = self.turnedInStarter
         return jsonObj
     
     @classmethod
@@ -1315,6 +1335,7 @@ class BasePlayer:
         limitedShopBuys = {}
         if 'limitedShopBuys' in jsonObj:
             limitedShopBuys = {Shop(shop): items for shop, items in jsonObj["limitedShopBuys"].items()}
+        turnedInStarter = jsonObj.get('turnedInStarter', False)
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
@@ -1376,7 +1397,8 @@ class BasePlayer:
                    fishingContestData=fishingContestData,
                    bugContestData=bugContestData,
                    uniqueShopBuys=uniqueShopBuys,
-                   limitedShopBuys=limitedShopBuys)
+                   limitedShopBuys=limitedShopBuys,
+                   turnedInStarter=turnedInStarter)
 
 
 class CurrentPlayer(BasePlayer):

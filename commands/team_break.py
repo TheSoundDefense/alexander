@@ -134,10 +134,9 @@ def promotion_duel_backend(userid):
                            "cigar, and enjoy the chaos.")
 
     # Warn the player off if they have a pending challenge against this gym leader
-    if any(action.actionType == ActionType.PromotionDuel and action.result == ResultReport.Unreported
-           for action in player.queuedActions):
-        return error_embed(f"Cool it, Hot Wheels! You've already challenged an admin. *Wait* for them to attend "
-                           f"to you, ya lousy {breakTitle[breakLevel]}.")
+    if any(action.actionType == ActionType.PromotionDuel for action in player.queuedActions):
+        return error_embed(f"Cool it, Hot Wheels! You've already challenged an admin this turn. Don't try to hog "
+                           f"their time, ya lousy {breakTitle[breakLevel]}.")
 
     # Create a ChallengeAction and add it to the player's queue
     action = PromotionDuelAction(promotion=BreakPromotionReq(breakLevel + 1),

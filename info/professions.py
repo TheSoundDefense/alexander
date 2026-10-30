@@ -88,7 +88,7 @@ aceWins2Level = {
     14: 6,
     8: 5,
     3: 4,
-    1: 2,
+    1: 3,
     0: 1}
 
 exploreActions2Level = {

@@ -2,11 +2,11 @@ from interactions import Embed, File
 from io import BytesIO
 from json import dumps
 
-from coreclasses.Action import PlayerAction
 from coreclasses.GameState import GameState
 from coreclasses.Player import BasePlayer, CurrentPlayer
 from enums.actions import ActionType
 from enums.messages import ReturnField, CardType
+from enums.player import JsonType
 from utils.registry import PlayerRegistry
 
 
@@ -45,12 +45,20 @@ def leaderboard_backend() -> dict:
     return return_fields
 
 
-def get_user_json(userid: str, current: bool = False) -> dict:
-    if current:
+def get_user_json(userid: str, type: JsonType = JsonType.BasePlayer) -> dict:
+    # Load player file
+    if type == JsonType.CurrentPlayer:
         player = CurrentPlayer.load(userid)
     else:
         player = BasePlayer.load(userid)
-    playerJson = player.toJson()
+
+    # Get the json
+    if type == JsonType.ActionHistory:
+        playerJson = player.readActionHistory(raw=True)
+    else:
+        playerJson = player.toJson()
+
+    # Format the json as a file and send it
     playerJson = dumps(playerJson, indent=4)
     playerJson = BytesIO(playerJson.encode("utf-8"))
     playerJsonFile = File(file=playerJson, file_name=f"{player.playerName}.json")

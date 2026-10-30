@@ -15,13 +15,14 @@ from utils.message_utils import clean_and_split, error_embed, items2string, form
 
 
 def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = None, refunded_mat: str = None,
-                  free: bool = False, move_sharing: int = 0, supportShardsPreferred: bool = False):
+                  free: bool = False, freeBerry: bool = False, move_sharing: int = 0,
+                  supportShardsPreferred: bool = False):
     player = BasePlayer.load(userid)
     currentPlayer = CurrentPlayer.load(userid)
     gamestate = GameState.load()
 
     checks = [ActionGuard.MidAction()]
-    if not free:
+    if not free and not freeBerry:
         checks.append(ActionGuard.ActionsRemaining)
     ok, err = execute_single_player_checks(userid, checks)
     if not ok:
@@ -49,6 +50,25 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
         return error_embed(f"You haven't done enough tasks for all that crafting! You tried to craft {len(crafts)} "
                            f"item{'s' if len(crafts) > 1 else ''} without spending an action, but you can only craft "
                            f"{currentPlayer.freeCrafts} items for free.")
+
+    # Gym challenge free berry crafting checks
+    if freeBerry:
+        # Make sure they actually have a free berry craft available
+        if not currentPlayer.freeBerryCraftAvailable:
+            return error_embed("You don't have a free berry craft available.")
+
+        # You can't do a free berry craft and a free task craft in the same command
+        if free:
+            return error_embed("You can't do free crafting from tasks and free crafting from gym challenges "
+                               "in the same action! Please input them separately.")
+
+        # Only berries can be crafted
+        if any(ItemType.Berry not in craft.specs.types for craft in crafts):
+            return error_embed("Only berries can be crafted with your free berry craft.")
+
+        # Only one input is accepted
+        if len(crafts) > 1:
+            return error_embed("You can only craft one berry with your free berry craft.")
 
     # If this is a TM for movesharing they don't need lab levels, and don't pay a shard
     donatedMoves = {}
@@ -100,7 +120,7 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
                                "one of your crafting materials refunded.")
 
         # Free crafting means no mat refunds
-        if free:
+        if free or freeBerry:
             return error_embed("You can't refund your materials if you're crafting for free!")
 
         # Make sure the refunded mat is a real mat
@@ -161,7 +181,8 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
                                   for i, craft in enumerate(crafts)],
                          used=mats,
                          cost=cost - refund,
-                         free=free)
+                         free=free,
+                         freeBerry=freeBerry)
     player.queueAction(action)
     player.save()
 
@@ -181,14 +202,18 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
         free_string = ("\n\nThe lab's Porygon came to help you with the designs as a reward for completing your task. "
                        "With Porygon's help, crafting was effortless! No actions were consumed.")
     level_string = ''
-    if not free:
+    if not free and not freeBerry:
         level_string = '\n\nYou gained a Trainer Level!'
+    if freeBerry and currentPlayer.gymTrainerLevel >= 4:
+        crafted_str = crafts[0].displayName + ' x2'
+    else:
+        crafted_str = '\n'.join([craft.displayName if i not in donatedMoves
+                                 else craft.displayName.replace('TM', 'untradeable TM')
+                                 for i, craft in enumerate(crafts)])
     resembed = Embed(title="It's like magic! But actually, it's complicated science",
                      description=f"You put your crafting skills to the test, and it turns out your labmates taught "
                                  f"you well. You managed to craft:\n\n"
-                                 f"{'\n'.join([craft.displayName if i not in donatedMoves 
-                                               else craft.displayName.replace('TM', 'untradeable TM') 
-                                               for i, craft in enumerate(crafts)])}\n\n"
+                                 f"{crafted_str}\n\n"
                                  f"{cost_string}"
                                  f"The following materials have been removed from your inventory:\n\n"
                                  f"{items2string(mats)}"
