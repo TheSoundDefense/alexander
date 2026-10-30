@@ -1008,10 +1008,11 @@ class SurveyAction(PlayerAction):
                 f"Wild Points, and found {resultString}")
 
     def updatePlayer(self, player):
+        initialLevel = player.explorerLevel
         player.level += 1
         player.currency[Currency.WildsPoints] += self.wildPoints
         player.surveyHistory.append((self.turn, self.coords))
-        if player.exploreCount == [key for key in exploreActions2Level if exploreActions2Level[key] == 5][0]:
+        if player.explorerLevel == 5 and initialLevel == 4:
             player.freeExplores += 1
         if self.freeAction:
             player.freeExplores -= 1
@@ -1126,6 +1127,7 @@ class SearchAction(PlayerAction):
                 f"Wild Points, and found {resultString}{resolvedString}{hiddenString}")
 
     def updatePlayer(self, player):
+        initialLevel = player.explorerLevel
         if self.resolved:
             for itemName in self.foundItems:
                 if not itemName:
@@ -1138,7 +1140,7 @@ class SearchAction(PlayerAction):
             player.currency[Currency.WildsPoints] += self.wildPoints
             player.addPokemonLevel()
             player.searchHistory.append((self.turn, self.coords))
-            if player.exploreCount == [key for key in exploreActions2Level if exploreActions2Level[key] == 5][0]:
+            if player.explorerLevel == 5 and initialLevel == 4:
                 player.freeExplores += 1
             if self.freeAction:
                 player.freeExplores -= 1
