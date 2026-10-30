@@ -97,6 +97,9 @@ def endturn_confirmed():
     finishedBattles = FinishedBattles.load()
     finishedBattles.battles = []
 
+    # Reset the gym challenge counters
+    gamestate.challengeCounts = gamestate.defaultChallengeCounts
+
     # Update the gamestate turn
     gamestate.advanceTurn()
 

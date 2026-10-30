@@ -211,36 +211,10 @@ class NormalBattleAction(PlayerAction):
             player.stipend = True
 
             # Increase Ace Standing if ace level is at least 2 and this is one of the first two unranked battles this turn
-            if player.aceTrainerLevel == 2:
-                aced = False
-                startIndex = 0
+            if player.aceTrainerLevel >= 2:
                 thisActionIndex = player.queuedActions.index(self)
-                if not player.getActionByType([ActionType.RatedBattle]):
-                    aced = True
-                else:
-                    aceAction = player.getActionByType([ActionType.RatedBattle])
-                    aceBattlesToLevel2 = [battles for battles, level in aceBattles2Level.items() if level == 2][0]
-                    aceWinsToLevel2 = [battles for battles, level in aceWins2Level.items() if level == 3][0]
-                    if aceAction.result == ResultReport.Unreported:
-                        aced = True
-                    elif (aceAction.result == ResultReport.Loss and player.ratedBattles > aceBattlesToLevel2):
-                        aced = True
-                    else:
-                        promotedThisTurn = False
-                        if player.ratedBattles == aceBattlesToLevel2:
-                            promotedThisTurn = True
-                        else:
-                            if player.ratedWins == aceWinsToLevel2 and aceAction.result == ResultReport.Win:
-                                promotedThisTurn = True
-                        if promotedThisTurn:
-                            startIndex = player.queuedActions.index(aceAction)
-                            aced = True
-                if aced and (player.actionCount([ActionType.NormalBattle, ActionType.NormalMultiBattle],
-                                       startIndex, thisActionIndex) < 2
-                        and self in player.queuedActions[startIndex:]):
+                if player.actionCount([ActionType.NormalBattle, ActionType.NormalMultiBattle], 0, thisActionIndex) < 2:
                     player.aceStanding += self.aceStanding_inc
-            elif player.aceTrainerLevel > 2:
-                player.aceStanding += self.aceStanding_inc
 
             # Adjust the player's total win/loss record
             player.unratedWinloss[self.result] += 1
@@ -342,36 +316,10 @@ class NormalMultiBattleAction(PlayerAction):
             player.stipend = True
 
             # Increase Ace Standing if ace level is at least 2 and this is one of the first two unranked battles this turn
-            if player.aceTrainerLevel == 2:
-                aced = False
-                startIndex = 0
+            if player.aceTrainerLevel >= 2:
                 thisActionIndex = player.queuedActions.index(self)
-                if not player.getActionByType([ActionType.RatedBattle]):
-                    aced = True
-                else:
-                    aceAction = player.getActionByType([ActionType.RatedBattle])
-                    aceBattlesToLevel2 = [battles for battles, level in aceBattles2Level.items() if level == 2][0]
-                    aceWinsToLevel2 = [battles for battles, level in aceWins2Level.items() if level == 3][0]
-                    if aceAction.result == ResultReport.Unreported:
-                        aced = True
-                    elif (aceAction.result == ResultReport.Loss and player.ratedBattles > aceBattlesToLevel2):
-                        aced = True
-                    else:
-                        promotedThisTurn = False
-                        if player.ratedBattles == aceBattlesToLevel2:
-                            promotedThisTurn = True
-                        else:
-                            if player.ratedWins == aceWinsToLevel2 and aceAction.result == ResultReport.Win:
-                                promotedThisTurn = True
-                        if promotedThisTurn:
-                            startIndex = player.queuedActions.index(aceAction)
-                            aced = True
-                if aced and (player.actionCount([ActionType.NormalBattle, ActionType.NormalMultiBattle],
-                                                startIndex, thisActionIndex) < 2
-                             and self in player.queuedActions[startIndex:]):
+                if player.actionCount([ActionType.NormalBattle, ActionType.NormalMultiBattle], 0, thisActionIndex) < 2:
                     player.aceStanding += self.aceStanding_inc
-            elif player.aceTrainerLevel > 2:
-                player.aceStanding += self.aceStanding_inc
 
             # Adjust the player's total win/loss record
             player.unratedWinloss[self.result] += 1
@@ -1060,10 +1008,11 @@ class SurveyAction(PlayerAction):
                 f"Wild Points, and found {resultString}")
 
     def updatePlayer(self, player):
+        initialLevel = player.explorerLevel
         player.level += 1
         player.currency[Currency.WildsPoints] += self.wildPoints
         player.surveyHistory.append((self.turn, self.coords))
-        if player.exploreCount == [key for key in exploreActions2Level if exploreActions2Level[key] == 5][0]:
+        if player.explorerLevel == 5 and initialLevel == 4:
             player.freeExplores += 1
         if self.freeAction:
             player.freeExplores -= 1
@@ -1178,6 +1127,7 @@ class SearchAction(PlayerAction):
                 f"Wild Points, and found {resultString}{resolvedString}{hiddenString}")
 
     def updatePlayer(self, player):
+        initialLevel = player.explorerLevel
         if self.resolved:
             for itemName in self.foundItems:
                 if not itemName:
@@ -1190,7 +1140,7 @@ class SearchAction(PlayerAction):
             player.currency[Currency.WildsPoints] += self.wildPoints
             player.addPokemonLevel()
             player.searchHistory.append((self.turn, self.coords))
-            if player.exploreCount == [key for key in exploreActions2Level if exploreActions2Level[key] == 5][0]:
+            if player.explorerLevel == 5 and initialLevel == 4:
                 player.freeExplores += 1
             if self.freeAction:
                 player.freeExplores -= 1
@@ -1390,6 +1340,10 @@ class CompletedChallengeAction(PlayerAction):
 
             # Give the player a heart scale
             player.addItem(Item(name='heart-scale', quantity=1))
+
+            # Winning your fifth badge gets you a Tera Blast TM
+            if len(player.badges) == 5:
+                player.addItem(Item(name='tera-blast-tm', quantity=1))
 
             # Reset the player's handicap for this gym
             if self.badge in player.gymHandicap:

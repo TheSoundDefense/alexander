@@ -1,6 +1,6 @@
 # Any global game state, shared by everyone, belongs here. Do not add
 # any coreclasses imports here unless absolutely necessary.
-
+from enums.items import Badge
 from enums.world import Terrain
 from info.state_files import GAME_STATE_FILE
 from utils.state_io import read_state_json, write_state_json
@@ -33,6 +33,9 @@ class GameState:
         if "newFerries" in jsonObj:
             self.newFerries = jsonObj["newFerries"]
         self.bugCatches: list[str] = jsonObj.get("bugCatches", [])
+        self.challengeCounts: dict[Badge, dict[str, int | bool]] = self.defaultChallengeCounts \
+            if "challengeCounts" not in jsonObj \
+            else {Badge(badge): data for badge, data in jsonObj["challengeCounts"].items()}
 
     def getTurn(self) -> int:
         return self.turn
@@ -140,6 +143,10 @@ class GameState:
     def fossilContestActive(self) -> bool:
         return 11 <= self.turn <= 13
 
+    @property
+    def defaultChallengeCounts(self) -> dict[Badge, dict[str, int | bool]]:
+        return {badge: {'count': 0, 'override': False} for badge in Badge}
+
     def registerBugCatch(self, species: str):
         self.bugCatches.insert(0, species)
         if len(self.bugCatches) > 10:
@@ -162,6 +169,7 @@ class GameState:
         jsonObj["newFlyways"] = self.newFlyways.copy()
         jsonObj["newFerries"] = self.newFerries.copy()
         jsonObj["bugCatches"] = self.bugCatches.copy()
+        jsonObj["challengeCounts"] = {badge.value: data.copy() for badge, data in self.challengeCounts.items()}
         return jsonObj
     
     def save(self):
