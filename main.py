@@ -18,7 +18,7 @@ from commands.catch import (catch_backend, catch_confirmed, catch_select_slot, c
                             catchablepokemon4autocomplete, catchesinprogress4autocomplete, pokeballs4autocomplete,
                             catch_evolution_selected, catch_evo_levels_selected, bug_contest_history_backend)
 from commands.challenge import (challenge_backend, complete_gym_challenge_backend, gymchallengers4autocomplete,
-                                plushies4autocomplete, challenge_confirmed)
+                                plushies4autocomplete, challenge_confirmed, override_challenge_limit_backend)
 from commands.craft import craft_backend, available_crafts4autocomplete, mats_in_this_craft4autocomplete
 from commands.daycare import daycare_backend
 from commands.evolve import evolve_backend, evolve_chosen_evolution
@@ -1076,6 +1076,24 @@ async def complete_gym_challenge(ctx: SlashContext, trainer: str, badge: str, su
                                                    plushie1=Plushie(plushie1) if plushie1 else None,
                                                    plushie2=Plushie(plushie2) if plushie2 else None,
                                                    plushie3=Plushie(plushie3) if plushie3 else None)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""override_challenge_limit"""
+
+
+@base_admin_command.subcommand(sub_cmd_name="override_challenge_limit",
+                   sub_cmd_description="Toggle whether you're accepting challenges past your limit of 8")
+@slash_option(name="badge", description="Which Gym badge do you give out?",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name=b.name, value=b.value) for b in Badge])
+@command_handler
+async def override_challenge_limit(ctx: SlashContext, badge: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = override_challenge_limit_backend(badge=Badge(badge))
 
     await process_return_fields(ctx, return_fields)
 

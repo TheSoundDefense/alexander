@@ -151,10 +151,10 @@ plushie_dict = {
     Badge.Florence:{
         'plushie1': {
             'plushie': Plushie.Quaxly,
-            'achievement': "Used a water-type pokemon"},
+            'achievement': "Used a water-type move"},
         'plushie2': {
             'plushie': Plushie.Chikorita,
-            'achievement': "Used a two-turn move"},
+            'achievement': "Every pokemon on both teams used a move"},
         'plushie3': {
             'plushie': Plushie.Popplio,
             'achievement': "Inflicted a status on a gym pokemon (not paralysis)"}
