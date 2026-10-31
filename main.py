@@ -1747,6 +1747,25 @@ async def bugcatcher_emporium(ctx: SlashContext, item: str, quantity: int = 1):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""archaeologist_exchange"""
+
+
+@shop.subcommand(sub_cmd_name="archaeologist_exchange",
+                 sub_cmd_description="Spend Archaeological Credit from the fossil event to buy fabulous prizes")
+@slash_option(name="item", description="What would you like to buy today?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="quantity", description="Buying in bulk? How many would you like to buy?",
+              opt_type=OptionType.INTEGER, required=False)
+@command_handler
+async def archaeologist_exchange(ctx: SlashContext, item: str, quantity: int = 1):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = shop_backend(userid=str(ctx.author_id), shop=Shop.Fossil, item=item, quantity=quantity)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """ace_battleware"""
 
 
@@ -3189,6 +3208,15 @@ def autocomplete_bugcatcher_emporium_inventory(ctx: AutocompleteContext):
     """Fetch a list of all the items one can buy from the Bug Catcher Emporium."""
 
     items = shopInventory4autocomplete(shop=Shop.Bug, userid=str(ctx.author_id))
+
+    return items
+
+@autocomplete_field(archaeologist_exchange, "item")
+@autocomplete_handler()
+def autocomplete_archaeologist_exchange_inventory(ctx: AutocompleteContext):
+    """Fetch a list of all the items one can buy from the Archaeologist Exchange."""
+
+    items = shopInventory4autocomplete(shop=Shop.Fossil, userid=str(ctx.author_id))
 
     return items
 
