@@ -17,7 +17,8 @@ from utils.easy_button import build_easy_button
 from utils.message_utils import clean_and_split, error_embed, PlayerMessage
 
 def trade_pokemon_checks(userid: str, recipientId: str, pkmnId: str):
-    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction()])
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
     if not ok:
         return False, err
     ok, err = execute_single_player_checks(recipientId, [])
@@ -115,7 +116,8 @@ def trade_pokemon_confirmed(userid: str, recipientId: str, pkmnId: str):
     }
 
 def trade_item_checks(userid: str, recipientId: str, itemName: str, quantity: int):
-    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction()])
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
     if not ok:
         return False, err
     ok, err = execute_single_player_checks(recipientId, [])
@@ -203,7 +205,8 @@ def trade_item_confirmed(userid: str, recipientId: str, itemName: str, quantity:
     }
 
 def trade_card_checks(userid: str, recipientId: str, cardId: str, quantity: int):
-    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction()])
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
     if not ok:
         return False, err
     ok, err = execute_single_player_checks(recipientId, [])
@@ -290,7 +293,8 @@ def trade_card_confirmed(userid: str, recipientId: str, cardId: str, quantity: i
     }
 
 def trade_money_checks(userid: str, recipientId: str, lp: int):
-    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction()])
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
     if not ok:
         return False, err
     ok, err = execute_single_player_checks(recipientId, [])
@@ -369,6 +373,9 @@ def trade_money_confirmed(userid: str, recipientId: str, lp: int):
     }
 
 def receive_pokemon_checks(userid: str, actionId: str):
+    ok, err = execute_single_player_checks(userid, [ActionGuard.AppliesAction])
+    if not ok:
+        return False, err
     basePlayer = BasePlayer.load(userid)
     try:
         receiveAction: TradeReceiveAction = [a for a in basePlayer.queuedActions

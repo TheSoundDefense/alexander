@@ -19,7 +19,8 @@ def getMoveCost(move: str):
     return 3
 
 def heart_scale_checks(userid: str, pkmnId: str, move: str):
-    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction()])
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
     if not ok:
         return False, err
 

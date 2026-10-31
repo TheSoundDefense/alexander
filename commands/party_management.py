@@ -11,7 +11,8 @@ from utils.confirmation import createConfirmationMessage
 from utils.message_utils import clean_and_split, error_embed
 
 def box_checks(userid: str, pkmnId: str, store: bool):
-    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction()])
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
     if not ok:
         return False, err
 
@@ -83,7 +84,8 @@ def box_backend(userid: str, pkmnId: str, store: bool):
     return {ReturnField.Embeds: [embed]}
 
 def release_checks(userid: str, pkmnId: str):
-    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction()])
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
     if not ok:
         return False, err
 

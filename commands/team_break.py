@@ -72,6 +72,11 @@ def open_pack_backend(userid: str, draft_code: str):
     currentPlayer = CurrentPlayer.load(userid)
     gamestate = GameState.load()
 
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
+    if not ok:
+        return error_embed(err)
+
     if not currentPlayer.getItem('booster-pack'):
         return error_embed("You don't have any packs you can open! Go duel some more to earn some packs.")
 
@@ -105,7 +110,8 @@ def promotion_duel_backend(userid):
     currentPlayer = CurrentPlayer.load(userid)
     gamestate = GameState.load()
 
-    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction()])
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
     if not ok:
         return error_embed(err)
 
@@ -230,7 +236,8 @@ def complete_promotion_duel_backend(challengeId: str, success: bool):
 
 
 def refund_gimmick_cards_backend(userid: str, card1: str, card2: str, card3: str, card4: str) -> dict:
-    ok, err = execute_single_player_checks(userid, [])
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
     if not ok:
         return error_embed(err)
     
@@ -296,6 +303,11 @@ def sell_card_backend(userid: str, card: str, quantity: int = 1) -> dict:
     basePlayer = BasePlayer.load(userid)
     currentPlayer = CurrentPlayer.load(userid)
     gamestate = GameState.load()
+
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
+    if not ok:
+        return error_embed(err)
 
     # Make sure the player actually owns this card
     ownedCard = [item for item in currentPlayer.inventory if item.card == card]
