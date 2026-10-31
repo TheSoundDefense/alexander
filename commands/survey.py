@@ -61,6 +61,8 @@ def fishing_checks(userid: str,
     ]
     if professionalAction:
         checks.append(ActionGuard.ProfessionActionsRemaining)
+    if contest:
+        checks.append(ActionGuard.IllegalInSummer)
     ok, err = execute_single_player_checks(userid, checks)
     if not ok:
         return ok, err, None

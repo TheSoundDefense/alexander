@@ -106,6 +106,8 @@ def catch_checks(userid: str, pokemon: str, ball: str, contest: bool = False, pr
     checks = [ActionGuard.MidAction(exceptFor=ActionType.Catch)]
     if not freeAction:
         checks.append(ActionGuard.ActionsRemaining)
+        if contest:
+            checks.append(ActionGuard.IllegalInSummer)
     if profession:
         checks.append(ActionGuard.ProfessionActionsRemaining)
     ok, err = execute_single_player_checks(userid, checks)

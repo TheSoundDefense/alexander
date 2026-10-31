@@ -48,7 +48,7 @@ from commands.trade import (trade_item_backend, trade_item_confirmed, trade_mone
                             tradeableitems4autocomplete, trade_card_backend, trade_card_confirmed, tradeablecards4autocomplete,
                             receivedtrades4autocomplete, tradeablepkmn4autocomplete)
 from commands.transit import transit_backend, transit_destinations4autocomplete
-from commands.turnend import endturn_backend, endturn_confirmed
+from commands.turnend import endturn_backend, endturn_confirmed, summer_backend, summer_confirmed
 from commands.undo import undo_backend, undo_confirmed
 from commands.use_item import consumables4autocomplete, tms4autocomplete, use_consumable_backend, use_tm_backend
 from commands.voucher import voucher_backend, vouchers4autocomplete, voucher_rewards4autocomplete
@@ -2487,6 +2487,31 @@ async def endturn_callback(ctx: ComponentContext):
     await ctx.defer(edit_origin=True)
 
     return_fields = endturn_confirmed()
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""summer"""
+
+
+@base_admin_command.subcommand(sub_cmd_name="summer",
+                               sub_cmd_description="Start the summer off with a kaching")
+@command_handler
+@check(is_admin())
+async def summer(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = summer_backend()
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("summerconfirmation")
+async def summer_callback(ctx: ComponentContext):
+    await ctx.defer(edit_origin=True)
+
+    return_fields = summer_confirmed()
 
     await process_return_fields(ctx, return_fields)
 
