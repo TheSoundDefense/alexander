@@ -216,7 +216,8 @@ shopUniqueList = {
 
 shopUntradeablesList = {
     Shop.Fishing: fishing_shop_untradeables,
-    Shop.Bug: bug_shop_untradeables
+    Shop.Bug: bug_shop_untradeables,
+    Shop.Fossil: fossil_shop_untradeables
 }
 
 shopLimitedList = {

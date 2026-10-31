@@ -152,6 +152,8 @@ class PlayerAction(ABC):
             return SellCardAction.fromJson(jsonObj)
         if actionType == ActionType.TurnInStarter:
             return TurnInStarterAction.fromJson(jsonObj)
+        if actionType == ActionType.Summer:
+            return SummerAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -3554,3 +3556,50 @@ class TurnInStarterAction(PlayerAction):
                    turn=turn,
                    pokemonName=pokemonName,
                    pokemonId=pokemonId)
+
+
+# Summer
+
+class SummerAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.actionType = ActionType.Summer
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return True
+
+    @property
+    def isActionLocked(self) -> bool:
+        return True
+
+    @property
+    def displayString(self) -> str:
+        return f"Summer started!"
+
+    def updatePlayer(self, player):
+        player.currency[Currency.LeaguePoints] += 1001
+
+    def toJson(self) -> dict:
+        return {
+            "actionType": self.actionType,
+            "actionId": self.actionId,
+            "turn": self.turn
+        }
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        return cls(actionId=actionId,
+                   turn=turn)

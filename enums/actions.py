@@ -39,3 +39,4 @@ class ActionType(StrEnum):
     RefundGimmick = "Refund Gimmick Cards"
     SellCard = "Sell Card"
     TurnInStarter = "Turn In Starter"
+    Summer = "Summer"

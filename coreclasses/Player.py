@@ -304,6 +304,27 @@ class BasePlayer:
             professionActionsLeft -= action.professionActionCost
         return professionActionsLeft
 
+    @property
+    def baseSummerActions(self) -> int:
+        if GameState.load().summer:
+            return 2
+        return 0
+
+    @property
+    def summerActionsRemaining(self) -> int:
+        if not GameState.load().summer:
+            return 0
+        if self.actionsRemaining >= 0:
+            return self.baseSummerActions
+        return self.baseSummerActions + self.actionsRemaining
+
+    @property
+    def allActionsRemaining(self) -> int:
+        actions = self.actionsRemaining
+        if GameState.load().summer:
+            actions += self.baseSummerActions
+        return actions
+
     def getBaseMovement(self, gameState: GameState) -> int:
         movement = 6
         if gameState.getPokedexCount() >= 40:
@@ -651,8 +672,8 @@ class BasePlayer:
         else:
             movement_string = (f"Movement(Route): **{self.movement}**({self.routeMovement}) "
                                f"/ **{self.getBaseMovement(gameState)}**({self.baseRouteMovement})")
-        actions_string = (f"Actions(Professional): **{basePlayer.actionsRemaining}**({basePlayer.professionActionsRemaining})"
-                          f" / **{self.baseActions + self.baseProfessionActions}**({self.baseProfessionActions})")
+        actions_string = (f"Actions(Professional): **{basePlayer.allActionsRemaining}**({basePlayer.professionActionsRemaining})"
+                          f" / **{self.baseActions + self.baseProfessionActions + self.baseSummerActions}**({self.baseProfessionActions})")
 
         descriptionString = (f"Bond Level {self.pokemonLevel}\n"
                              f"{spec_string}\n\n"

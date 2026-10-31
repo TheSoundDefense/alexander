@@ -48,7 +48,7 @@ from commands.trade import (trade_item_backend, trade_item_confirmed, trade_mone
                             tradeableitems4autocomplete, trade_card_backend, trade_card_confirmed, tradeablecards4autocomplete,
                             receivedtrades4autocomplete, tradeablepkmn4autocomplete)
 from commands.transit import transit_backend, transit_destinations4autocomplete
-from commands.turnend import endturn_backend, endturn_confirmed
+from commands.turnend import endturn_backend, endturn_confirmed, summer_backend, summer_confirmed
 from commands.undo import undo_backend, undo_confirmed
 from commands.use_item import consumables4autocomplete, tms4autocomplete, use_consumable_backend, use_tm_backend
 from commands.voucher import voucher_backend, vouchers4autocomplete, voucher_rewards4autocomplete
@@ -1747,6 +1747,25 @@ async def bugcatcher_emporium(ctx: SlashContext, item: str, quantity: int = 1):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""archaeologist_exchange"""
+
+
+@shop.subcommand(sub_cmd_name="archaeologist_exchange",
+                 sub_cmd_description="Spend Archaeological Credit from the fossil event to buy fabulous prizes")
+@slash_option(name="item", description="What would you like to buy today?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="quantity", description="Buying in bulk? How many would you like to buy?",
+              opt_type=OptionType.INTEGER, required=False)
+@command_handler
+async def archaeologist_exchange(ctx: SlashContext, item: str, quantity: int = 1):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = shop_backend(userid=str(ctx.author_id), shop=Shop.Fossil, item=item, quantity=quantity)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """ace_battleware"""
 
 
@@ -2492,6 +2511,31 @@ async def endturn_callback(ctx: ComponentContext):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""summer"""
+
+
+@base_admin_command.subcommand(sub_cmd_name="summer",
+                               sub_cmd_description="Start the summer off with a kaching")
+@command_handler
+@check(is_admin())
+async def summer(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = summer_backend()
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("summerconfirmation")
+async def summer_callback(ctx: ComponentContext):
+    await ctx.defer(edit_origin=True)
+
+    return_fields = summer_confirmed()
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """undo"""
 
 
@@ -3164,6 +3208,15 @@ def autocomplete_bugcatcher_emporium_inventory(ctx: AutocompleteContext):
     """Fetch a list of all the items one can buy from the Bug Catcher Emporium."""
 
     items = shopInventory4autocomplete(shop=Shop.Bug, userid=str(ctx.author_id))
+
+    return items
+
+@autocomplete_field(archaeologist_exchange, "item")
+@autocomplete_handler()
+def autocomplete_archaeologist_exchange_inventory(ctx: AutocompleteContext):
+    """Fetch a list of all the items one can buy from the Archaeologist Exchange."""
+
+    items = shopInventory4autocomplete(shop=Shop.Fossil, userid=str(ctx.author_id))
 
     return items
 

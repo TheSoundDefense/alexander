@@ -4,6 +4,7 @@ from random import randint
 
 from commands.battle_management import reset_rated_signups_backend
 from commands.card import trainer_card_backend
+from coreclasses.Action import SummerAction
 from coreclasses.Battle import ActiveBattles, FinishedBattles
 from coreclasses.Item import Item, ItemCatalog, InsufficientItemException
 from coreclasses.GameState import GameState
@@ -99,6 +100,9 @@ def endturn_confirmed():
 
     # Reset the gym challenge counters
     gamestate.challengeCounts = gamestate.defaultChallengeCounts
+
+    # End the summer
+    gamestate.summer = False
 
     # Update the gamestate turn
     gamestate.advanceTurn()
@@ -334,3 +338,65 @@ def create_player_cards() -> list[PlayerMessage]:
                                       playerEmbeds=playerCard[ReturnField.Embeds])
         messages.append(playerMessage)
     return messages
+
+
+def summer_backend():
+    confText = (f"You are about to start the summer, which will give "
+                f"everybody 1000 LP and two extra actions.\n\n"
+                "This cannot be undone, and if you do it at the wrong "
+                "time, fixing it will be fairly difficult.\n\n"
+                "Are you sure you want to start the summer?")
+    message = createConfirmationMessage("summerconfirmation", confText)
+    return message
+
+def summer_confirmed() -> dict:
+    playerRegistry = PlayerRegistry.load()
+    gamestate = GameState.load()
+
+    # Make it summer
+    gamestate.summer = True
+    gamestate.save()
+
+    # Give money from summer job
+    for userid, _ in playerRegistry:
+        player = BasePlayer.load(userid)
+        action = SummerAction(gamestate.turn)
+        player.queueAction(action)
+        player.save()
+
+    # Generate an embed for the user
+    resembed = Embed(title="Summer successfully started",
+                     description="Like the gods of yore, you have turned the seasons. Arceus pales at your power -- "
+                                 "and it's already pretty pale.",
+                     color=CardType.Trainer)
+
+    # Generate an announcement
+    anEmbed = Embed(title="School's out for summer!",
+                    description="\"But I don't *go* to school,\" I hear you say. And that's where you're wrong. "
+                                "You've been enrolled in the School of Hard Knocks this whole time!\n\n"
+                                "Well, don't worry, kids and not-so-kids. You're spared from your hard knocks over "
+                                "the summer; you get to relax into the sweet bliss of gainful employment. No more "
+                                "savage battles or grueling treks through the mountains. Certainly no "
+                                "whirlpools or bugs! Just some quality time with the shelves you're stocking. "
+                                "Or whatever summer job you've got lined up, I dunno.\n\n"
+                                "Anyways, have a good summer!\n\n"
+                                "Everybody got 2 actions (that can't be spent on study or event actions)\n"
+                                "Everybody got 1001 LP (wait, where'd that 1 LP come from?)",
+                    color=CardType.Explorer)
+    anEmbed.set_image("https://www.startpage.com/av/proxy-image?piurl=https%3A%2F%2Fimages-wixmp-ed30a86b8c"
+                      "4ca887773594c2.wixmp.com%2Ff%2F63f9af50-e9b4-46f2-a6b7-703b43d099f4%2Fdliw75y-82c764"
+                      "1b-ccab-4b23-9c3b-f2bca4b22101.png%2Fv1%2Ffill%2Fw_1349%2Ch_592%2Cq_70%2Cstrp%2Fpoke"
+                      "mon_summer_2026__fanart__by_pvzmaster561_dliw75y-pre.jpg%3Ftoken%3DeyJ0eXAiOiJKV1QiL"
+                      "CJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUw"
+                      "IiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7Imhl"
+                      "aWdodCI6Ijw9MTA4MCIsInBhdGgiOiIvZi82M2Y5YWY1MC1lOWI0LTQ2ZjItYTZiNy03MDNiNDNkMDk5ZjQv"
+                      "ZGxpdzc1eS04MmM3NjQxYi1jY2FiLTRiMjMtOWMzYi1mMmJjYTRiMjIxMDEucG5nIiwid2lkdGgiOiI8PTI0"
+                      "NjAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.jDxl-OPcIpVMClxFjnth5"
+                      "R_rNzYQGKePCqp5vxDxMr0&sp=1793399262T75da49ba149067e8d75f7f894a8c0ee856d52db44685006"
+                      "afb716b3ea87b4659")
+    formattedAnnouncement = PlayerMessage(playerEmbeds=[anEmbed])
+
+    return_fields = {ReturnField.Embeds: resembed,
+                     ReturnField.Announcement: formattedAnnouncement}
+
+    return return_fields
