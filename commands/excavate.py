@@ -537,7 +537,7 @@ def excavate_evo_levels_selected(userid: str, evoLevels: list[int]):
                 moveList.append(newMove)
         startingLevel = evoLevel
     # Then cover the final evolutionary stage.
-    newMoves = SpeciesMap[evoStage].getEvolutionMoves()
+    newMoves = SpeciesMap[evoStages[-1]].getEvolutionMoves()
     newMoves += SpeciesMap[evoStages[-1]].getNewMoves(startingLevel, finalLevel)
     for newMove in newMoves:
         if newMove not in moveList:
