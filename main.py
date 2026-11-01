@@ -56,6 +56,7 @@ from commands.use_item import consumables4autocomplete, tms4autocomplete, use_co
 from commands.voucher import voucher_backend, vouchers4autocomplete, voucher_rewards4autocomplete
 from commands.wallet import wallet_display
 from commands.choose_second_specialization import choose_second_specialization
+from commands.choose_ace import choose_ace
 from coreclasses.Tile import WorldMap
 from data_private import (gm_userid, cogm_userids, private_bot_token, leader_alerts_channel, leader_userids_dict,
                           gm_alerts_channel, announcements_channel, lab_assistant_alerts_channel, players_role,
@@ -397,6 +398,20 @@ async def second_specialization(ctx: SlashContext, second_type: str):
     return_fields = choose_second_specialization(userid=str(ctx.author_id), second_type=second_type)
     await process_return_fields(ctx, return_fields)
 
+# -------------------------------------------------------------------------------------------------------------------- #
+"choose_ace_pokemon"
+
+@dtd.subcommand(sub_cmd_name="choose_ace_pokemon",
+                sub_cmd_description="Choose a pokémon to be your ace pokémon!")
+@slash_option(name="pokemon", description="Which pokémon will be your ace?",
+              opt_type=OptionType.STRING, required=True)
+@command_handler
+async def choose_ace_pokemon(ctx: SlashContext, pokemon: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = choose_ace(userid=str(ctx.author_id), pokemonid=pokemon)
+
+    await process_return_fields(ctx, return_fields)
 
 # -------------------------------------------------------------------------------------------------------------------- #
 """card"""
@@ -2898,6 +2913,16 @@ def autocomplete_profession2_rewards(ctx: AutocompleteContext):
 
 
 @autocomplete_field(nickname, "pokemon")
+@autocomplete_field(sprite_override, "pokemon")
+@autocomplete_handler()
+def autocomplete_party(ctx: AutocompleteContext):
+    """Fetch a list of all pokemon in the player's party as it was at the start of the turn"""
+
+    party = party4autocomplete(str(ctx.author.id))
+
+    return party
+
+@autocomplete_field(choose_ace_pokemon, "pokemon")
 @autocomplete_field(sprite_override, "pokemon")
 @autocomplete_handler()
 def autocomplete_party(ctx: AutocompleteContext):

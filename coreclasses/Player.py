@@ -114,7 +114,8 @@ class BasePlayer:
                  excavatesSinceFossil: int = 0,
                  uniqueShopBuys: dict[Shop, list[str]] = None,
                  limitedShopBuys: dict[Shop, dict[str, int]] = None,
-                 turnedInStarter: bool = False):
+                 turnedInStarter: bool = False,
+                 previouslyDeclaredAce: int = 0):
         if currency is None:
             currency = {
                 Currency.LeaguePoints: 0,
@@ -227,6 +228,7 @@ class BasePlayer:
         self.uniqueShopBuys = uniqueShopBuys
         self.limitedShopBuys = limitedShopBuys
         self.turnedInStarter = turnedInStarter
+        self.previouslyDeclaredAce = previouslyDeclaredAce
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):
@@ -1182,8 +1184,10 @@ class BasePlayer:
             jsonObj["limitedShopBuys"] = {shop.value: items.copy() for shop, items in self.limitedShopBuys.items()}
         if self.turnedInStarter:
             jsonObj["turnedInStarter"] = self.turnedInStarter
+        if self.previouslyDeclaredAce:
+            jsonObj["previouslyDeclaredAce"] = self.previouslyDeclaredAce
         return jsonObj
-    
+        
     @classmethod
     def load(cls, userid: str, regenerate: bool = False) -> 'BasePlayer':
         """Loads the BasePlayer object.
@@ -1362,6 +1366,8 @@ class BasePlayer:
         if 'limitedShopBuys' in jsonObj:
             limitedShopBuys = {Shop(shop): items for shop, items in jsonObj["limitedShopBuys"].items()}
         turnedInStarter = jsonObj.get('turnedInStarter', False)
+        #if 'previouslyDeclaredAce' in jsonObj:
+        previouslyDeclaredAce = jsonObj.get("previouslyDeclaredAce", 0)
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
@@ -1425,7 +1431,8 @@ class BasePlayer:
                    excavatesSinceFossil=excavatesSinceFossil,
                    uniqueShopBuys=uniqueShopBuys,
                    limitedShopBuys=limitedShopBuys,
-                   turnedInStarter=turnedInStarter)
+                   turnedInStarter=turnedInStarter,
+                   previouslyDeclaredAce=previouslyDeclaredAce)
 
 
 class CurrentPlayer(BasePlayer):
