@@ -1332,7 +1332,7 @@ async def search_remove_item_callback(ctx: ComponentContext, normalizedItem: str
               choices=[SlashCommandChoice(name="Yes", value="True"),
                        SlashCommandChoice(name="No", value="False")])
 @command_handler
-async def excavate_command(ctx: SlashContext, profession: str):
+async def excavate_command(ctx: SlashContext, profession: str = False):
     # Don't defer until after the function returns.
     profession = True if profession == "True" else False
     return_fields = excavate_backend(userid=str(ctx.author_id),

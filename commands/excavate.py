@@ -261,7 +261,6 @@ def excavate_backend(userid: str, profession: bool):
     confText = ("An excavate action cannot be undone. If you proceed with "
                 "this action, all your actions up to this point will be "
                 "locked in.\n\n"
-                "This action will grant you Archaeological Credit.\n\n"
                 "Do you wish to proceed with excavating?")
     message = createConfirmationMessage("excavateconfirmation",
                                         confText,
@@ -283,21 +282,24 @@ def excavate_confirmed(userid: str, coords: str, profession: bool):
 
     # Determine the excavated item(s).
     chosenCategory = getExcavatedItemList()
-    if chosenCategory == "pokemonItems":
-        itemList = list(pokemonItems.keys())
+    if chosenCategory == "antiques":
+        rolledItems = ["antique"]
     else:
-        itemList = searchTable[chosenCategory][0]
-    quantity = 2 if chosenCategory == "fragments" else 1
-    rolledItems = getRolledItems(itemList, quantity)
+        if chosenCategory == "pokemonItems":
+            itemList = list(pokemonItems.keys())
+        else:
+            itemList = searchTable[chosenCategory][0]
+        quantity = 2 if chosenCategory == "fragments" else 1
+        rolledItems = getRolledItems(itemList, quantity)
 
     # Determine if a fossil was rolled.
     fossilChance = 0.02
     excavatesSinceFossil = currentPlayer.excavatesSinceFossil
-    for _ in excavatesSinceFossil:
+    for _ in range(excavatesSinceFossil):
         fossilChance *= 2
     fossilRoll = random()
     if fossilRoll <= fossilChance:
-        fossil = getRolledItems(fossils[coords], 1)
+        fossil = getRolledItems(fossils[coords], 1)[0]
     else:
         fossil = None
 
@@ -320,7 +322,7 @@ def excavate_confirmed(userid: str, coords: str, profession: bool):
     # If the player did not roll a Pokemon, we can move right to
     # finalizing the action.
     if chosenCategory != "pokemonItems":
-        return excavate_finalize()
+        return excavate_finalize(action)
 
     # Otherwise, we need to start the process of prompting for
     # Pokemon information.
@@ -370,6 +372,7 @@ def excavate_pokemon_selected(userid: str, speciesOrNone: str):
     # If the user declined to catch the Pokemon, move on to finalize
     # the action.
     if speciesOrNone == "no_catch":
+        lastExcavateAction.items = []
         lastExcavateAction.resolved = True
         lastExcavateAction.evoSpecified = True
         lastExcavateAction.evoLevelsSpecified = True
@@ -614,6 +617,7 @@ def excavate_slot_selected(userid: str, regStatus: str):
 
     # If this is a trade or utility Pokemon, move on.
     if regStatus in [PkmnRegStatus.Utility, PkmnRegStatus.Trade]:
+        lastExcavateAction.items = []
         lastExcavateAction.resolved = True
         basePlayer.save()
         return excavate_finalize(lastExcavateAction)
@@ -622,6 +626,7 @@ def excavate_slot_selected(userid: str, regStatus: str):
     # the player's specializations.
     allTypes = SpeciesMap[pokemon].getAllTypes()
     if not set(currentPlayer.types).isdisjoint(allTypes):
+        lastExcavateAction.items = []
         lastExcavateAction.resolved = True
         basePlayer.save()
         return excavate_finalize(lastExcavateAction)
@@ -672,6 +677,7 @@ def excavate_specialization_selected(userid: str, selection: str):
         return excavate_prompt_for_slot(userid, lastExcavateAction)
 
     energyType = EnergyType(selection)
+    lastExcavateAction.items = []
     lastExcavateAction.secondSpecialization = energyType
     lastExcavateAction.resolved = True
     basePlayer.save()
@@ -680,7 +686,6 @@ def excavate_specialization_selected(userid: str, selection: str):
 
 def excavate_finalize(action: ExcavateAction):
     pokemon = action.pokemon
-    tile = Tile.fromCoords(action.coords)
     shiny = pokemon.shiny if pokemon else False
     items = action.items
     fossil = action.fossil
@@ -696,14 +701,14 @@ def excavate_finalize(action: ExcavateAction):
         fossilStr = (f"You managed to find a {fossilName}! Maybe you can "
                      "get it restored...\n\n")
     if pokemon:
-        biome = tile.terrain
         newPokemon = False
         with GetStateLock(GAME_STATE_FILE):
             gameState = GameState.load()
-            if gameState.isNewPokemonForBiome(pokemon.species, Terrain.ExcavationSite):
-                if gameState.isNewPokemon(pokemon.species):
+            baseForm = pokemon.getBaseForm()
+            if gameState.isNewPokemonForBiome(baseForm.name, Terrain.ExcavationSite):
+                if gameState.isNewPokemon(baseForm.name):
                     newPokemon = True
-                gameState.queueDiscoveredPokemon(pokemon.species, Terrain.ExcavationSite)
+                gameState.queueDiscoveredPokemon(baseForm.name, Terrain.ExcavationSite)
                 gameState.save()
         newMonStr = (" This species isn't even in the Pokedex yet! What a find!"
                      if newPokemon else "")
@@ -711,10 +716,17 @@ def excavate_finalize(action: ExcavateAction):
                     "**shiny** Pokemon! What incredible luck!" if shiny else "")
         findStr = ("You went out looking for fossils, but instead you "
                    f"caught a {pokemon.displayName}!{newMonStr}{shinyStr}")
+    elif items:
+        if items[0] == "antique":
+            itemStr = getRolledItems(antiques, 1)[0]
+        else:
+            itemStr = format_list_with_and([ItemCatalog[i].displayName for i in items])
+        article = "an " if itemStr.lower()[0] in "aeiou" else "a "
+        if items[0] == "antique" and itemStr[0] in "5c":
+            article = ""
+        findStr = f"While excavating, you found {article}{itemStr}! Nice digging!"
     else:
-        itemStr = format_list_with_and([ItemCatalog[i].displayName for i in items])
-        article = "an" if itemStr.lower()[0] in "aeiou" else "a"
-        findStr = f"While excavating, you found {article} {itemStr}! Nice digging!"
+        findStr = "While excavating, you found a Pokemon, but decided not to catch it."
 
     wildPointsStr = f", along with {wildPoints} Wild Points!"
     description = f"{findStr}\n\n{fossilStr}{levelStr}{wildPointsStr}"
