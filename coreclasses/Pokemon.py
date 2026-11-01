@@ -150,16 +150,15 @@ class Species:
         return self.defaultSprite
 
     def getAllTypes(self) -> list[EnergyType]:
-        out = self.types.copy()
-        if self.evolvesFrom:
-            for type in SpeciesMap[self.evolvesFrom].types:
-                if not type in out:
-                    out.append(type)
-        for evo in self.evolutions:
-            for type in SpeciesMap[evo.evolves_into].types:
-                if not type in out:
-                    out.append(type)
-        return out
+        def getTypesHelper(species: Species) -> list[EnergyType]:
+            speciesTypes = species.types.copy()
+            for evo in species.evolutions:
+                evoTypes = getTypesHelper(SpeciesMap[evo.evolves_into])
+                for evoType in evoTypes:
+                    if evoType not in speciesTypes:
+                        speciesTypes.append(evoType)
+            return speciesTypes
+        return getTypesHelper(self.getBaseForm())
 
     def getFinalEvoTypes(self) -> list[EnergyType]:
         out = []
