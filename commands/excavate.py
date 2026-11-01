@@ -3,7 +3,7 @@ from random import choices, randint, random
 
 from interactions import Embed, spread_to_rows
 
-from coreclasses.Action import ExcavateAction
+from coreclasses.Action import ExcavateAction, ExcavateTradeAction
 from coreclasses.GameState import GameState
 from coreclasses.Item import ItemCatalog
 from coreclasses.Player import BasePlayer, CurrentPlayer
@@ -20,7 +20,7 @@ from utils.confirmation import createConfirmationMessage
 from utils.easy_button import build_easy_button
 from utils.ez_modal import ModalBuilder
 from utils.locks import GetStateLock
-from utils.message_utils import error_embed, format_list_with_and, unreachable_code_embed
+from utils.message_utils import clean_and_split, error_embed, format_list_with_and, unreachable_code_embed
 
 tradeableItems = {
     "damp-rock": 15,
@@ -738,8 +738,61 @@ def excavate_finalize(action: ExcavateAction):
 
     return {ReturnField.Embeds: [embed]}
 
-def fossil_exchange_backend(userid: str, exchangeItem: str):
-    pass
+def fossil_exchange_backend(userid: str, exchangeItem: str, quantity: int):
+    ok, err = execute_single_player_checks(userid, [])
+    if not ok:
+        return error_embed(err)
+
+    if exchangeItem not in tradeableItems:
+        return error_embed("You can't trade that item in!")
+
+    if quantity < 1:
+        return error_embed(f"You're trying to trade in {quantity} of something? "
+                           "Stop being silly. Try taking this more seriously.")
+
+    currentPlayer = CurrentPlayer.load(userid)
+    item = currentPlayer.getItem(exchangeItem)
+    if not item:
+        return error_embed("You don't have that item to trade in!")
+    if item.quantity < quantity:
+        return error_embed("You don't have that many to trade in!")
+
+    creditPerItem = tradeableItems[exchangeItem]
+    credit = creditPerItem * quantity
+
+    action = ExcavateTradeAction(turn=GameState.load().turn,
+                                 item=exchangeItem,
+                                 quantity=quantity,
+                                 credit=credit)
+    basePlayer = BasePlayer.load(userid)
+    basePlayer.queueAction(action)
+    basePlayer.save()
+
+    itemName = ItemCatalog[exchangeItem].displayName
+    plural = "s" if quantity > 1 else ""
+    embed = Embed(title="That belongs in a museum!",
+                  description=(f"You traded in your {quantity} {itemName}{plural} "
+                               f"for {credit} Archaeological Credit! Laurum's "
+                               "scientists thank you for your contribution to "
+                               "their knowledge of the ancient world."),
+                  color=CardType.Explorer)
+    embed.set_thumbnail("https://mcdn.pokemon.com/pokemon-prod/image/upload/c_limit,w_1920/f_auto/v1/live/pcom-cms/static-assets/cms3/us/img/misc/tiles/2026/fossil-museum/report/inline/01.jpg")
+
+    return {ReturnField.Embeds: [embed]}
 
 def fossileventitems4autocomplete(userid: str):
-    pass
+    currentPlayer = CurrentPlayer.load(userid)
+    options = []
+    for item in currentPlayer.inventory:
+        if item.name not in tradeableItems:
+            continue
+        credit = tradeableItems[item.name]
+        name = f"{item.displayName} (quantity: {item.quantity}, {credit} credit each)"
+        value = item.name
+        match_words = clean_and_split(item.displayName)
+        options.append({
+            "name": name,
+            "value": value,
+            "match_words": match_words
+        })
+    return options
