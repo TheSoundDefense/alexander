@@ -1360,6 +1360,8 @@ async def excavate_callback(ctx: ComponentContext, normalizedCoords: str, profes
 async def excavate_pokemon_callback(ctx: ComponentContext, speciesOrNone: str):
     await ctx.defer(edit_origin=True)
 
+    if speciesOrNone != "no_catch":
+        speciesOrNone = speciesOrNone.replace("_","-")
     return_fields = excavate_pokemon_selected(userid=str(ctx.author_id),
                                               speciesOrNone=speciesOrNone)
 
