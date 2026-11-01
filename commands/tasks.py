@@ -30,7 +30,8 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
 
     ok, err = execute_single_player_checks(userid, [ActionGuard.ProfessionActionsRemaining,
                                                     ActionGuard.ActionsRemaining,
-                                                    ActionGuard.MidAction()])
+                                                    ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
     if not ok:
         return error_embed(err)
 

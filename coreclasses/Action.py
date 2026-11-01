@@ -1490,10 +1490,12 @@ class OpenPackAction(PlayerAction):
     def __init__(self,
                  turn: int,
                  cards: list[Item],
+                 quantity: int = 1,
                  actionId: str = None):
         super().__init__(turn, actionId)
         self.cards = cards
         self.actionType = ActionType.OpenPack
+        self.quantity = quantity
 
     @property
     def actionCost(self) -> int:
@@ -1513,7 +1515,10 @@ class OpenPackAction(PlayerAction):
 
     @property
     def displayString(self) -> str:
-        return f"Opened a pack of cards"
+        if self.quantity == 1:
+            return "Opened a pack of cards"
+        else:
+            return f"Opened {self.quantity} packs of cards"
 
     def updatePlayer(self, player):
         # Add the cards to the player's inventory
@@ -1521,7 +1526,7 @@ class OpenPackAction(PlayerAction):
             player.addItem(card)
 
         # Remove a pack from the player
-        player.removeItem(Item(name='booster-pack', quantity=1))
+        player.removeItem(Item(name='booster-pack', quantity=self.quantity))
 
     def toJson(self) -> dict:
         jsonObj = {}
@@ -1529,6 +1534,7 @@ class OpenPackAction(PlayerAction):
         jsonObj["actionId"] = self.actionId
         jsonObj["cards"] = [card.toJson() for card in self.cards]
         jsonObj["turn"] = self.turn
+        jsonObj["quantity"] = self.quantity
         return jsonObj
 
     @classmethod
@@ -1538,9 +1544,11 @@ class OpenPackAction(PlayerAction):
             actionId = jsonObj["actionId"]
         cards = [Item.fromJson(card) for card in jsonObj["cards"]]
         turn = jsonObj["turn"]
+        quantity = jsonObj.get("quantity", 1)
         return cls(actionId=actionId,
                    cards=cards,
-                   turn=turn)
+                   turn=turn,
+                   quantity=quantity)
 
 # Catch
 

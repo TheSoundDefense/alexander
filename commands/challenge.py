@@ -23,7 +23,8 @@ def challenge_checks(userid):
 
     ok, err = execute_single_player_checks(userid, [ActionGuard.ProfessionActionsRemaining,
                                                     ActionGuard.ActionsRemaining,
-                                                    ActionGuard.MidAction()])
+                                                    ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
     if not ok:
         return False, err
     

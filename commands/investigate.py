@@ -227,7 +227,8 @@ def investigate_checks(userid: str):
     checks = [
         ActionGuard.ProfessionActionsRemaining,
         ActionGuard.ActionsRemaining,
-        ActionGuard.MidAction(exceptFor=ActionType.Investigate)
+        ActionGuard.MidAction(exceptFor=ActionType.Investigate),
+        ActionGuard.AppliesAction
     ]
     ok, err = execute_single_player_checks(userid, checks)
     if not ok:

@@ -17,7 +17,8 @@ def voucher_backend(userid: str, voucher: str, reward: str):
     gamestate = GameState.load()
 
     # Perform basic checks.
-    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction()])
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
     if not ok:
         return error_embed(err)
 

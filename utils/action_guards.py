@@ -3,11 +3,14 @@ from enum import auto, IntEnum
 from coreclasses.GameState import GameState
 from coreclasses.Player import BasePlayer, PlayerNotFoundException
 from enums.actions import ActionType
+from enums.player import Start
+
 
 class ActionGuard(IntEnum):
     ActionsRemaining = 1
     ProfessionActionsRemaining = auto()
     IllegalInSummer = auto()
+    AppliesAction = auto()
 
     @classmethod
     def MidAction(cls, *, exceptFor: ActionType = None):
@@ -59,6 +62,13 @@ def illegal_in_summer(player: BasePlayer) -> tuple[bool, str]:
         return True, ''
     return False, ("You cannot execute this action over the summer.")
 
+def applies_action(player: BasePlayer) -> tuple[bool, str]:
+    """Marks commands that apply an action to the player's action queue."""
+    if GameState.load().turn >= 11 and player.start == Start.GymTrainer and not player.turnedInStarter:
+        return False, ("You've been detained for failing to turn in your starter in accordance with your "
+                       "contract. (Please ping a GM for instructions)")
+    return True, ''
+
 # Multi-player checks
 
 def execute_multi_player_checks(basic_players: list[BasePlayer], checks: list[ActionGuard]):
@@ -72,5 +82,6 @@ ActionGuardMap = {
     ActionGuard.ActionsRemaining: actions_remaining,
     ActionGuard.ProfessionActionsRemaining: profession_actions_remaining,
     ActionGuard.MidAction: mid_action,
-    ActionGuard.IllegalInSummer: illegal_in_summer
+    ActionGuard.IllegalInSummer: illegal_in_summer,
+    ActionGuard.AppliesAction: applies_action
 }

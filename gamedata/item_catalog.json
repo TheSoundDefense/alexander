@@ -1057,7 +1057,7 @@
         "name": "wet-balm",
         "displayName": "Wet Balm",
         "lpCost": 0,
-        "wildPointCost": 0,
+        "wildPointCost": 20,
         "types": [
             "Crafting",
             "BerryCrafting"

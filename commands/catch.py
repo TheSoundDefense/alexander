@@ -103,7 +103,8 @@ def getPokemonLevel(currentPlayer: CurrentPlayer, ball: str) -> int:
 def catch_checks(userid: str, pokemon: str, ball: str, contest: bool = False, profession: bool = False):
     basePlayer = BasePlayer.load(userid)
     freeAction = isFreeCatchAction(basePlayer, contest, profession)
-    checks = [ActionGuard.MidAction(exceptFor=ActionType.Catch)]
+    checks = [ActionGuard.MidAction(exceptFor=ActionType.Catch),
+              ActionGuard.AppliesAction]
     if not freeAction:
         checks.append(ActionGuard.ActionsRemaining)
         if contest:
