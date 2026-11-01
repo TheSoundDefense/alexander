@@ -99,10 +99,14 @@ def open_pack_backend(userid: str, draft_code: str, quantity: int = 1):
     player.queueAction(action)
     player.save()
 
+    cardsList_string = '\n'.join(card.card for card in cards)
+    if len(cardsList_string) > 3900:
+        cardsList_string = cardsList_string[:3900] + ("...\n\n"
+                                                      "...You got a lot of cards.")
     resembed = Embed(title="Snip",
                      description= (f"You opened {quantity} packs!\n"
                                    f"Marvel abounds. Look at all the new friends you've made!\n\n"
-                                   f"{'\n'.join(card.card for card in cards)}\n\n"
+                                   f"{cardsList_string}\n\n"
                                    f"You have {playerPacksQ - quantity} pack(s) left to open."),
                      color=CardType.Explorer)
 
