@@ -521,6 +521,8 @@ class BasePlayer:
     @property
     def gymTrainerLevel(self) -> int:
         level = len(self.badges) + 1
+        if len(self.badges) == 4:
+            level = 5
         if level > 5 and GameState.load().turn < 11:
             level = 5
         return level
