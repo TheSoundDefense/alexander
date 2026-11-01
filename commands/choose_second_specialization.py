@@ -12,7 +12,8 @@ from interactions import Embed
 
 def choose_second_specialization(userid, second_type):
     checks = [
-        ActionGuard.MidAction(exceptFor=ActionType.TradeReceive)
+        ActionGuard.MidAction(exceptFor=ActionType.TradeReceive),
+        ActionGuard.AppliesAction
     ]
     ok, err = execute_single_player_checks(userid, checks)  
     if not ok: 

@@ -51,7 +51,8 @@ def battle_backend(battleType: BattleType, senderId: str, opponentId: str = None
         return error_embed("An opponent must be selected for all battles except rated battles.")
     sender = BasePlayer.load(senderId)
 
-    checks = [ActionGuard.MidAction()]
+    checks = [ActionGuard.MidAction(),
+              ActionGuard.AppliesAction]
     if (battleType == BattleType.Rated and not sender.freeRatedBattleAvailable) or battleType == BattleType.Duel:
         checks += [ActionGuard.ProfessionActionsRemaining,
                    ActionGuard.ActionsRemaining]

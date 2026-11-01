@@ -21,7 +21,8 @@ def daycare_backend(userid: str, pokemonid: str):
     except PokemonNotFoundException:
         return error_embed(f"No Pokemon with the entered ID {pokemonid} was found in your party.")
 
-    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction()])
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
     if not ok:
         return error_embed(err)
 

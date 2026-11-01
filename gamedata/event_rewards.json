@@ -337,110 +337,110 @@
             "purchaseCost": 25,
             "maximum": 1
         },
-        "incomplete-blank-plate": {
-            "item": "incomplete-blank-plate",
+        "inc-blank-plate": {
+            "item": "inc-blank-plate",
             "purchaseCost": 6,
             "sellValue": 3,
             "restoreCost": 9
         },
-        "incomplete-fist-plate": {
-            "item": "incomplete-fist-plate",
+        "inc-fist-plate": {
+            "item": "inc-fist-plate",
             "purchaseCost": 6,
             "sellValue": 3,
             "restoreCost": 9
         },
-        "incomplete-sky-plate": {
-            "item": "incomplete-sky-plate",
+        "inc-sky-plate": {
+            "item": "inc-sky-plate",
             "purchaseCost": 6,
             "sellValue": 3,
             "restoreCost": 9
         },
-        "incomplete-toxic-plate": {
-            "item": "incomplete-toxic-plate",
+        "inc-toxic-plate": {
+            "item": "inc-toxic-plate",
             "purchaseCost": 6,
             "sellValue": 3,
             "restoreCost": 9
         },
-        "incomplete-earth-plate": {
-            "item": "incomplete-earth-plate",
+        "inc-earth-plate": {
+            "item": "inc-earth-plate",
             "purchaseCost": 6,
             "sellValue": 3,
             "restoreCost": 9
         },
-        "incomplete-stone-plate": {
-            "item": "incomplete-stone-plate",
+        "inc-stone-plate": {
+            "item": "inc-stone-plate",
             "purchaseCost": 6,
             "sellValue": 3,
             "restoreCost": 9
         },
-        "incomplete-insect-plate": {
-            "item": "incomplete-insect-plate",
+        "inc-insect-plate": {
+            "item": "inc-insect-plate",
             "purchaseCost": 6,
             "sellValue": 3,
             "restoreCost": 9
         },
-        "incomplete-spooky-plate": {
-            "item": "incomplete-spooky-plate",
+        "inc-spooky-plate": {
+            "item": "inc-spooky-plate",
             "purchaseCost": 6,
             "sellValue": 3,
             "restoreCost": 9
         },
-        "incomplete-iron-plate": {
-            "item": "incomplete-iron-plate",
+        "inc-iron-plate": {
+            "item": "inc-iron-plate",
             "purchaseCost": 6,
             "sellValue": 3,
             "restoreCost": 9
         },
-        "incomplete-flame-plate": {
-            "item": "incomplete-flame-plate",
+        "inc-flame-plate": {
+            "item": "inc-flame-plate",
             "purchaseCost": 6,
             "sellValue": 3,
             "restoreCost": 9
         },
-        "incomplete-splash-plate": {
-            "item": "incomplete-splash-plate",
+        "inc-splash-plate": {
+            "item": "inc-splash-plate",
             "purchaseCost": 6,
             "sellValue": 3,
             "restoreCost": 9
         },
-        "incomplete-meadow-plate": {
-            "item": "incomplete-meadow-plate",
+        "inc-meadow-plate": {
+            "item": "inc-meadow-plate",
             "purchaseCost": 6,
             "sellValue": 3,
             "restoreCost": 9
         },
-        "incomplete-zap-plate": {
-            "item": "incomplete-zap-plate",
+        "inc-zap-plate": {
+            "item": "inc-zap-plate",
             "purchaseCost": 6,
             "sellValue": 3,
             "restoreCost": 9
         },
-        "incomplete-mind-plate": {
-            "item": "incomplete-mind-plate",
+        "inc-mind-plate": {
+            "item": "inc-mind-plate",
             "purchaseCost": 6,
             "sellValue": 3,
             "restoreCost": 9
         },
-        "incomplete-icicle-plate": {
-            "item": "incomplete-icicle-plate",
+        "inc-icicle-plate": {
+            "item": "inc-icicle-plate",
             "purchaseCost": 6,
             "sellValue": 3,
             "restoreCost": 9
         },
-        "incomplete-draco-plate": {
-            "item": "incomplete-draco-plate",
+        "inc-draco-plate": {
+            "item": "inc-draco-plate",
             "purchaseCost": 6,
             "sellValue": 3,
             "restoreCost": 9
         },
-        "incomplete-dread-plate": {
-            "item": "incomplete-dread-plate",
+        "inc-dread-plate": {
+            "item": "inc-dread-plate",
             "purchaseCost": 6,
             "sellValue": 3,
             "restoreCost": 9
         },
-        "incomplete-pixie-plate": {
-            "item": "incomplete-pixie-plate",
+        "inc-pixie-plate": {
+            "item": "inc-pixie-plate",
             "purchaseCost": 6,
             "sellValue": 3,
             "restoreCost": 9

@@ -111,6 +111,7 @@ class BasePlayer:
                  bankrupt: bool = False,
                  fishingContestData: FishingContestData = None,
                  bugContestData: BugContestData = None,
+                 excavatesSinceFossil: int = 0,
                  uniqueShopBuys: dict[Shop, list[str]] = None,
                  limitedShopBuys: dict[Shop, dict[str, int]] = None,
                  turnedInStarter: bool = False):
@@ -222,6 +223,7 @@ class BasePlayer:
         self.bankrupt = bankrupt
         self.fishingContestData = fishingContestData
         self.bugContestData = bugContestData
+        self.excavatesSinceFossil = excavatesSinceFossil
         self.uniqueShopBuys = uniqueShopBuys
         self.limitedShopBuys = limitedShopBuys
         self.turnedInStarter = turnedInStarter
@@ -303,6 +305,27 @@ class BasePlayer:
         for action in self.queuedActions:
             professionActionsLeft -= action.professionActionCost
         return professionActionsLeft
+
+    @property
+    def baseSummerActions(self) -> int:
+        if GameState.load().summer:
+            return 2
+        return 0
+
+    @property
+    def summerActionsRemaining(self) -> int:
+        if not GameState.load().summer:
+            return 0
+        if self.actionsRemaining >= 0:
+            return self.baseSummerActions
+        return self.baseSummerActions + self.actionsRemaining
+
+    @property
+    def allActionsRemaining(self) -> int:
+        actions = self.actionsRemaining
+        if GameState.load().summer:
+            actions += self.baseSummerActions
+        return actions
 
     def getBaseMovement(self, gameState: GameState) -> int:
         movement = 6
@@ -651,8 +674,8 @@ class BasePlayer:
         else:
             movement_string = (f"Movement(Route): **{self.movement}**({self.routeMovement}) "
                                f"/ **{self.getBaseMovement(gameState)}**({self.baseRouteMovement})")
-        actions_string = (f"Actions(Professional): **{basePlayer.actionsRemaining}**({basePlayer.professionActionsRemaining})"
-                          f" / **{self.baseActions + self.baseProfessionActions}**({self.baseProfessionActions})")
+        actions_string = (f"Actions(Professional): **{basePlayer.allActionsRemaining}**({basePlayer.professionActionsRemaining})"
+                          f" / **{self.baseActions + self.baseProfessionActions + self.baseSummerActions}**({self.baseProfessionActions})")
 
         descriptionString = (f"Bond Level {self.pokemonLevel}\n"
                              f"{spec_string}\n\n"
@@ -1151,6 +1174,8 @@ class BasePlayer:
             jsonObj["fishingContestData"] = self.fishingContestData.toJson()
         if self.bugContestData:
             jsonObj["bugContestData"] = self.bugContestData.toJson()
+        if self.excavatesSinceFossil:
+            jsonObj["excavatesSinceFossil"] = self.excavatesSinceFossil
         if self.uniqueShopBuys:
             jsonObj["uniqueShopBuys"] = {shop.value: [i for i in items] for shop, items in self.uniqueShopBuys.items()}
         if self.limitedShopBuys:
@@ -1329,6 +1354,7 @@ class BasePlayer:
         bugContestData = None
         if 'bugContestData' in jsonObj:
             bugContestData = BugContestData.fromJson(jsonObj["bugContestData"])
+        excavatesSinceFossil = jsonObj.get("excavatesSinceFossil", 0)
         uniqueShopBuys = {}
         if 'uniqueShopBuys' in jsonObj:
             uniqueShopBuys = {Shop(shop): items for shop, items in jsonObj["uniqueShopBuys"].items()}
@@ -1396,6 +1422,7 @@ class BasePlayer:
                    bankrupt=bankrupt,
                    fishingContestData=fishingContestData,
                    bugContestData=bugContestData,
+                   excavatesSinceFossil=excavatesSinceFossil,
                    uniqueShopBuys=uniqueShopBuys,
                    limitedShopBuys=limitedShopBuys,
                    turnedInStarter=turnedInStarter)

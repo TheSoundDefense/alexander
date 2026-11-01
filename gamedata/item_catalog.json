@@ -1057,7 +1057,7 @@
         "name": "wet-balm",
         "displayName": "Wet Balm",
         "lpCost": 0,
-        "wildPointCost": 0,
+        "wildPointCost": 20,
         "types": [
             "Crafting",
             "BerryCrafting"
@@ -5826,6 +5826,96 @@
         "types": [
             "PokeBall",
             "Untradeable"
+        ]
+    },
+    "anc-fire-stone": {
+        "name": "anc-fire-stone",
+        "displayName": "Anc. Fire Stone",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Evolution"
+        ]
+    },
+    "anc-water-stone": {
+        "name": "anc-water-stone",
+        "displayName": "Anc. Water Stone",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Evolution"
+        ]
+    },
+    "anc-thunder-stone": {
+        "name": "anc-thunder-stone",
+        "displayName": "Anc. Thunder Stone",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Evolution"
+        ]
+    },
+    "anc-leaf-stone": {
+        "name": "anc-leaf-stone",
+        "displayName": "Anc. Leaf Stone",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Evolution"
+        ]
+    },
+    "anc-moon-stone": {
+        "name": "anc-moon-stone",
+        "displayName": "Anc. Moon Stone",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Evolution"
+        ]
+    },
+    "anc-sun-stone": {
+        "name": "anc-sun-stone",
+        "displayName": "Anc. Sun Stone",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Evolution"
+        ]
+    },
+    "anc-shiny-stone": {
+        "name": "anc-shiny-stone",
+        "displayName": "Anc. Shiny Stone",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Evolution"
+        ]
+    },
+    "anc-dusk-stone": {
+        "name": "anc-dusk-stone",
+        "displayName": "Anc. Dawn Stone",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Evolution"
+        ]
+    },
+    "anc-dawn-stone": {
+        "name": "anc-dawn-stone",
+        "displayName": "Anc. Dawn Stone",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Evolution"
+        ]
+    },
+    "anc-ice-stone": {
+        "name": "anc-ice-stone",
+        "displayName": "Anc. Ice Stone",
+        "lpCost": 0,
+        "wildPointCost": 0,
+        "types": [
+            "Evolution"
         ]
     }
 }

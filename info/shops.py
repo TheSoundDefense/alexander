@@ -176,6 +176,7 @@ wilds_shop_list = [
     'ephemeral-balm',
     'freezing-balm',
     'advanced-balm',
+    'wet-balm',
     't1-tm-disc',
     't2-tm-disc',
     't3-tm-disc',
@@ -216,7 +217,8 @@ shopUniqueList = {
 
 shopUntradeablesList = {
     Shop.Fishing: fishing_shop_untradeables,
-    Shop.Bug: bug_shop_untradeables
+    Shop.Bug: bug_shop_untradeables,
+    Shop.Fossil: fossil_shop_untradeables
 }
 
 shopLimitedList = {

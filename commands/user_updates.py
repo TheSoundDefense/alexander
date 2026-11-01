@@ -107,7 +107,8 @@ def my_actions_backend(userid):
         acts = "You have not taken any actions this turn."
     else:
         acts = '\n'.join([action.displayString for action in player.queuedActions])
-    actionsLeft = (f"**{player.actionsRemaining}**/{player.baseActions + player.baseProfessionActions} total actions remaining\n"
+    actionsLeft = (f"**{player.allActionsRemaining}**/"
+                   f"{player.baseActions + player.baseProfessionActions + player.baseSummerActions} total actions remaining\n"
                    f"**{player.professionActionsRemaining}**/{player.baseProfessionActions} professional actions remaining\n")
     if currentPlayer.freeCrafts:
         actionsLeft += f"**{currentPlayer.freeCrafts}** free crafts remaining\n"

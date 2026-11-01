@@ -31,6 +31,7 @@ def survey_checks(userid: str, freeAction: bool):
 
     checks = [
         ActionGuard.MidAction(),
+        ActionGuard.AppliesAction
     ]
     if not freeAction:
         checks.append(ActionGuard.ActionsRemaining)
@@ -58,9 +59,12 @@ def fishing_checks(userid: str,
     checks = [
         ActionGuard.ActionsRemaining,
         ActionGuard.MidAction,
+        ActionGuard.AppliesAction
     ]
     if professionalAction:
         checks.append(ActionGuard.ProfessionActionsRemaining)
+    if contest:
+        checks.append(ActionGuard.IllegalInSummer)
     ok, err = execute_single_player_checks(userid, checks)
     if not ok:
         return ok, err, None

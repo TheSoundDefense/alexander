@@ -21,7 +21,8 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
     inventory = shopInventory[shop]
     currency = shopCurrency[shop]
 
-    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction()])
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
     if not ok:
         return error_embed(err)
 

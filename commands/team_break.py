@@ -67,32 +67,47 @@ def is_illegal_gimmick(card: str) -> bool:
     return False
 
 
-def open_pack_backend(userid: str, draft_code: str):
+def open_pack_backend(userid: str, draft_code: str, quantity: int = 1):
     player = BasePlayer.load(userid)
     currentPlayer = CurrentPlayer.load(userid)
     gamestate = GameState.load()
 
-    if not currentPlayer.getItem('booster-pack'):
-        return error_embed("You don't have any packs you can open! Go duel some more to earn some packs.")
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
+    if not ok:
+        return error_embed(err)
+
+    # Make sure the quantity makes sense
+    if quantity < 1:
+        return error_embed(f"I'm ever so sorry, I'm afraid you can't open {quantity} packs.")
+
+    playerPacks = currentPlayer.getItem('booster-pack')
+    if playerPacks:
+        playerPacksQ = playerPacks.quantity
+    else:
+        playerPacksQ = 0
+    if playerPacksQ < quantity:
+        return error_embed(f"You don't have enough packs you can open! You only have {playerPacksQ} packs. "
+                           f"Go duel some more to earn some packs.")
 
     cards = itemizeCards(draft_code)
     if isinstance(cards, dict):  # If it's an error embed
         return cards
 
     # Create and queue the action
-    action = OpenPackAction(cards=cards, turn=gamestate.turn)
+    action = OpenPackAction(cards=cards, turn=gamestate.turn, quantity=quantity)
     player.queueAction(action)
     player.save()
 
-    playerPacks = currentPlayer.getItem('booster-pack')
-    if playerPacks:
-        playerPacks = playerPacks.quantity
-    else:
-        playerPacks = 0
+    cardsList_string = '\n'.join(card.card for card in cards)
+    if len(cardsList_string) > 3900:
+        cardsList_string = cardsList_string[:3900] + ("...\n\n"
+                                                      "...You got a lot of cards.")
     resembed = Embed(title="Snip",
-                     description= (f"Marvel abounds. Look at all the new friends you've made!\n\n"
-                                   f"{'\n'.join(card.card for card in cards)}\n\n"
-                                   f"You have {playerPacks - 1} pack(s) left to open."),
+                     description= (f"You opened {quantity} packs!\n"
+                                   f"Marvel abounds. Look at all the new friends you've made!\n\n"
+                                   f"{cardsList_string}\n\n"
+                                   f"You have {playerPacksQ - quantity} pack(s) left to open."),
                      color=CardType.Explorer)
 
     return_fields = {ReturnField.Embeds: resembed}
@@ -105,7 +120,8 @@ def promotion_duel_backend(userid):
     currentPlayer = CurrentPlayer.load(userid)
     gamestate = GameState.load()
 
-    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction()])
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
     if not ok:
         return error_embed(err)
 
@@ -230,7 +246,8 @@ def complete_promotion_duel_backend(challengeId: str, success: bool):
 
 
 def refund_gimmick_cards_backend(userid: str, card1: str, card2: str, card3: str, card4: str) -> dict:
-    ok, err = execute_single_player_checks(userid, [])
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
     if not ok:
         return error_embed(err)
     
@@ -296,6 +313,11 @@ def sell_card_backend(userid: str, card: str, quantity: int = 1) -> dict:
     basePlayer = BasePlayer.load(userid)
     currentPlayer = CurrentPlayer.load(userid)
     gamestate = GameState.load()
+
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
+    if not ok:
+        return error_embed(err)
 
     # Make sure the player actually owns this card
     ownedCard = [item for item in currentPlayer.inventory if item.card == card]

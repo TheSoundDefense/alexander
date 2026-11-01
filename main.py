@@ -22,6 +22,8 @@ from commands.challenge import (challenge_backend, complete_gym_challenge_backen
 from commands.craft import craft_backend, available_crafts4autocomplete, mats_in_this_craft4autocomplete
 from commands.daycare import daycare_backend
 from commands.evolve import evolve_backend, evolve_chosen_evolution
+from commands.excavate import (excavate_backend, excavate_confirmed, excavate_evo_levels_selected, excavate_evolution_selected, excavate_pokemon_selected,
+                               excavate_slot_selected, excavate_specialization_selected)
 from commands.heart_scale import heart_scale_backend, heartscalemoves4autocomplete
 from commands.informative import leaderboard_backend, get_user_json, get_all_challenges, commands_backend
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lock_all_players_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
@@ -48,7 +50,7 @@ from commands.trade import (trade_item_backend, trade_item_confirmed, trade_mone
                             tradeableitems4autocomplete, trade_card_backend, trade_card_confirmed, tradeablecards4autocomplete,
                             receivedtrades4autocomplete, tradeablepkmn4autocomplete)
 from commands.transit import transit_backend, transit_destinations4autocomplete
-from commands.turnend import endturn_backend, endturn_confirmed
+from commands.turnend import endturn_backend, endturn_confirmed, summer_backend, summer_confirmed
 from commands.undo import undo_backend, undo_confirmed
 from commands.use_item import consumables4autocomplete, tms4autocomplete, use_consumable_backend, use_tm_backend
 from commands.voucher import voucher_backend, vouchers4autocomplete, voucher_rewards4autocomplete
@@ -1320,6 +1322,96 @@ async def search_remove_item_callback(ctx: ComponentContext, normalizedItem: str
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""excavate"""
+
+
+@contest.subcommand(sub_cmd_name="excavate",
+                    sub_cmd_description="Dig up ancient items, fossils and more.")
+@slash_option(name="profession", description="Will you use a profession action to get +1 Trainer and +1 Bond level?",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes", value="True"),
+                       SlashCommandChoice(name="No", value="False")])
+@command_handler
+async def excavate_command(ctx: SlashContext, profession: str = False):
+    # Don't defer until after the function returns.
+    profession = True if profession == "True" else False
+    return_fields = excavate_backend(userid=str(ctx.author_id),
+                                     profession=profession)
+    if ReturnField.Modal not in return_fields:
+        await ctx.defer(ephemeral=True)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("excavateconfirmation")
+async def excavate_callback(ctx: ComponentContext, normalizedCoords: str, profession: str):
+    await ctx.defer(edit_origin=True)
+
+    coords = normalizedCoords.replace("__",",").replace("_","-")
+    profession = True if profession == "True" else False
+    return_fields = excavate_confirmed(userid=str(ctx.author_id),
+                                       coords=coords,
+                                       profession=profession)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_button_callback("excavateselectpokemon")
+async def excavate_pokemon_callback(ctx: ComponentContext, speciesOrNone: str):
+    await ctx.defer(edit_origin=True)
+
+    return_fields = excavate_pokemon_selected(userid=str(ctx.author_id),
+                                              speciesOrNone=speciesOrNone)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_button_callback("excavateevolution")
+async def excavate_evolution_callback(ctx: ComponentContext, evolution: str):
+    # Do not defer immediately, as modals don't work well with deferring.
+    evoSpecies = evolution.replace("_","-")
+    return_fields = excavate_evolution_selected(userid=str(ctx.author_id),
+                                                evolution=evoSpecies)
+    # Now determine if we defer.
+    if ReturnField.Modal not in return_fields:
+        await ctx.defer(edit_origin=True)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_modal_callback("excavateevolevels")
+async def excavate_evo_modal_callback(ctx: ModalContext, evolevel1: str, evolevel2: str = ""):
+    evoLevels = [int(evolevel1)]
+    if evolevel2:
+        evoLevels.append(int(evolevel2))
+
+    return_fields = excavate_evo_levels_selected(userid=str(ctx.author_id),
+                                                 evoLevels=evoLevels)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_button_callback("excavateregistration")
+async def excavate_registration_callback(ctx: ComponentContext, regStatus: str):
+    await ctx.defer(edit_origin=True)
+
+    return_fields = excavate_slot_selected(userid=str(ctx.author_id),
+                                           regStatus=regStatus)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_button_callback("excavatespecialization")
+async def catch_specialization_callback(ctx: ComponentContext, selection: str):
+    await ctx.defer(edit_origin=True)
+
+    return_fields = excavate_specialization_selected(userid=str(ctx.author_id),
+                                                     selection=selection)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """investigate"""
 
 
@@ -1747,6 +1839,25 @@ async def bugcatcher_emporium(ctx: SlashContext, item: str, quantity: int = 1):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""archaeologist_exchange"""
+
+
+@shop.subcommand(sub_cmd_name="archaeologist_exchange",
+                 sub_cmd_description="Spend Archaeological Credit from the fossil event to buy fabulous prizes")
+@slash_option(name="item", description="What would you like to buy today?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="quantity", description="Buying in bulk? How many would you like to buy?",
+              opt_type=OptionType.INTEGER, required=False)
+@command_handler
+async def archaeologist_exchange(ctx: SlashContext, item: str, quantity: int = 1):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = shop_backend(userid=str(ctx.author_id), shop=Shop.Fossil, item=item, quantity=quantity)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """ace_battleware"""
 
 
@@ -1854,11 +1965,13 @@ async def evolve_cancel_callback(ctx: ComponentContext):
                 sub_cmd_description="Open a pack of pokemon cards for your Team Break shenanigans")
 @slash_option(name="draft_code", description="Please paste in the 'Text' export output from View Draft -> Export Deck",
               opt_type=OptionType.STRING, required=True)
+@slash_option(name="quantity", description="Make sure to copy everything directly from the site all at once",
+              opt_type=OptionType.INTEGER, required=False)
 @command_handler
-async def open_pack(ctx: SlashContext, draft_code: str):
+async def open_pack(ctx: SlashContext, draft_code: str, quantity: int = 1):
     await ctx.defer(ephemeral=True)
 
-    return_fields = open_pack_backend(userid=str(ctx.author_id), draft_code=draft_code)
+    return_fields = open_pack_backend(userid=str(ctx.author_id), draft_code=draft_code, quantity=quantity)
 
     await process_return_fields(ctx, return_fields)
 
@@ -2487,6 +2600,31 @@ async def endturn_callback(ctx: ComponentContext):
     await ctx.defer(edit_origin=True)
 
     return_fields = endturn_confirmed()
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""summer"""
+
+
+@base_admin_command.subcommand(sub_cmd_name="summer",
+                               sub_cmd_description="Start the summer off with a kaching")
+@command_handler
+@check(is_admin())
+async def summer(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = summer_backend()
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("summerconfirmation")
+async def summer_callback(ctx: ComponentContext):
+    await ctx.defer(edit_origin=True)
+
+    return_fields = summer_confirmed()
 
     await process_return_fields(ctx, return_fields)
 
@@ -3164,6 +3302,15 @@ def autocomplete_bugcatcher_emporium_inventory(ctx: AutocompleteContext):
     """Fetch a list of all the items one can buy from the Bug Catcher Emporium."""
 
     items = shopInventory4autocomplete(shop=Shop.Bug, userid=str(ctx.author_id))
+
+    return items
+
+@autocomplete_field(archaeologist_exchange, "item")
+@autocomplete_handler()
+def autocomplete_archaeologist_exchange_inventory(ctx: AutocompleteContext):
+    """Fetch a list of all the items one can buy from the Archaeologist Exchange."""
+
+    items = shopInventory4autocomplete(shop=Shop.Fossil, userid=str(ctx.author_id))
 
     return items
 

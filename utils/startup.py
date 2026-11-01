@@ -273,5 +273,5 @@ def populateShops():
         if 'purchaseCost' in itemInfo:
             fossil_shop[item] = itemInfo['purchaseCost']
         if 'maximum' in itemInfo:
-            fishing_shop_onlyOne.append(item)
+            fossil_shop_onlyOne.append(item)
     ace_shop['heart-scale'] = 1500
