@@ -17,7 +17,8 @@ def study_backend(userid, opponent):
     # Perform basic checks.
     ok, err = execute_single_player_checks(userid, [ActionGuard.ActionsRemaining,
                                                     ActionGuard.MidAction(),
-                                                    ActionGuard.IllegalInSummer])
+                                                    ActionGuard.IllegalInSummer,
+                                                    ActionGuard.AppliesAction])
     if not ok:
         return error_embed(err)
 

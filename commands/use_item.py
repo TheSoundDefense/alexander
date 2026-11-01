@@ -11,7 +11,8 @@ from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.message_utils import clean_and_split, error_embed
 
 def use_tm_checks(userid: str, tmName: str, pkmnId: str):
-    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction()])
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
     if not ok:
         return False, err
 
@@ -60,7 +61,8 @@ def use_tm_backend(userid: str, tmName: str, pkmnId: str):
     return {ReturnField.Embeds: [embed]}
 
 def use_consumable_checks(userid: str, consumable: str):
-    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction()])
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
     if not ok:
         return False, err
 

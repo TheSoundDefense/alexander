@@ -21,7 +21,8 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
     currentPlayer = CurrentPlayer.load(userid)
     gamestate = GameState.load()
 
-    checks = [ActionGuard.MidAction()]
+    checks = [ActionGuard.MidAction(),
+              ActionGuard.AppliesAction]
     if not free and not freeBerry:
         checks.append(ActionGuard.ActionsRemaining)
     ok, err = execute_single_player_checks(userid, checks)

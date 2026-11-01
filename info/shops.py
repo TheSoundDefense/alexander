@@ -176,6 +176,7 @@ wilds_shop_list = [
     'ephemeral-balm',
     'freezing-balm',
     'advanced-balm',
+    'wet-balm',
     't1-tm-disc',
     't2-tm-disc',
     't3-tm-disc',

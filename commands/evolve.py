@@ -14,7 +14,8 @@ from utils.easy_button import build_easy_button
 from utils.message_utils import error_embed, format_list_with_and
 
 def evolve_checks(userid: str, pkmnId: str):
-    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction()])
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
     if not ok:
         return False, err
 

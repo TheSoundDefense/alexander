@@ -1873,11 +1873,13 @@ async def evolve_cancel_callback(ctx: ComponentContext):
                 sub_cmd_description="Open a pack of pokemon cards for your Team Break shenanigans")
 @slash_option(name="draft_code", description="Please paste in the 'Text' export output from View Draft -> Export Deck",
               opt_type=OptionType.STRING, required=True)
+@slash_option(name="quantity", description="Make sure to copy everything directly from the site all at once",
+              opt_type=OptionType.INTEGER, required=False)
 @command_handler
-async def open_pack(ctx: SlashContext, draft_code: str):
+async def open_pack(ctx: SlashContext, draft_code: str, quantity: int = 1):
     await ctx.defer(ephemeral=True)
 
-    return_fields = open_pack_backend(userid=str(ctx.author_id), draft_code=draft_code)
+    return_fields = open_pack_backend(userid=str(ctx.author_id), draft_code=draft_code, quantity=quantity)
 
     await process_return_fields(ctx, return_fields)
 

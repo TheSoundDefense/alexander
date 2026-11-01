@@ -48,6 +48,7 @@ def search_checks(userid: str, freeAction: bool):
 
     checks = [
         ActionGuard.MidAction(exceptFor=ActionType.Search),
+        ActionGuard.AppliesAction
     ]
     if not freeAction:
         checks.append(ActionGuard.ActionsRemaining)
