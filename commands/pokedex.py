@@ -29,6 +29,9 @@ def pokedex_backend(species: str):
 
     biomeInfo = []
     for biome in speciesBiomes:
+        if biome == Terrain.ExcavationSite:
+            biomeInfo.append(biome.value)
+            continue
         catchRate = getCatchRate(species, biome)
         biomeInfo.append(f"{biome.value} (Catch Rate: {catchRate})")
     biomeString = ("\n".join(biomeInfo)

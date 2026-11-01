@@ -22,6 +22,8 @@ from commands.challenge import (challenge_backend, complete_gym_challenge_backen
 from commands.craft import craft_backend, available_crafts4autocomplete, mats_in_this_craft4autocomplete
 from commands.daycare import daycare_backend
 from commands.evolve import evolve_backend, evolve_chosen_evolution
+from commands.excavate import (excavate_backend, excavate_confirmed, excavate_evo_levels_selected, excavate_evolution_selected, excavate_pokemon_selected,
+                               excavate_slot_selected, excavate_specialization_selected)
 from commands.heart_scale import heart_scale_backend, heartscalemoves4autocomplete
 from commands.informative import leaderboard_backend, get_user_json, get_all_challenges, commands_backend
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lock_all_players_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
@@ -1315,6 +1317,96 @@ async def search_remove_item_callback(ctx: ComponentContext, normalizedItem: str
     return_fields = search_remove_item(userid=str(ctx.author_id),
                                        removedItem=removedItem,
                                        actionId=actionId)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""excavate"""
+
+
+@contest.subcommand(sub_cmd_name="excavate",
+                    sub_cmd_description="Dig up ancient items, fossils and more.")
+@slash_option(name="profession", description="Will you use a profession action to get +1 Trainer and +1 Bond level?",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes", value="True"),
+                       SlashCommandChoice(name="No", value="False")])
+@command_handler
+async def excavate_command(ctx: SlashContext, profession: str):
+    # Don't defer until after the function returns.
+    profession = True if profession == "True" else False
+    return_fields = excavate_backend(userid=str(ctx.author_id),
+                                     profession=profession)
+    if ReturnField.Modal not in return_fields:
+        await ctx.defer(ephemeral=True)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("excavateconfirmation")
+async def excavate_callback(ctx: ComponentContext, normalizedCoords: str, profession: str):
+    await ctx.defer(edit_origin=True)
+
+    coords = normalizedCoords.replace("__",",").replace("_","-")
+    profession = True if profession == "True" else False
+    return_fields = excavate_confirmed(userid=str(ctx.author_id),
+                                       coords=coords,
+                                       profession=profession)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_button_callback("excavateselectpokemon")
+async def excavate_pokemon_callback(ctx: ComponentContext, speciesOrNone: str):
+    await ctx.defer(edit_origin=True)
+
+    return_fields = excavate_pokemon_selected(userid=str(ctx.author_id),
+                                              speciesOrNone=speciesOrNone)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_button_callback("excavateevolution")
+async def excavate_evolution_callback(ctx: ComponentContext, evolution: str):
+    # Do not defer immediately, as modals don't work well with deferring.
+    evoSpecies = evolution.replace("_","-")
+    return_fields = excavate_evolution_selected(userid=str(ctx.author_id),
+                                                evolution=evoSpecies)
+    # Now determine if we defer.
+    if ReturnField.Modal not in return_fields:
+        await ctx.defer(edit_origin=True)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_modal_callback("excavateevolevels")
+async def excavate_evo_modal_callback(ctx: ModalContext, evolevel1: str, evolevel2: str = ""):
+    evoLevels = [int(evolevel1)]
+    if evolevel2:
+        evoLevels.append(int(evolevel2))
+
+    return_fields = excavate_evo_levels_selected(userid=str(ctx.author_id),
+                                                 evoLevels=evoLevels)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_button_callback("excavateregistration")
+async def excavate_registration_callback(ctx: ComponentContext, regStatus: str):
+    await ctx.defer(edit_origin=True)
+
+    return_fields = excavate_slot_selected(userid=str(ctx.author_id),
+                                           regStatus=regStatus)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_button_callback("excavatespecialization")
+async def catch_specialization_callback(ctx: ComponentContext, selection: str):
+    await ctx.defer(edit_origin=True)
+
+    return_fields = excavate_specialization_selected(userid=str(ctx.author_id),
+                                                     selection=selection)
 
     await process_return_fields(ctx, return_fields)
 
