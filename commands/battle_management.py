@@ -103,11 +103,10 @@ def battle_backend(battleType: BattleType, senderId: str, opponentId: str = None
                 if currentPlayer.currency[Currency.WildsPoints] < 5:
                     return error_embed("You must have at least 5 Wilds Points available to spend to sign up "
                                        "for a second rated battle.")
-                if aceLevel < 5:
-                    if currentPlayer.totalMovement < 5:
-                        return error_embed("You must have at least 5 movement available to spend to sign up "
-                                       "for a second rated battle. This cost is lifted at Ace Trainer Level 5.")
-                    extraCost_string += "\nYou have lost 5 movement."
+                if currentPlayer.totalMovement < 5:
+                    return error_embed("You must have at least 5 movement available to spend to sign up "
+                                   "for a second rated battle. This cost is lifted at Ace Trainer Level 5.")
+                extraCost_string += "\nYou have lost 5 movement."
             else:
                 return error_embed(f"Woah there, speedy! You've already signed up for {battles_done} "
                                    f"rated battle{'s' if battles_done != 1 else ''} this turn. "
