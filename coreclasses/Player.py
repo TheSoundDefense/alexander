@@ -264,7 +264,12 @@ class BasePlayer:
 
     @property
     def freeFossilActionAvailable(self) -> bool:
-        pass
+        if not GameState.load().fossilContestActive:
+            return False
+        for action in self.queuedActions:
+            if action.actionType == ActionType.Excavate and action.freeAction:
+                return False
+        return True
 
     @property
     def freeRatedBattleAvailable(self) -> bool:
@@ -525,6 +530,8 @@ class BasePlayer:
     @property
     def gymTrainerLevel(self) -> int:
         level = len(self.badges) + 1
+        if len(self.badges) == 4:
+            level = 5
         if level > 5 and GameState.load().turn < 11:
             level = 5
         return level

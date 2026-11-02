@@ -450,8 +450,7 @@ class RatedBattleAction(PlayerAction):
         # Second battles (bonus battles aside) cost 5 movement (before level 5) and 5 WP
         if self.second_battle:
             player.currency[Currency.WildsPoints] -= 5
-            if aceLevel < 5:
-                player.useAnyMovement(5)
+            player.useAnyMovement(5)
 
         if self.result != ResultReport.Unreported:
             # Give out stipend if this is the player's first battle this turn
