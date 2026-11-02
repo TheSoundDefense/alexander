@@ -179,8 +179,9 @@ def search_confirmed(userid: str, coords: str, freeAction: bool):
 
     # If the user is explorer level 2 or below, we can consider the action
     # resolved. Otherwise, it is unresolved, and the player needs to be
-    # prompted to discard an item.
-    resolved = currentPlayer.explorerLevel < 3
+    # prompted to discard an item. (Unless they are in the Empty Desert
+    # and found nothing.)
+    resolved = currentPlayer.explorerLevel < 3 or foundItems[0] == None
     basePlayer = BasePlayer.load(userid)
     action = SearchAction(coords=coords,
                           foundItems=foundItems,
