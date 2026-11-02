@@ -262,7 +262,12 @@ class BasePlayer:
 
     @property
     def freeFossilActionAvailable(self) -> bool:
-        pass
+        if not GameState.load().fossilContestActive:
+            return False
+        for action in self.queuedActions:
+            if action.actionType == ActionType.Excavate and action.freeAction:
+                return False
+        return True
 
     @property
     def freeRatedBattleAvailable(self) -> bool:
