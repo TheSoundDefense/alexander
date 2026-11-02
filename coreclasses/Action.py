@@ -4,7 +4,7 @@ from random import randint
 from uuid import uuid1
 
 from coreclasses.Contest import BugContestData, FishingContestData
-from coreclasses.Item import Item, ItemCatalog
+from coreclasses.Item import Item, ItemCatalog, Voucher
 from coreclasses.Pokemon import Pokemon, SpeciesMap
 from coreclasses.Tile import Tile
 from enums.actions import ActionType
@@ -138,6 +138,8 @@ class PlayerAction(ABC):
             return UseConsumableAction.fromJson(jsonObj)
         if actionType == ActionType.Voucher:
             return VoucherAction.fromJson(jsonObj)
+        if actionType == ActionType.RedeemVoucher:
+            return RedeemVoucherAction.fromJson(jsonObj)
         if actionType == ActionType.HeartScale:
             return HeartScaleAction.fromJson(jsonObj)
         if actionType == ActionType.DeleteMove:
@@ -156,6 +158,8 @@ class PlayerAction(ABC):
             return SummerAction.fromJson(jsonObj)
         if actionType == ActionType.Excavate:
             return ExcavateAction.fromJson(jsonObj)
+        if actionType == ActionType.ChooseAcePokemon:
+            return ChooseAcePokemonAction.fromJson(jsonObj)
         if actionType == ActionType.ExcavateTrade:
             return ExcavateTradeAction.fromJson(jsonObj)
         return NotImplemented
@@ -3003,6 +3007,66 @@ class UseConsumableAction(PlayerAction):
 
 # Voucher
 
+class RedeemVoucherAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 voucher: Voucher,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.voucher = voucher
+        self.actionType = ActionType.RedeemVoucher
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        return f"Redeemed a {VoucherType(self.voucher).name} Voucher"
+
+    def updatePlayer(self, player):
+        for item in self.voucher.reward:
+            player.addItem(item)
+
+        toRemoveItemList = self.voucher.toRemove()
+        for item in toRemoveItemList:
+            player.removeItem(item)
+
+        # QUICK FIX: give player extra movement if they got a mach bike
+        if self.voucher == 'bike-voucher' and any(item.name == 'mach-bike' for item in self.voucher.reward):
+            player.movement += 1
+            player.routeMovement += 2
+
+    def toJson(self) -> dict:
+        return {
+            "actionType": self.actionType,
+            "actionId": self.actionId,
+            "turn": self.turn,
+            "voucher": self.voucher.toJson()
+        }
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        voucher = Voucher.fromJson(jsonObj["voucher"])
+        return cls(actionId=actionId,
+                   turn=turn,
+                   voucher=voucher)
+
+# Old Voucher Action
 class VoucherAction(PlayerAction):
     def __init__(self,
                  turn: int,
@@ -3781,6 +3845,63 @@ class ExcavateAction(PlayerAction):
                    profession=profession,
                    resolved=resolved)
 
+# Choose Ace Pokemon
+class ChooseAcePokemonAction(PlayerAction):
+    def __init__(self,
+                    turn: int,
+                    pokemonName: str,
+                    pokemonId: str,
+                    actionId: str = None):
+            super().__init__(turn, actionId)
+            self.pokemonName = pokemonName
+            self.pokemonId = pokemonId
+            self.actionType = ActionType.ChooseAcePokemon
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+            
+    @property
+    def displayString(self) -> str:
+        return f"You have chosen {self.pokemonName} as your Ace Pokémon!"
+
+    def updatePlayer(self, player):
+        pokemon: Pokemon = player.getPokemon(self.pokemonId)
+        pokemon.ace = True
+        player.previouslyDeclaredAce += 1
+        
+    def toJson(self) -> dict:
+        return {
+            "actionType": self.actionType,
+            "actionId": self.actionId,
+            "turn": self.turn,
+            "pokemonName": self.pokemonName,
+            "pokemonId": self.pokemonId,
+        }
+        
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        pokemonName = jsonObj["pokemonName"]
+        pokemonId = jsonObj["pokemonId"]
+        return cls(actionId=actionId,
+                    turn=turn,
+                    pokemonName=pokemonName,
+                    pokemonId=pokemonId)
+      
 # Excavate Trade
 
 class ExcavateTradeAction(PlayerAction):

@@ -1,4 +1,4 @@
-from coreclasses.Item import BikeVoucher
+from coreclasses.Item import BikeVoucher, CompetitiveItemVoucher
 from enums.items import VoucherType, Badge
 from enums.pokemon import EnergyType
 
@@ -74,5 +74,6 @@ profession_lv2_reward_pkmn = {
 
 
 vouchers = {
-    VoucherType.Bike: BikeVoucher
+    VoucherType.Bike: BikeVoucher,
+    VoucherType.CompetitiveItem: CompetitiveItemVoucher
 }

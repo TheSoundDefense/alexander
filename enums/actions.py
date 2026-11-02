@@ -32,6 +32,7 @@ class ActionType(StrEnum):
     UseTM = "Use TM"
     UseConsumable = "Use Consumable"
     Voucher = "Voucher"
+    RedeemVoucher = "Redeem Voucher"
     HeartScale = "Heart Scale"
     DeleteMove = "Delete Move"
     Daycare = "Daycare"
@@ -41,4 +42,5 @@ class ActionType(StrEnum):
     TurnInStarter = "Turn In Starter"
     Summer = "Summer"
     Excavate = "Excavate"
+    ChooseAcePokemon = "Choose Ace Pokemon"
     ExcavateTrade = "Excavate Trade"
