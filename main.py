@@ -2933,16 +2933,7 @@ def autocomplete_profession2_rewards(ctx: AutocompleteContext):
 
 @autocomplete_field(nickname, "pokemon")
 @autocomplete_field(sprite_override, "pokemon")
-@autocomplete_handler()
-def autocomplete_party(ctx: AutocompleteContext):
-    """Fetch a list of all pokemon in the player's party as it was at the start of the turn"""
-
-    party = party4autocomplete(str(ctx.author.id))
-
-    return party
-
 @autocomplete_field(choose_ace_pokemon, "pokemon")
-@autocomplete_field(sprite_override, "pokemon")
 @autocomplete_handler()
 def autocomplete_party(ctx: AutocompleteContext):
     """Fetch a list of all pokemon in the player's party as it was at the start of the turn"""

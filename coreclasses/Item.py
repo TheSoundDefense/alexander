@@ -328,7 +328,7 @@ class CompetitiveItemVoucher (Voucher):
         card = ''
         if "card" in jsonObj:
             card = jsonObj["card"]
-            untradeableQuantity = 0
+        untradeableQuantity = 0
         if "untradeableQuantity" in jsonObj:
             untradeableQuantity = jsonObj["untradeableQuantity"]
         redeemablePool = jsonObj.get("redeemablePool", None)
