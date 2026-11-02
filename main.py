@@ -23,7 +23,7 @@ from commands.craft import craft_backend, available_crafts4autocomplete, mats_in
 from commands.daycare import daycare_backend
 from commands.evolve import evolve_backend, evolve_chosen_evolution
 from commands.excavate import (excavate_backend, excavate_confirmed, excavate_evo_levels_selected, excavate_evolution_selected, excavate_pokemon_selected,
-                               excavate_slot_selected, excavate_specialization_selected)
+                               excavate_slot_selected, excavate_specialization_selected, fossil_exchange_backend, fossileventitems4autocomplete)
 from commands.heart_scale import heart_scale_backend, heartscalemoves4autocomplete
 from commands.informative import leaderboard_backend, get_user_json, get_all_challenges, commands_backend
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lock_all_players_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
@@ -1375,6 +1375,8 @@ async def excavate_callback(ctx: ComponentContext, normalizedCoords: str, profes
 async def excavate_pokemon_callback(ctx: ComponentContext, speciesOrNone: str):
     await ctx.defer(edit_origin=True)
 
+    if speciesOrNone != "no_catch":
+        speciesOrNone = speciesOrNone.replace("_","-")
     return_fields = excavate_pokemon_selected(userid=str(ctx.author_id),
                                               speciesOrNone=speciesOrNone)
 
@@ -1422,6 +1424,23 @@ async def catch_specialization_callback(ctx: ComponentContext, selection: str):
 
     return_fields = excavate_specialization_selected(userid=str(ctx.author_id),
                                                      selection=selection)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@contest.subcommand(sub_cmd_name="excavate_redeem",
+                    sub_cmd_description="Turn in your finds for Archaeological Credit.")
+@slash_option(name="item", description="Which item are you trading in?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="quantity", description="Trading in bulk? How many are you trading in?",
+              opt_type=OptionType.INTEGER, required=False)
+@command_handler
+async def excavate_redeem_command(ctx: SlashContext, item: str, quantity: int = 1):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = fossil_exchange_backend(userid=str(ctx.author_id),
+                                            exchangeItem=item,
+                                            quantity=quantity)
 
     await process_return_fields(ctx, return_fields)
 
@@ -3397,6 +3416,14 @@ def autocomplete_gyarados_battles(ctx: AutocompleteContext):
     battles = gyarados4autocomplete()
 
     return battles
+
+@autocomplete_field(excavate_redeem_command, "item")
+@autocomplete_handler()
+def autocomplete_excavate_items(ctx: AutocompleteContext):
+    """Fetch a list of all items the player can trade in for credit."""
+    items = fossileventitems4autocomplete(str(ctx.author_id))
+
+    return items
 
 # -------------------------------------------------------------------------------------------------------------------- #
 """hooks"""

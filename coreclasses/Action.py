@@ -160,6 +160,8 @@ class PlayerAction(ABC):
             return ExcavateAction.fromJson(jsonObj)
         if actionType == ActionType.ChooseAcePokemon:
             return ChooseAcePokemonAction.fromJson(jsonObj)
+        if actionType == ActionType.ExcavateTrade:
+            return ExcavateTradeAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -3843,7 +3845,7 @@ class ExcavateAction(PlayerAction):
                    profession=profession,
                    resolved=resolved)
 
-    # Choose Ace Pokemon
+# Choose Ace Pokemon
 class ChooseAcePokemonAction(PlayerAction):
     def __init__(self,
                     turn: int,
@@ -3870,7 +3872,7 @@ class ChooseAcePokemonAction(PlayerAction):
     @property
     def isActionLocked(self) -> bool:
         return False
-
+            
     @property
     def displayString(self) -> str:
         return f"You have chosen {self.pokemonName} as your Ace Pokémon!"
@@ -3879,7 +3881,7 @@ class ChooseAcePokemonAction(PlayerAction):
         pokemon: Pokemon = player.getPokemon(self.pokemonId)
         pokemon.ace = True
         player.previouslyDeclaredAce += 1
-
+        
     def toJson(self) -> dict:
         return {
             "actionType": self.actionType,
@@ -3899,3 +3901,67 @@ class ChooseAcePokemonAction(PlayerAction):
                     turn=turn,
                     pokemonName=pokemonName,
                     pokemonId=pokemonId)
+      
+# Excavate Trade
+
+class ExcavateTradeAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 item: str,
+                 quantity: str,
+                 credit: int,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.item = item
+        self.quantity = quantity
+        self.credit = credit
+        self.actionType = ActionType.ExcavateTrade
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        itemName = ItemCatalog[self.item].displayName
+        return f"Traded in {self.quantity} {itemName} for {self.credit} Archaeological Credit"
+
+    def updatePlayer(self, player):
+        tradeItem = Item(name=self.item, quantity=self.quantity)
+        player.removeItem(tradeItem)
+        player.currency[Currency.ArchaeologicalCredit] += self.credit
+
+    def toJson(self) -> dict:
+        return {
+            "actionType": self.actionType,
+            "actionId": self.actionId,
+            "turn": self.turn,
+            "item": self.item,
+            "quantity": self.quantity,
+            "credit": self.credit
+        }
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        item = jsonObj["item"]
+        quantity = jsonObj["quantity"]
+        credit = jsonObj["credit"]
+        return cls(actionId=actionId,
+                   turn=turn,
+                   item=item,
+                   quantity=quantity,
+                   credit=credit)

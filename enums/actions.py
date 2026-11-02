@@ -43,3 +43,4 @@ class ActionType(StrEnum):
     Summer = "Summer"
     Excavate = "Excavate"
     ChooseAcePokemon = "Choose Ace Pokemon"
+    ExcavateTrade = "Excavate Trade"
