@@ -44,6 +44,7 @@ class Terrain(StrEnum):
     DocileGrasslands = "Docile Grasslands"
     DriedForest = "Dried Forest"
     EmptyDesert = "Empty Desert"
+    ExcavationSite = "Excavated from an archaeological dig"
     Foothills = "Foothills"
     ForestHills = "Forest Hills"
     GreenMountains = "Green Mountains"

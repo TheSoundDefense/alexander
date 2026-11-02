@@ -111,6 +111,7 @@ class BasePlayer:
                  bankrupt: bool = False,
                  fishingContestData: FishingContestData = None,
                  bugContestData: BugContestData = None,
+                 excavatesSinceFossil: int = 0,
                  uniqueShopBuys: dict[Shop, list[str]] = None,
                  limitedShopBuys: dict[Shop, dict[str, int]] = None,
                  turnedInStarter: bool = False):
@@ -222,6 +223,7 @@ class BasePlayer:
         self.bankrupt = bankrupt
         self.fishingContestData = fishingContestData
         self.bugContestData = bugContestData
+        self.excavatesSinceFossil = excavatesSinceFossil
         self.uniqueShopBuys = uniqueShopBuys
         self.limitedShopBuys = limitedShopBuys
         self.turnedInStarter = turnedInStarter
@@ -1174,6 +1176,8 @@ class BasePlayer:
             jsonObj["fishingContestData"] = self.fishingContestData.toJson()
         if self.bugContestData:
             jsonObj["bugContestData"] = self.bugContestData.toJson()
+        if self.excavatesSinceFossil:
+            jsonObj["excavatesSinceFossil"] = self.excavatesSinceFossil
         if self.uniqueShopBuys:
             jsonObj["uniqueShopBuys"] = {shop.value: [i for i in items] for shop, items in self.uniqueShopBuys.items()}
         if self.limitedShopBuys:
@@ -1352,6 +1356,7 @@ class BasePlayer:
         bugContestData = None
         if 'bugContestData' in jsonObj:
             bugContestData = BugContestData.fromJson(jsonObj["bugContestData"])
+        excavatesSinceFossil = jsonObj.get("excavatesSinceFossil", 0)
         uniqueShopBuys = {}
         if 'uniqueShopBuys' in jsonObj:
             uniqueShopBuys = {Shop(shop): items for shop, items in jsonObj["uniqueShopBuys"].items()}
@@ -1419,6 +1424,7 @@ class BasePlayer:
                    bankrupt=bankrupt,
                    fishingContestData=fishingContestData,
                    bugContestData=bugContestData,
+                   excavatesSinceFossil=excavatesSinceFossil,
                    uniqueShopBuys=uniqueShopBuys,
                    limitedShopBuys=limitedShopBuys,
                    turnedInStarter=turnedInStarter)

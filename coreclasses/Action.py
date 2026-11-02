@@ -154,6 +154,10 @@ class PlayerAction(ABC):
             return TurnInStarterAction.fromJson(jsonObj)
         if actionType == ActionType.Summer:
             return SummerAction.fromJson(jsonObj)
+        if actionType == ActionType.Excavate:
+            return ExcavateAction.fromJson(jsonObj)
+        if actionType == ActionType.ExcavateTrade:
+            return ExcavateTradeAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -3610,3 +3614,232 @@ class SummerAction(PlayerAction):
         turn = jsonObj["turn"]
         return cls(actionId=actionId,
                    turn=turn)
+
+# Excavate
+
+class ExcavateAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 coords: str,
+                 items: list[str],
+                 wildPoints: int,
+                 fossil: str = None,
+                 pokemon: Pokemon = None,
+                 species: str = "",
+                 secondSpecialization: EnergyType | None = None,
+                 movesOverride: list[str] | None = None,
+                 evoSpecified: bool = True,
+                 evoLevelsSpecified: bool = True,
+                 freeAction: bool = False,
+                 profession: bool = False,
+                 resolved: bool = True,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.coords = coords
+        self.items = items
+        self.wildPoints = wildPoints
+        self.fossil = fossil
+        self.pokemon = pokemon
+        self.species = species
+        self.secondSpecialization = secondSpecialization
+        self.movesOverride = movesOverride if movesOverride else []
+        self.evoSpecified = evoSpecified
+        self.evoLevelsSpecified = evoLevelsSpecified
+        self.freeAction = freeAction
+        self.profession = profession
+        self.resolved = resolved
+        self.actionType = ActionType.Excavate
+
+    @property
+    def actionCost(self) -> int:
+        return 0 if self.freeAction or self.profession else 1
+
+    @property
+    def professionActionCost(self) -> int:
+        return 1 if self.profession else 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return True
+
+    @property
+    def displayString(self) -> str:
+        if not self.resolved:
+            return f"Excavating on {self.coords}..."
+        foundItems = self.items
+        if self.fossil:
+            foundItems.append(self.fossil)
+        foundStr = ""
+        if self.items:
+            itemStr = format_list_with_and([ItemCatalog[i].displayName for i in foundItems])
+            foundStr = f" and found {itemStr}"
+        pokemonStr = ""
+        if self.pokemon:
+            pokemonStr = f" and caught {self.pokemon.displayName}"
+        return f"Excavated on {self.coords}{foundStr}{pokemonStr}"
+
+    def updatePlayer(self, player):
+        if self.resolved:
+            player.searchHistory.append((self.turn, self.coords))
+            player.addPokemonLevel()
+            if self.profession:
+                player.level += 1
+            if self.secondSpecialization:
+                player.types.append(self.secondSpecialization)
+            for item in self.items:
+                itemObj = Item(item, quantity=1)
+                player.addItem(itemObj)
+            player.currency[Currency.WildsPoints] += self.wildPoints
+            if self.fossil:
+                fossilObj = Item(self.fossil, quantity=1)
+                player.addItem(fossilObj)
+                player.excavatesSinceFossil = 0
+            else:
+                player.excavatesSinceFossil += 1
+            if self.pokemon:
+                if self.movesOverride:
+                    self.pokemon.moves = self.movesOverride
+                if self.pokemon.registration == PkmnRegStatus.Trade:
+                    player.box.append(self.pokemon)
+                elif self.pokemon.registration == PkmnRegStatus.Utility:
+                    if player.utilitySlotOpen:
+                        player.team.append(self.pokemon)
+                    else:
+                        player.box.append(self.pokemon)
+                else:
+                    if player.openBattlePartySlots:
+                        player.team.append(self.pokemon)
+                    else:
+                        player.box.append(self.pokemon)
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["turn"] = self.turn
+        jsonObj["coords"] = self.coords
+        jsonObj["items"] = self.items.copy()
+        jsonObj["wildPoints"] = self.wildPoints
+        if self.fossil:
+            jsonObj["fossil"] = self.fossil
+        if self.pokemon:
+            jsonObj["pokemon"] = self.pokemon.toJson()
+        if self.species:
+            jsonObj["species"] = self.species
+        if self.secondSpecialization:
+            jsonObj["secondSpecialization"] = self.secondSpecialization
+        if self.movesOverride:
+            jsonObj["movesOverride"] = self.movesOverride
+        if not self.evoSpecified:
+            jsonObj["evoSpecified"] = self.evoSpecified
+        if not self.evoLevelsSpecified:
+            jsonObj["evoLevelsSpecified"] = self.evoLevelsSpecified
+        jsonObj["freeAction"] = self.freeAction
+        jsonObj["profession"] = self.profession
+        jsonObj["resolved"] = self.resolved
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        coords = jsonObj["coords"]
+        items = jsonObj["items"]
+        wildPoints = jsonObj["wildPoints"]
+        fossil = jsonObj.get("fossil", None)
+        pokemon = None
+        if "pokemon" in jsonObj:
+            pokemon = Pokemon.fromJson(jsonObj["pokemon"])
+        species = jsonObj.get("species", "")
+        secondSpecialization = None
+        if "secondSpecialization" in jsonObj:
+            secondSpecialization = EnergyType(jsonObj["secondSpecialization"])
+        movesOverride = jsonObj.get("movesOverride", [])
+        evoSpecified = jsonObj.get("evoSpecified", True)
+        evoLevelsSpecified = jsonObj.get("evoLevelsSpecified", True)
+        freeAction = jsonObj["freeAction"]
+        profession = jsonObj["profession"]
+        resolved = jsonObj["resolved"]
+        return cls(actionId=actionId,
+                   turn=turn,
+                   coords=coords,
+                   items=items,
+                   wildPoints=wildPoints,
+                   fossil=fossil,
+                   pokemon=pokemon,
+                   species=species,
+                   secondSpecialization=secondSpecialization,
+                   movesOverride=movesOverride,
+                   evoSpecified=evoSpecified,
+                   evoLevelsSpecified=evoLevelsSpecified,
+                   freeAction=freeAction,
+                   profession=profession,
+                   resolved=resolved)
+
+# Excavate Trade
+
+class ExcavateTradeAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 item: str,
+                 quantity: str,
+                 credit: int,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.item = item
+        self.quantity = quantity
+        self.credit = credit
+        self.actionType = ActionType.ExcavateTrade
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        itemName = ItemCatalog[self.item].displayName
+        return f"Traded in {self.quantity} {itemName} for {self.credit} Archaeological Credit"
+
+    def updatePlayer(self, player):
+        tradeItem = Item(name=self.item, quantity=self.quantity)
+        player.removeItem(tradeItem)
+        player.currency[Currency.ArchaeologicalCredit] += self.credit
+
+    def toJson(self) -> dict:
+        return {
+            "actionType": self.actionType,
+            "actionId": self.actionId,
+            "turn": self.turn,
+            "item": self.item,
+            "quantity": self.quantity,
+            "credit": self.credit
+        }
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        item = jsonObj["item"]
+        quantity = jsonObj["quantity"]
+        credit = jsonObj["credit"]
+        return cls(actionId=actionId,
+                   turn=turn,
+                   item=item,
+                   quantity=quantity,
+                   credit=credit)

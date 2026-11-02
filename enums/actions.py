@@ -40,3 +40,5 @@ class ActionType(StrEnum):
     SellCard = "Sell Card"
     TurnInStarter = "Turn In Starter"
     Summer = "Summer"
+    Excavate = "Excavate"
+    ExcavateTrade = "Excavate Trade"
