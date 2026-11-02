@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 import json
 
-from enums.items import ItemType
+from enums.items import ItemType, VoucherType
 from enums.pokemon import EnergyType, MoveCategory
 
 class InsufficientItemException(Exception):
@@ -141,66 +141,6 @@ class Item:
                    card=card,
                    untradeableQuantity=untradeableQuantity)
 
-
-class Voucher (Item):
-    def __init__(self,
-                 name: str,
-                 quantity: int,
-                 untradeableQuantity = 0,
-                 redeemablePool: list = None):
-        self.name = 'voucher'
-        self.quantity = quantity
-        self.untradeableQuantity = untradeableQuantity
-        self.redeemablePool = redeemablePool
-
-    @classmethod
-    def redeemVoucher(self, requestedItem: list):
-        pass
-
-    def toJson(self) -> dict:
-        jsonObj = super().toJson()
-        return jsonObj
-
-    @classmethod
-    def fromJson(cls, jsonObj: dict):
-        name = jsonObj["name"]
-        quantity = jsonObj["quantity"]
-        card = ''
-        if "card" in jsonObj:
-            card = jsonObj["card"]
-        untradeableQuantity = 0
-        if "untradeableQuantity" in jsonObj:
-            untradeableQuantity = jsonObj["untradeableQuantity"]
-        voucherType = ''
-        if "voucherType" in jsonObj:
-            voucherType = jsonObj["voucherType"]
-        return cls(name=name,
-                   quantity=quantity,
-                   card=card,
-                   untradeableQuantity=untradeableQuantity,
-                   voucherType=voucherType)
-
-class BikeVoucher (Voucher):
-    def __init__(self,
-                 quantity: int,
-                 untradeableQuantity = 0):
-        self.name = 'bike-voucher'
-        super().__init__(redeemablePool=['mach-bike', 'acro-bike'], name=self.name, quantity=1)
-        self.quantity = quantity
-        self.untradeableQuantity = untradeableQuantity
-        self.redeemablePool = {"Mach Bike": [Item(name='mach-bike', quantity=1, untradeableQuantity=1)],
-                               "Acro Bike": [Item(name='acro-bike', quantity=1, untradeableQuantity=1)]}
-
-    def reward(self):
-        pass
-
-    def toRemove(self):
-        removedItems = []
-        removedItems.append(Item(name='bike-voucher', quantity=1))
-        removedItems.append(Item(name='bike', quantity=1))
-        return removedItems
-
-
 class ItemSpecs:
     def __init__(self,
                  name: str,
@@ -292,3 +232,114 @@ class TMSpecs:
                    support=support)
 
 TMCatalog: dict[str, TMSpecs] = {}
+
+class Voucher (Item):
+    def __init__(self, 
+                name: str,
+                quantity: int,
+                untradeableQuantity = 0,
+                redeemablePool: list = None,
+                reward: list = None,
+                card: str = ''):
+        self.name = name
+        self.quantity = quantity
+        self.untradeableQuantity = untradeableQuantity
+        self.redeemablePool = redeemablePool
+        self.reward = reward if reward else []
+        self.card = card
+
+    def toRemove(self) -> list[Item]:
+        pass
+
+    def toJson(self) -> dict:
+        jsonObj = super().toJson()
+        jsonObj["redeemablePool"] = {prize: [item.toJson() for item in items] for prize, items in self.redeemablePool.items()}
+        jsonObj["reward"] = [item.toJson() for item in self.reward]
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        voucherType = VoucherType(jsonObj["name"])
+        if voucherType == VoucherType.Bike:
+            return BikeVoucher.fromJson(jsonObj)
+        if voucherType == VoucherType.CompetitiveItem:
+            return CompetitiveItemVoucher.fromJson(jsonObj)
+        return NotImplemented
+
+class BikeVoucher (Voucher):
+    def __init__(self,
+                 name = 'bike-voucher',
+                 quantity = 1,
+                 untradeableQuantity = 0,
+                 redeemablePool: dict = {"Mach Bike": [Item(name='mach-bike', quantity=1)], "Acro Bike": [Item(name='acro-bike', quantity=1)]},
+                 reward: list = None,
+                 card: str = ''):
+        self.name = name
+        self.quantity = quantity
+        self.untradeableQuantity = untradeableQuantity
+        self.redeemablePool = redeemablePool
+        self.reward = reward if reward else []
+        self.card = card
+
+    def toRemove(self) -> list[Item]:
+        removedItems = []
+        removedItems.append(Item(name='bike-voucher', quantity=1))
+        removedItems.append(Item(name='bike', quantity=1))
+        return removedItems
+    
+    @classmethod
+    def fromJson(cls, jsonObj):
+        name = jsonObj["name"]
+        quantity = jsonObj["quantity"]
+        card = ''
+        if "card" in jsonObj:
+            card = jsonObj["card"]
+        untradeableQuantity = 0
+        if "untradeableQuantity" in jsonObj:
+            untradeableQuantity = jsonObj["untradeableQuantity"]
+        
+        redeemablePool = {prize: [Item.fromJson(item) for item in items] for prize, items in jsonObj["redeemablePool"].items()}
+        reward = [Item.fromJson(item) for item in jsonObj["reward"]]
+        return cls(name=name,
+            quantity=quantity,
+            card=card,
+            untradeableQuantity=untradeableQuantity,
+            redeemablePool=redeemablePool,
+            reward=reward)
+        
+class CompetitiveItemVoucher (Voucher):
+    def __init__(self,
+                 name: str,
+                 quantity: int,
+                 untradeableQuantity = 0,
+                 reward: list = None,
+                 card: str = ''):
+        super().__init__(redeemablePool=['item'], reward=reward, card=card)
+        self.name = 'competitive-item-voucher'
+        self.quantity = quantity
+        self.untradeableQuantity = untradeableQuantity
+        self.redeemablePool = ['item']
+        self.reward = reward if reward else []
+
+    @classmethod
+    def fromJson(cls, jsonObj):
+        name = jsonObj["name"]
+        quantity = jsonObj["quantity"]
+        card = ''
+        if "card" in jsonObj:
+            card = jsonObj["card"]
+        untradeableQuantity = 0
+        if "untradeableQuantity" in jsonObj:
+            untradeableQuantity = jsonObj["untradeableQuantity"]
+        redeemablePool = jsonObj.get("redeemablePool", None)
+        reward = [Item.fromJson(item) for item in jsonObj["reward"]]
+        return cls(name=name,
+            quantity=quantity,
+            card=card,
+            untradeableQuantity=untradeableQuantity,
+            redeemablePool=redeemablePool,
+            reward=reward)
+
+        
+
+    

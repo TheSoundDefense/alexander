@@ -83,3 +83,4 @@ class Shop(StrEnum):
 
 class VoucherType(StrEnum):
     Bike = "bike-voucher"
+    CompetitiveItem = "competitive-item-voucher"
