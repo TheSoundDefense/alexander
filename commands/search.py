@@ -50,13 +50,13 @@ def search_checks(userid: str, freeAction: bool):
         ActionGuard.MidAction(exceptFor=ActionType.Search),
         ActionGuard.AppliesAction
     ]
-    if not freeAction:
+    if not freeAction and not currentPlayer.freeSearchAvailable:
         checks.append(ActionGuard.ActionsRemaining)
     ok, err = execute_single_player_checks(userid, checks)
     if not ok:
         return ok, err
 
-    if freeAction and not currentPlayer.freeExplores:
+    if freeAction and not currentPlayer.freeExplores and not currentPlayer.freeSearchAvailable:
         return False, "You don't have any free explore actions!"
 
     return True, ''
@@ -183,6 +183,9 @@ def search_confirmed(userid: str, coords: str, freeAction: bool):
     # and found nothing.)
     resolved = currentPlayer.explorerLevel < 3 or foundItems[0] == None
     basePlayer = BasePlayer.load(userid)
+    freeDuelSearch = currentPlayer.freeSearchAvailable
+    if freeAction and freeDuelSearch:
+        freeAction = False
     action = SearchAction(coords=coords,
                           foundItems=foundItems,
                           typeShard=typeShard,
@@ -191,6 +194,7 @@ def search_confirmed(userid: str, coords: str, freeAction: bool):
                           turn=GameState.load().turn,
                           resolved=resolved,
                           freeAction=freeAction,
+                          duelFree=freeDuelSearch,
                           hiddenCoords=hiddenCoords)
     basePlayer.queueAction(action)
     basePlayer.save()

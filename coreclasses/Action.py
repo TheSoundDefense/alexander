@@ -1087,6 +1087,7 @@ class SearchAction(PlayerAction):
                  turn: int,
                  resolved: bool,
                  freeAction: bool = False,
+                 duelFree: bool = False,
                  hiddenCoords: str = "",
                  actionId: str = None):
         super().__init__(turn, actionId)
@@ -1097,12 +1098,13 @@ class SearchAction(PlayerAction):
         self.wildPoints = wildPoints
         self.resolved = resolved
         self.freeAction = freeAction
+        self.duelFree = duelFree
         self.hiddenCoords = hiddenCoords
         self.actionType = ActionType.Search
 
     @property
     def actionCost(self) -> int:
-        return 0 if self.freeAction else 1
+        return 0 if self.freeAction or self.duelFree else 1
 
     @property
     def professionActionCost(self) -> int:
@@ -1169,6 +1171,7 @@ class SearchAction(PlayerAction):
         jsonObj["turn"] = self.turn
         jsonObj["resolved"] = self.resolved
         jsonObj["freeAction"] = self.freeAction
+        jsonObj["duelFree"] = self.duelFree
         if self.hiddenCoords:
             jsonObj["hiddenCoords"] = self.hiddenCoords
         return jsonObj
@@ -1186,6 +1189,7 @@ class SearchAction(PlayerAction):
         turn = jsonObj["turn"]
         resolved = jsonObj["resolved"]
         freeAction = jsonObj["freeAction"]
+        duelFree = jsonObj.get("duelFree", False)
         hiddenCoords = ""
         if "hiddenCoords" in jsonObj:
             hiddenCoords = jsonObj["hiddenCoords"]
@@ -1198,7 +1202,8 @@ class SearchAction(PlayerAction):
                    turn=turn,
                    resolved=resolved,
                    freeAction=freeAction,
-                   hiddenCoords=hiddenCoords)
+                   hiddenCoords=hiddenCoords,
+                   duelFree=duelFree)
 
 # Challenge
 
