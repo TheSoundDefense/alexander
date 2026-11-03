@@ -122,7 +122,7 @@ def my_actions_backend(userid):
         actionsLeft += f"**1** free rated battle action remaining\n"
     if player.freeBugActionAvailable:
         actionsLeft += f"**1** free bug catching action remaining\n"
-    if currentPlayer.freeFossilActionAvailable:
+    if player.freeFossilActionAvailable:
         actionsLeft += f"**1** free excavation action remaining\n"
     if currentPlayer.ride:
         movement = (f"**{currentPlayer.movement + (1 if currentPlayer.rideBonusAvailable else 0)}**/"
