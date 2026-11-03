@@ -116,8 +116,8 @@ def my_actions_backend(userid):
         actionsLeft += f"**1** free berry craft remaining{" (double yield)" if currentPlayer.gymTrainerLevel >= 4 else ''}\n"
     if currentPlayer.freeExplores:
         actionsLeft += f"**{currentPlayer.freeExplores}** free full survey or search actions remaining\n"
-    if currentPlayer.freeSearches:
-        actionsLeft += f"**{currentPlayer.freeSearches}** free search action{'s' if currentPlayer.freeSearches > 1 else ''} remaining\n"
+    if currentPlayer.freeSearchAvailable:
+        actionsLeft += f"**1** free search action remaining\n"
     if currentPlayer.freeRatedBattleAvailable:
         actionsLeft += f"**1** free rated battle action remaining\n"
     if player.freeBugActionAvailable:

@@ -107,7 +107,6 @@ class BasePlayer:
                  exCardsBought: int = 0,
                  freeCrafts: int = 0,
                  freeExplores: int = 0,
-                 freeSearches: int = 0,
                  bankrupt: bool = False,
                  fishingContestData: FishingContestData = None,
                  bugContestData: BugContestData = None,
@@ -220,7 +219,6 @@ class BasePlayer:
         self.exCardsBought = exCardsBought
         self.freeCrafts = freeCrafts
         self.freeExplores = freeExplores
-        self.freeSearches = freeSearches
         self.bankrupt = bankrupt
         self.fishingContestData = fishingContestData
         self.bugContestData = bugContestData
@@ -291,6 +289,18 @@ class BasePlayer:
         if any(action.actionType == ActionType.CompletedChallenge for action in queuedActions):
             if self.gymTrainerLevel >= 3:
                 if not any(action.actionType == ActionType.Craft and action.freeBerry for action in queuedActions):
+                    return True
+        return False
+
+    @property
+    def freeSearchAvailable(self) -> bool:
+        if self.queuedActions:
+            queuedActions = self.queuedActions
+        else:
+            queuedActions = BasePlayer.load(self.discordId).queuedActions
+        if any(action.actionType == ActionType.Duel for action in queuedActions):
+            if self.teamBreakLevel >= 5:
+                if not any(action.actionType == ActionType.Search and action.duelFree for action in queuedActions):
                     return True
         return False
     
@@ -1175,8 +1185,6 @@ class BasePlayer:
             jsonObj["freeCrafts"] = self.freeCrafts
         if self.freeExplores:
             jsonObj["freeExplores"] = self.freeExplores
-        if self.freeSearches:
-            jsonObj["freeSearches"] = self.freeSearches
         if self.bankrupt:
             jsonObj["bankrupt"] = self.bankrupt
         if self.fishingContestData:
@@ -1353,9 +1361,6 @@ class BasePlayer:
         freeExplores = 0
         if 'freeExplores' in jsonObj:
             freeExplores = jsonObj["freeExplores"]
-        freeSearches = 0
-        if 'freeSearches' in jsonObj:
-            freeSearches = jsonObj["freeSearches"]
         bankrupt = False
         if 'bankrupt' in jsonObj:
             bankrupt = jsonObj["bankrupt"]
@@ -1431,7 +1436,6 @@ class BasePlayer:
                    exCardsBought=exCardsBought,
                    freeCrafts=freeCrafts,
                    freeExplores=freeExplores,
-                   freeSearches=freeSearches,
                    bankrupt=bankrupt,
                    fishingContestData=fishingContestData,
                    bugContestData=bugContestData,
