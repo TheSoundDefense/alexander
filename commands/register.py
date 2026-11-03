@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from interactions import Button, ButtonStyle, spread_to_rows, Embed
+from interactions import Button, ButtonStyle, Embed
 
 from coreclasses.Player import BasePlayer
 from coreclasses.Pokemon import Species, SpeciesMap, Pokemon
@@ -164,7 +164,7 @@ def register_backend(user_id: str,
     RegistrationDict[user_id] = new_registration
 
     # Create the "yes" and "no" buttons to be used in the confirmation message.
-    buttons = spread_to_rows(
+    buttons = [
         Button(
             style=ButtonStyle.BLUE,
             label="Yes, register",
@@ -174,7 +174,7 @@ def register_backend(user_id: str,
             style=ButtonStyle.BLUE,
             label="No, cancel",
             custom_id="registration_cancel"
-        ))
+        )]
 
     warning_message = ""
     if is_registered:

@@ -162,6 +162,8 @@ class PlayerAction(ABC):
             return ChooseAcePokemonAction.fromJson(jsonObj)
         if actionType == ActionType.ExcavateTrade:
             return ExcavateTradeAction.fromJson(jsonObj)
+        if actionType == ActionType.Restore:
+            return RestoreAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -3795,7 +3797,7 @@ class ExcavateAction(PlayerAction):
         if self.species:
             jsonObj["species"] = self.species
         if self.secondSpecialization:
-            jsonObj["secondSpecialization"] = self.secondSpecialization
+            jsonObj["secondSpecialization"] = self.secondSpecialization.value
         if self.movesOverride:
             jsonObj["movesOverride"] = self.movesOverride
         if not self.evoSpecified:
@@ -3964,3 +3966,113 @@ class ExcavateTradeAction(PlayerAction):
                    item=item,
                    quantity=quantity,
                    credit=credit)
+
+# Restore
+
+class RestoreAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 usedItem: Item,
+                 restoredItem: Item = None,
+                 restoredPokemon: Pokemon = None,
+                 secondSpecialization: EnergyType = None,
+                 resolved: bool = True,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.usedItem = usedItem
+        self.restoredItem = restoredItem
+        self.restoredPokemon = restoredPokemon
+        self.secondSpecialization = secondSpecialization
+        self.resolved = resolved
+        self.actionType = ActionType.Restore
+
+    def __eq__(self, value):
+        return self.actionId == value.actionId
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        if self.resolved:
+            article1 = "an" if self.usedItem.displayName.lower() in "aeiou" else "a"
+            if self.restoredPokemon:
+                article2 = "an" if self.restoredPokemon.speciesName.lower() in "aeiou" else "a"
+                return f"Restored {article1} {self.usedItem.displayName} into {article2} {self.restoredPokemon.speciesName}"
+            else:
+                article2 = "an" if self.restoredItem.displayName.lower() in "aeiou" else "a"
+                return f"Restored {article1} {self.usedItem.displayName} into {article2} {self.restoredItem.displayName}"
+        else:
+            return "Restoring an ancient artifact..."
+
+    def updatePlayer(self, player):
+        if self.resolved:
+            player.removeItem(self.usedItem)
+            if self.secondSpecialization:
+                player.types.append(self.secondSpecialization)
+            if self.restoredItem:
+                player.addItem(self.restoredItem)
+            elif self.restoredPokemon:
+                if self.restoredPokemon.registration == PkmnRegStatus.Battle:
+                    if player.openBattlePartySlots > 0:
+                        player.team.append(self.restoredPokemon)
+                    else:
+                        player.box.append(self.restoredPokemon)
+                elif self.restoredPokemon.registration == PkmnRegStatus.Utility:
+                    if player.utilitySlotOpen:
+                        player.team.append(self.restoredPokemon)
+                    else:
+                        player.box.append(self.restoredPokemon)
+                else:
+                    player.box.append(self.restoredPokemon)
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["turn"] = self.turn
+        jsonObj["usedItem"] = self.usedItem
+        if self.restoredItem:
+            jsonObj["restoredItem"] = self.restoredItem.toJson()
+        if self.restoredPokemon:
+            jsonObj["restoredPokemon"] = self.restoredPokemon.toJson()
+        if self.secondSpecialization:
+            jsonObj["secondSpecialization"] = self.secondSpecialization.value
+        jsonObj["resolved"] = self.resolved
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        usedItem = Item.fromJson(jsonObj["usedItem"])
+        restoredItem = None
+        if "restoredItem" in jsonObj:
+            restoredItem = Item.fromJson(jsonObj["restoredItem"])
+        restoredPokemon = None
+        if "restoredPokemon" in jsonObj:
+            restoredPokemon = Pokemon.fromJson(jsonObj["restoredPokemon"])
+        secondSpecialization = None
+        if "secondSpecialization" in jsonObj:
+            secondSpecialization = EnergyType(jsonObj["secondSpecialization"])
+        resolved = jsonObj["resolved"]
+        return cls(actionId=actionId,
+                   turn=turn,
+                   usedItem=usedItem,
+                   restoredItem=restoredItem,
+                   restoredPokemon=restoredPokemon,
+                   secondSpecialization=secondSpecialization,
+                   resolved=resolved)

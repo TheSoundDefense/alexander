@@ -1,6 +1,6 @@
 from random import randint, random
 
-from interactions import Embed, spread_to_rows
+from interactions import Embed
 
 from coreclasses.Action import InvestigateAction, SurveyAction
 from coreclasses.GameState import GameState
@@ -358,7 +358,7 @@ def investigate_create_drop_buttons(foundItems: list[str],
                "You must discard one item. Which will you discard?")
     return {
         ReturnField.Message: message,
-        ReturnField.Components: spread_to_rows(*buttons)
+        ReturnField.Components: buttons
     }
 
 def investigate_remove_item(userid: str,

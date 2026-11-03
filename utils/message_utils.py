@@ -1,4 +1,4 @@
-from interactions import ActionRow, BaseComponent, BaseContext, Embed, File
+from interactions import ActionRow, BaseComponent, BaseContext, Embed, File, spread_to_rows
 from enums.messages import ReturnField, CardType
 
 CONTENT_CHAR_LIMIT = 2000
@@ -118,7 +118,14 @@ async def send_message(send_object,
 
     # If we have any components, assign those.
     if components:
-        current_message.components = components
+        flattened_components = []
+        for comp in components:
+            if isinstance(comp, ActionRow):
+                for button in comp.components:
+                    flattened_components.append(button)
+            else:
+                flattened_components.append(comp)
+        current_message.components = spread_to_rows(flattened_components)
     # Lastly, if we have a file, assign it.
     if file:
         current_message.file = file
