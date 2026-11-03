@@ -8,6 +8,7 @@ from enums.messages import CardType, ReturnField
 from enums.player import Currency
 from enums.world import TransportationType
 from info.world import Flyways, Ferries, TaxiRoutes
+from utils.compare import updateDictofLists
 from utils.message_utils import clean_and_split, error_embed, unreachable_code_embed
 
 
@@ -112,7 +113,7 @@ def transit_destinations4autocomplete(userid):
 
     # Add flyway routes
     flywayRoutes = Flyways
-    flywayRoutes.update(gamestate.newFlyways)
+    updateDictofLists(flywayRoutes, gamestate.newFlyways)
     if currentCoords in flywayRoutes:
         for coords in flywayRoutes[currentCoords]:
             tile_title = Tile.fromCoords(coords).getDisplayString()
@@ -123,7 +124,7 @@ def transit_destinations4autocomplete(userid):
 
     # Add ferry routes
     ferryRoutes = Ferries
-    ferryRoutes.update(gamestate.newFerries)
+    updateDictofLists(ferryRoutes, gamestate.newFerries)
     if currentCoords in ferryRoutes:
         for coords in ferryRoutes[currentCoords]:
             tile_title = Tile.fromCoords(coords).getDisplayString()
