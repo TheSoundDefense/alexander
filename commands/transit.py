@@ -26,11 +26,11 @@ def transit_backend(userid: str, destination: str):
         price = currentPlayer.taxiPrice
     elif transport == TransportationType.Flyway:
         network = Flyways
-        network.update(gamestate.newFlyways)
+        updateDictofLists(network, gamestate.newFlyways)
         price = 0
     elif transport == TransportationType.Ferry:
         network = Ferries
-        network.update(gamestate.newFerries)
+        updateDictofLists(network, gamestate.newFerries)
         price = 400
     else:
         return unreachable_code_embed()
