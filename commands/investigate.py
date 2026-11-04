@@ -432,7 +432,7 @@ def investigate_add_survey_results(userid: str,
     if currentPlayer.explorerLevel >= 7:
         forceNew = True
         for action in basePlayer.queuedActions:
-            if isinstance(action, SurveyAction) or isinstance(action, InvestigateAction):
+            if (isinstance(action, SurveyAction) or isinstance(action, InvestigateAction)) and action.forceNew:
                 forceNew = False
 
     bonusPoints = getBonusPoints(userid)
@@ -442,6 +442,7 @@ def investigate_add_survey_results(userid: str,
                                       userid,
                                       forceNew)
     investigateAction.surveyResults = surveyedPokemon
+    investigateAction.forceNew = forceNew
     investigateAction.wildPoints += bonusPoints
 
     lp = 0

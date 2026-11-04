@@ -980,6 +980,7 @@ class SurveyAction(PlayerAction):
                  turn: int,
                  actionId: str = None,
                  fishing: bool = False,
+                 forceNew: bool = False,
                  freeAction: bool = False):
         super().__init__(turn, actionId)
         self.coords = coords
@@ -987,6 +988,7 @@ class SurveyAction(PlayerAction):
         self.wildPoints = wildPoints
         self.turn = turn
         self.fishing = fishing
+        self.forceNew = forceNew
         self.freeAction = freeAction
         self.actionType = ActionType.Fishing if fishing else ActionType.Survey
 
@@ -1051,6 +1053,7 @@ class SurveyAction(PlayerAction):
         jsonObj["surveyResults"] = self.surveyResults.copy()
         jsonObj["wildPoints"] = self.wildPoints
         jsonObj["turn"] = self.turn
+        jsonObj["forceNew"] = self.forceNew
         jsonObj["freeAction"] = self.freeAction
         return jsonObj
 
@@ -1064,6 +1067,7 @@ class SurveyAction(PlayerAction):
         surveyResults = jsonObj["surveyResults"]
         wildPoints = jsonObj["wildPoints"]
         turn = jsonObj["turn"]
+        forceNew = jsonObj.get("forceNew", False)
         fishing = True if actionType == ActionType.Fishing else False
         freeAction = jsonObj["freeAction"]
         return cls(coords=coords,
@@ -1071,6 +1075,7 @@ class SurveyAction(PlayerAction):
                    wildPoints=wildPoints,
                    turn=turn,
                    fishing=fishing,
+                   forceNew=forceNew,
                    freeAction=freeAction,
                    actionId=actionId)
 
@@ -2133,6 +2138,7 @@ class InvestigateAction(PlayerAction):
                  wildPoints: int,
                  turn: int,
                  resolved: bool,
+                 forceNew: bool = False,
                  actionId: str = None):
         super().__init__(turn=turn, actionId=actionId)
         self.coords = coords
@@ -2142,6 +2148,7 @@ class InvestigateAction(PlayerAction):
         self.lp = lp
         self.wildPoints = wildPoints
         self.resolved = resolved
+        self.forceNew = forceNew
         self.actionType = ActionType.Investigate
 
     @property
@@ -2231,6 +2238,7 @@ class InvestigateAction(PlayerAction):
             jsonObj["lp"] = self.lp
         jsonObj["wildPoints"] = self.wildPoints
         jsonObj["turn"] = self.turn
+        jsonObj["forceNew"] = self.forceNew
         jsonObj["resolved"] = self.resolved
         return jsonObj
 
@@ -2247,6 +2255,7 @@ class InvestigateAction(PlayerAction):
         wildPoints = jsonObj["wildPoints"]
         turn = jsonObj["turn"]
         resolved = jsonObj["resolved"]
+        forceNew = jsonObj.get("forceNew", False)
         return cls(actionId=actionId,
                    coords=coords,
                    surveyResults=surveyResults,
@@ -2255,6 +2264,7 @@ class InvestigateAction(PlayerAction):
                    lp=lp,
                    wildPoints=wildPoints,
                    turn=turn,
+                   forceNew=forceNew,
                    resolved=resolved)
 
 # Evolve
