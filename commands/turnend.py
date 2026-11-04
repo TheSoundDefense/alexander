@@ -294,7 +294,23 @@ def endturn_confirmed():
                            "\n\n------------------------------------------------------------\n\n"
                            "START OF FOSSILS")
         elif gamestate.turn == 12:
-            description = "FOSSILS UPDATE"
+            description = ("**State of Emergency issued for all inhabitants of Warindjari**\n\n"
+                           "All inhabitants of Warindjari should flee the area urgently.)\n\n"
+                           "Aggressive wild Pokemon have been seen in the area nearby. The station at "
+                           "Fabafield Point has been overrun; all personnel were safely evacuated thanks "
+                           "to the help of Champion Roland and several nearby trainers.\n\n"
+                           "Repeat: All inhabitants of Warindjari should flee the area urgently.\n\n"
+                           "The Pokemon responsible for the increased aggression of "
+                           "Bug-types have not been contained.\n\n"
+                           "Repeat: All inhabitants of Warindjari should flee the area urgently.\n\n"
+                           "Safe housing has been arranged in the Northborough region of Azur City. "
+                           "Shuttles have been arranged at the turnoff between Bindabarr Street and the Royal Highway. "
+                           "If vehicular travel cannot be arranged, please "
+                           "proceed to the area at the nearest opportunity.\n\n"
+                           "Repeat: All inhabitants of Warindjari should flee the area urgently.\n\n"
+                           "Trainers are advised to stay far away from the area. League personnel have "
+                           "been assigned to watch the area. Do not attempt to enter.\n\n"
+                           "Repeat: All inhabitants of Warindjari should flee the area urgently.")
         elif gamestate.turn == 13:
             description = "LAST TURN OF FOSSILS"
         elif gamestate.turn == 14:
