@@ -1,6 +1,6 @@
 from random import random
 
-from interactions import Button, ButtonStyle, Embed, spread_to_rows
+from interactions import Button, ButtonStyle, Embed
 
 from coreclasses.Action import EvolveAction
 from coreclasses.GameState import GameState
@@ -145,7 +145,7 @@ def evolve_backend(userid: str, pkmnId: str):
                f"Would you like to evolve {pkmn.displayName}?")
     return {
         ReturnField.Message: message,
-        ReturnField.Components: spread_to_rows(*buttons)
+        ReturnField.Components: buttons
     }
 
 def evolve_chosen_evolution(userid: str, pkmnId: str, newSpecies: str):

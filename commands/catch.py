@@ -1,6 +1,6 @@
 from random import random
 
-from interactions import Embed, spread_to_rows
+from interactions import Embed
 
 from coreclasses.Action import CatchAction, MoveAction
 from coreclasses.GameState import GameState
@@ -384,7 +384,7 @@ def catch_prompt_for_evolution(action: CatchAction,
                  "Which species would you like to catch it as?")
     return {
         ReturnField.Message: buttonMsg,
-        ReturnField.Components: spread_to_rows(*buttons)
+        ReturnField.Components: buttons
     }
 
 def catch_evolution_selected(userid: str, evolution: str):
@@ -561,7 +561,7 @@ def catch_prompt_for_slot(userid: str, action: CatchAction):
                 f"Do you want this to be a {typesMessage} Pokemon?")
     return {
         ReturnField.Message: message,
-        ReturnField.Components: spread_to_rows(*buttons)
+        ReturnField.Components: buttons
     }
 
 def catch_select_slot(userid: str, regStatus: str):

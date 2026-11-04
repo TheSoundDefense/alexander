@@ -1,7 +1,7 @@
 from math import ceil
 from random import choices, randint, random
 
-from interactions import Embed, spread_to_rows
+from interactions import Embed
 
 from coreclasses.Action import ExcavateAction, ExcavateTradeAction
 from coreclasses.GameState import GameState
@@ -360,7 +360,7 @@ def excavate_prompt_for_pokemon(action: ExcavateAction):
                     "Do you want to catch the Pokemon in the ball?")
     return {
         ReturnField.Message: pokeMessage,
-        ReturnField.Components: spread_to_rows(*buttons)
+        ReturnField.Components: buttons
     }
 
 def excavate_pokemon_selected(userid: str, speciesOrNone: str):
@@ -422,7 +422,7 @@ def excavate_prompt_for_evolution(action: ExcavateAction,
                  "Which species would you like to catch it as?")
     return {
         ReturnField.Message: buttonMsg,
-        ReturnField.Components: spread_to_rows(*buttons)
+        ReturnField.Components: buttons
     }
 
 def excavate_evolution_selected(userid: str, evolution: str):
@@ -587,7 +587,7 @@ def excavate_prompt_for_slot(userid: str, action: ExcavateAction):
                 f"Do you want this to be a {typesMessage} Pokemon?")
     return {
         ReturnField.Message: message,
-        ReturnField.Components: spread_to_rows(*buttons)
+        ReturnField.Components: buttons
     }
 
 def excavate_slot_selected(userid: str, regStatus: str):

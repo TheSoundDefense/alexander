@@ -1,4 +1,4 @@
-from interactions import Embed, spread_to_rows
+from interactions import Embed
 
 from coreclasses.Action import TradeAction, TradeReceiveAction
 from coreclasses.GameState import GameState
@@ -438,7 +438,7 @@ def receive_pokemon_backend(userid: str, actionId: str):
 
     return {
         ReturnField.Message: recMessage,
-        ReturnField.Components: spread_to_rows(*buttons)
+        ReturnField.Components: buttons
     }
 
 def receive_pokemon_confirmed(userid: str, actionId: str, regStatus: str):

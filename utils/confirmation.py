@@ -1,6 +1,6 @@
 import re
 
-from interactions import Button, ButtonStyle, ComponentContext, component_callback, spread_to_rows
+from interactions import Button, ButtonStyle, ComponentContext, component_callback
 
 from utils.cache import lock_handler
 from utils.command import general_exception_handler
@@ -52,7 +52,7 @@ def createConfirmationMessage(id: str,
         label="Cancel",
         custom_id=f"{id}_cancel"
     )
-    buttons = spread_to_rows(confirmButton, cancelButton)
+    buttons = [confirmButton, cancelButton]
 
     return {
         ReturnField.Message: message,
