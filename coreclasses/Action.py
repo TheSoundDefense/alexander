@@ -1349,7 +1349,7 @@ class CompletedChallengeAction(PlayerAction):
 
             # Give the player a voucher for a competitive item if they're Gym trainer level 5 or above
             if player.gymTrainerLevel >= 5:
-                player.addItem(item='competitive-item-voucher', quantity='1')
+                player.addItem(Item(name='competitive-item-voucher', quantity=1, untradeableQuantity=1))
 
             # Grant the Gym's badge
             player.badges.append(self.badge)
