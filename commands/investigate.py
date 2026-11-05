@@ -416,11 +416,11 @@ def investigate_add_survey_results(userid: str,
         surveyChances = FishingChances[investigateTile.terrain]
     else:
         surveyChances = SurveyChances[investigateTile.terrain]
-    # The survey chances for Tangled Nest change after the bug catching
-    # competition.
-    gameState = GameState.load()
-    if gameState.bugContestComplete:
-        surveyChances = AltSurveyChances[investigateTile.terrain]
+        # The survey chances for Tangled Nest change after the bug catching
+        # competition.
+        gameState = GameState.load()
+        if gameState.bugContestComplete:
+            surveyChances = AltSurveyChances[investigateTile.terrain]
     # If the user is in the Safari Zone, the chances are acquired
     # differently.
     if investigateTile.terrain == Terrain.SafariPark:
