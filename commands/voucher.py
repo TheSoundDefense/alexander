@@ -41,8 +41,6 @@ def voucher_backend(userid: str, voucher: str, reward: str):
                                f"{item.displayName}.")
 
     voucherObj.reward = voucherObj.redeemablePool[reward]
-    
-    #voucherObj.reward = voucherObj.redeemablePool[reward]
 
     # Apply voucher action to player
     action = RedeemVoucherAction(voucher=voucherObj,
@@ -67,7 +65,6 @@ def vouchers4autocomplete(userid):
                 'match_words': item.displayName.split()}
                for item in player.inventory if ItemType.Voucher in item.types]
     return options
-
 
 def voucher_rewards4autocomplete(voucher):
     if voucher not in [type.value for type in VoucherType]:

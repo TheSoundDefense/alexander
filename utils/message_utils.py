@@ -125,7 +125,7 @@ async def send_message(send_object,
                     flattened_components.append(button)
             else:
                 flattened_components.append(comp)
-        current_message.components = spread_to_rows(flattened_components)
+        current_message.components = spread_to_rows(*flattened_components)
     # Lastly, if we have a file, assign it.
     if file:
         current_message.file = file

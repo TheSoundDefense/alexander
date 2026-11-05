@@ -267,7 +267,7 @@ def survey_confirmed(userid: str, coords: str, freeAction: bool):
     if currentPlayer.explorerLevel >= 7:
         forceNew = True
         for action in basePlayer.queuedActions:
-            if isinstance(action, SurveyAction) or isinstance(action, InvestigateAction):
+            if (isinstance(action, SurveyAction) or isinstance(action, InvestigateAction)) and action.forceNew:
                 forceNew = False
 
     surveyedPokemon, wildPoints = getSurveyResult(surveyTile.terrain,
@@ -282,6 +282,7 @@ def survey_confirmed(userid: str, coords: str, freeAction: bool):
                           wildPoints=wildPoints+bonusPoints,
                           turn=gameState.turn,
                           fishing=False,
+                          forceNew=forceNew,
                           freeAction=freeAction)
     basePlayer.queueAction(action)
     basePlayer.save()
@@ -394,7 +395,7 @@ def fishing_confirmed(userid: str, coords: str, freeAction: bool):
     if currentPlayer.explorerLevel >= 7:
         forceNew = True
         for action in basePlayer.queuedActions:
-            if isinstance(action, SurveyAction):
+            if (isinstance(action, SurveyAction) or isinstance(action, InvestigateAction)) and action.forceNew:
                 forceNew = False
 
     surveyedPokemon, wildPoints = getSurveyResult(fishingTile.terrain,
@@ -409,6 +410,7 @@ def fishing_confirmed(userid: str, coords: str, freeAction: bool):
                           wildPoints=wildPoints+bonusPoints,
                           turn=gameState.turn,
                           fishing=True,
+                          forceNew=forceNew,
                           freeAction=freeAction)
     basePlayer.queueAction(action)
     basePlayer.save()

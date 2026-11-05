@@ -416,11 +416,11 @@ def investigate_add_survey_results(userid: str,
         surveyChances = FishingChances[investigateTile.terrain]
     else:
         surveyChances = SurveyChances[investigateTile.terrain]
-    # The survey chances for Tangled Nest change after the bug catching
-    # competition.
-    gameState = GameState.load()
-    if gameState.bugContestComplete:
-        surveyChances = AltSurveyChances[investigateTile.terrain]
+        # The survey chances for Tangled Nest change after the bug catching
+        # competition.
+        gameState = GameState.load()
+        if gameState.bugContestComplete:
+            surveyChances = AltSurveyChances[investigateTile.terrain]
     # If the user is in the Safari Zone, the chances are acquired
     # differently.
     if investigateTile.terrain == Terrain.SafariPark:
@@ -432,7 +432,7 @@ def investigate_add_survey_results(userid: str,
     if currentPlayer.explorerLevel >= 7:
         forceNew = True
         for action in basePlayer.queuedActions:
-            if isinstance(action, SurveyAction) or isinstance(action, InvestigateAction):
+            if (isinstance(action, SurveyAction) or isinstance(action, InvestigateAction)) and action.forceNew:
                 forceNew = False
 
     bonusPoints = getBonusPoints(userid)
@@ -442,6 +442,7 @@ def investigate_add_survey_results(userid: str,
                                       userid,
                                       forceNew)
     investigateAction.surveyResults = surveyedPokemon
+    investigateAction.forceNew = forceNew
     investigateAction.wildPoints += bonusPoints
 
     lp = 0
