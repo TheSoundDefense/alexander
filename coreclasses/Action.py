@@ -3755,7 +3755,10 @@ class ExcavateAction(PlayerAction):
 
     def updatePlayer(self, player):
         if self.resolved:
+            initialLevel = player.explorerLevel
             player.searchHistory.append((self.turn, self.coords))
+            if player.explorerLevel == 5 and initialLevel == 4:
+                player.freeExplores += 1
             player.addPokemonLevel()
             if self.profession:
                 player.level += 1
