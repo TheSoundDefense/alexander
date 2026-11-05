@@ -335,9 +335,7 @@ class CompetitiveItemVoucher (Voucher):
         self.card = card
 
     def toRemove(self) -> list[Item]:
-        removedItems = []
-        removedItems.append(Item(name='competitive-item-voucher', quantity=1))
-        return removedItems
+        return [Item(name='competitive-item-voucher', quantity=1)]
 
     @classmethod
     def fromJson(cls, jsonObj):
