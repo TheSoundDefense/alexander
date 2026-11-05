@@ -32,6 +32,7 @@ from commands.inventory import inventory_display, mycards_backend
 from commands.investigate import investigate_backend, investigate_confirmed, investigate_remove_item
 from commands.party_management import box_backend, boxedpokemon4autocomplete, release_backend, release_confirmed, unboxedpokemon4autocomplete
 from commands.pokedex import allpokemon4autocomplete, pokedex_backend
+from commands.restore import restore_backend, restore_slot_selected, restore_specialization_selected, restoreItems4autocomplete
 from commands.reward import (professionLv2_reward_backend, thirdBadge_reward_backend, first_stages4autocomplete,
                              profession2_prizes4autocomplete)
 from commands.search import search_backend, search_confirmed, search_remove_item
@@ -1419,7 +1420,7 @@ async def excavate_registration_callback(ctx: ComponentContext, regStatus: str):
 
 
 @easy_button_callback("excavatespecialization")
-async def catch_specialization_callback(ctx: ComponentContext, selection: str):
+async def excavate_specialization_callback(ctx: ComponentContext, selection: str):
     await ctx.defer(edit_origin=True)
 
     return_fields = excavate_specialization_selected(userid=str(ctx.author_id),
@@ -1441,6 +1442,44 @@ async def excavate_redeem_command(ctx: SlashContext, item: str, quantity: int = 
     return_fields = fossil_exchange_backend(userid=str(ctx.author_id),
                                             exchangeItem=item,
                                             quantity=quantity)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""restore"""
+
+
+@contest.subcommand(sub_cmd_name="restore",
+                    sub_cmd_description="Restore an ancient item into another item or Pokemon.")
+@slash_option(name="item", description="Which item do you want to restore?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def restore_command(ctx: SlashContext, item: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = restore_backend(userid=str(ctx.author_id),
+                                    itemName=item)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_button_callback("restoreregistration")
+async def restore_registration_callback(ctx: ComponentContext, regStatus: str):
+    await ctx.defer(edit_origin=True)
+
+    return_fields = restore_slot_selected(userid=str(ctx.author_id),
+                                          regStatus=regStatus)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@easy_button_callback("restorespecialization")
+async def restore_specialization_callback(ctx: ComponentContext, selection: str):
+    await ctx.defer(edit_origin=True)
+
+    return_fields = restore_specialization_selected(userid=str(ctx.author_id),
+                                                    selection=selection)
 
     await process_return_fields(ctx, return_fields)
 
@@ -3413,6 +3452,14 @@ def autocomplete_gyarados_battles(ctx: AutocompleteContext):
 def autocomplete_excavate_items(ctx: AutocompleteContext):
     """Fetch a list of all items the player can trade in for credit."""
     items = fossileventitems4autocomplete(str(ctx.author_id))
+
+    return items
+
+@autocomplete_field(restore_command, "item")
+@autocomplete_handler()
+def autocomplete_restore_ancient_items(ctx: AutocompleteContext):
+    """Fetch a list of all ancient items that can be restored."""
+    items = restoreItems4autocomplete(str(ctx.author_id))
 
     return items
 

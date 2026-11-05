@@ -3989,6 +3989,7 @@ class RestoreAction(PlayerAction):
                  turn: int,
                  usedItem: Item,
                  restoredItem: Item = None,
+                 restoredSpecies: str = "",
                  restoredPokemon: Pokemon = None,
                  secondSpecialization: EnergyType = None,
                  resolved: bool = True,
@@ -3996,6 +3997,7 @@ class RestoreAction(PlayerAction):
         super().__init__(turn, actionId)
         self.usedItem = usedItem
         self.restoredItem = restoredItem
+        self.restoredSpecies = restoredSpecies
         self.restoredPokemon = restoredPokemon
         self.secondSpecialization = secondSpecialization
         self.resolved = resolved
@@ -4040,6 +4042,7 @@ class RestoreAction(PlayerAction):
                 player.types.append(self.secondSpecialization)
             if self.restoredItem:
                 player.addItem(self.restoredItem)
+                player.currency[Currency.ArchaeologicalCredit] -= 9
             elif self.restoredPokemon:
                 if self.restoredPokemon.registration == PkmnRegStatus.Battle:
                     if player.openBattlePartySlots > 0:
@@ -4059,9 +4062,11 @@ class RestoreAction(PlayerAction):
         jsonObj["actionType"] = self.actionType
         jsonObj["actionId"] = self.actionId
         jsonObj["turn"] = self.turn
-        jsonObj["usedItem"] = self.usedItem
+        jsonObj["usedItem"] = self.usedItem.toJson()
         if self.restoredItem:
             jsonObj["restoredItem"] = self.restoredItem.toJson()
+        if self.restoredSpecies:
+            jsonObj["restoredSpecies"] = self.restoredSpecies
         if self.restoredPokemon:
             jsonObj["restoredPokemon"] = self.restoredPokemon.toJson()
         if self.secondSpecialization:
@@ -4077,6 +4082,7 @@ class RestoreAction(PlayerAction):
         restoredItem = None
         if "restoredItem" in jsonObj:
             restoredItem = Item.fromJson(jsonObj["restoredItem"])
+        restoredSpecies = jsonObj.get("restoredSpecies", "")
         restoredPokemon = None
         if "restoredPokemon" in jsonObj:
             restoredPokemon = Pokemon.fromJson(jsonObj["restoredPokemon"])
@@ -4088,6 +4094,7 @@ class RestoreAction(PlayerAction):
                    turn=turn,
                    usedItem=usedItem,
                    restoredItem=restoredItem,
+                   restoredSpecies=restoredSpecies,
                    restoredPokemon=restoredPokemon,
                    secondSpecialization=secondSpecialization,
                    resolved=resolved)
