@@ -270,7 +270,7 @@ class BikeVoucher (Voucher):
     def __init__(self,
                  name = 'bike-voucher',
                  quantity = 1,
-                 untradeableQuantity = 0,
+                 untradeableQuantity = 1,
                  redeemablePool: dict = {"Mach Bike": [Item(name='mach-bike', quantity=1)], "Acro Bike": [Item(name='acro-bike', quantity=1)]},
                  reward: list = None,
                  card: str = ''):
@@ -306,20 +306,38 @@ class BikeVoucher (Voucher):
             untradeableQuantity=untradeableQuantity,
             redeemablePool=redeemablePool,
             reward=reward)
-        
+
+competitiveItemDictionary = {"Air Balloon": [Item(name='air-balloon', quantity=1, untradeableQuantity=1)],
+                             "Power Herb": [Item(name='power-herb', quantity=1, untradeableQuantity=1)],
+                             "Covert Cloak": [Item(name='covert-cloak', quantity=1, untradeableQuantity=1)],
+                             "Throat Spray": [Item(name='throat-spray', quantity=1, untradeableQuantity=1)],
+                             "Eviolite": [Item(name='eviolite', quantity=1, untradeableQuantity=1)],
+                             "Loaded Dice": [Item(name='loaded-dice', quantity=1, untradeableQuantity=1)],
+                             "Weakness Policy": [Item(name='weakness-policy', quantity=1, untradeableQuantity=1)],
+                             "Choice Scarf": [Item(name='choice-scarf', quantity=1, untradeableQuantity=1)],
+                             "Black Sludge": [Item(name='black-sludge', quantity=1, untradeableQuantity=1)],
+                             "Rocky Helmet": [Item(name='rocky-helmet', quantity=1, untradeableQuantity=1)],
+                             "Safety Goggles": [Item(name='safety-goggles', quantity=1, untradeableQuantity=1)],}
+
 class CompetitiveItemVoucher (Voucher):
     def __init__(self,
-                 name: str,
-                 quantity: int,
-                 untradeableQuantity = 0,
+                 name = 'competitive-item-voucher',
+                 quantity = 1,
+                 untradeableQuantity = 1,
+                 redeemablePool: dict = competitiveItemDictionary,  #Dictionary that matches strings and creates an item object,
                  reward: list = None,
                  card: str = ''):
-        super().__init__(redeemablePool=['item'], reward=reward, card=card)
-        self.name = 'competitive-item-voucher'
+        self.name = name
         self.quantity = quantity
         self.untradeableQuantity = untradeableQuantity
-        self.redeemablePool = ['item']
+        self.redeemablePool = redeemablePool
         self.reward = reward if reward else []
+        self.card = card
+
+    def toRemove(self) -> list[Item]:
+        removedItems = []
+        removedItems.append(Item(name='competitive-item-voucher', quantity=1))
+        return removedItems
 
     @classmethod
     def fromJson(cls, jsonObj):
@@ -331,7 +349,8 @@ class CompetitiveItemVoucher (Voucher):
         untradeableQuantity = 0
         if "untradeableQuantity" in jsonObj:
             untradeableQuantity = jsonObj["untradeableQuantity"]
-        redeemablePool = jsonObj.get("redeemablePool", None)
+        
+        redeemablePool = {prize: [Item.fromJson(item) for item in items] for prize, items in jsonObj["redeemablePool"].items()}
         reward = [Item.fromJson(item) for item in jsonObj["reward"]]
         return cls(name=name,
             quantity=quantity,

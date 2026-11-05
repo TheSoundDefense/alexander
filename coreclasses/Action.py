@@ -1347,8 +1347,8 @@ class CompletedChallengeAction(PlayerAction):
             if player.gymTrainerLevel >= 2:
                 player.movement += 2
 
-            # Give the player a voucher for a competitive item if they're Gym trainer level 6 or above
-            if player.gymTrainerLevel >= 6:
+            # Give the player a voucher for a competitive item if they're Gym trainer level 5 or above
+            if player.gymTrainerLevel >= 5:
                 player.addItem(item='competitive-item-voucher', quantity='1')
 
             # Grant the Gym's badge
