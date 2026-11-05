@@ -119,10 +119,6 @@ class JSONWriteable():
         # For each attribute, only store it in the jsonObj
         # if its value differs from its default.
         for key, value in attributes.items():
-            # If this attribute is not in the __init__ method's
-            # parameters, skip it.
-            if key not in signature.parameters:
-                continue
             param = signature.parameters[key]
             # If the value is equal to the default, skip it.
             if value == param.default or value == getDefault(param):
