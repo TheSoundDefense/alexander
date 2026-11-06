@@ -3785,6 +3785,7 @@ class ExcavateAction(PlayerAction):
             else:
                 player.excavatesSinceFossil += 1
             if self.pokemon:
+                player.currency[Currency.ArchaeologicalCredit] += 10
                 if self.movesOverride:
                     self.pokemon.moves = self.movesOverride
                 if self.pokemon.registration == PkmnRegStatus.Trade:
