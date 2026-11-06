@@ -314,10 +314,7 @@ competitiveItemDictionary = {"Air Balloon": [Item(name='air-balloon', quantity=1
                              "Eviolite": [Item(name='eviolite', quantity=1, untradeableQuantity=1)],
                              "Loaded Dice": [Item(name='loaded-dice', quantity=1, untradeableQuantity=1)],
                              "Weakness Policy": [Item(name='weakness-policy', quantity=1, untradeableQuantity=1)],
-                             "Choice Scarf": [Item(name='choice-scarf', quantity=1, untradeableQuantity=1)],
-                             "Black Sludge": [Item(name='black-sludge', quantity=1, untradeableQuantity=1)],
-                             "Rocky Helmet": [Item(name='rocky-helmet', quantity=1, untradeableQuantity=1)],
-                             "Safety Goggles": [Item(name='safety-goggles', quantity=1, untradeableQuantity=1)],}
+                             "Choice Scarf": [Item(name='choice-scarf', quantity=1, untradeableQuantity=1)]}
 
 class CompetitiveItemVoucher (Voucher):
     def __init__(self,
