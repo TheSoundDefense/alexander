@@ -31,7 +31,7 @@ def getMovementCost(player: CurrentPlayer, destTile: Tile) -> tuple[int, int]:
         elif currentTile.isHidden:
             discoverer = GameState.load().getHiddenBiomeDiscoverer(currentTile.getCoordsString())
         if discoverer == player.discordId:
-            movementCost = 0
+            return (0, 0)
 
     if player.routeMovement > 0:
         if isRoute or (isOceanRoute and player.surf):
