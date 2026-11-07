@@ -10,52 +10,77 @@ from coreclasses.Task import Task, SurveyTask, SearchTask, CatchTask, CraftTask,
 from coreclasses.Tile import WorldMap, Tile
 from enums.messages import CardType
 from enums.pokemon import EnergyType
-from enums.task import TaskType, TaskDifficulty
+from enums.task import TaskType, TaskDifficulty, TaskCompletion
 from enums.world import Terrain
 from info.professions import explorerTitle
 from info.world import MovementCostMap
 from utils.action_guards import execute_single_player_checks, ActionGuard
 from utils.compare import matchFound
+from utils.confirmation import createConfirmationMessage
 from utils.message_utils import error_embed, ReturnField, PlayerMessage, format_list_with_and, unreachable_code_embed, \
     clean_and_split
 
+def getSubstitutionCost(task: Task) -> int:
+    if task.difficulty == TaskDifficulty.Basic:
+        if task.taskType == TaskType.Craft:
+            return 500
+        if task.taskType in [TaskType.Search, TaskType.Survey]:
+            return 875
+        if task.taskType == TaskType.Catch:
+            return 750
+    if task.difficulty == TaskDifficulty.Intermediate:
+        if task.taskType == TaskType.Craft:
+            return 750
+        if task.taskType in [TaskType.Search, TaskType.Survey]:
+            return 1320
+        if task.taskType == TaskType.Catch:
+            return 1125
+    if task.difficulty == TaskDifficulty.Advanced:
+        if task.taskType == TaskType.Craft:
+            return 1250
+        if task.taskType in [TaskType.Search, TaskType.Survey]:
+            return 2190
+        if task.taskType == TaskType.Catch:
+            return 1875
+    raise ValueError(f"No substitution cost found for task {task.taskId}.")
 
-def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon2: str = None, pokemon3: str = None,
-                         pokemon4: str = None, pokemon5: str = None, pokemon6: str = None, pokemon7: str = None):
+def turn_in_task_checks(userid: str, task: Task, taskCompletion: TaskCompletion, pokemonList: list[str]):
     player = BasePlayer.load(userid)
     currentPlayer = CurrentPlayer.load(userid)
     gamestate = GameState.load()
-    task = Task.load(taskId)
-    pokemonList = [pokemon for pokemon in [pokemon1, pokemon2, pokemon3, pokemon4, pokemon5, pokemon6, pokemon7] if pokemon]
+    taskId = task.taskId
 
     ok, err = execute_single_player_checks(userid, [ActionGuard.ProfessionActionsRemaining,
                                                     ActionGuard.ActionsRemaining,
                                                     ActionGuard.MidAction(),
                                                     ActionGuard.AppliesAction])
     if not ok:
-        return error_embed(err)
+        return False, err
 
     # Check to see if the user can complete this task
-    if not task.checkCompletion(currentPlayer):
-        return error_embed(task.uncompleteableTaskConfirmation[:4050])
+    if taskCompletion == TaskCompletion.Incomplete:
+        return False, task.uncompleteableTaskConfirmation[:4050]
+    if taskCompletion == TaskCompletion.Substitutable and player.labAssistantLevel < 6:
+        return False, ("You cannot substitute LP for task requirements unless you are "
+                       "lab assistant level 6 or higher.")
 
     # Make sure it's not too early to turn in this task
     if not gamestate.turn >= task.turnAvailable:
-        return error_embed(f"You can't take this task just yet! "
-                           f"It will become available starting turn {task.turnAvailable}")
+        return False, (f"You can't take this task just yet! "
+                       f"It will become available starting turn {task.turnAvailable}")
 
     # Make sure the player's lab assistant level is high enough for this task
     if task.difficulty == TaskDifficulty.Intermediate and player.labAssistantLevel < 3:
-        return error_embed("You must be at least lab assistant level 3 to take on an intermediate task.")
+        return False, "You must be at least lab assistant level 3 to take on an intermediate task."
     if task.difficulty == TaskDifficulty.Advanced and player.labAssistantLevel < 6:
-        return error_embed("You must be at least lab assistant level 6 to take on an advanced task.")
+        return False, "You must be at least lab assistant level 6 to take on an advanced task."
 
 
     # Make sure this isn't a task the user has already cleared
     if (taskId in currentPlayer.basicTasksCompleted
             or taskId in currentPlayer.intermediateTasksCompleted
             or taskId in currentPlayer.advancedTasksCompleted):
-        return error_embed("You've already completed this task! You can't turn it in again!")
+        return False, "You've already completed this task! You can't turn it in again!"
 
     # Figure out anything that needs to be removed
     toRemove = None
@@ -66,28 +91,29 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
 
     # If it's a catch task, make sure there's enough pokemon entered
     if task.taskType == TaskType.Catch:
-        if len(pokemonList) < task.quantity:
-            return error_embed(f"You didn't submit enough Pokemon! Please submit {task.quantity} Pokemon.")
+        if len(pokemonList) < task.quantity - 1:
+            return False, f"You didn't submit enough Pokemon! Please submit {task.quantity} Pokemon."
 
         # Make sure there's not too many pokemon, either
         if task.taskType == TaskType.Catch:
             if len(pokemonList) > task.quantity:
-                return error_embed(f"You submitted too many Pokemon! Please submit exactly {task.quantity} Pokemon.")
+                return False, f"You submitted too many Pokemon! Please submit exactly {task.quantity} Pokemon."
 
         # Make sure there's no repeat pokemon
         if any(pokemonList.count(x) > 1 for x in pokemonList):
-            return error_embed(f"You entered the same Pokemon more than one time! Please submit {task.quantity} "
-                               f"different individuals.")
+            return False, (f"You entered the same Pokemon more than one time! Please submit {task.quantity} "
+                           f"different individuals.")
 
         # Make sure the pokemon are all the correct type
         for pokemon in toRemove:
             if set(pokemon.types).isdisjoint(set(task.types)):
-                return error_embed(f"{pokemon.displayName} isn't any of the accepted types! Please submit "
-                                   f"only pokemon of the following types: {format_list_with_and(task.types)}")
+                return False, (f"{pokemon.displayName} isn't any of the accepted types! Please submit "
+                               f"only pokemon of the following types: {format_list_with_and(task.types)}")
 
         # If it's enforced that it has to be one pokemon of each type requested, enforce that
         if task.oneOfEachType:
             oneOfEachTypeSatisfied = False
+            onOfEachWithSubSatisfied = False
             for typesPerm in permutations(task.types):
                 matches = 0
                 for i, type in enumerate(typesPerm):
@@ -96,17 +122,81 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
                 if matches == len(task.types):
                     oneOfEachTypeSatisfied = True
                     break
-            if not oneOfEachTypeSatisfied:
-                return error_embed(f"Please make sure to bring one Pokemon of each of the following types: "
-                                   f"{format_list_with_and(task.types)}.\n"
-                                   f"If you think you are seeing this message in "
-                                   f"error, please contact the bot dev team.")
+                elif matches == len(task.types) - 1:
+                    onOfEachWithSubSatisfied = True
+                    break
+            if not oneOfEachTypeSatisfied and not onOfEachWithSubSatisfied:
+                return False, (f"Please make sure to bring one Pokemon of each of the following types: "
+                               f"{format_list_with_and(task.types)}.\n"
+                               f"If you think you are seeing this message in "
+                               f"error, please contact the bot dev team.")
         # Make sure the player doesn't give away every Pokemon in their party.
         remainingMons = [p for p in currentPlayer.battleParty
                          if p.id not in pokemonList]
         if len(remainingMons) == 0:
-            return error_embed("You can't hand in your entire battle party for a task! "
-                               "You need to leave yourself with at least one Pokemon on hand.")
+            return False, ("You can't hand in your entire battle party for a task! "
+                           "You need to leave yourself with at least one Pokemon on hand.")
+    return True, ''
+
+def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon2: str = None, pokemon3: str = None,
+                         pokemon4: str = None, pokemon5: str = None, pokemon6: str = None, pokemon7: str = None):
+    currentPlayer = CurrentPlayer.load(userid)
+    task = Task.load(taskId)
+    taskCompletion = task.checkCompletion(currentPlayer)
+    pokemonList = [pokemon for pokemon in [pokemon1, pokemon2, pokemon3, pokemon4, pokemon5, pokemon6, pokemon7] if pokemon]
+
+    ok, err = turn_in_task_checks(userid, task, taskCompletion, pokemonList)
+    if not ok:
+        return error_embed(err)
+
+    # If the task is complete, move right to finalizing it.
+    if taskCompletion == TaskCompletion.Complete:
+        return turn_in_task_finalize(userid, task, taskCompletion, pokemonList)
+
+    # At this point, we know the task is substitutable. Send a
+    # confirmation message.
+    subCost = getSubstitutionCost(task)
+    pokeList = [pokemon.replace("-","_") if pokemon else "NONE" for pokemon in [pokemon1, pokemon2, pokemon3, pokemon4, pokemon5, pokemon6, pokemon7]]
+    confText = (f"Task {taskId} can be completed, but only if you choose "
+                f"to pay {subCost} LP as a substitution for performing "
+                "part of the task. Would you like to proceed?")
+    confMessage = createConfirmationMessage("tasksubconfirmation",
+                                            confText,
+                                            taskId,
+                                            *pokeList)
+    return confMessage
+
+def turn_in_task_confirmed(userid: str, taskId: str, pokemon1: str = None, pokemon2: str = None, pokemon3: str = None,
+                           pokemon4: str = None, pokemon5: str = None, pokemon6: str = None, pokemon7: str = None):
+    currentPlayer = CurrentPlayer.load(userid)
+    task = Task.load(taskId)
+    taskCompletion = task.checkCompletion(currentPlayer)
+    pokemonList = [pokemon for pokemon in [pokemon1, pokemon2, pokemon3, pokemon4, pokemon5, pokemon6, pokemon7] if pokemon]
+
+    ok, err = turn_in_task_checks(userid, task, taskCompletion, pokemonList)
+    if not ok:
+        return error_embed(err)
+
+    # The user has confirmed they want to substitute for this task.
+    # Proceed to finalize the task.
+    return turn_in_task_finalize(userid, task, taskCompletion, pokemonList)
+
+def turn_in_task_finalize(userid: str, task: Task, taskCompletion: TaskCompletion, pokemonList: list[str]):
+    player = BasePlayer.load(userid)
+    currentPlayer = CurrentPlayer.load(userid)
+    gamestate = GameState.load()
+
+    # If the task is substitutable, get the sub cost.
+    subCost = (getSubstitutionCost(task)
+               if taskCompletion == TaskCompletion.Substitutable
+               else 0)
+
+    # Figure out anything that needs to be removed
+    toRemove = None
+    if task.taskType == TaskType.Catch:
+        toRemove = [currentPlayer.getPokemon(pokemon) for pokemon in pokemonList]
+    elif task.taskType == TaskType.Craft:
+        toRemove = task.items
 
     # Create a new transit route if relevant
     flywayCreated = False
@@ -142,6 +232,7 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
     action = TaskAction(taskType=task.taskType,
                         taskId=task.taskId,
                         difficulty=task.difficulty,
+                        subCost=subCost,
                         toRemove=toRemove,
                         turn=gamestate.turn)
     player.queueAction(action)
@@ -160,6 +251,9 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
     elif task.difficulty == TaskDifficulty.Advanced:
         adv += 1
     freeCrafts_string = ''
+    subCost_string = ''
+    if subCost > 0:
+        subCost_string = f"You paid {subCost} LP as a substitute for one of the task requirements.\n\n"
     if GameState.load().turn >= 4:
         freeCrafts = 1
         if currentPlayer.labAssistantLevel >= 3:
@@ -171,6 +265,7 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
     resembed = Embed(title="Task completed!",
                      description=f"You completed {'a' if task.difficulty == TaskDifficulty.Basic else 'an'} "
                                  f"{task.difficulty.value.lower()} task! Maya approves.\n\n"
+                                 f"{subCost_string}"
                                  f"You have now completed:\n"
                                  f"{basic} basic {'task' if basic == 1 else 'tasks'}\n"
                                  f"{med} intermediate {'task' if med == 1 else 'tasks'}\n"

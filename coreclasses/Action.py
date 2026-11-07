@@ -1788,13 +1788,15 @@ class TaskAction(PlayerAction):
                  taskType: TaskType,
                  taskId: str,
                  difficulty: TaskDifficulty,
+                 subCost: int = 0,
                  toRemove: list[Pokemon] | list[Item] | None = None,
                  actionId: str = None):
         super().__init__(turn, actionId)
         self.taskType = taskType
         self.taskId = taskId
         self.difficulty = difficulty
-        self.toRemove = toRemove
+        self.subCost = subCost
+        self.toRemove = toRemove if toRemove else []
         self.actionType = ActionType.Task
 
     @property
@@ -1832,7 +1834,12 @@ class TaskAction(PlayerAction):
                                      f"with {player.playerName} ({player.discordName})")
         if self.taskType == TaskType.Craft:
             for item in self.toRemove:
-                player.removeItem(item)
+                playerItem = player.getItem(item.name)
+                if playerItem:
+                    if playerItem.quantity >= item.quantity:
+                        player.removeItem(item)
+                    else:
+                        player.removeItem(playerItem)
 
         # If player is lab assistant level 3 or higher, gain 2 movement
         if player.labAssistantLevel >= 3:
@@ -1844,6 +1851,9 @@ class TaskAction(PlayerAction):
 
         # Add levels
         player.level += 2
+
+        # Remove substitution cost, if applicable.
+        player.currency[Currency.LeaguePoints] -= self.subCost
 
         # Add task to completed tasks list
         if self.difficulty == TaskDifficulty.Basic:
@@ -1872,6 +1882,8 @@ class TaskAction(PlayerAction):
         jsonObj["taskType"] = self.taskType.value
         jsonObj["taskId"] = self.taskId
         jsonObj["difficulty"] = self.difficulty.value
+        if self.subCost:
+            jsonObj["subCost"] = self.subCost
         jsonObj["turn"] = self.turn
         if self.toRemove:
             jsonObj["toRemove"] = [i.toJson() for i in self.toRemove]
@@ -1885,6 +1897,7 @@ class TaskAction(PlayerAction):
         taskType = TaskType(jsonObj["taskType"])
         taskId = jsonObj["taskId"]
         difficulty = TaskDifficulty(jsonObj["difficulty"])
+        subCost = jsonObj.get("subCost", 0)
         toRemove = None
         if 'toRemove' in jsonObj:
             if taskType == TaskType.Catch:
@@ -1898,6 +1911,7 @@ class TaskAction(PlayerAction):
                    taskType=taskType,
                    taskId=taskId,
                    difficulty=difficulty,
+                   subCost=subCost,
                    toRemove=toRemove,
                    turn=turn)
 

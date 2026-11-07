@@ -42,7 +42,7 @@ from commands.survey import (fishing_backend, fishing_confirmed, fishingtiles4au
                              resolve_gyarados_backend)
 from commands.tasks import (turn_in_task_backend, create_survey_search_task_backend, create_catch_task_backend,
                             create_craft_task_backend, availableTasks4autocomplete, allOwnedPokemon4autocomplete,
-                            allItems4autocomplete, allTiles4autocomplete, allTerrains4autocomplete)
+                            allItems4autocomplete, allTiles4autocomplete, allTerrains4autocomplete, turn_in_task_confirmed)
 from commands.team_break import (open_pack_backend, promotion_duel_backend, complete_promotion_duel_backend,
                                  view_card_backend, breakchallengers4autocomplete, ownedCards4autocomplete,
                                  refund_gimmick_cards_backend, sell_card_backend)
@@ -2409,6 +2409,32 @@ async def turn_in_task(ctx: SlashContext, task: str, pokemon1: str = None, pokem
                                          pokemon5=pokemon5,
                                          pokemon6=pokemon6,
                                          pokemon7=pokemon7)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("tasksubconfirmation")
+async def turn_in_task_callback(ctx: ComponentContext, task: str, pokemon1: str, pokemon2: str, pokemon3: str,
+                                pokemon4: str, pokemon5: str, pokemon6: str, pokemon7: str):
+    await ctx.defer(ephemeral=True)
+
+    pokemon1 = None if pokemon1 == "NONE" else pokemon1.replace("_","-")
+    pokemon2 = None if pokemon2 == "NONE" else pokemon2.replace("_","-")
+    pokemon3 = None if pokemon3 == "NONE" else pokemon3.replace("_","-")
+    pokemon4 = None if pokemon4 == "NONE" else pokemon4.replace("_","-")
+    pokemon5 = None if pokemon5 == "NONE" else pokemon5.replace("_","-")
+    pokemon6 = None if pokemon6 == "NONE" else pokemon6.replace("_","-")
+    pokemon7 = None if pokemon7 == "NONE" else pokemon7.replace("_","-")
+
+    return_fields = turn_in_task_confirmed(userid=str(ctx.author_id),
+                                           taskId=task,
+                                           pokemon1=pokemon1,
+                                           pokemon2=pokemon2,
+                                           pokemon3=pokemon3,
+                                           pokemon4=pokemon4,
+                                           pokemon5=pokemon5,
+                                           pokemon6=pokemon6,
+                                           pokemon7=pokemon7)
 
     await process_return_fields(ctx, return_fields)
 
