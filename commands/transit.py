@@ -8,6 +8,7 @@ from enums.messages import CardType, ReturnField
 from enums.player import Currency
 from enums.world import TransportationType
 from info.world import Flyways, Ferries, TaxiRoutes
+from utils.action_guards import execute_single_player_checks, ActionGuard
 from utils.compare import updateDictofLists
 from utils.message_utils import clean_and_split, error_embed, unreachable_code_embed
 
@@ -19,6 +20,11 @@ def transit_backend(userid: str, destination: str):
     destination, transport = destination.split('|', 1)
     destinationName = Tile.fromCoords(destination).getDisplayString()
     transport = TransportationType(transport)
+
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
+    if not ok:
+        return error_embed(err)
 
     # Get info on the transportation system and cost
     if transport == TransportationType.DodrioTaxi:

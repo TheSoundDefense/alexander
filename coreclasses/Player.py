@@ -684,7 +684,11 @@ class BasePlayer:
     def generateTrainerCard(self) -> Embed:
         gameState = GameState.load()
         basePlayer = BasePlayer.load(self.discordId)
-        location = self.currentTile.getDisplayString()
+        if any(action.actionType == ActionType.UltraExpedition and not action.resolved
+               for action in basePlayer.queuedActions):
+            location = "The Ultra Jungle"
+        else:
+            location = self.currentTile.getDisplayString()
         specs = ", ".join([t.value for t in self.types])
         spec_string = f"Specializations: {specs}"
         if self.ride:

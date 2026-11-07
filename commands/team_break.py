@@ -1,9 +1,11 @@
 from interactions import Embed
 
-from coreclasses.Action import OpenPackAction, PromotionDuelAction, RefundGimmickAction, SellCardAction
+from coreclasses.Action import OpenPackAction, PromotionDuelAction, RefundGimmickAction, SellCardAction, \
+    UltraExpeditionAction
 from coreclasses.GameState import GameState
 from coreclasses.Item import Item
 from coreclasses.Player import BasePlayer, CurrentPlayer
+from coreclasses.Tile import Tile
 from enums.actions import ActionType
 from enums.battle import ResultReport
 from enums.player import BreakPromotionReq
@@ -11,6 +13,7 @@ from info.pokemon import legendaries, subLegendaries, mythicals
 from info.professions import breakTitle
 from info.shops import basic_ex_cards
 from utils.action_guards import execute_single_player_checks, ActionGuard
+from utils.confirmation import createConfirmationMessage
 from utils.item_utils import itemizeCards, addItem2List
 from utils.message_utils import error_embed, CardType, ReturnField, clean_and_split, PlayerMessage
 from utils.registry import PlayerRegistry
@@ -346,6 +349,157 @@ def sell_card_backend(userid: str, card: str, quantity: int = 1) -> dict:
     return_fields = {ReturnField.Embeds: embed}
     return return_fields
 
+
+def ultra_expedition_checks(userid):
+    currentPlayer = CurrentPlayer.load(userid)
+    gamestate = GameState.load()
+
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction,
+                                                    ActionGuard.ActionsRemaining,
+                                                    ActionGuard.IllegalInSummer])
+    if not ok:
+        return False, err
+
+    # Make sure the player is in the right spot
+    if not currentPlayer.currentTile.getCoordsString() in gamestate.ubLocations:
+        return False, "You look around for any oddities...\nEverything's normal here."
+
+    # Make sure the player has one movement left
+    if currentPlayer.movement < 1:
+        return False, "You don't have enough movement. Jumping into the Ultra Wormhole requires one movement."
+
+    return True, ""
+
+
+def ultra_expedition_backend(userid: str) -> dict:
+    ok, err = ultra_expedition_checks(userid)
+    if not ok:
+        return error_embed(err)
+
+    challengeCoords = CurrentPlayer.load(userid).currentTile.getCoordsString()
+    normalizedCoords = challengeCoords.replace(",","__").replace("-","_")
+
+    confText = ("Reality lays rent before you. Will you enter the wound's maw, severing all connection to "
+                "this world until you can find your way back?")
+    message = createConfirmationMessage("ultraexpeditionconfirmation",
+                                        confText,
+                                        normalizedCoords)
+
+    return message
+
+def ultra_expedition_confirmed(userid: str, challengeCoords: str):
+    ok, err = ultra_expedition_checks(userid)
+    if not ok:
+        return error_embed(err)
+
+    basePlayer = BasePlayer.load(userid)
+    currentPlayer = CurrentPlayer.load(userid)
+    gamestate = GameState.load()
+
+    # Figure out what tile the user is on
+    tile = Tile.fromCoords(challengeCoords)
+    if tile != currentPlayer.currentTile:
+        return error_embed("You seem to have moved since attempting this "
+                           "expedition action. The expedition has been "
+                           "cancelled.")
+
+    # Apply the action to the player
+    action = UltraExpeditionAction(turn=gamestate.turn)
+    basePlayer.queueAction(action)
+    basePlayer.save()
+
+    # Create an embed to send back to the user
+    resembed = Embed(title="Oh my... what's this?",
+                     description="It's like a tube, or a long funnel. It's like a crack in space.\n"
+                                 "It looks *really* dangerous, but that's not about to "
+                                 "stop you or your friends and partners.\n"
+                                 "You step forward and land in a dense, untamed wilderness...\n\n"
+                                 "You've entered the Ultra Jungle. The admins have been notified.",
+                     color=CardType.Battle)
+    resembed.set_thumbnail("https://media.discordapp.net/attachments/1457436938456928431/1568510141370736700/"
+                           "image.psd41.png?ex=6af01467&is=6aeec2e7&hm=a1f63c9e6a6864fec1480a7ea8868b7fd09afa"
+                           "b6ce8973935fa1b96f442a9725&=&format=webp&quality=lossless")
+
+    # Create an announcement to be sent to the break admins
+    adminembed = Embed(title="Ultra wormhole breached",
+                       description=f"It's turn {gamestate.turn} and {basePlayer.playerName} ({basePlayer.discordName}) "
+                                   f"has entered the Ultra Jungle. Their moves have been locked until they're "
+                                   f"processed.",
+                       color=CardType.Trainer)
+    formattedAdminEmbed = PlayerMessage(playerEmbeds=[adminembed])
+
+    return_fields = {ReturnField.Embeds: resembed,
+                     ReturnField.Announcement: [formattedAdminEmbed]}
+    return return_fields
+
+
+def complete_ultra_expedition_backend(userid: str, actionId: str, success: bool) -> dict:
+        player = BasePlayer.load(userid)
+        currentPlayer = CurrentPlayer.load(userid)
+        gamestate = GameState.load()
+
+        # Check to make sure the actionId actually matches an action on the user's card
+        action = player.getActionById(actionId)
+        if not action:
+            return error_embed(f"Expedition not found:\n"
+                               f"We couldn't find an action with ID {actionId} on {player.discordName}'s card.")
+
+        # If they won, add to the victory tally
+        if not action.resolved and success:
+            gamestate.ubProgress += 1
+
+        # Flip the action's result depending on how the trainer did
+        action.resolved = True
+        if success:
+            action.result = ResultReport.Win
+        else:
+            action.result = ResultReport.Loss
+
+        player.save()
+        gamestate.save()
+
+        # Make an embed for the admin
+        if success:
+            description = (f"And so {player.playerName} emerges victorious from the wormhole.\n"
+                           f"Thank you for your hard work! This event is only possible thanks to you <3")
+        else:
+            description = (f"{player.playerName} made it out of the Ultra Jungle... barely, with "
+                           f"their tail tucked between their legs.")
+        leader_embed = Embed(title="Result recorded",
+                             description=description,
+                             color=CardType.Trainer)
+
+        # Make an embed for the challenger
+        cardsGained = 2
+        if currentPlayer.teamBreakLevel >= 3:
+            cardsGained = 3
+        if success:
+            description = ("It took hard work, luck, and maybe a little bit of trauma, but you beat off the Ultra "
+                           "Beasts you found in the Ultra Jungle. Now you leave that terrible place victorious and "
+                           "surrounded by new friends you found in the jungle!")
+            progress_string = "\nSomehow, you feel something indescribable give way slightly..."
+        else:
+            description = ("You couldn't beat the Ultra Beast threat, but you did manage to make it out "
+                           "mostly unharmed while protecting some new friends you found in the jungle.")
+            progress_string = ''
+        player_embed = Embed(title="And so you made it out of the Ultra Jungle",
+                                 description=f"{description}\n"
+                                             f"You got 250 LP!\n"
+                                             f"You got {cardsGained} booster packs!"
+                                             f"{progress_string}",
+                                 color=CardType.Trainer)
+        player_embed.set_thumbnail("https://media.discordapp.net/attachments/1457436938456928431/1568512686625529927/"
+                                   "image.psd42.png?ex=6af016c6&is=6aeec546&hm=3a9c023fcc7d6adac5ffad6380f998a61409bb"
+                                   "2463b08888a6c6d760a5c417d2&=&format=webp&quality=lossless")
+        player_message = PlayerMessage(playerId=player.discordId, playerEmbeds=[player_embed])
+
+        return_fields = {ReturnField.Embeds: leader_embed,
+                         ReturnField.OtherPlayerMessages: [player_message]}
+
+        return return_fields
+
+
 def breakchallengers4autocomplete() -> list[dict]:
     registry = PlayerRegistry.load()
     options = []
@@ -392,3 +546,29 @@ def ownedCards4autocomplete(userid: str, gimmicksOnly: bool = False):
             "match_words": match_words
         })
     return options
+
+def ultraExpeditions4autocomplete() -> list[dict]:
+    registry = PlayerRegistry.load()
+    options = []
+    processedOptions = []
+    for userid, _ in registry:
+        player = BasePlayer.load(userid)
+        expeditionActions = [action for action in player.queuedActions if action.actionType == ActionType.UltraExpedition]
+        if not expeditionActions:
+            continue
+        for i, action in enumerate(expeditionActions, 1):
+            name = f"{player.playerName} ({player.discordName}) Expedition {i}"
+            value = player.discordId
+            if not action.resolved:
+                options.append({
+                    "name": name,
+                    "value": action.actionId + ' | ' + value,
+                    "match_words": [value] + clean_and_split(name)
+                })
+            else:  # Putting completed challenges at the bottom of the list
+                processedOptions.append({
+                    "name": name + " [processed]",
+                    "value": action.actionId + ' | ' + value,
+                    "match_words": [value] + clean_and_split(name) + ['processed']
+                })
+    return options + processedOptions
