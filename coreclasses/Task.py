@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import uuid
 
 from coreclasses.Item import Item
+from coreclasses.Pokemon import SpeciesMap
 from coreclasses.Tile import WorldMap
 from enums.actions import ActionType
 from enums.messages import CardType
@@ -139,6 +140,8 @@ class Task(ABC):
             data["tiles"] = jsonObj["tiles"]
         if 'types' in jsonObj:
             data["types"] = [EnergyType(type) for type in jsonObj["types"]]
+        if 'species' in jsonObj:
+            data["species"] = jsonObj["species"]
         if 'quantity' in jsonObj:
             data["quantity"] = jsonObj["quantity"]
         if 'items' in jsonObj:
@@ -382,6 +385,78 @@ class CatchTask(Task):
         return jsonObj
 
 
+class SpeciesCatchTask(Task):
+    def __init__(self,
+                 turnAvailable: int,
+                 difficulty: TaskDifficulty,
+                 species: list[str],
+                 quantity: int,
+                 instructions: str = None,
+                 oneOfEachType: bool = False,
+                 taskId: str = None):
+        super().__init__(turnAvailable, difficulty, taskId, instructions)
+        self.species = species
+        self.quantity = quantity
+        self.oneOfEachType = oneOfEachType
+        if self.instructions == None:
+            self.instructions = self.autoInstructions
+
+    @property
+    def taskType(self) -> TaskType:
+        return TaskType.SpeciesCatch
+
+    @property
+    def uncompleteableTaskConfirmation(self) -> str:
+        msg = f"You cannot turn this task in yet. "
+        if len(self.types) == 1:
+            msg += f"Please catch & submit {self.quantity} {SpeciesMap[self.species[0]].displayName}."
+        else:
+            if self.oneOfEachType:
+                msg += (f"Please catch and submit 1 Pokemon each of the following species: "
+                        f"{format_list_with_and([SpeciesMap[pkmn].displayName for pkmn in self.species])}.")
+            else:
+                msg += (f"Please catch & submit {self.quantity} of the following: "
+                        f"{', '.join(SpeciesMap[pkmn].displayName for pkmn in self.species)}.")
+        return msg
+
+    def checkCompletion(self, player) -> bool:
+        playerPokemon = player.team + player.box + player.pendingFromBox
+        count = 0
+        if self.oneOfEachType:
+            playerSpecies = (pokemon.species for pokemon in playerPokemon)
+            for pokemon in self.species:
+                if pokemon not in playerSpecies:
+                    return False
+            return True
+        else:
+            for pokemon in playerPokemon:
+                if pokemon.species in self.species:
+                    count += 1
+                if count >= self.quantity:
+                    return True
+        return False
+
+    @property
+    def autoInstructions(self) -> str:
+        if len(self.types) == 1:
+            inst = f"Catch & submit {self.quantity} {SpeciesMap[self.species[0]].displayName}."
+        else:
+            if self.oneOfEachType:
+                inst = (f"Catch & submit 1 each of the following: "
+                        f"{format_list_with_and([SpeciesMap[pkmn].displayName for pkmn in self.species])}.")
+            else:
+                inst = (f"Catch & submit {self.quantity} pokemon within the following species: "
+                        f"{format_list_with_and([SpeciesMap[pkmn].displayName for pkmn in self.species])}.")
+        return inst
+
+    def toJson(self) -> dict:
+        jsonObj = super().toJson()
+        jsonObj["species"] = self.species.copy()
+        jsonObj["quantity"] = self.quantity
+        jsonObj["oneOfEachType"] = self.oneOfEachType
+        return jsonObj
+
+
 class CraftTask(Task):
     def __init__(self,
                  turnAvailable: int,
@@ -438,6 +513,7 @@ class CraftTask(Task):
 Task._registry = {TaskType.Survey: SurveyTask,
                   TaskType.Search: SearchTask,
                   TaskType.Catch: CatchTask,
+                  TaskType.SpeciesCatch: SpeciesCatchTask,
                   TaskType.Craft: CraftTask}
 
 

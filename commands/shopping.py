@@ -107,9 +107,9 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
     # Make sure the player has enough of the shop-dependent currency to buy the selected item(s)
     if discountedCost > currentPlayer.currency[currency]:
         return error_embed(f"You don't have enough money! {quantity} {specs.displayName}{'s' if quantity > 1 else ''} "
-                           f"cost{'s' if quantity > 1 else ''} {cost} {currency.value} "
+                           f"cost{'s' if quantity == 1 else ''} {cost} {currency.value} "
                            f"{'(' + discountedCost + ' ' + currency  + 'after discounts) ' if discount else ''}"
-                           f"at the {shop.value}. You have {player.currency[currency]} {currency.value}.")
+                           f"at the {shop.value}. You have {currentPlayer.currency[currency]} {currency.value}.")
 
     # Create the item being bought
     itemObj = Item(name=item, quantity=quantity, card=card)

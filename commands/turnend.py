@@ -312,7 +312,19 @@ def endturn_confirmed():
                            "been assigned to watch the area. Do not attempt to enter.\n\n"
                            "Repeat: All inhabitants of Warindjari should flee the area urgently.")
         elif gamestate.turn == 13:
-            description = "LAST TURN OF FOSSILS"
+            description = ("**Turn 13 Announcement**\n\n"
+                           "Hello again, my lovely darlings!\n\n"
+                           "I'm sending you all my warmest and most sincere gratitude for the work you've done "
+                           "in assisting us with our excavations to date. Thanks to you all, we've managed to "
+                           "learn much about the ancient Pokemon of Laurum- and, incidentally, the legends that "
+                           "inspired many of your country's folklore tales- without unduly disturbing the "
+                           "wild Pokemon of the area.\n\n"
+                           "My assistant, Dawn, refuses to pass on her own gratitude for your help with her work, "
+                           "but I will pass it on for her.\n\n"
+                           "I pray I can continue to rely on the help of all my little "
+                           "lovelies out there for just another month.\n\n"
+                           "Your friend from across the seas,\n\n"
+                           "Cynthia, Champion of Sinnoh.")
         elif gamestate.turn == 14:
             description = "FOSSILS (AND EVENTS) OVER"
 

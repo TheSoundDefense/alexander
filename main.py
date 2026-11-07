@@ -42,7 +42,8 @@ from commands.survey import (fishing_backend, fishing_confirmed, fishingtiles4au
                              resolve_gyarados_backend)
 from commands.tasks import (turn_in_task_backend, create_survey_search_task_backend, create_catch_task_backend,
                             create_craft_task_backend, availableTasks4autocomplete, allOwnedPokemon4autocomplete,
-                            allItems4autocomplete, allTiles4autocomplete, allTerrains4autocomplete, turn_in_task_confirmed)
+                            allItems4autocomplete, allTiles4autocomplete, allTerrains4autocomplete,
+                            create_speciesCatch_task_backend, turn_in_task_confirmed)
 from commands.team_break import (open_pack_backend, promotion_duel_backend, complete_promotion_duel_backend,
                                  view_card_backend, breakchallengers4autocomplete, ownedCards4autocomplete,
                                  refund_gimmick_cards_backend, sell_card_backend)
@@ -136,6 +137,10 @@ botcmd = SlashCommand(
 base_admin_command = SlashCommand(
     name="dtdadmin",
     description="Admin commands for interacting with the DTD bot.")
+
+tasks_admin = SlashCommand(
+    name="dtdtasksadmin",
+    description="Admin commands for creating tasks.")
 
 
 def is_admin():
@@ -2418,6 +2423,7 @@ async def turn_in_task_callback(ctx: ComponentContext, task: str, pokemon1: str,
                                 pokemon4: str, pokemon5: str, pokemon6: str, pokemon7: str):
     await ctx.defer(ephemeral=True)
 
+    taskId = task.replace("_"," ")
     pokemon1 = None if pokemon1 == "NONE" else pokemon1.replace("_","-")
     pokemon2 = None if pokemon2 == "NONE" else pokemon2.replace("_","-")
     pokemon3 = None if pokemon3 == "NONE" else pokemon3.replace("_","-")
@@ -2427,7 +2433,7 @@ async def turn_in_task_callback(ctx: ComponentContext, task: str, pokemon1: str,
     pokemon7 = None if pokemon7 == "NONE" else pokemon7.replace("_","-")
 
     return_fields = turn_in_task_confirmed(userid=str(ctx.author_id),
-                                           taskId=task,
+                                           taskId=taskId,
                                            pokemon1=pokemon1,
                                            pokemon2=pokemon2,
                                            pokemon3=pokemon3,
@@ -2443,7 +2449,7 @@ async def turn_in_task_callback(ctx: ComponentContext, task: str, pokemon1: str,
 """create_survey_search_task"""
 
 
-@base_admin_command.subcommand(sub_cmd_name="create_survey_search_task",
+@tasks_admin.subcommand(sub_cmd_name="create_survey_search_task",
                 sub_cmd_description="Create a task where players need to survey or search where you specify")
 @slash_option(name="survey_or_search", description="Do players need to do SEARCHES or SURVEYS to complete this task?",
               opt_type=OptionType.STRING, required=True,
@@ -2551,8 +2557,9 @@ async def create_survey_search_task(ctx: SlashContext, survey_or_search:str, tas
 """create_catch_task"""
 
 
-@base_admin_command.subcommand(sub_cmd_name="create_catch_task",
-                               sub_cmd_description="Create a task where players need to submit caught Pokemon")
+@tasks_admin.subcommand(sub_cmd_name="create_catch_task",
+                               sub_cmd_description="Create a task where players need to submit caught Pokemon of "
+                                                   "certain types")
 @slash_option(name="task_id", description="What should this task be titled? (players will see this)",
               opt_type=OptionType.STRING, required=True)
 @slash_option(name="turn_available", description="On which turn can players start to turn this task in?",
@@ -2615,10 +2622,72 @@ async def create_catch_task(ctx: SlashContext, task_id: str, turn_available: int
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""create_species_catch_task"""
+
+
+@tasks_admin.subcommand(sub_cmd_name="create_species_catch_task",
+                               sub_cmd_description="Create a task where players need to submit specific caught Pokemon")
+@slash_option(name="task_id", description="What should this task be titled? (players will see this)",
+              opt_type=OptionType.STRING, required=True)
+@slash_option(name="turn_available", description="On which turn can players start to turn this task in?",
+              opt_type=OptionType.INTEGER, required=True)
+@slash_option(name="difficulty", description="Is this a basic, intermediate, or advanced task?",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name="Basic", value="Basic"),
+                       SlashCommandChoice(name="Intermediate", value="Intermediate"),
+                       SlashCommandChoice(name="Advanced", value="Advanced")])
+@slash_option(name="quantity", description="How many pokemon must be turned in?",
+              opt_type=OptionType.INTEGER, required=True)
+@slash_option(name="species1", description="Specify a species of pokemon trainers can turn in to complete this quest",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="instructions", description="What instructions would you write out for completing the task? "
+                                               "(automated if left blank)",
+              opt_type=OptionType.STRING, required=True)
+@slash_option(name="species2", description="Specify a species of pokemon trainers can turn in to complete this quest",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="species3", description="Specify a species of pokemon trainers can turn in to complete this quest",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="species4", description="Specify a species of pokemon trainers can turn in to complete this quest",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="species5", description="Specify a species of pokemon trainers can turn in to complete this quest",
+              opt_type=OptionType.STRING, required=False, autocomplete=True)
+@slash_option(name="force_one_of_each_species", description="Force players to specifically submit one Pokemon "
+                                                            "of each of the listed species",
+              opt_type=OptionType.STRING, required=False,
+              choices=[SlashCommandChoice(name="Yes, they need one Pokemon of each species", value="yes"),
+                       SlashCommandChoice(name="No, anything's fine as long as the Pokemon are all of the right species", value="no")])
+@check(is_admin())
+@command_handler
+async def create_species_catch_task(ctx: SlashContext, task_id: str, turn_available: int, difficulty: str, quantity: int,
+                            species1: str, instructions: str = None, force_one_of_each_species: str = "no",
+                            species2: str = None, species3: str = None, species4: str = None, species5: str = None):
+    await ctx.defer(ephemeral=True)
+
+    if force_one_of_each_species == "yes":
+        force_one_of_each_species = True
+    else:
+        force_one_of_each_species = False
+
+    return_fields = create_speciesCatch_task_backend(taskId=task_id,
+                                                     turn_available=turn_available,
+                                                     difficulty=TaskDifficulty(difficulty),
+                                                     quantity=quantity,
+                                                     instructions=instructions,
+                                                     species1=species1,
+                                                     species2=species2 if species2 else None,
+                                                     species3=species3 if species3 else None,
+                                                     species4=species4 if species4 else None,
+                                                     species5=species5 if species5 else None,
+                                                     oneOfEachType=force_one_of_each_species)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """create_craft_task"""
 
 
-@base_admin_command.subcommand(sub_cmd_name="create_craft_task",
+@tasks_admin.subcommand(sub_cmd_name="create_craft_task",
                                sub_cmd_description="Create a task where players need to submit items")
 @slash_option(name="task_id", description="What should this task be titled? (players will see this)",
               opt_type=OptionType.STRING, required=True)
@@ -2934,6 +3003,11 @@ def autocomplete_other_players(ctx: AutocompleteContext):
 
 
 @autocomplete_field(pokedex_command, "pokemon")
+@autocomplete_field(create_species_catch_task, "species1")
+@autocomplete_field(create_species_catch_task, "species2")
+@autocomplete_field(create_species_catch_task, "species3")
+@autocomplete_field(create_species_catch_task, "species4")
+@autocomplete_field(create_species_catch_task, "species5")
 @autocomplete_handler(use_cache=False)
 def autocomplete_all_pokemon(ctx: AutocompleteContext):
     """Fetch a list of all Pokemon."""
