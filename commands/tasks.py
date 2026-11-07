@@ -6,7 +6,7 @@ from coreclasses.GameState import GameState
 from coreclasses.Item import Item, ItemCatalog
 from coreclasses.Player import BasePlayer, CurrentPlayer
 from coreclasses.Pokemon import SpeciesMap
-from coreclasses.Task import Task, SurveyTask, SearchTask, CatchTask, CraftTask, ActiveTasks
+from coreclasses.Task import Task, SurveyTask, SearchTask, CatchTask, CraftTask, ActiveTasks, SpeciesCatchTask
 from coreclasses.Tile import WorldMap, Tile
 from enums.messages import CardType
 from enums.pokemon import EnergyType
@@ -59,13 +59,13 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
 
     # Figure out anything that needs to be removed
     toRemove = None
-    if task.taskType == TaskType.Catch:
+    if task.taskType in [TaskType.Catch, TaskType.SpeciesCatch]:
         toRemove = [currentPlayer.getPokemon(pokemon) for pokemon in pokemonList]
     elif task.taskType == TaskType.Craft:
         toRemove = task.items
 
     # If it's a catch task, make sure there's enough pokemon entered
-    if task.taskType == TaskType.Catch:
+    if task.taskType in [TaskType.Catch, TaskType.SpeciesCatch]:
         if len(pokemonList) < task.quantity:
             return error_embed(f"You didn't submit enough Pokemon! Please submit {task.quantity} Pokemon.")
 
@@ -80,33 +80,51 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
                                f"different individuals.")
 
         # Make sure the pokemon are all the correct type
-        for pokemon in toRemove:
-            if set(pokemon.types).isdisjoint(set(task.types)):
-                return error_embed(f"{pokemon.displayName} isn't any of the accepted types! Please submit "
-                                   f"only pokemon of the following types: {format_list_with_and(task.types)}")
+        if task.taskType == TaskType.Catch:
+            for pokemon in toRemove:
+                if set(pokemon.types).isdisjoint(set(task.types)):
+                    return error_embed(f"{pokemon.displayName} isn't any of the accepted types! Please submit "
+                                       f"only pokemon of the following types: {format_list_with_and(task.types)}")
 
-        # If it's enforced that it has to be one pokemon of each type requested, enforce that
-        if task.oneOfEachType:
-            oneOfEachTypeSatisfied = False
-            for typesPerm in permutations(task.types):
-                matches = 0
-                for i, type in enumerate(typesPerm):
-                    if type in toRemove[i].types:
-                        matches += 1
-                if matches == len(task.types):
-                    oneOfEachTypeSatisfied = True
-                    break
-            if not oneOfEachTypeSatisfied:
-                return error_embed(f"Please make sure to bring one Pokemon of each of the following types: "
-                                   f"{format_list_with_and(task.types)}.\n"
-                                   f"If you think you are seeing this message in "
-                                   f"error, please contact the bot dev team.")
-        # Make sure the player doesn't give away every Pokemon in their party.
-        remainingMons = [p for p in currentPlayer.battleParty
-                         if p.id not in pokemonList]
-        if len(remainingMons) == 0:
-            return error_embed("You can't hand in your entire battle party for a task! "
-                               "You need to leave yourself with at least one Pokemon on hand.")
+            # If it's enforced that it has to be one pokemon of each type requested, enforce that
+            if task.oneOfEachType:
+                oneOfEachTypeSatisfied = False
+                for typesPerm in permutations(task.types):
+                    matches = 0
+                    for i, type in enumerate(typesPerm):
+                        if type in toRemove[i].types:
+                            matches += 1
+                    if matches == len(task.types):
+                        oneOfEachTypeSatisfied = True
+                        break
+                if not oneOfEachTypeSatisfied:
+                    return error_embed(f"Please make sure to bring one Pokemon of each of the following types: "
+                                       f"{format_list_with_and(task.types)}.\n"
+                                       f"If you think you are seeing this message in "
+                                       f"error, please contact the bot dev team.")
+            # Make sure the player doesn't give away every Pokemon in their party.
+            remainingMons = [p for p in currentPlayer.battleParty
+                             if p.id not in pokemonList]
+            if len(remainingMons) == 0:
+                return error_embed("You can't hand in your entire battle party for a task! "
+                                   "You need to leave yourself with at least one Pokemon on hand.")
+
+        # Make sure the pokemon are all the correct species
+        if task.taskType == TaskType.SpeciesCatch:
+            for pokemon in toRemove:
+                if pokemon.species not in task.species:
+                    return error_embed(f"{pokemon.displayName} can't be accepted for this task! Please submit "
+                                       f"only Pokemon of the following species: "
+                                       f"{', '.join(SpeciesMap[pkmn].displayName for pkmn in task.species)}")
+
+            # If it's enforced that it has to be one pokemon of each species requested, enforce that
+            if task.oneOfEachType:
+                removedSpecies = (pokemon.species for pokemon in toRemove)
+                for pokemon in task.species:
+                    if pokemon not in removedSpecies:
+                        return error_embed(f"You did not submit a {SpeciesMap[pokemon].displayName}! Please submit "
+                                           f"one of each of the following species of Pokemon: "
+                                           f"{', '.join(SpeciesMap[pkmn].displayName for pkmn in task.species)}")
 
     # Create a new transit route if relevant
     flywayCreated = False
@@ -341,6 +359,41 @@ def create_catch_task_backend(taskId: str, turn_available: int, difficulty: Task
                      oneOfEachType=oneOfEachType,
                      types=types,
                      quantity=quantity)
+    task.save()
+
+    # Create an embed to send back to da bawss and another one for lab assistants to see
+    resembed = task.creationConfirmation
+    announcement_embed = task.creationAnnouncement
+
+    return_fields = {ReturnField.Embeds: resembed,
+                     ReturnField.LabAssistantMessages: [announcement_embed]}
+    return return_fields
+
+
+def create_speciesCatch_task_backend(taskId: str, turn_available: int, difficulty: TaskDifficulty, quantity: int,
+                                     species1: str, instructions: str = None, oneOfEachType: bool = False,
+                                     species2: str = None, species3: str = None,
+                                     species4: str = None, species5: str = None):
+    species = [species for species in [species1, species2, species3, species4, species5] if species]
+
+    # Make sure the ID isn't taken
+    activeTasks = ActiveTasks.load()
+    if taskId in [task.taskId for task in activeTasks.tasks]:
+        return error_embed(f"A task with the ID {taskId} already exists! Please choose a different ID.")
+
+    # If one of each type, make sure the quantity matches the number of species
+    if quantity != len(species):
+        return error_embed(f"You asked for the task to require one of each species, but you asked for {quantity} "
+                           f"Pokemon and {len(species)} species.")
+
+    # Create the task
+    task = SpeciesCatchTask(taskId=taskId,
+                            instructions=instructions,
+                            turnAvailable=turn_available,
+                            difficulty=difficulty,
+                            oneOfEachType=oneOfEachType,
+                            species=species,
+                            quantity=quantity)
     task.save()
 
     # Create an embed to send back to da bawss and another one for lab assistants to see

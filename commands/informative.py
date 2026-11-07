@@ -85,7 +85,7 @@ def get_all_challenges() -> dict:
 def commands_backend(commands: dict) -> dict:
     embedsList = []
     for commandGroupName in commands:
-        if commandGroupName == 'dtdadmin' or commandGroupName == 'dtdbot':
+        if commandGroupName in ['dtdadmin', 'dtdbot', 'dtdtasksadmin']:
             continue
         commandsText = ""
         for subcommandName in commands[commandGroupName]:

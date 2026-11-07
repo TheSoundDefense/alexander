@@ -1887,7 +1887,7 @@ class TaskAction(PlayerAction):
         difficulty = TaskDifficulty(jsonObj["difficulty"])
         toRemove = None
         if 'toRemove' in jsonObj:
-            if taskType == TaskType.Catch:
+            if taskType in [TaskType.Catch, TaskType.SpeciesCatch]:
                 toRemove = [Pokemon.fromJson(pokemon) for pokemon in jsonObj["toRemove"]]
             elif taskType == TaskType.Craft:
                 toRemove = [Item.fromJson(item) for item in jsonObj["toRemove"]]
