@@ -216,7 +216,7 @@ def getSurveyResult(terrain: Terrain,
         forceNew = False
         # If the player just found a unique catch, filter out any
         # remaining unique catches.
-        if SpeciesMap[pokemon].uniqueCatch:
+        if pokemon and SpeciesMap[pokemon].uniqueCatch:
             removeUniqueCatches = True
     wildPoints = randint(1, 6)
 
