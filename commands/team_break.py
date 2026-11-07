@@ -424,7 +424,7 @@ def ultra_expedition_confirmed(userid: str, challengeCoords: str):
     # Create an announcement to be sent to the break admins
     adminembed = Embed(title="Ultra wormhole breached",
                        description=f"It's turn {gamestate.turn} and {basePlayer.playerName} ({basePlayer.discordName}) "
-                                   f"has entered the Ultra Jungle. Their moves have been locked until you they're "
+                                   f"has entered the Ultra Jungle. Their moves have been locked until they're "
                                    f"processed.",
                        color=CardType.Trainer)
     formattedAdminEmbed = PlayerMessage(playerEmbeds=[adminembed])
@@ -480,7 +480,7 @@ def complete_ultra_expedition_backend(userid: str, actionId: str, success: bool)
                            "surrounded by new friends you found in the jungle!")
             progress_string = "\nSomehow, you feel something indescribable give way slightly..."
         else:
-            description = ("You couldn't beat the Ultra Beast threat, but you did managed to make it out "
+            description = ("You couldn't beat the Ultra Beast threat, but you did manage to make it out "
                            "mostly unharmed while protecting some new friends you found in the jungle.")
             progress_string = ''
         player_embed = Embed(title="And so you made it out of the Ultra Jungle",
