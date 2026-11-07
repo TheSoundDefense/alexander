@@ -157,7 +157,7 @@ def getSurveyResult(surveyTile: Tile,
         forceNew = False
         # If the player just found a unique catch, filter out any
         # remaining unique catches.
-        if SpeciesMap[pokemon].uniqueCatch:
+        if pokemon and SpeciesMap[pokemon].uniqueCatch:
             removeUniqueCatches = True
 
     return surveyedPokemon
