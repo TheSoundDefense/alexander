@@ -422,19 +422,26 @@ class SpeciesCatchTask(Task):
     def checkCompletion(self, player) -> bool:
         playerPokemon = player.team + player.box + player.pendingFromBox
         count = 0
+        missingCount = 0
         if self.oneOfEachType:
             playerSpecies = (pokemon.species for pokemon in playerPokemon)
             for pokemon in self.species:
                 if pokemon not in playerSpecies:
-                    return False
-            return True
+                    missingCount += 1
+            if missingCount == 0:
+                return TaskCompletion.Complete
+            if missingCount == 1:
+                return TaskCompletion.Substitutable
+            return TaskCompletion.Incomplete
         else:
             for pokemon in playerPokemon:
                 if pokemon.species in self.species:
                     count += 1
                 if count >= self.quantity:
-                    return True
-        return False
+                    return TaskCompletion.Complete
+        if count + 1 == self.quantity:
+            return TaskCompletion.Substitutable
+        return TaskCompletion.Incomplete
 
     @property
     def autoInstructions(self) -> str:
