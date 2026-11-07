@@ -9,7 +9,7 @@ from coreclasses.Tile import WorldMap
 from enums.actions import ActionType
 from enums.messages import CardType
 from enums.pokemon import EnergyType
-from enums.task import TaskType, TaskDifficulty
+from enums.task import TaskType, TaskDifficulty, TaskCompletion
 from info.state_files import TASKS_STATE_FILE
 from utils.locks import GetStateLock
 from utils.message_utils import format_list_with_and, PlayerMessage
@@ -77,7 +77,7 @@ class Task(ABC):
         return formatted_resembed
 
     @abstractmethod
-    def checkCompletion(self, player) -> bool:
+    def checkCompletion(self, player) -> TaskCompletion:
         pass
 
     def available(self, turn) -> bool:
@@ -200,21 +200,29 @@ class SurveyTask(Task):
                     f"{'Survey' if self.quantity == 1 else 'Surveys'} spread however you like among the following tiles: "
                     f"{format_list_with_and([WorldMap[tile].getDisplayString(spoilerProof=True) for tile in self.tiles])}")
 
-    def checkCompletion(self, player) -> bool:
+    def checkCompletion(self, player) -> TaskCompletion:
         if self.oneAtEach:
+            incompleteCount = 0
             for tile in self.tiles:
                 if not any(True for turn, surveyTile in player.surveyHistory
                            if surveyTile == tile and turn >= self.turnAvailable):
-                    return False
-            return True
+                    incompleteCount += 1
+            if incompleteCount == 0:
+                return TaskCompletion.Complete
+            elif incompleteCount == 1:
+                return TaskCompletion.Substitutable
+            else:
+                return TaskCompletion.Incomplete
         else:
             count = 0
             for turn, tile in player.surveyHistory:
                 if tile in self.tiles and turn >= self.turnAvailable:
                     count += 1
                 if count >= self.quantity:
-                    return True
-            return False
+                    return TaskCompletion.Complete
+            if self.quantity == count + 1:
+                return TaskCompletion.Substitutable
+            return TaskCompletion.Incomplete
 
     @property
     def autoInstructions(self) -> str:
@@ -270,19 +278,27 @@ class SearchTask(Task):
 
     def checkCompletion(self, player) -> bool:
         if self.oneAtEach:
+            incompleteCount = 0
             for tile in self.tiles:
                 if not any(True for turn, searchTile in player.searchHistory
                            if searchTile == tile and turn >= self.turnAvailable):
-                    return False
-            return True
+                    incompleteCount += 1
+            if incompleteCount == 0:
+                return TaskCompletion.Complete
+            elif incompleteCount == 1:
+                return TaskCompletion.Substitutable
+            else:
+                return TaskCompletion.Incomplete
         else:
             count = 0
             for turn, tile in player.searchHistory:
                 if tile in self.tiles and turn >= self.turnAvailable:
                     count += 1
                 if count >= self.quantity:
-                    return True
-            return False
+                    return TaskCompletion.Complete
+            if self.quantity == count + 1:
+                return TaskCompletion.Substitutable
+            return TaskCompletion.Incomplete
 
     @property
     def autoInstructions(self) -> str:
@@ -343,8 +359,10 @@ class CatchTask(Task):
             if not set(pokemon.types).isdisjoint(set(self.types)):
                 count += 1
             if count >= self.quantity:
-                return True
-        return False
+                return TaskCompletion.Complete
+        if self.quantity == count + 1:
+            return TaskCompletion.Substitutable
+        return TaskCompletion.Incomplete
 
     @property
     def autoInstructions(self) -> str:
@@ -404,19 +422,26 @@ class SpeciesCatchTask(Task):
     def checkCompletion(self, player) -> bool:
         playerPokemon = player.team + player.box + player.pendingFromBox
         count = 0
+        missingCount = 0
         if self.oneOfEachType:
             playerSpecies = (pokemon.species for pokemon in playerPokemon)
             for pokemon in self.species:
                 if pokemon not in playerSpecies:
-                    return False
-            return True
+                    missingCount += 1
+            if missingCount == 0:
+                return TaskCompletion.Complete
+            if missingCount == 1:
+                return TaskCompletion.Substitutable
+            return TaskCompletion.Incomplete
         else:
             for pokemon in playerPokemon:
                 if pokemon.species in self.species:
                     count += 1
                 if count >= self.quantity:
-                    return True
-        return False
+                    return TaskCompletion.Complete
+        if count + 1 == self.quantity:
+            return TaskCompletion.Substitutable
+        return TaskCompletion.Incomplete
 
     @property
     def autoInstructions(self) -> str:
@@ -468,13 +493,18 @@ class CraftTask(Task):
         return msg
 
     def checkCompletion(self, player) -> bool:
+        incompleteCount = 0
         for item in self.items:
             ownedItem = player.getItem(item.name)
             if not ownedItem:
-                return False
-            if ownedItem.quantity - ownedItem.untradeableQuantity < item.quantity:
-                return False
-        return True
+                incompleteCount += item.quantity
+            elif ownedItem.quantity - ownedItem.untradeableQuantity < item.quantity:
+                incompleteCount += (item.quantity - (ownedItem.quantity - ownedItem.untradeableQuantity))
+        if incompleteCount == 0:
+            return TaskCompletion.Complete
+        elif incompleteCount == 1:
+            return TaskCompletion.Substitutable
+        return TaskCompletion.Incomplete
 
     @property
     def autoInstructions(self) -> str:
