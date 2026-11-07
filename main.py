@@ -1069,7 +1069,7 @@ async def ultra_expedition_callback(ctx: ComponentContext, normalizedCoords: str
 
 
 @base_admin_command.subcommand(sub_cmd_name="complete_ultra_expedition",
-                               sub_cmd_description="Finish an ultra exhibition for a member of Team Break")
+                               sub_cmd_description="Finish an ultra expedition for a member of Team Break")
 @slash_option(name="expedition", description="Which expedition are you resolving?",
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @slash_option(name="success", description="Did they defeat the Ultra Beast(s)?",
