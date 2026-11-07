@@ -339,7 +339,8 @@ class Pokemon:
                  shiny: bool,
                  ace: bool = False,
                  ball: str = "",
-                 tmsUsed: int = 0):
+                 tmsUsed: int = 0,
+                 addedRideTypes: list[RideType] = None):
         self.name = name
         self.id = id
         self.species = species
@@ -356,6 +357,7 @@ class Pokemon:
         self.ace = ace
         self.ball = ball
         self.tmsUsed = tmsUsed
+        self.addedRideTypes = addedRideTypes if addedRideTypes else []
 
     def __hash__(self):
         return hash(frozenset(self.toJson().items()))
@@ -415,15 +417,18 @@ class Pokemon:
 
     @property
     def ride(self) -> bool:
-        return RideType.Ride in SpeciesMap[self.species].rideTypes
+        return (RideType.Ride in SpeciesMap[self.species].rideTypes or
+                RideType.Ride in self.addedRideTypes)
 
     @property
     def fly(self) -> bool:
-        return RideType.Fly in SpeciesMap[self.species].rideTypes
+        return (RideType.Fly in SpeciesMap[self.species].rideTypes or
+                RideType.Fly in self.addedRideTypes)
 
     @property
     def surf(self) -> bool:
-        return RideType.Surf in SpeciesMap[self.species].rideTypes
+        return (RideType.Surf in SpeciesMap[self.species].rideTypes or
+                RideType.Surf in self.addedRideTypes)
 
     @property
     def uniqueCatch(self) -> bool:
@@ -571,6 +576,8 @@ class Pokemon:
             jsonObj["ball"] = self.ball
         if self.tmsUsed:
             jsonObj["tmsUsed"] = self.tmsUsed
+        if self.addedRideTypes:
+            jsonObj["addedRideTypes"] = [r.value for r in self.addedRideTypes]
         return jsonObj
 
     @classmethod
@@ -601,6 +608,9 @@ class Pokemon:
             if "ball" in jsonObj:
                 ball = jsonObj["ball"]
             tmsUsed = jsonObj.get("tmsUsed", 0)
+            addedRideTypes = []
+            if "addedRideTypes" in jsonObj:
+                addedRideTypes = [RideType(r) for r in jsonObj["addedRideTypes"]]
             return cls(name=name,
                        id=id,
                        species=species,
@@ -616,7 +626,8 @@ class Pokemon:
                        shiny=shiny,
                        ace=ace,
                        ball=ball,
-                       tmsUsed=tmsUsed)
+                       tmsUsed=tmsUsed,
+                       addedRideTypes=addedRideTypes)
 
     @classmethod
     def createNewCatch(cls,
