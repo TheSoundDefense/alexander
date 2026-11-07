@@ -686,7 +686,9 @@ def catch_finalize(action: CatchAction):
             description += ("\n\nThis Pokemon you have caught is rarer than rare, "
                             "that much you know - possibly even unique. **Nobody, "
                             "not even you, will ever catch a second Pokemon of this "
-                            "species.**")
+                            "species.** You also sense that your good fortune as an "
+                            "explorer may have just run out. **You will not be able "
+                            "to discover another unique species.**")
         if caughtPokemon.shiny:
             description += ("\n\nWhat's this?! These colors! You've caught a "
                             "**shiny** Pokemon! What incredible luck!")
