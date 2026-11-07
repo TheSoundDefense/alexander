@@ -1,5 +1,4 @@
 from abc import ABC, abstractmethod
-from enum import auto, StrEnum
 from random import randint
 from uuid import uuid1
 
@@ -16,10 +15,8 @@ from enums.task import TaskType, TaskDifficulty
 from enums.world import Terrain, TransportationType
 from info.gyms import badge_info, cities_to_badges
 from info.pokemon import MoveNameMap
-from info.professions import breakTitle, aceBattles2Level, aceWins2Level, exploreActions2Level
-from info.rewards import vouchers
+from info.professions import breakTitle
 from info.shops import shopInventory, shopCurrency, shopUniqueList, shopLimitedList
-from info.world import Cities
 from utils.message_utils import format_list_with_and, unreachableCodeException
 
 # Every player action class must inherit from this class.
@@ -164,6 +161,8 @@ class PlayerAction(ABC):
             return ExcavateTradeAction.fromJson(jsonObj)
         if actionType == ActionType.Restore:
             return RestoreAction.fromJson(jsonObj)
+        if actionType == ActionType.UltraExpedition:
+            return UltraExpeditionAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -4117,3 +4116,72 @@ class RestoreAction(PlayerAction):
                    restoredPokemon=restoredPokemon,
                    secondSpecialization=secondSpecialization,
                    resolved=resolved)
+
+
+# Ultra Expedition
+
+class UltraExpeditionAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 resolved: bool = False,
+                 result: ResultReport = ResultReport.Unreported,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.resolved = resolved
+        self.result = result
+        self.actionType = ActionType.UltraExpedition
+
+    @property
+    def actionCost(self) -> int:
+        return 1
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return True
+
+    @property
+    def displayString(self) -> str:
+        if self.resolved:
+            if self.result == ResultReport.Win:
+                return "Emerged victorious from the Ultra Jungle"
+            if self.result == ResultReport.Loss:
+                return "Braved the Ultra Jungle and came out mostly unscathed"
+        else:
+            return f"Entered the Ultra Jungle..."
+
+    def updatePlayer(self, player):
+        player.movement -= 1
+        if self.result != ResultReport.Unreported:
+            # Give the player packs to open and money
+            player.currency[Currency.LeaguePoints] += 250
+            player.addItem(Item(name='booster-pack', quantity=2))
+            if player.teamBreakLevel >= 4:
+                player.addItem(Item(name='booster-pack', quantity=1))
+
+    def toJson(self) -> dict:
+        return {
+            "actionType": self.actionType,
+            "resolved": self.resolved,
+            "result": self.result.value,
+            "actionId": self.actionId,
+            "turn": self.turn
+        }
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        resolved = jsonObj["resolved"]
+        result = ResultReport(jsonObj["result"])
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        return cls(resolved=resolved,
+                   result=result,
+                   actionId=actionId,
+                   turn=turn)

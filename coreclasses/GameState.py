@@ -37,6 +37,8 @@ class GameState:
             if "challengeCounts" not in jsonObj \
             else {Badge(badge): data for badge, data in jsonObj["challengeCounts"].items()}
         self.summer: bool = jsonObj.get("summer", False)
+        self.ubProgress: int = jsonObj.get("ubProgress", 0)
+        self.ubLocations: list[str] = jsonObj.get("ubLocations", ['25,4', '21,10'])
 
     def getTurn(self) -> int:
         return self.turn
@@ -172,6 +174,8 @@ class GameState:
         jsonObj["bugCatches"] = self.bugCatches.copy()
         jsonObj["challengeCounts"] = {badge.value: data.copy() for badge, data in self.challengeCounts.items()}
         jsonObj["summer"] = self.summer
+        jsonObj["ubProgress"] = self.ubProgress
+        jsonObj["ubLocations"] = self.ubLocations.copy()
         return jsonObj
     
     def save(self):

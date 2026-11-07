@@ -46,7 +46,9 @@ from commands.tasks import (turn_in_task_backend, create_survey_search_task_back
                             create_speciesCatch_task_backend, turn_in_task_confirmed)
 from commands.team_break import (open_pack_backend, promotion_duel_backend, complete_promotion_duel_backend,
                                  view_card_backend, breakchallengers4autocomplete, ownedCards4autocomplete,
-                                 refund_gimmick_cards_backend, sell_card_backend)
+                                 refund_gimmick_cards_backend, sell_card_backend, ultra_expedition_backend,
+                                 ultra_expedition_confirmed, complete_ultra_expedition_backend,
+                                 ultraExpeditions4autocomplete)
 from commands.trade import (trade_item_backend, trade_item_confirmed, trade_money_backend, trade_money_confirmed, trade_pokemon_backend,
                             trade_pokemon_confirmed, receive_pokemon_backend, receive_pokemon_confirmed, receive_pokemon_rejected,
                             tradeableitems4autocomplete, trade_card_backend, trade_card_confirmed, tradeablecards4autocomplete,
@@ -1032,6 +1034,61 @@ async def complete_promotion_duel(ctx: SlashContext, challenge: str, success: st
         success = False
     return_fields = complete_promotion_duel_backend(challengeId=challenge,
                                                     success=success)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""ultra_expedition"""
+
+
+@explore.subcommand(sub_cmd_name="ultra_expedition",
+                   sub_cmd_description="Enter an ultra wormhole to take on the fearsome beasts lurking within...")
+@command_handler
+async def ultra_expedition(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = ultra_expedition_backend(userid=str(ctx.author_id))
+
+    await process_return_fields(ctx, return_fields)
+
+
+@confirmation_message_callback("ultraexpeditionconfirmation")
+async def ultra_expedition_callback(ctx: ComponentContext, normalizedCoords: str):
+    await ctx.defer(edit_origin=True)
+
+    coords = normalizedCoords.replace("__",",").replace("_","-")
+    return_fields = ultra_expedition_confirmed(userid=str(ctx.author_id),
+                                               challengeCoords=coords)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""complete_ultra_expedition"""
+
+
+@base_admin_command.subcommand(sub_cmd_name="complete_ultra_expedition",
+                               sub_cmd_description="Finish an ultra exhibition for a member of Team Break")
+@slash_option(name="expedition", description="Which expedition are you resolving?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="success", description="Did they defeat the Ultra Beast(s)?",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name="Yes, they succeeded", value="True"),
+                       SlashCommandChoice(name="No, I beat them ;)", value="False")])
+@check(is_break_admin())
+@command_handler
+async def complete_ultra_expedition(ctx: SlashContext, expedition: str, success: str):
+    await ctx.defer(ephemeral=True)
+
+    if success == 'True':
+        success = True
+    else:
+        success = False
+    actionId, trainer = expedition.split(' | ')
+    return_fields = complete_ultra_expedition_backend(userid=trainer,
+                                                      actionId=actionId,
+                                                      success=success)
 
     await process_return_fields(ctx, return_fields)
 
@@ -3536,6 +3593,14 @@ def autocomplete_voucher_rewards(ctx: AutocompleteContext):
 def autocomplete_promotion_duel_challenges(ctx: AutocompleteContext):
     """Fetch a list of all the challenges that have come in for promotion duels so far this turn."""
     challenges = breakchallengers4autocomplete()
+
+    return challenges
+
+@autocomplete_field(complete_ultra_expedition, "expedition")
+@autocomplete_handler()
+def autocomplete_promotion_duel_challenges(ctx: AutocompleteContext):
+    """Fetch a list of all the ultra expeditions that have been started so far this turn."""
+    challenges = ultraExpeditions4autocomplete()
 
     return challenges
 

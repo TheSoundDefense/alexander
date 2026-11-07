@@ -45,3 +45,4 @@ class ActionType(StrEnum):
     ChooseAcePokemon = "Choose Ace Pokemon"
     ExcavateTrade = "Excavate Trade"
     Restore = "Restore"
+    UltraExpedition = "Ultra Expedition"
