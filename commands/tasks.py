@@ -70,9 +70,9 @@ def turn_in_task_checks(userid: str, task: Task, taskCompletion: TaskCompletion,
                        f"It will become available starting turn {task.turnAvailable}")
 
     # Make sure the player's lab assistant level is high enough for this task
-    if task.difficulty == TaskDifficulty.Intermediate and player.labAssistantLevel < 3:
+    if task.difficulty == TaskDifficulty.Intermediate and currentPlayer.labAssistantLevel < 3:
         return False, "You must be at least lab assistant level 3 to take on an intermediate task."
-    if task.difficulty == TaskDifficulty.Advanced and player.labAssistantLevel < 6:
+    if task.difficulty == TaskDifficulty.Advanced and currentPlayer.labAssistantLevel < 6:
         return False, "You must be at least lab assistant level 6 to take on an advanced task."
 
 
