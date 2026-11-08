@@ -1,6 +1,6 @@
 from interactions import (AutocompleteContext, BaseContext, Client, ComponentContext, component_callback, ContextType,
                           Intents, InteractionContext, ModalContext, listen, OptionType, slash_option, Embed,
-                          SlashCommand, SlashCommandChoice, SlashContext, check, is_owner)
+                          SlashCommand, SlashCommandChoice, SlashContext, check, is_owner, Attachment)
 from interactions.client.errors import HTTPException
 
 
@@ -24,6 +24,7 @@ from commands.daycare import daycare_backend
 from commands.evolve import evolve_backend, evolve_chosen_evolution
 from commands.excavate import (excavate_backend, excavate_confirmed, excavate_evo_levels_selected, excavate_evolution_selected, excavate_pokemon_selected,
                                excavate_slot_selected, excavate_specialization_selected, fossil_exchange_backend, fossileventitems4autocomplete)
+from commands.files import download_state_file_backend, update_player_file_backend, update_state_file_backend
 from commands.heart_scale import heart_scale_backend, heartscalemoves4autocomplete
 from commands.informative import leaderboard_backend, get_user_json, get_all_challenges, commands_backend
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lock_all_players_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
@@ -2972,6 +2973,60 @@ async def unlock_all_caches(ctx: SlashContext):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""download_state_file"""
+
+
+@botcmd.subcommand(sub_cmd_name="download_state_file",
+                   sub_cmd_description="Download a state file.")
+@slash_option(name="state_file", description="Which file will you download?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@check(is_developer())
+@command_handler
+async def download_state_file_command(ctx: SlashContext, state_file: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = download_state_file_backend(state_file)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""update_player_file"""
+
+
+@botcmd.subcommand(sub_cmd_name="update_player_file",
+                   sub_cmd_description="Upload a file to replace a player's current file.")
+@slash_option(name="player", description="Which player will you update? Only locked players are allowed.",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="file", description="The replacement player file.",
+              opt_type=OptionType.ATTACHMENT, required=True)
+@check(is_developer())
+@command_handler
+async def update_player_file(ctx: SlashContext, player: str, file: Attachment):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = await update_player_file_backend(player, file)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@botcmd.subcommand(sub_cmd_name="update_state_file",
+                   sub_cmd_description="Upload a file to replace a current state file.")
+@slash_option(name="state", description="Which state will you update? Only locked files are allowed.",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="file", description="The replacement state file.",
+              opt_type=OptionType.ATTACHMENT, required=True)
+@check(is_developer())
+@command_handler
+async def update_state_file(ctx: SlashContext, state: str, file: Attachment):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = await update_state_file_backend(state, file)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """pokedex"""
 
 
@@ -3013,6 +3068,7 @@ def autocomplete_all_players(ctx: AutocompleteContext):
 
 
 @autocomplete_field(unlock_player, "player")
+@autocomplete_field(update_player_file, "player")
 @autocomplete_handler()
 def autocomplete_locked_players(ctx: AutocompleteContext):
     """Fetch a list of all players that are locked."""
@@ -3067,6 +3123,7 @@ def autocomplete_travel_destinations(ctx: AutocompleteContext):
 
 
 @autocomplete_field(lock_state, "state_file")
+@autocomplete_field(download_state_file_command, "state_file")
 @autocomplete_handler()
 def autocomplete_all_state_files(ctx: AutocompleteContext):
     """Fetch a list of all state files."""
@@ -3081,9 +3138,10 @@ def autocomplete_all_state_files(ctx: AutocompleteContext):
 
 
 @autocomplete_field(unlock_state, "state_file")
+@autocomplete_field(update_state_file, "state")
 @autocomplete_handler()
 def autocomplete_locked_state_files(ctx: AutocompleteContext):
-    """Fetch a list of all players that are locked."""
+    """Fetch a list of all state files that are locked."""
     return lockedfiles4autocomplete()
 
 

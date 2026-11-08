@@ -7,6 +7,7 @@ from coreclasses.Player import BasePlayer, CurrentPlayer
 from enums.actions import ActionType
 from enums.messages import ReturnField, CardType
 from enums.player import JsonType
+from utils.files import convertJsonToFile
 from utils.registry import PlayerRegistry
 
 
@@ -59,9 +60,7 @@ def get_user_json(userid: str, type: JsonType = JsonType.BasePlayer) -> dict:
         playerJson = player.toJson()
 
     # Format the json as a file and send it
-    playerJson = dumps(playerJson, indent=4)
-    playerJson = BytesIO(playerJson.encode("utf-8"))
-    playerJsonFile = File(file=playerJson, file_name=f"{player.playerName}.json")
+    playerJsonFile = convertJsonToFile(playerJson, f"{player.playerName}.json")
 
     return_fields = {ReturnField.File: playerJsonFile}
     return return_fields

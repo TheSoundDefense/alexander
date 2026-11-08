@@ -1,19 +1,16 @@
-from pathlib import Path
-from interactions import Embed
 import json
 
-from utils.locks import GetFileLock
-from coreclasses.Player import BasePlayer, CurrentPlayer
+from interactions import Attachment, Embed
+
+from coreclasses.GameState import GameState
+from coreclasses.Player import BasePlayer, BasePlayerCache, CurrentPlayer
 from coreclasses.Pokemon import SpeciesMap
-from utils.registry import PlayerRegistry
-# from Item import Item, ItemCatalog, ItemType
-# from Tile import tile_valid
-# from locations import location_names
-from utils.message_utils import error_embed
-from utils.autocomplete import autocomplete_filter
 from enums.messages import CardType, ReturnField
 from enums.pokemon import PkmnRegStatus
-from coreclasses.GameState import GameState
+from utils.files import convertJsonToFile, getPlayerFilePath, getTextAttachment
+from utils.locks import GetFileLock
+from utils.message_utils import error_embed
+from utils.registry import PlayerRegistry
 
 
 def game_end_check():

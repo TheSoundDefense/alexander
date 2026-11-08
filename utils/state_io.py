@@ -7,12 +7,13 @@ from utils.locks import GetFileLock
 
 StateCache = LockableCache[dict]()
 
-def read_state_json(filename: str, default_value = {}) -> dict | list:
+def read_state_json(filename: str, default_value = {}, bypassCache: bool = False) -> dict | list:
     state_path = Path("gamestate") / filename
     # First, look in the cache. If it's there, return a copy.
-    cachedState = StateCache[state_path]
-    if cachedState:
-        return json.loads(json.dumps(cachedState))
+    if not bypassCache:
+        cachedState = StateCache[state_path]
+        if cachedState:
+            return json.loads(json.dumps(cachedState))
     # If it's not found in the cache, read from file.
     with GetFileLock(state_path):
         if not os.path.isdir(Path("gamestate")):
@@ -23,13 +24,15 @@ def read_state_json(filename: str, default_value = {}) -> dict | list:
         with open(state_path, "r", encoding="utf-8") as f:
             state_json = json.load(f)
     # Insert it into the cache, then return a copy.
-    StateCache[state_path] = state_json
+    if not bypassCache:
+        StateCache[state_path] = state_json
     return json.loads(json.dumps(state_json))
 
-def write_state_json(filename: str, jsonObj: dict | list):
+def write_state_json(filename: str, jsonObj: dict | list, bypassCache: bool = False):
     state_path = Path("gamestate") / filename
-    # Store both in the cache and in the file.
-    StateCache[state_path] = jsonObj
+    if not bypassCache:
+        # Store both in the cache and in the file.
+        StateCache[state_path] = jsonObj
     with GetFileLock(state_path):
         if not os.path.isdir(Path("gamestate")):
             os.mkdir(Path("gamestate"))
