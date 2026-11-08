@@ -83,7 +83,7 @@ def turn_in_task_checks(userid: str, task: Task, taskCompletion: TaskCompletion,
         return False, "You've already completed this task! You can't turn it in again!"
 
     # Figure out anything that needs to be removed
-    toRemove = None
+    toRemove = []
     if task.taskType in [TaskType.Catch, TaskType.SpeciesCatch]:
         toRemove = [currentPlayer.getPokemon(pokemon) for pokemon in pokemonList]
     elif task.taskType == TaskType.Craft:
