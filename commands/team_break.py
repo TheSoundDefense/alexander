@@ -430,7 +430,7 @@ def ultra_expedition_confirmed(userid: str, challengeCoords: str):
     formattedAdminEmbed = PlayerMessage(playerEmbeds=[adminembed])
 
     return_fields = {ReturnField.Embeds: resembed,
-                     ReturnField.Announcement: [formattedAdminEmbed]}
+                     ReturnField.BreakAdminMessages: [formattedAdminEmbed]}
     return return_fields
 
 
