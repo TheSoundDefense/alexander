@@ -1,5 +1,6 @@
 from interactions import Embed
 from itertools import permutations
+from uuid import uuid1
 
 from coreclasses.Action import TaskAction
 from coreclasses.GameState import GameState
@@ -17,8 +18,12 @@ from info.world import MovementCostMap
 from utils.action_guards import execute_single_player_checks, ActionGuard
 from utils.compare import matchFound
 from utils.confirmation import createConfirmationMessage
+from utils.locks import GetStateLock
 from utils.message_utils import error_embed, ReturnField, PlayerMessage, format_list_with_and, unreachable_code_embed, \
     clean_and_split
+from utils.state_io import read_state_json, write_state_json
+
+CONF_BUTTON_FILE = "conf_button_data.json"
 
 def getSubstitutionCost(task: Task) -> int:
     if task.difficulty == TaskDifficulty.Basic:
@@ -171,25 +176,36 @@ def turn_in_task_backend(userid: str, taskId: str, pokemon1: str = None, pokemon
         return turn_in_task_finalize(userid, task, taskCompletion, pokemonList)
 
     # At this point, we know the task is substitutable. Send a
-    # confirmation message.
+    # confirmation message. This requires us to store the Pokemon
+    # list temporarily to file, because it will be too large for a
+    # button ID.
+    saveId = str(uuid1()).replace("-","_")
+    with GetStateLock(CONF_BUTTON_FILE):
+        confButtonData = read_state_json(CONF_BUTTON_FILE, {})
+        confButtonData[saveId] = pokemonList
+        write_state_json(CONF_BUTTON_FILE, confButtonData)
+
     subCost = getSubstitutionCost(task)
     normalizedTaskId = taskId.replace(" ","_")
-    pokeList = [pokemon.replace("-","_") if pokemon else "NONE" for pokemon in [pokemon1, pokemon2, pokemon3, pokemon4, pokemon5, pokemon6, pokemon7]]
     confText = (f"Task {taskId} can be completed, but only if you choose "
                 f"to pay {subCost} LP as a substitution for performing "
                 "part of the task. Would you like to proceed?")
     confMessage = createConfirmationMessage("tasksubconfirmation",
                                             confText,
                                             normalizedTaskId,
-                                            *pokeList)
+                                            saveId)
     return confMessage
 
-def turn_in_task_confirmed(userid: str, taskId: str, pokemon1: str = None, pokemon2: str = None, pokemon3: str = None,
-                           pokemon4: str = None, pokemon5: str = None, pokemon6: str = None, pokemon7: str = None):
+def turn_in_task_confirmed(userid: str, taskId: str, saveId: str):
     currentPlayer = CurrentPlayer.load(userid)
     task = Task.load(taskId)
     taskCompletion = task.checkCompletion(currentPlayer)
-    pokemonList = [pokemon for pokemon in [pokemon1, pokemon2, pokemon3, pokemon4, pokemon5, pokemon6, pokemon7] if pokemon]
+
+    with GetStateLock(CONF_BUTTON_FILE):
+        confButtonData = read_state_json(CONF_BUTTON_FILE, {})
+        pokemonList = confButtonData[saveId]
+        del confButtonData[saveId]
+        write_state_json(CONF_BUTTON_FILE, confButtonData)
 
     ok, err = turn_in_task_checks(userid, task, taskCompletion, pokemonList)
     if not ok:

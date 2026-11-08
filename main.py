@@ -2476,28 +2476,13 @@ async def turn_in_task(ctx: SlashContext, task: str, pokemon1: str = None, pokem
 
 
 @confirmation_message_callback("tasksubconfirmation")
-async def turn_in_task_callback(ctx: ComponentContext, task: str, pokemon1: str, pokemon2: str, pokemon3: str,
-                                pokemon4: str, pokemon5: str, pokemon6: str, pokemon7: str):
+async def turn_in_task_callback(ctx: ComponentContext, task: str, saveId: str):
     await ctx.defer(ephemeral=True)
 
     taskId = task.replace("_"," ")
-    pokemon1 = None if pokemon1 == "NONE" else pokemon1.replace("_","-")
-    pokemon2 = None if pokemon2 == "NONE" else pokemon2.replace("_","-")
-    pokemon3 = None if pokemon3 == "NONE" else pokemon3.replace("_","-")
-    pokemon4 = None if pokemon4 == "NONE" else pokemon4.replace("_","-")
-    pokemon5 = None if pokemon5 == "NONE" else pokemon5.replace("_","-")
-    pokemon6 = None if pokemon6 == "NONE" else pokemon6.replace("_","-")
-    pokemon7 = None if pokemon7 == "NONE" else pokemon7.replace("_","-")
-
     return_fields = turn_in_task_confirmed(userid=str(ctx.author_id),
                                            taskId=taskId,
-                                           pokemon1=pokemon1,
-                                           pokemon2=pokemon2,
-                                           pokemon3=pokemon3,
-                                           pokemon4=pokemon4,
-                                           pokemon5=pokemon5,
-                                           pokemon6=pokemon6,
-                                           pokemon7=pokemon7)
+                                           saveId=saveId)
 
     await process_return_fields(ctx, return_fields)
 
