@@ -1,7 +1,7 @@
 import string
 
 from interactions import Embed
-from coreclasses.Action import ChooseAcePokemonAction
+from coreclasses.Action import ChooseAcePokemonAction, PkmnRegStatus
 from coreclasses.GameState import GameState
 from coreclasses.Player import BasePlayer, CurrentPlayer, PokemonNotFoundException
 from enums.messages import ReturnField, CardType
@@ -65,3 +65,22 @@ def choose_ace(userid: string, pokemonid: str):
     return_fields = {ReturnField.Embeds: resembed}
 
     return return_fields    
+
+def eligible_ace_pokemon_autocomplete(userid: str, aceEligible: bool = False, pendingFromBox: bool = False):
+    player = CurrentPlayer.load(userid)
+    eligibleAcePokemon = []
+    team = player.team
+    if pendingFromBox:
+        team += player.pendingFromBox
+    for Pkmn in team:
+        if aceEligible and Pkmn.registration != PkmnRegStatus.Battle:
+            continue
+        if Pkmn.ace or Pkmn.starter:
+            continue
+        nickname = Pkmn.name if Pkmn.name else "no nickname"
+        species_name = Pkmn.speciesName
+        autocomplete_name = f"{species_name} ({nickname})"
+        eligibleAcePokemon.append({'name': autocomplete_name,
+                                   'value': Pkmn.id,
+                                   'match_words': [species_name] + nickname.split()})
+    return eligibleAcePokemon
