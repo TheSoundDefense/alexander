@@ -61,7 +61,7 @@ from commands.use_item import consumables4autocomplete, tms4autocomplete, use_co
 from commands.voucher import voucher_backend, vouchers4autocomplete, voucher_rewards4autocomplete
 from commands.wallet import wallet_display
 from commands.choose_second_specialization import choose_second_specialization
-from commands.choose_ace import choose_ace
+from commands.choose_ace import choose_ace, eligible_ace_pokemon_autocomplete
 from coreclasses.Tile import WorldMap
 from data_private import (gm_userid, cogm_userids, private_bot_token, leader_alerts_channel, leader_userids_dict,
                           gm_alerts_channel, announcements_channel, lab_assistant_alerts_channel, players_role,
@@ -410,7 +410,7 @@ async def second_specialization(ctx: SlashContext, second_type: str):
 # -------------------------------------------------------------------------------------------------------------------- #
 "choose_ace_pokemon"
 
-@dtd.subcommand(sub_cmd_name="choose_ace_pokemon",
+@team.subcommand(sub_cmd_name="choose_ace_pokemon",
                 sub_cmd_description="Choose a pokémon to be your ace pokémon!")
 @slash_option(name="pokemon", description="Which pokémon will be your ace?",
               opt_type=OptionType.STRING, required=True)
@@ -3172,7 +3172,6 @@ def autocomplete_profession2_rewards(ctx: AutocompleteContext):
 
 @autocomplete_field(nickname, "pokemon")
 @autocomplete_field(sprite_override, "pokemon")
-@autocomplete_field(choose_ace_pokemon, "pokemon")
 @autocomplete_handler()
 def autocomplete_party(ctx: AutocompleteContext):
     """Fetch a list of all pokemon in the player's party as it was at the start of the turn"""
@@ -3189,6 +3188,15 @@ def autocomplete_current_pokemon_plus_pending(ctx: AutocompleteContext):
     party = currentparty4autocomplete(str(ctx.author_id), pendingFromBox=True)
 
     return party
+
+@autocomplete_field(choose_ace_pokemon, "pokemon")
+@autocomplete_handler()
+def autocomplete_eligible_ace_pokemon(ctx: AutocompleteContext):
+    """Fetch a list of all Pokemon in the player's party that are eligible to be chosen as an Ace Pokemon."""
+
+    eligibleAces = eligible_ace_pokemon_autocomplete(str(ctx.author_id), pendingFromBox=True)
+
+    return eligibleAces
 
 @autocomplete_field(use_tm_command, "pokemon")
 @autocomplete_field(heart_scale_command, "pokemon")
@@ -3591,7 +3599,7 @@ def autocomplete_archaeologist_exchange_inventory(ctx: AutocompleteContext):
 @autocomplete_field(ace_battleware, "item")
 @autocomplete_handler()
 def autocomplete_ace_battleware_inventory(ctx: AutocompleteContext):
-    """Fetch a list of all the items one can buy from the Angler Store."""
+    """Fetch a list of all the items one can buy from the Ace Battleware."""
 
     items = shopInventory4autocomplete(shop=Shop.Ace, userid=str(ctx.author_id))
 
