@@ -409,7 +409,7 @@ async def second_specialization(ctx: SlashContext, second_type: str):
 # -------------------------------------------------------------------------------------------------------------------- #
 "choose_ace_pokemon"
 
-@dtd.subcommand(sub_cmd_name="choose_ace_pokemon",
+@team.subcommand(sub_cmd_name="choose_ace_pokemon",
                 sub_cmd_description="Choose a pokémon to be your ace pokémon!")
 @slash_option(name="pokemon", description="Which pokémon will be your ace?",
               opt_type=OptionType.STRING, required=True)

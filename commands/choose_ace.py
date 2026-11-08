@@ -66,12 +66,11 @@ def choose_ace(userid: string, pokemonid: str):
 
     return return_fields    
 
-def eligible_ace_pokemon_autocomplete(userid: str, aceEligible: bool = False, pendingFromBox: bool = False):
+def eligible_ace_pokemon_autocomplete(userid: str, aceEligible: bool = True, pendingFromBox: bool = False):
     player = CurrentPlayer.load(userid)
     eligibleAcePokemon = []
     team = player.team
-    if pendingFromBox:
-        team += player.pendingFromBox
+    team += player.pendingFromBox
     for Pkmn in team:
         if aceEligible and Pkmn.registration != PkmnRegStatus.Battle:
             continue
