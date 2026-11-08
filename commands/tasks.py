@@ -114,15 +114,18 @@ def turn_in_task_checks(userid: str, task: Task, taskCompletion: TaskCompletion,
             # If it's enforced that it has to be one pokemon of each type requested, enforce that
             if task.oneOfEachType:
                 oneOfEachTypeSatisfied = False
+                oneOfEachWithSubSatisfied = False
                 for typesPerm in permutations(task.types):
                     matches = 0
                     for i, type in enumerate(typesPerm):
-                        if type in toRemove[i].types:
+                        if i < len(toRemove) and type in toRemove[i].types:
                             matches += 1
                     if matches == len(task.types):
                         oneOfEachTypeSatisfied = True
                         break
-                if not oneOfEachTypeSatisfied:
+                    elif matches + 1 == len(task.types):
+                        oneOfEachWithSubSatisfied = True
+                if not oneOfEachTypeSatisfied and not oneOfEachWithSubSatisfied:
                     return False, (f"Please make sure to bring one Pokemon of each of the following types: "
                                    f"{format_list_with_and(task.types)}.\n"
                                    f"If you think you are seeing this message in "
