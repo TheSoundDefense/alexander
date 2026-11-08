@@ -366,7 +366,7 @@ def ultra_expedition_checks(userid):
         return False, "You look around for any oddities...\nEverything's normal here."
 
     # Make sure the player has one movement left
-    if currentPlayer.movement < 1:
+    if currentPlayer.totalMovement < 1:
         return False, "You don't have enough movement. Jumping into the Ultra Wormhole requires one movement."
 
     return True, ""

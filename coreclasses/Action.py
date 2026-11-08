@@ -4158,7 +4158,7 @@ class UltraExpeditionAction(PlayerAction):
             return f"Entered the Ultra Jungle..."
 
     def updatePlayer(self, player):
-        player.movement -= 1
+        player.useAnyMovement(1)
         if self.result != ResultReport.Unreported:
             # Give the player packs to open and money
             player.currency[Currency.LeaguePoints] += 250
