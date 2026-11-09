@@ -35,7 +35,7 @@ badge3_reward_pkmn = {
     EnergyType.Ice: ['snom', 'sandshrew-alola', 'lapras'],
     EnergyType.Dragon: ['applin', 'skrelp', 'drampa'],
     EnergyType.Dark: ['stunky', 'carvanha', 'nickit'],
-    EnergyType.Fairy: ['snubbul', 'mawile', 'spritzee']
+    EnergyType.Fairy: ['snubbull', 'mawile', 'spritzee']
 }
 
 
