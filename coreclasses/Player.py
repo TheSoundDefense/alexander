@@ -114,7 +114,8 @@ class BasePlayer:
                  uniqueShopBuys: dict[Shop, list[str]] = None,
                  limitedShopBuys: dict[Shop, dict[str, int]] = None,
                  turnedInStarter: bool = False,
-                 previouslyDeclaredAce: int = 0):
+                 previouslyDeclaredAce: int = 0,
+                 execPerkUsed: bool = False):
         if currency is None:
             currency = {
                 Currency.LeaguePoints: 0,
@@ -227,6 +228,7 @@ class BasePlayer:
         self.limitedShopBuys = limitedShopBuys
         self.turnedInStarter = turnedInStarter
         self.previouslyDeclaredAce = previouslyDeclaredAce
+        self.execPerkUsed = execPerkUsed
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):
@@ -1205,6 +1207,8 @@ class BasePlayer:
             jsonObj["turnedInStarter"] = self.turnedInStarter
         if self.previouslyDeclaredAce:
             jsonObj["previouslyDeclaredAce"] = self.previouslyDeclaredAce
+        if self.execPerkUsed:
+            jsonObj["execPerkUsed"] = self.execPerkUsed
         return jsonObj
         
     @classmethod
@@ -1384,6 +1388,7 @@ class BasePlayer:
         turnedInStarter = jsonObj.get('turnedInStarter', False)
         #if 'previouslyDeclaredAce' in jsonObj:
         previouslyDeclaredAce = jsonObj.get("previouslyDeclaredAce", 0)
+        execPerkUsed = jsonObj.get("execPerkUsed", False)
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
@@ -1447,7 +1452,8 @@ class BasePlayer:
                    uniqueShopBuys=uniqueShopBuys,
                    limitedShopBuys=limitedShopBuys,
                    turnedInStarter=turnedInStarter,
-                   previouslyDeclaredAce=previouslyDeclaredAce)
+                   previouslyDeclaredAce=previouslyDeclaredAce,
+                   execPerkUsed=execPerkUsed)
 
 
 class CurrentPlayer(BasePlayer):

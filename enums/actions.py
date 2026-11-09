@@ -46,3 +46,4 @@ class ActionType(StrEnum):
     ExcavateTrade = "Excavate Trade"
     Restore = "Restore"
     UltraExpedition = "Ultra Expedition"
+    ExecutivePerk = "Executive Perk"

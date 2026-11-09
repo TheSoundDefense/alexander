@@ -1,7 +1,7 @@
 from interactions import Embed
 
 from coreclasses.Action import OpenPackAction, PromotionDuelAction, RefundGimmickAction, SellCardAction, \
-    UltraExpeditionAction
+    UltraExpeditionAction, ExecutivePerkAction
 from coreclasses.GameState import GameState
 from coreclasses.Item import Item
 from coreclasses.Player import BasePlayer, CurrentPlayer
@@ -114,6 +114,69 @@ def open_pack_backend(userid: str, draft_code: str, quantity: int = 1):
                      color=CardType.Explorer)
 
     return_fields = {ReturnField.Embeds: resembed}
+
+    return return_fields
+
+
+def executive_perk_backend(userid: str, draft_code: str):
+    player = BasePlayer.load(userid)
+    currentPlayer = CurrentPlayer.load(userid)
+    gamestate = GameState.load()
+
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
+    if not ok:
+        return error_embed(err)
+
+    # Make sure they haven't already used this perk
+    if currentPlayer.execPerkUsed:
+        return error_embed("You've already used your Break Executive perk.")
+
+    # Parse the cards
+    cards = itemizeCards(draft_code, pack=False)
+    if isinstance(cards, dict):  # If it's an error embed
+        return cards
+
+    # Make the cards untradeable
+    for card in cards:
+        card.untradeableQuantity = card.quantity
+
+    # Make sure there's only one copy of each card
+    for card in cards:
+        if card.quantity != 1:
+            return error_embed("You must select exactly one copy of every card.")
+
+    # Make sure they've got the right number of cards (6)
+    if len(cards) != 6:
+        return error_embed(f"You selected {len(cards)} cards. You must select exactly 6.")
+
+    # Create and queue the action
+    action = ExecutivePerkAction(cards=cards, turn=gamestate.turn)
+    player.queueAction(action)
+    player.save()
+
+    cardsList_string = '\n'.join(card.card for card in cards)
+    # Create an embed to show the user
+    resembed = Embed(title=f"Here are your supplies, {breakTitle[player.teamBreakLevel]} {player.playerName}",
+                     description= (f"As a privilege of your rank, you have been allowed to requisition "
+                                   f"supplies from Team Break's ~~closet~~ armory.\n"
+                                   f"You took the following:\n\n"
+                                   f"{cardsList_string}\n\n"
+                                   f"Your selection is being reviewed; if you took anything too valuable, you "
+                                   f"may be asked to return it."),
+                     color=CardType.Explorer)
+
+    # Create an embed to report to the Break Admins what cards were gotten
+    admembed = Embed(title=f"{breakTitle[player.teamBreakLevel]} {player.playerName} has used their Executive perk",
+                     description= (f"As a privilege of their rank, {player.discordName} has been allowed "
+                                   f"to requisition supplies from Team Break's ~~closet~~ armory.\n"
+                                   f"They took the following:\n\n"
+                                   f"{cardsList_string}"),
+                     color=CardType.Explorer)
+    formattedAdminMessage = PlayerMessage(playerEmbeds=[admembed])
+
+    return_fields = {ReturnField.Embeds: resembed,
+                     ReturnField.BreakAdminMessages: [formattedAdminMessage]}
 
     return return_fields
 

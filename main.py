@@ -49,7 +49,7 @@ from commands.team_break import (open_pack_backend, promotion_duel_backend, comp
                                  view_card_backend, breakchallengers4autocomplete, ownedCards4autocomplete,
                                  refund_gimmick_cards_backend, sell_card_backend, ultra_expedition_backend,
                                  ultra_expedition_confirmed, complete_ultra_expedition_backend,
-                                 ultraExpeditions4autocomplete)
+                                 ultraExpeditions4autocomplete, executive_perk_backend)
 from commands.trade import (trade_item_backend, trade_item_confirmed, trade_money_backend, trade_money_confirmed, trade_pokemon_backend,
                             trade_pokemon_confirmed, receive_pokemon_backend, receive_pokemon_confirmed, receive_pokemon_rejected,
                             tradeableitems4autocomplete, trade_card_backend, trade_card_confirmed, tradeablecards4autocomplete,
@@ -2094,7 +2094,7 @@ async def evolve_cancel_callback(ctx: ComponentContext):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
-"""open pack"""
+"""open_pack"""
 
 
 @dtd.subcommand(sub_cmd_name="open_pack",
@@ -2108,6 +2108,23 @@ async def open_pack(ctx: SlashContext, draft_code: str, quantity: int = 1):
     await ctx.defer(ephemeral=True)
 
     return_fields = open_pack_backend(userid=str(ctx.author_id), draft_code=draft_code, quantity=quantity)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""executive_perk"""
+
+
+@dtd.subcommand(sub_cmd_name="executive_perk",
+                sub_cmd_description="Open a pack of pokemon cards for your Team Break shenanigans")
+@slash_option(name="code", description="Please paste in the 'Text' export output from View Draft -> Export Deck",
+              opt_type=OptionType.STRING, required=True)
+@command_handler
+async def executive_perk(ctx: SlashContext, code: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = executive_perk_backend(userid=str(ctx.author_id), draft_code=code)
 
     await process_return_fields(ctx, return_fields)
 
