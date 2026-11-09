@@ -3065,7 +3065,7 @@ class RedeemVoucherAction(PlayerAction):
 
     @property
     def displayString(self) -> str:
-        return f"Redeemed a {VoucherType(self.voucher).name} Voucher"
+        return f"Redeemed a {ItemCatalog[self.voucher.name].displayName}"
 
     def updatePlayer(self, player):
         for item in self.voucher.reward:
