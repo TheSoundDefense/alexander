@@ -49,8 +49,7 @@ def pokemonCanEvolve(pkmn: Pokemon, evo: EvolutionData, player: CurrentPlayer):
         if pkmn.turnsInParty < turnsRequired:
             return False
     elif evo.evolution_type == EvolutionMethod.IvanEvent:
-        # TODO: figure this out later.
-        return False
+        return pkmn.ivanEventComplete
     elif evo.evolution_type == EvolutionMethod.OpenSlot:
         # Shedinja doesn't directly evolve from anything.
         return False
