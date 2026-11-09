@@ -340,6 +340,7 @@ class Pokemon:
                  ace: bool = False,
                  ball: str = "",
                  tmsUsed: int = 0,
+                 ivanEventComplete: bool = False,
                  addedRideTypes: list[RideType] = None):
         self.name = name
         self.id = id
@@ -357,6 +358,7 @@ class Pokemon:
         self.ace = ace
         self.ball = ball
         self.tmsUsed = tmsUsed
+        self.ivanEventComplete = ivanEventComplete
         self.addedRideTypes = addedRideTypes if addedRideTypes else []
 
     def __hash__(self):
@@ -576,6 +578,8 @@ class Pokemon:
             jsonObj["ball"] = self.ball
         if self.tmsUsed:
             jsonObj["tmsUsed"] = self.tmsUsed
+        if self.ivanEventComplete:
+            jsonObj["ivanEventComplete"] = self.ivanEventComplete
         if self.addedRideTypes:
             jsonObj["addedRideTypes"] = [r.value for r in self.addedRideTypes]
         return jsonObj
@@ -608,6 +612,7 @@ class Pokemon:
             if "ball" in jsonObj:
                 ball = jsonObj["ball"]
             tmsUsed = jsonObj.get("tmsUsed", 0)
+            ivanEventComplete = jsonObj.get("ivanEventComplete", False)
             addedRideTypes = []
             if "addedRideTypes" in jsonObj:
                 addedRideTypes = [RideType(r) for r in jsonObj["addedRideTypes"]]
@@ -627,6 +632,7 @@ class Pokemon:
                        ace=ace,
                        ball=ball,
                        tmsUsed=tmsUsed,
+                       ivanEventComplete=ivanEventComplete,
                        addedRideTypes=addedRideTypes)
 
     @classmethod
