@@ -375,7 +375,7 @@ def lab_journal_backend(userid: str) -> dict:
     resembed = Embed(title="Lab Journal",
                      description=f"# Complete:\n"
                                  f"{'\n'.join(complete)}\n\n"
-                                 f"# Substituteable:\n"
+                                 f"# Substitutable:\n"
                                  f"{'\n'.join(substitutable)}\n\n"
                                  f"# Incomplete:\n"
                                  f"{'\n'.join(incomplete)}\n\n"
