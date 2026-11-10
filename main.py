@@ -44,7 +44,7 @@ from commands.survey import (fishing_backend, fishing_confirmed, fishingtiles4au
 from commands.tasks import (turn_in_task_backend, create_survey_search_task_backend, create_catch_task_backend,
                             create_craft_task_backend, availableTasks4autocomplete, allOwnedPokemon4autocomplete,
                             allItems4autocomplete, allTiles4autocomplete, allTerrains4autocomplete,
-                            create_speciesCatch_task_backend, turn_in_task_confirmed)
+                            create_speciesCatch_task_backend, turn_in_task_confirmed, lab_journal_backend)
 from commands.team_break import (open_pack_backend, promotion_duel_backend, complete_promotion_duel_backend,
                                  view_card_backend, breakchallengers4autocomplete, ownedCards4autocomplete,
                                  refund_gimmick_cards_backend, sell_card_backend, ultra_expedition_backend,
@@ -2803,6 +2803,21 @@ async def create_craft_task(ctx: SlashContext, task_id: str, turn_available: int
                                               item4_quantity=item4_quantity,
                                               item5=item5,
                                               item5_quantity=item5_quantity)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""lab_journal"""
+
+
+@dtd.subcommand(sub_cmd_name="lab_journal",
+                sub_cmd_description="Check on the completion status of your lab assistant tasks")
+@command_handler
+async def lab_journal(ctx: SlashContext):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = lab_journal_backend(userid=str(ctx.author_id))
 
     await process_return_fields(ctx, return_fields)
 

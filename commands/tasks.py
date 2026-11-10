@@ -341,33 +341,49 @@ def turn_in_task_finalize(userid: str, task: Task, taskCompletion: TaskCompletio
     return return_fields
 
 
-def task_status_backend(userid: str) -> dict:
+def lab_journal_backend(userid: str) -> dict:
     currentPlayer = CurrentPlayer.load(userid)
     tasks = ActiveTasks.load().tasks
     completedTasks = (currentPlayer.basicTasksCompleted
                       + currentPlayer.intermediateTasksCompleted
                       + currentPlayer.advancedTasksCompleted)
+
+    # Make bins for each kind of task status
     turnedIn = []
     complete = []
     substitutable = []
     incomplete = []
+
+    # Format the tasks and distribute them among the bins
     for task in tasks:
         if task.taskId in completedTasks:
             status_str = f"Task **{task.taskId}**: TURNED IN"
             turnedIn.append(status_str)
-        elif task.checkCompletion(currentPlayer):
+        else:
+            completion = task.checkCompletion(currentPlayer)
+            if completion == TaskCompletion.Complete:
+                status_str = f"Task **{task.taskId}**: READY FOR TURN-IN"
+                complete.append(status_str)
+            elif completion == TaskCompletion.Substitutable:
+                status_str = f"Task **{task.taskId}**: READY FOR TURN-IN WITH SUBSTITUTION"
+                substitutable.append(status_str)
+            elif completion == TaskCompletion.Incomplete:
+                status_str = f"Task **{task.taskId}**: INCOMPLETE"
+                incomplete.append(status_str)
 
+    # Format the embed
+    resembed = Embed(title="Lab Journal",
+                     description=f"# Complete:\n"
+                                 f"{'\n'.join(complete)}\n\n"
+                                 f"# Substituteable:\n"
+                                 f"{'\n'.join(substitutable)}\n\n"
+                                 f"# Incomplete:\n"
+                                 f"{'\n'.join(incomplete)}\n\n"
+                                 f"# Turned In:\n"
+                                 f"{'\n'.join(turnedIn)}\n\n",
+                     color=CardType.Explorer)
 
-    # Get the json
-    if type == JsonType.ActionHistory:
-        playerJson = player.readActionHistory(raw=True)
-    else:
-        playerJson = player.toJson()
-
-    # Format the json as a file and send it
-    playerJsonFile = convertJsonToFile(playerJson, f"{player.playerName}.json")
-
-    return_fields = {ReturnField.File: playerJsonFile}
+    return_fields = {ReturnField.Embeds: resembed}
     return return_fields
 
 
