@@ -326,7 +326,23 @@ def endturn_confirmed():
                            "Your friend from across the seas,\n\n"
                            "Cynthia, Champion of Sinnoh.")
         elif gamestate.turn == 14:
-            description = "FOSSILS (AND EVENTS) OVER"
+            description = ("**Turn 14 Announcement**\n\n"
+                           "Good morning.\n\n"
+                           "Cynthia has asked me to pass on our appreciation for all the work you've done for us "
+                           "here in Laurum. Furthering our knowledge about the history of the world is one of the "
+                           "most important things we can do to understand the direction the world is headed in; "
+                           "those who forget the lessons of the past are doomed to repeat them in future.\n\n"
+                           "Though the history of your people may seem to have little bearing to the history of "
+                           "our people in Sinnoh, it is only through the conscious effort to learn more about each "
+                           "other that we all can come to tie ourselves closer to one another.\n\n"
+                           "Please know that you have my personal appreciation for all the work you have done as well. "
+                           "Though you may not have seen it overall, I have seen all the care you all put in for the "
+                           "world and all the creatures in it.\n\n"
+                           "I appreciate all the time you have spent helping us with our efforts, and I hope you "
+                           "continue to work to understand each other's perspective better.\n\n"
+                           "Sincerely,\n"
+                           "Dawn,\n"
+                           "Apprentice Champion of Sinnoh.")
 
 
         eventEmbed = Embed(title="NOTICE",
