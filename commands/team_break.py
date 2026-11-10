@@ -173,7 +173,8 @@ def executive_perk_backend(userid: str, draft_code: str):
                                    f"They took the following:\n\n"
                                    f"{cardsList_string}"),
                      color=CardType.Explorer)
-    formattedAdminMessage = PlayerMessage(playerEmbeds=[admembed])
+    card_urls = '\n'.join(card.cardInfoURL for card in cards)
+    formattedAdminMessage = PlayerMessage(playerMessage=card_urls, playerEmbeds=[admembed])
 
     return_fields = {ReturnField.Embeds: resembed,
                      ReturnField.BreakAdminMessages: [formattedAdminMessage]}

@@ -53,7 +53,8 @@ def battle_backend(battleType: BattleType, senderId: str, opponentId: str = None
 
     checks = [ActionGuard.MidAction(),
               ActionGuard.AppliesAction]
-    if (battleType == BattleType.Rated and not sender.freeRatedBattleAvailable) or battleType == BattleType.Duel:
+    if ((battleType == BattleType.Rated and not sender.freeRatedBattleAvailable)
+            or (battleType == BattleType.Duel and not CurrentPlayer.load(senderId).duelRefundableNow)):
         checks += [ActionGuard.ProfessionActionsRemaining,
                    ActionGuard.ActionsRemaining]
     ok, err = execute_single_player_checks(senderId, checks)
@@ -158,8 +159,7 @@ def battle_backend(battleType: BattleType, senderId: str, opponentId: str = None
                 participants=[senderId, opponentId, allyId, opponent2Id], turn=gameState.turn, battleId=battle.battleId,
                 opponent_name=ally.playerName, ally_name=opponent.playerName, opponent2_name=sender.playerName)
         elif battleType == BattleType.Duel:
-            free = False
-            # TODO: code in admin benefits (free duels at break level 7)
+            free = True if CurrentPlayer.load(senderId).duelRefundableNow else False
             senderAction = DuelAction(opponent_id=opponentId, opponent_name=opponent.playerName,
                                       turn=gameState.turn, free=free, battleId=battle.battleId)
             opponentAction = DuelReceiveAction(opponent_id=senderId, opponent_name=sender.playerName,

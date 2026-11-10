@@ -157,7 +157,7 @@ plushie_dict = {
             'achievement': "Every pokemon on both teams used a move"},
         'plushie3': {
             'plushie': Plushie.Popplio,
-            'achievement': "Inflicted a status on a gym pokemon (not paralysis)"}
+            'achievement': "Survived a boosted move"}
     }
 }
 

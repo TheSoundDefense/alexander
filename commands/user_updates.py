@@ -5,11 +5,12 @@ from interactions import Attachment, Embed
 from coreclasses.GameState import GameState
 from coreclasses.Player import BasePlayer, BasePlayerCache, CurrentPlayer
 from coreclasses.Pokemon import SpeciesMap
+from coreclasses.Tile import Tile
 from enums.messages import CardType, ReturnField
 from enums.pokemon import PkmnRegStatus
 from utils.files import convertJsonToFile, getPlayerFilePath, getTextAttachment
 from utils.locks import GetFileLock
-from utils.message_utils import error_embed
+from utils.message_utils import error_embed, format_list_with_and
 from utils.registry import PlayerRegistry
 
 
@@ -114,13 +115,18 @@ def my_actions_backend(userid):
     if currentPlayer.freeExplores:
         actionsLeft += f"**{currentPlayer.freeExplores}** free full survey or search actions remaining\n"
     if currentPlayer.freeSearchAvailable:
-        actionsLeft += f"**1** free search action remaining\n"
+        actionsLeft += "**1** free search action remaining\n"
     if currentPlayer.freeRatedBattleAvailable:
-        actionsLeft += f"**1** free rated battle action remaining\n"
+        actionsLeft += "**1** free rated battle action remaining\n"
     if player.freeBugActionAvailable:
-        actionsLeft += f"**1** free bug catching action remaining\n"
+        actionsLeft += "**1** free bug catching action remaining\n"
     if player.freeFossilActionAvailable:
-        actionsLeft += f"**1** free excavation action remaining\n"
+        actionsLeft += "**1** free excavation action remaining\n"
+    if currentPlayer.duelRefundsRemaining:
+        refunds_string = f"{currentPlayer.duelRefundsRemaining} duels refundable"
+        if currentPlayer.citiesDueled:
+            refunds_string += f" (dueled in {format_list_with_and([Tile.fromCoords(city).name 
+                                                                   for city in currentPlayer.citiesDueled])})"
     if currentPlayer.ride:
         movement = (f"**{currentPlayer.movement + (1 if currentPlayer.rideBonusAvailable else 0)}**/"
                     f"{currentPlayer.getBaseMovement(gamestate) + 1} movement remaining (adjusted for ride Pokemon)\n")
