@@ -57,10 +57,11 @@ def fishing_checks(userid: str,
                    contest: bool = False,
                    professionalAction: bool = False):
     checks = [
-        ActionGuard.ActionsRemaining,
         ActionGuard.MidAction,
         ActionGuard.AppliesAction
     ]
+    if not freeAction:
+        checks.append(ActionGuard.ActionsRemaining)
     if professionalAction:
         checks.append(ActionGuard.ProfessionActionsRemaining)
     if contest:
