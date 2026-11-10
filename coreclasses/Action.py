@@ -4169,6 +4169,7 @@ class UltraExpeditionAction(PlayerAction):
     def updatePlayer(self, player):
         player.useAnyMovement(1)
         if self.result != ResultReport.Unreported:
+            player.level += 1
             # Give the player packs to open and money
             player.currency[Currency.LeaguePoints] += 250
             player.addItem(Item(name='booster-pack', quantity=2))

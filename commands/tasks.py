@@ -341,6 +341,36 @@ def turn_in_task_finalize(userid: str, task: Task, taskCompletion: TaskCompletio
     return return_fields
 
 
+def task_status_backend(userid: str) -> dict:
+    currentPlayer = CurrentPlayer.load(userid)
+    tasks = ActiveTasks.load().tasks
+    completedTasks = (currentPlayer.basicTasksCompleted
+                      + currentPlayer.intermediateTasksCompleted
+                      + currentPlayer.advancedTasksCompleted)
+    turnedIn = []
+    complete = []
+    substitutable = []
+    incomplete = []
+    for task in tasks:
+        if task.taskId in completedTasks:
+            status_str = f"Task **{task.taskId}**: TURNED IN"
+            turnedIn.append(status_str)
+        elif task.checkCompletion(currentPlayer):
+
+
+    # Get the json
+    if type == JsonType.ActionHistory:
+        playerJson = player.readActionHistory(raw=True)
+    else:
+        playerJson = player.toJson()
+
+    # Format the json as a file and send it
+    playerJsonFile = convertJsonToFile(playerJson, f"{player.playerName}.json")
+
+    return_fields = {ReturnField.File: playerJsonFile}
+    return return_fields
+
+
 def create_survey_search_task_backend(surveySearch: TaskType, taskId: str, turn_available: int,
                                       difficulty: TaskDifficulty, quantity: int, instructions: str = None,
                                       terrain1: str = '', terrain2: str = '', terrain3: str = '',
