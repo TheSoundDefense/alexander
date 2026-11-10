@@ -590,10 +590,13 @@ class DuelAction(PlayerAction):
     def displayString(self) -> str:
         if self.result == ResultReport.Unreported:
             return f"Challenged {self.opponent_name} to a duel"
-        elif self.result == ResultReport.Win:
-            return f"Challenged and beat {self.opponent_name} in a duel"
-        elif self.result == ResultReport.Loss:
-            return f"Challenged and lost to {self.opponent_name} in a duel"
+        if self.result == ResultReport.Win:
+            restring = f"Challenged and beat {self.opponent_name} in a duel"
+        else:
+            restring = f"Challenged and lost to {self.opponent_name} in a duel"
+        if self.free:
+            restring += " (duel refunded)"
+        return restring
 
     def updatePlayer(self, player):
         if self.result != ResultReport.Unreported:
@@ -631,6 +634,10 @@ class DuelAction(PlayerAction):
             for pokemon in player.team:
                 if pokemon.registration == PkmnRegStatus.Battle:
                     pokemon.battles += 1
+
+            # If the duel was refunded, cross it out from the list of cities eligible for future refunds this turn
+            if self.free:
+                player.citiesDueled.append(player.currentTile.getCoordsString())
 
             # Add to studyable battles
             if self.turn in player.studyableTrainers:

@@ -115,7 +115,8 @@ class BasePlayer:
                  limitedShopBuys: dict[Shop, dict[str, int]] = None,
                  turnedInStarter: bool = False,
                  previouslyDeclaredAce: int = 0,
-                 execPerkUsed: bool = False):
+                 execPerkUsed: bool = False,
+                 citiesDueled: list[str] = None):
         if currency is None:
             currency = {
                 Currency.LeaguePoints: 0,
@@ -164,6 +165,8 @@ class BasePlayer:
             uniqueShopBuys = {}
         if limitedShopBuys == None:
             limitedShopBuys = {}
+        if citiesDueled == None:
+            citiesDueled = []
         self.discordId = discordId
         self.discordName = discordName
         self.playerName = playerName
@@ -229,6 +232,7 @@ class BasePlayer:
         self.turnedInStarter = turnedInStarter
         self.previouslyDeclaredAce = previouslyDeclaredAce
         self.execPerkUsed = execPerkUsed
+        self.citiesDueled = citiesDueled
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):
@@ -305,7 +309,25 @@ class BasePlayer:
                 if not any(action.actionType == ActionType.Search and action.duelFree for action in queuedActions):
                     return True
         return False
-    
+
+    @property
+    def duelRefundsRemaining(self) -> int:
+        if self.teamBreakLevel < 7:
+            return 0
+        baseRefunds = 3 if GameState.load().turn >= 18 else 1
+        refundsUsed = len(self.citiesDueled)
+        return baseRefunds - refundsUsed
+
+    @property
+    def duelRefundableNow(self) -> bool:
+        if self.duelRefundsRemaining < 1:
+            return False
+        if self.currentTile.terrain != Terrain.City:
+            return False
+        if self.currentTile.getCoordsString() in self.citiesDueled:
+            return False
+        return True
+
     @property
     def actionsRemaining(self) -> int:
         actionsLeft = self.baseActions
@@ -1033,6 +1055,9 @@ class BasePlayer:
         # Clear the player's unused free craft actions
         updatedPlayer.freeCrafts = 0
 
+        # Clear the player's dueled-in cities
+        updatedPlayer.citiesDueled = []
+
         # Add any start-of-turn free explore actions.
         updatedPlayer.freeExplores = 0
         if updatedPlayer.explorerLevel >= 5:
@@ -1209,6 +1234,8 @@ class BasePlayer:
             jsonObj["previouslyDeclaredAce"] = self.previouslyDeclaredAce
         if self.execPerkUsed:
             jsonObj["execPerkUsed"] = self.execPerkUsed
+        if self.citiesDueled:
+            jsonObj["citiesDueled"] = self.citiesDueled
         return jsonObj
         
     @classmethod
@@ -1389,6 +1416,7 @@ class BasePlayer:
         #if 'previouslyDeclaredAce' in jsonObj:
         previouslyDeclaredAce = jsonObj.get("previouslyDeclaredAce", 0)
         execPerkUsed = jsonObj.get("execPerkUsed", False)
+        citiesDueled = jsonObj.get("citiesDueled", [])
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
@@ -1453,7 +1481,8 @@ class BasePlayer:
                    limitedShopBuys=limitedShopBuys,
                    turnedInStarter=turnedInStarter,
                    previouslyDeclaredAce=previouslyDeclaredAce,
-                   execPerkUsed=execPerkUsed)
+                   execPerkUsed=execPerkUsed,
+                   citiesDueled=citiesDueled)
 
 
 class CurrentPlayer(BasePlayer):

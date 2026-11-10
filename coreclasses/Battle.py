@@ -520,6 +520,10 @@ class Duel(Battle):
             if action.free:
                 money += 100
 
+            refund_string = ''
+            if action.free:
+                refund_string = "\nThis duel didn't cost you a Profession Action!"
+
             if action.result == ResultReport.Win:
                 winloss_string = "Victory in that battle was sweet! But that's not what really matters. "
             elif action.result == ResultReport.Loss:
@@ -533,7 +537,7 @@ class Duel(Battle):
                            f"with a little help from {action.opponent_name}! The tension, the "
                            f"joy -- what a time to be alive.\n"
                            f"And the best part? You came out of it with even *more* friends.\n"
-                           f"{packs_string}{money_string}{level_string}{stipend_string}")
+                           f"{packs_string}{money_string}{level_string}{stipend_string}{refund_string}")
         else:
             money = 125
             packs = 1
