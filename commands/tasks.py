@@ -364,10 +364,10 @@ def lab_journal_backend(userid: str) -> dict:
             if completion == TaskCompletion.Complete:
                 status_str = f"Task **{task.taskId}**: READY FOR TURN-IN"
                 complete.append(status_str)
-            elif completion == TaskCompletion.Substitutable:
+            elif completion == TaskCompletion.Substitutable and currentPlayer.labAssistantLevel >= 6:
                 status_str = f"Task **{task.taskId}**: READY FOR TURN-IN WITH SUBSTITUTION"
                 substitutable.append(status_str)
-            elif completion == TaskCompletion.Incomplete:
+            else:
                 status_str = f"Task **{task.taskId}**: INCOMPLETE"
                 incomplete.append(status_str)
 
