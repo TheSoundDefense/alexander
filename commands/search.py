@@ -205,10 +205,10 @@ def search_confirmed(userid: str, coords: str, freeAction: bool):
         lp = 0
         # If any of the found items are LP, separate them out.
         for foundItem in foundItems:
-            if foundItem.endswith("-lp"):
+            if foundItem and foundItem.endswith("-lp"):
                 foundLp = int(foundItem[:-3])
                 lp += foundLp
-        foundItems = [i for i in foundItems if not i.endswith("-lp")]
+        foundItems = [i for i in foundItems if (not i) or not i.endswith("-lp")]
         action.foundItems = foundItems
         action.lp = lp
         basePlayer.save()
@@ -293,10 +293,10 @@ def search_remove_item(userid: str,
     # If any of the found items are LP, separate them out.
     lp = 0
     for foundItem in finalFoundItems:
-        if foundItem.endswith("-lp"):
+        if foundItem and foundItem.endswith("-lp"):
             foundLp = int(foundItem[:-3])
             lp += foundLp
-    finalFoundItems = [i for i in finalFoundItems if not i.endswith("-lp")]
+    finalFoundItems = [i for i in finalFoundItems if (not i) or not i.endswith("-lp")]
     searchAction.lp = lp
 
     # Set the new item list in the action and resolve it.
