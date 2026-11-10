@@ -341,6 +341,52 @@ def turn_in_task_finalize(userid: str, task: Task, taskCompletion: TaskCompletio
     return return_fields
 
 
+def lab_journal_backend(userid: str) -> dict:
+    currentPlayer = CurrentPlayer.load(userid)
+    tasks = ActiveTasks.load().tasks
+    completedTasks = (currentPlayer.basicTasksCompleted
+                      + currentPlayer.intermediateTasksCompleted
+                      + currentPlayer.advancedTasksCompleted)
+
+    # Make bins for each kind of task status
+    turnedIn = []
+    complete = []
+    substitutable = []
+    incomplete = []
+
+    # Format the tasks and distribute them among the bins
+    for task in tasks:
+        if task.taskId in completedTasks:
+            status_str = f"Task **{task.taskId}**: TURNED IN"
+            turnedIn.append(status_str)
+        else:
+            completion = task.checkCompletion(currentPlayer)
+            if completion == TaskCompletion.Complete:
+                status_str = f"Task **{task.taskId}**: READY FOR TURN-IN"
+                complete.append(status_str)
+            elif completion == TaskCompletion.Substitutable and currentPlayer.labAssistantLevel >= 6:
+                status_str = f"Task **{task.taskId}**: READY FOR TURN-IN WITH SUBSTITUTION"
+                substitutable.append(status_str)
+            else:
+                status_str = f"Task **{task.taskId}**: INCOMPLETE"
+                incomplete.append(status_str)
+
+    # Format the embed
+    resembed = Embed(title="Lab Journal",
+                     description=f"# Complete:\n"
+                                 f"{'\n'.join(complete)}\n\n"
+                                 f"# Substitutable:\n"
+                                 f"{'\n'.join(substitutable)}\n\n"
+                                 f"# Incomplete:\n"
+                                 f"{'\n'.join(incomplete)}\n\n"
+                                 f"# Turned In:\n"
+                                 f"{'\n'.join(turnedIn)}\n\n",
+                     color=CardType.Explorer)
+
+    return_fields = {ReturnField.Embeds: resembed}
+    return return_fields
+
+
 def create_survey_search_task_backend(surveySearch: TaskType, taskId: str, turn_available: int,
                                       difficulty: TaskDifficulty, quantity: int, instructions: str = None,
                                       terrain1: str = '', terrain2: str = '', terrain3: str = '',
