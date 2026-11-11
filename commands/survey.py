@@ -664,8 +664,11 @@ def surveylist_backend(biome: str = "", type: str = ""):
             energyType = EnergyType(type)
             pokemonFound = [p for p in pokemonFound
                             if energyType in SpeciesMap[p].types]
-        pokemonList = [f"{SpeciesMap[p].displayName} (catch rate: {catchRates[terrain][p]})"
-                       for p in pokemonFound]
+        if biome == Terrain.ExcavationSite:
+            pokemonList = [SpeciesMap[p].displayName for p in pokemonFound]
+        else:
+            pokemonList = [f"{SpeciesMap[p].displayName} (catch rate: {catchRates[terrain][p]})"
+                           for p in pokemonFound]
         pokemonStr = "\n".join(pokemonList)
     elif type:
         energyType = EnergyType(type)
@@ -673,8 +676,11 @@ def surveylist_backend(biome: str = "", type: str = ""):
         for pokemon, biomes in gameState.pokedex.items():
             if energyType in SpeciesMap[pokemon].types:
                 biomeStr = ", ".join([b.value for b in biomes])
-                sampleBiome = next(iter(biomes))
-                pokeInfo = f"{SpeciesMap[pokemon].displayName} (found in: {biomeStr}) (catch rate: {catchRates[sampleBiome][pokemon]})"
+                catchRateStr = ""
+                if len(biomes) > 1 or Terrain.ExcavationSite not in biomes:
+                    sampleBiome = next(iter([b for b in biomes if b != Terrain.ExcavationSite]))
+                    catchRateStr = f" (catch rate: {catchRates[sampleBiome][pokemon]})"
+                pokeInfo = f"{SpeciesMap[pokemon].displayName} (found in: {biomeStr}){catchRateStr}"
                 pokemonList.append(pokeInfo)
         pokemonStr = "\n".join(pokemonList)
 
