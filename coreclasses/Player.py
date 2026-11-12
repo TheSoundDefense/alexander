@@ -715,7 +715,7 @@ class BasePlayer:
                 break
         if not itemFound:
             raise InsufficientItemException(f"Player does not have any {item.displayName}.")
-        self.items = [item for item in self.inventory if item.quantity > 0]
+        self.inventory = [item for item in self.inventory if item.quantity > 0]
 
     def generateTrainerCard(self) -> Embed:
         gameState = GameState.load()
@@ -1061,6 +1061,15 @@ class BasePlayer:
         # Update 2-turn consumable item history
         if gamestate.turn - 2 in updatedPlayer.consumedItems.keys():
             del updatedPlayer.consumedItems[gamestate.turn - 2]
+
+        # Convert fragments to heart scales
+        if gamestate.turn == 14:
+            fragmentCount = sum(item.quantity for item in updatedPlayer.inventory if 'fragment' in item.name)
+            updatedPlayer.inventory = [item for item in updatedPlayer.inventory if 'fragment' not in item.name]
+            heartScaleCount = fragmentCount//3
+            if heartScaleCount:
+                heartScaleObj = Item(name='heart-scale', quantity=heartScaleCount)
+                updatedPlayer.addItem(heartScaleObj)
 
         # Add turns to Pokemon on the team
         pkmnList = updatedPlayer.team[:]
