@@ -2495,7 +2495,7 @@ async def turn_in_task(ctx: SlashContext, task: str, pokemon1: str = None, pokem
 
 @confirmation_message_callback("tasksubconfirmation")
 async def turn_in_task_callback(ctx: ComponentContext, task: str, saveId: str):
-    await ctx.defer(ephemeral=True)
+    await ctx.defer(edit_origin=True)
 
     taskId = task.replace("_"," ")
     return_fields = turn_in_task_confirmed(userid=str(ctx.author_id),
