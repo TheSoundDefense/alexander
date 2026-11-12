@@ -656,7 +656,7 @@ class BasePlayer:
         for pkmn in (self.team + self.box + self.pendingFromBox):
             if pkmn.id == pokemonId:
                 return pkmn
-        raise PokemonNotFoundException("No Pokemon with this ID was found "
+        raise PokemonNotFoundException(f"No Pokemon with this ID was found "
                                        f"on the team or in the box: {pokemonId}")
 
     # Retrieves this item from the Player's inventory.
