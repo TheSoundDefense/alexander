@@ -5,7 +5,7 @@ from coreclasses.Action import OpenPackAction, PromotionDuelAction, RefundGimmic
 from coreclasses.GameState import GameState
 from coreclasses.Item import Item
 from coreclasses.Player import BasePlayer, CurrentPlayer
-from coreclasses.Tile import Tile
+from coreclasses.Tile import Tile, WorldMap
 from enums.actions import ActionType
 from enums.battle import ResultReport
 from enums.player import BreakPromotionReq
@@ -564,6 +564,28 @@ def complete_ultra_expedition_backend(userid: str, actionId: str, success: bool)
         return return_fields
 
 
+def move_ultra_beasts_backend(oldCoords: str, newCoords: str) -> dict:
+    gamestate = GameState.load()
+
+    # Make sure the coordinates are valid
+    if not newCoords in WorldMap:
+        return error_embed(f"{newCoords} is not a valid set of coordinates.")
+
+    gamestate.ubLocations.remove(oldCoords)
+    gamestate.ubLocations.append(newCoords)
+    gamestate.save()
+
+    resembed = Embed(title="Ultra Beasts Moved",
+                         description=f"Who can understand the workings of Ultra Wormholes? One way or another, the "
+                                     f"wormhole at {Tile.fromCoords(oldCoords).getDisplayString()} "
+                                     f"has moved to {Tile.fromCoords(newCoords).getDisplayString()}.",
+                         color=CardType.Trainer)
+
+    return_fields = {ReturnField.Embeds: resembed}
+
+    return return_fields
+
+
 def breakchallengers4autocomplete() -> list[dict]:
     registry = PlayerRegistry.load()
     options = []
@@ -636,3 +658,10 @@ def ultraExpeditions4autocomplete() -> list[dict]:
                     "match_words": [value] + clean_and_split(name) + ['processed']
                 })
     return options + processedOptions
+
+def ubLocations4autocomplete() -> list[dict]:
+    options = [{'name': Tile.fromCoords(tile).getDisplayString(),
+                'value': tile,
+                'match_words': clean_and_split(Tile.fromCoords(tile).getDisplayString())}
+               for tile in GameState.load().ubLocations]
+    return options
