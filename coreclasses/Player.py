@@ -634,7 +634,7 @@ class BasePlayer:
     def calculateDiscount(self, item: str, quantity: int) -> tuple[int, bool]:
         discount = 0
         aceDiscountUsed = False
-        if ItemType.AceStarter in ItemCatalog[item].types and self.aceDiscounts > 0:
+        if item in ItemCatalog and ItemType.AceStarter in ItemCatalog[item].types and self.aceDiscounts > 0:
             discount = 50//quantity
             aceDiscountUsed = True
         if item in ['poke-ball', 't1-tm-disc', 't2-tm-disc'] and self.labAssistantLevel >= 7:
