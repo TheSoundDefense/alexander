@@ -1264,6 +1264,14 @@ class ChallengeAction(PlayerAction):
         player.level += 1
         player.addPokemonLevel()
 
+        # Give the player money if they're gym trainer level 7 or higher
+        badgeCount = len(player.badges)
+        if any(action.actionType == ActionType.CompletedChallenge and action.result == ResultReport.Win
+               for action in player.queuedActions):
+            badgeCount += 1
+        if badgeCount >= 6:
+            player.currency[Currency.LeaguePoints] += 750
+
         # Increment the player's challenge count
         player.challengeCount += 1
 

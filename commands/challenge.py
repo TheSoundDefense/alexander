@@ -120,6 +120,7 @@ def challenge_confirmed(userid, challengeCoords: str):
     if badge in currentPlayer.gymHandicap:
         handicap = currentPlayer.gymHandicap[badge]
     challenge_level = len(currentPlayer.badges) + 1
+    superTrainerBonus_string = "\n\nYou got 750 LP!" if currentPlayer.gymTrainerLevel >= 7 else ''
     resembed = Embed(title="The die is cast!",
                      description=f"{badge_info[badge]['leader']} has been notified of your challenge. Make sure to "
                                  f"come to the gym 30 minutes before your appointed battle.\n\nGood luck, challenger."
@@ -129,7 +130,8 @@ def challenge_confirmed(userid, challengeCoords: str):
                                  f"You are allowed to bring {badge_usable_pokemon[challenge_level]} "
                                  f"pokemon to this battle.\n"
                                  f"Please DM or ping {leader_discordNames_dict[badge_info[badge]['leader']]} "
-                                 f"to schedule your battle if you haven't already.",
+                                 f"to schedule your battle if you haven't already."
+                                 f"{superTrainerBonus_string}",
                      color=CardType.Trainer)
 
     leader_id = str(leader_userids_dict[badge_info[badge]['leader']])
