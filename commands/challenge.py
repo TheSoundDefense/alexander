@@ -192,7 +192,8 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
                                          plushies=plushies)
     alreadyCompletedActions = [a for a in player.queuedActions if a.actionType == ActionType.CompletedChallenge]
     if alreadyCompletedActions:
-        alreadyCompletedActions[0] = newAction
+        player.queuedActions = [action if action.actionType != ActionType.CompletedChallenge else newAction
+                                for action in player.queuedActions]
     else:
         player.queuedActions.append(newAction)
 
