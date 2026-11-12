@@ -356,19 +356,24 @@ def lab_journal_backend(userid: str) -> dict:
 
     # Format the tasks and distribute them among the bins
     for task in tasks:
+        if task.taskType == TaskType.SpeciesCatch:
+            type_str = "Catch"
+        else:
+            type_str = task.taskType.value
+        status_str = f"Task **{task.taskId}** ({task.difficulty.value} {type_str}): "
         if task.taskId in completedTasks:
-            status_str = f"Task **{task.taskId}**: TURNED IN"
+            status_str += "TURNED IN"
             turnedIn.append(status_str)
         else:
             completion = task.checkCompletion(currentPlayer)
             if completion == TaskCompletion.Complete:
-                status_str = f"Task **{task.taskId}**: READY FOR TURN-IN"
+                status_str += "READY FOR TURN-IN"
                 complete.append(status_str)
             elif completion == TaskCompletion.Substitutable and currentPlayer.labAssistantLevel >= 6:
-                status_str = f"Task **{task.taskId}**: READY FOR TURN-IN WITH SUBSTITUTION"
+                status_str += "READY FOR TURN-IN WITH SUBSTITUTION"
                 substitutable.append(status_str)
             else:
-                status_str = f"Task **{task.taskId}**: INCOMPLETE"
+                status_str += "INCOMPLETE"
                 incomplete.append(status_str)
 
     # Format the embed

@@ -120,6 +120,7 @@ def challenge_confirmed(userid, challengeCoords: str):
     if badge in currentPlayer.gymHandicap:
         handicap = currentPlayer.gymHandicap[badge]
     challenge_level = len(currentPlayer.badges) + 1
+    superTrainerBonus_string = "\n\nYou got 750 LP!" if currentPlayer.gymTrainerLevel >= 7 else ''
     resembed = Embed(title="The die is cast!",
                      description=f"{badge_info[badge]['leader']} has been notified of your challenge. Make sure to "
                                  f"come to the gym 30 minutes before your appointed battle.\n\nGood luck, challenger."
@@ -129,7 +130,8 @@ def challenge_confirmed(userid, challengeCoords: str):
                                  f"You are allowed to bring {badge_usable_pokemon[challenge_level]} "
                                  f"pokemon to this battle.\n"
                                  f"Please DM or ping {leader_discordNames_dict[badge_info[badge]['leader']]} "
-                                 f"to schedule your battle if you haven't already.",
+                                 f"to schedule your battle if you haven't already."
+                                 f"{superTrainerBonus_string}",
                      color=CardType.Trainer)
 
     leader_id = str(leader_userids_dict[badge_info[badge]['leader']])
@@ -160,6 +162,7 @@ def challenge_confirmed(userid, challengeCoords: str):
 def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
                                    plushie1: Plushie = None, plushie2: Plushie = None, plushie3: Plushie = None):
     player = BasePlayer.load(userid)
+    currentPlayer = CurrentPlayer.load(userid)
 
     # Make sure there aren't duplicate plushies
     plushies = [p for p in [plushie1, plushie2, plushie3] if p]
@@ -198,7 +201,6 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
     # Determine whether the player got to level 2 in a profession for the first time
     professionPrize = False
     if success:
-        currentPlayer = CurrentPlayer.load(userid)
         if len(player.badges) == 0 and (currentPlayer.labAssistantLevel <= 1
                                         and currentPlayer.aceTrainerLevel <=1
                                         and currentPlayer.explorerLevel <= 1
@@ -257,8 +259,9 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
                              f"in a profession for the first time! You can pick any pokemon from the "
                              f"`Profession 2` section in the `Reward Pokemon` tab of the Pokepedia, then use "
                              f"the `/dtd prize_pokemon` action to lock in your choice.")
-        teraString = ("\n\nWith 5 badges, you are now authorized to terastallize your ace or starter pokemon. "
-                      "You got a Tera Blast TM!") if len(player.badges) == 4 else ''
+        teraString = "\nYou got a Tera Blast TM!" if len(player.badges) == 4 else ''
+        compVoucherString = ("\nYou got a Competitive Item Voucher! You can redeem this with the `/voucher` command "
+                             "for any one competitive item.") if currentPlayer.gymTrainerLevel >= 6 else ''
         challengeLevel = min(len(player.badges) + 1, 8)
         challenger_embed = Embed(title=f"{badge.value} get!",
                                  description=f"Congratulations! By beating {leaderName} in a gym "
@@ -266,7 +269,7 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
                                              f"the {badge.value}!\n"
                                              f"You got {150 * challengeLevel} LP!\n"
                                              f"Plus you got a heart scale, too!\n\n"
-                                             f"{plushieString}{prizesString}{teraString}",
+                                             f"{plushieString}{prizesString}{teraString}{compVoucherString}",
                                  color=CardType.Trainer)
     else:
         challenger_embed = Embed(title="Defeat...",
