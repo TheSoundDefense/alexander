@@ -603,6 +603,10 @@ class DuelAction(PlayerAction):
         return restring
 
     def updatePlayer(self, player):
+        # If the duel was refunded, cross it out from the list of cities eligible for future refunds this turn
+        if self.free:
+            player.citiesDueled.append(player.currentTile.getCoordsString())
+
         if self.result != ResultReport.Unreported:
             breakLevel = player.teamBreakLevel
             # Give out stipend if this is the player's first battle this turn
@@ -638,10 +642,6 @@ class DuelAction(PlayerAction):
             for pokemon in player.team:
                 if pokemon.registration == PkmnRegStatus.Battle:
                     pokemon.battles += 1
-
-            # If the duel was refunded, cross it out from the list of cities eligible for future refunds this turn
-            if self.free:
-                player.citiesDueled.append(player.currentTile.getCoordsString())
 
             # Add to studyable battles
             if self.turn in player.studyableTrainers:
