@@ -83826,6 +83826,13 @@
         "types": [
             "Fairy"
         ],
+        "evolutions": [
+            {
+                "evolves_into": "granbull",
+                "evolution_type": "level-up",
+                "evolution_level": 23
+            }
+        ],
         "weight": 78,
         "stats": {
             "HP": 60,
