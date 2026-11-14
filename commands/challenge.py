@@ -139,12 +139,17 @@ def challenge_confirmed(userid, challengeCoords: str):
 
     # Make an embed to send to the Gym leader who's been challenged
     showdown_string = f"\nShowdown username: {Player.showdownName}" if Player.showdownName else ""
+    if challenge_level == 8:
+        challenge_string = f"{trainer_string} wants to take you on for their eighth badge"
+    elif challenge_level > 8:
+        challenge_string = f"{trainer_string} already has all 8 badges, but they want to challenge you to a rematch"
+    else:
+        challenge_string = (f"{trainer_string} wants to take you on for their {ordinal[challenge_level]} "
+                            f"(possibly {ordinal[challenge_level + 1]}) badge")
     leader_embed = Embed(title="Badge challenge alert",
                          description=f"Heads up {badge_info[badge]['leader']}, "
                                      f"a new challenger approaches the {badge_info[badge]['city']} Gym!\n"
-                                     f"{trainer_string} wants to take you on for their "
-                                     f"{ordinal[challenge_level]} (possibly {ordinal[challenge_level + 1]}) badge "
-                                     f"on Turn {gamestate.turn + 1}!\n\n"
+                                     f"{challenge_string} on Turn {gamestate.turn + 1}!\n\n"
                                      f"Player level handicap: +{handicap} levels above cap\n"
                                      f"Format (assuming {ordinal[challenge_level]} badge): "
                                      f"{badge_usable_pokemon[challenge_level]} on {badge_usable_pokemon[challenge_level]}"

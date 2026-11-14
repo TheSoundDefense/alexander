@@ -48,7 +48,7 @@ subLegendaries = [
 legendaries = [
     'Mewtwo',
     'Lugia',
-    'Ho-oh',
+    'Ho-Oh',
     'Kyogre',
     'Groudon',
     'Rayquaza',
