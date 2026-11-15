@@ -1024,14 +1024,6 @@ class BasePlayer:
         if challengeActions:
             updatedPlayer.challenge = challengeActions[0]
 
-        # Remove expired Ace discounts
-        if (updatedPlayer.aceDiscounts == 1
-                and not any(action.actionType == ActionType.RatedBattle and action.result == ResultReport.Win
-                   for action in updatedPlayer.queuedActions)):
-            updatedPlayer.aceDiscounts = 0
-        elif updatedPlayer.aceDiscounts == 2:
-            updatedPlayer.aceDiscounts = 1
-
         # Push through action queue:
         for action in self.queuedActions:
             action.updatePlayer(updatedPlayer)
@@ -1061,6 +1053,17 @@ class BasePlayer:
         # Update 2-turn consumable item history
         if gamestate.turn - 2 in updatedPlayer.consumedItems.keys():
             del updatedPlayer.consumedItems[gamestate.turn - 2]
+
+        # Remove expired Ace discounts
+        if 0 > updatedPlayer.aceDiscounts or updatedPlayer.aceDiscounts > 2:
+            raise ValueError(f"{updatedPlayer.playerName} ({updatedPlayer.discordName}) has an invalid number "
+                             f"of ace discounts at turn end: {updatedPlayer.aceDiscounts}.")
+        if (updatedPlayer.aceDiscounts <= 1
+                and not any(action.actionType == ActionType.RatedBattle and action.result == ResultReport.Win
+                            for action in self.queuedActions)):
+            updatedPlayer.aceDiscounts = 0
+        elif updatedPlayer.aceDiscounts == 2:
+            updatedPlayer.aceDiscounts = 1
 
         # Convert fragments to heart scales
         if gamestate.turn == 14:
