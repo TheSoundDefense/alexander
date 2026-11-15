@@ -340,9 +340,9 @@ class NormalMultiBattleAction(PlayerAction):
             # Add to studyable battles
             if self.turn in player.studyableTrainers:
                 if self.opponent_name not in player.studyableTrainers[self.turn]:
-                    player.studyableTrainers[self.turn] += (self.opponent_name)
+                    player.studyableTrainers[self.turn].append(self.opponent_name)
                 if self.opponent2_name not in player.studyableTrainers[self.turn]:
-                    player.studyableTrainers[self.turn] += (self.opponent2_name)
+                    player.studyableTrainers[self.turn].append(self.opponent2_name)
             else:
                 player.studyableTrainers[self.turn] = [self.opponent_name, self.opponent2_name]
 
