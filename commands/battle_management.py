@@ -100,7 +100,7 @@ def battle_backend(battleType: BattleType, senderId: str, opponentId: str = None
                 extraCost_string = "\n\nYou have lost 5 Wilds Points."
                 if aceLevel < 4:
                     return error_embed("You've already signed up for a rated battle this turn. You must have an "
-                                       "Ace Trainer Level of 4 or more to sign up for two rated battles in one turn.")
+                                       "Ace Trainer Level of 3 or more to sign up for two rated battles in one turn.")
                 if currentPlayer.currency[Currency.WildsPoints] < 5:
                     return error_embed("You must have at least 5 Wilds Points available to spend to sign up "
                                        "for a second rated battle.")
