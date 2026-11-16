@@ -11,6 +11,7 @@ from enums.messages import CardType
 from enums.pokemon import EnergyType
 from enums.task import TaskType, TaskDifficulty, TaskCompletion
 from info.state_files import TASKS_STATE_FILE
+from utils.compare import matchFound
 from utils.locks import GetStateLock
 from utils.message_utils import format_list_with_and, PlayerMessage
 from utils.state_io import read_state_json, write_state_json
@@ -352,17 +353,50 @@ class CatchTask(Task):
                         f"following types {', '.join([t.name + '-' for t in self.types[:-1]])} or {self.types[-1].name}.")
         return msg
 
-    def checkCompletion(self, player) -> bool:
-        playerPokemon = player.team + player.box + player.pendingFromBox
+    def checkCompletion(self, player) -> TaskCompletion:
+        playerPokemon = player.team.copy() + player.box.copy() + player.pendingFromBox.copy()
+        reqtypes = self.types.copy()
         count = 0
-        for pokemon in playerPokemon:
-            if not set(pokemon.types).isdisjoint(set(self.types)):
-                count += 1
-            if count >= self.quantity:
+        if self.oneOfEachType:
+            oneMissing = False
+            for soughtType in self.types:
+                reqtypes.remove(soughtType)
+                typemons = [pokemon for pokemon in playerPokemon if soughtType in pokemon.types]
+                if not typemons:
+                    if not oneMissing:
+                        oneMissing = True
+                        continue
+                    else:
+                        return TaskCompletion.Incomplete
+                pokemonRemoved = False
+                for pokemon in typemons:
+                    if not matchFound(pokemon.types, reqtypes):
+                        playerPokemon.remove(pokemon)
+                        pokemonRemoved = True
+                        break
+                if not pokemonRemoved:
+                    for pokemon in typemons:
+                        othertype = [pokemonType for pokemonType in pokemon.types if pokemonType != soughtType][0]
+                        if not any(othertype in pokemon.types for pokemon in
+                                   [pkmn for pkmn in playerPokemon if pkmn != pokemon]):
+                            playerPokemon.remove(pokemon)
+                            pokemonRemoved = True
+                            break
+                if not pokemonRemoved:
+                    playerPokemon.remove(typemons[0])
+            if oneMissing:
+                return TaskCompletion.Substitutable
+            else:
                 return TaskCompletion.Complete
-        if self.quantity == count + 1:
-            return TaskCompletion.Substitutable
-        return TaskCompletion.Incomplete
+        else:
+            for pokemon in playerPokemon:
+                if not set(pokemon.types).isdisjoint(set(self.types)):
+                    count += 1
+                if count >= self.quantity:
+                    return TaskCompletion.Complete
+            if self.quantity == count + 1:
+                return TaskCompletion.Substitutable
+            return TaskCompletion.Incomplete
 
     @property
     def autoInstructions(self) -> str:

@@ -99,16 +99,14 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
 
 
     # Figure out the discount (MAKE SURE TO LOOK THROUGH THE PROFESSION PROGRESSION TABLE FOR BONUSES)
-    discount = 0
-    # Ace 6
-    # Lab 7
+    discount, _ = currentPlayer.calculateDiscount(item, quantity)
     discountedCost = int(cost * (100 - discount)/100)
 
     # Make sure the player has enough of the shop-dependent currency to buy the selected item(s)
     if discountedCost > currentPlayer.currency[currency]:
         return error_embed(f"You don't have enough money! {quantity} {specs.displayName}{'s' if quantity > 1 else ''} "
                            f"cost{'s' if quantity == 1 else ''} {cost} {currency.value} "
-                           f"{'(' + discountedCost + ' ' + currency  + 'after discounts) ' if discount else ''}"
+                           f"{'(' + str(discountedCost) + ' ' + currency  + 'after discounts) ' if discount else ''}"
                            f"at the {shop.value}. You have {currentPlayer.currency[currency]} {currency.value}.")
 
     # Create the item being bought
@@ -119,7 +117,6 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
     # Create a ShopAction and add it to the player's queue
     action = ShopAction(item=itemObj,
                         shop=shop,
-                        discount=discount,
                         turn=gamestate.turn)
     player.queueAction(action)
     player.save()
@@ -148,6 +145,8 @@ def shopInventory4autocomplete(shop: Shop, userid: str = None):
     currentPlayer = CurrentPlayer.load(userid)
     options = []
     for item, price in shopInventory[shop].items():
+        discount, _ = currentPlayer.calculateDiscount(item, 1)
+        price = price * (100 - discount)//100
         if shop == Shop.Card:
             itemName = item
             if not item.split(' | ')[0].endswith(' BREAK'):

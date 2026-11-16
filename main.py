@@ -49,7 +49,8 @@ from commands.team_break import (open_pack_backend, promotion_duel_backend, comp
                                  view_card_backend, breakchallengers4autocomplete, ownedCards4autocomplete,
                                  refund_gimmick_cards_backend, sell_card_backend, ultra_expedition_backend,
                                  ultra_expedition_confirmed, complete_ultra_expedition_backend,
-                                 ultraExpeditions4autocomplete, executive_perk_backend)
+                                 ultraExpeditions4autocomplete, executive_perk_backend, move_ultra_beasts_backend,
+                                 ubLocations4autocomplete)
 from commands.trade import (trade_item_backend, trade_item_confirmed, trade_money_backend, trade_money_confirmed, trade_pokemon_backend,
                             trade_pokemon_confirmed, receive_pokemon_backend, receive_pokemon_confirmed, receive_pokemon_rejected,
                             tradeableitems4autocomplete, trade_card_backend, trade_card_confirmed, tradeablecards4autocomplete,
@@ -62,7 +63,8 @@ from commands.voucher import voucher_backend, vouchers4autocomplete, voucher_rew
 from commands.wallet import wallet_display
 from commands.choose_second_specialization import choose_second_specialization
 from commands.choose_ace import choose_ace, eligible_ace_pokemon_autocomplete
-from coreclasses.Tile import WorldMap
+from coreclasses.GameState import GameState
+from coreclasses.Tile import Tile
 from data_private import (gm_userid, cogm_userids, private_bot_token, leader_alerts_channel, leader_userids_dict,
                           gm_alerts_channel, announcements_channel, lab_assistant_alerts_channel, players_role,
                           backup_admin_userids, developer_ids, break_admin_alerts_channel, break_admin_userids,
@@ -1090,6 +1092,26 @@ async def complete_ultra_expedition(ctx: SlashContext, expedition: str, success:
     return_fields = complete_ultra_expedition_backend(userid=trainer,
                                                       actionId=actionId,
                                                       success=success)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""move_ultra_beasts"""
+
+
+@base_admin_command.subcommand(sub_cmd_name="move_ultra_beasts",
+                               sub_cmd_description="Move the location of an Ultra Wormhole to new coordinates")
+@slash_option(name="old_coordinates", description="Which Ultra Wormhole do you want to move?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@slash_option(name="new_coordinates", description="Where do you want to move the Ultra Wormhole to?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@check(is_admin())
+@command_handler
+async def move_ultra_beasts(ctx: SlashContext, old_coordinates: str, new_coordinates: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = move_ultra_beasts_backend(oldCoords=old_coordinates, newCoords=new_coordinates)
 
     await process_return_fields(ctx, return_fields)
 
@@ -3430,8 +3452,9 @@ def autocomplete_all_items(ctx: AutocompleteContext):
 @autocomplete_field(create_survey_search_task, "specific_tile3")
 @autocomplete_field(create_survey_search_task, "specific_tile4")
 @autocomplete_field(create_survey_search_task, "specific_tile5")
+@autocomplete_field(move_ultra_beasts, "new_coordinates")
 @autocomplete_handler()
-def autocomplete_all_items(ctx: AutocompleteContext):
+def autocomplete_all_tiles(ctx: AutocompleteContext):
     """Fetch a list of all the tiles in the entire world map."""
 
     tiles = allTiles4autocomplete()
@@ -3711,6 +3734,13 @@ def autocomplete_restore_ancient_items(ctx: AutocompleteContext):
 
     return items
 
+@autocomplete_field(move_ultra_beasts, "old_coordinates")
+@autocomplete_handler()
+def autocomplete_restore_ancient_items(ctx: AutocompleteContext):
+    """Fetch a list of the tiles where ultra wormholes can be found."""
+    items = ubLocations4autocomplete()
+
+    return items
 # -------------------------------------------------------------------------------------------------------------------- #
 """hooks"""
 

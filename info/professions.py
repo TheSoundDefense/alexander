@@ -56,7 +56,7 @@ breakTitle = {
 }
 
 labBasicTasks2Level = {
-    10: 8,
+    10: 7,
     8: 6,
     6: 5,
     5: 4,
@@ -65,7 +65,7 @@ labBasicTasks2Level = {
     0: 1}
 
 labIntermediateTasks2Level = {
-    10: 8,
+    10: 7,
     8: 6,
     6: 5,
     3: 4,

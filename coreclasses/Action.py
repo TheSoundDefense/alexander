@@ -8,7 +8,7 @@ from coreclasses.Pokemon import Pokemon, SpeciesMap
 from coreclasses.Tile import Tile
 from enums.actions import ActionType
 from enums.battle import ResultReport
-from enums.items import Badge, Plushie, Shop, VoucherType
+from enums.items import Badge, Plushie, Shop, VoucherType, ItemType
 from enums.pokemon import EnergyType, PkmnRegStatus
 from enums.player import Currency, BreakPromotionReq
 from enums.task import TaskType, TaskDifficulty
@@ -340,9 +340,9 @@ class NormalMultiBattleAction(PlayerAction):
             # Add to studyable battles
             if self.turn in player.studyableTrainers:
                 if self.opponent_name not in player.studyableTrainers[self.turn]:
-                    player.studyableTrainers[self.turn] += (self.opponent_name)
+                    player.studyableTrainers[self.turn].append(self.opponent_name)
                 if self.opponent2_name not in player.studyableTrainers[self.turn]:
-                    player.studyableTrainers[self.turn] += (self.opponent2_name)
+                    player.studyableTrainers[self.turn].append(self.opponent2_name)
             else:
                 player.studyableTrainers[self.turn] = [self.opponent_name, self.opponent2_name]
 
@@ -477,13 +477,17 @@ class RatedBattleAction(PlayerAction):
                 player.streamerFollowing += self.following_inc
 
             # If it's a win, add to the counter that gives 60LP per turn (edit: turns out we use rated wins instead)
-            if aceLevel >= 3:
-                if self.result == ResultReport.Win:
+            if self.result == ResultReport.Win:
+                if aceLevel >= 3:
                     player.aceHotshotWins += 1
 
-            # If it's a win, add to the counter that gives 50LP per turn per pokemon that survived this battle
-            if aceLevel >= 4:
-                player.aceNewStarCount += self.player_mons_left
+                # If it's a win, add to the counter that gives 50LP per turn per pokemon that survived this battle
+                if aceLevel >= 4:
+                    player.aceNewStarCount += self.player_mons_left
+
+                # If it's a win, give the player a discount if they're level 6 or over
+                if aceLevel >= 6:
+                    player.aceDiscounts += 1
 
             # Increase the battle count of all battle pokemon in the player's party
             for pokemon in player.team:
@@ -599,6 +603,10 @@ class DuelAction(PlayerAction):
         return restring
 
     def updatePlayer(self, player):
+        # If the duel was refunded, cross it out from the list of cities eligible for future refunds this turn
+        if self.free:
+            player.citiesDueled.append(player.currentTile.getCoordsString())
+
         if self.result != ResultReport.Unreported:
             breakLevel = player.teamBreakLevel
             # Give out stipend if this is the player's first battle this turn
@@ -634,10 +642,6 @@ class DuelAction(PlayerAction):
             for pokemon in player.team:
                 if pokemon.registration == PkmnRegStatus.Battle:
                     pokemon.battles += 1
-
-            # If the duel was refunded, cross it out from the list of cities eligible for future refunds this turn
-            if self.free:
-                player.citiesDueled.append(player.currentTile.getCoordsString())
 
             # Add to studyable battles
             if self.turn in player.studyableTrainers:
@@ -1259,6 +1263,14 @@ class ChallengeAction(PlayerAction):
         # Level up the trainer and their pokemon
         player.level += 1
         player.addPokemonLevel()
+
+        # Give the player money if they're gym trainer level 7 or higher
+        badgeCount = len(player.badges)
+        if any(action.actionType == ActionType.CompletedChallenge and action.result == ResultReport.Win
+               for action in player.queuedActions):
+            badgeCount += 1
+        if badgeCount >= 6:
+            player.currency[Currency.LeaguePoints] += 750
 
         # Increment the player's challenge count
         player.challengeCount += 1
@@ -2828,12 +2840,10 @@ class ShopAction(PlayerAction):
                  turn: int,
                  item: Item,
                  shop: Shop,
-                 discount: int,  # as in <discount>% off
                  actionId: str = None):
         super().__init__(turn, actionId)
         self.item = item
         self.shop = shop
-        self.discount = discount
         self.actionType = ActionType.Shop
 
     @property
@@ -2856,32 +2866,37 @@ class ShopAction(PlayerAction):
     def displayString(self) -> str:
         if self.shop == Shop.Card:
             price = int(self.item.quantity * shopInventory[self.shop][self.item.card])
-            price *= (100 - self.discount)/100
             if not self.item.cardName.endswith(' BREAK'):
                 price = "a small fortune in"
             card_string = f"({self.item.card}) "
         else:
-            price = int(self.item.quantity * shopInventory[self.shop][self.item.name] * (100 - self.discount)/100)
+            price = int(self.item.quantity * shopInventory[self.shop][self.item.name])
             card_string = ''
         return (f"Bought {self.item.quantity} {self.item.displayName}{'s' if self.item.quantity > 1 else ''}"
                 f"{card_string} from the {self.shop.value} for "
                 f"{price} "
-                f"{shopCurrency[self.shop].value}")
+                f"{shopCurrency[self.shop].value} "
+                f"(before discounts)")
 
     def updatePlayer(self, player):
         # Put the bought items into the trainer's inventory
         player.addItem(self.item)
+
+        # Calculate the discount
+        discount, aceDiscountUsed = player.calculateDiscount(item=self.item.name, quantity=self.item.quantity)
+        if aceDiscountUsed:
+            player.aceDiscounts -= 1
 
         # Take the paid currency from the trainer's wallet
         if self.shop == Shop.Card:
             price = int(self.item.quantity * shopInventory[self.shop][self.item.card])
             if not self.item.cardName.endswith(' BREAK'):
                 price += 500 * player.exCardsBought
-            price = int(price * (100 - self.discount)/100)
+            price = int(price * (100 - discount)/100)
             player.currency[shopCurrency[self.shop]] -= price
         else:
             player.currency[shopCurrency[self.shop]] -= int(self.item.quantity * shopInventory[self.shop][self.item.name]
-                                                            * (100 - self.discount)/100)
+                                                            * (100 - discount)//100)
 
         # If what they bought was an ex card, raise the price of future ex purchases
         if self.item.card and not self.item.cardName.endswith(' BREAK'):
@@ -2907,8 +2922,7 @@ class ShopAction(PlayerAction):
             "actionId": self.actionId,
             "turn": self.turn,
             "item": self.item.toJson(),
-            "shop": self.shop.value,
-            "discount": self.discount}
+            "shop": self.shop.value}
 
     @classmethod
     def fromJson(cls, jsonObj: dict):
@@ -2916,12 +2930,10 @@ class ShopAction(PlayerAction):
         turn = jsonObj["turn"]
         item = Item.fromJson(jsonObj["item"])
         shop = Shop(jsonObj["shop"])
-        discount = jsonObj["discount"]
         return cls(actionId=actionId,
                    turn=turn,
                    item=item,
-                   shop=shop,
-                   discount=discount)
+                   shop=shop)
 
 # Use TM
 

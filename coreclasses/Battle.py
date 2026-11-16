@@ -453,6 +453,7 @@ class RatedBattle(Battle):
 
         hotshot_string = ""
         unfainted_string = ""
+        discount_string = ""
 
         if self.resultReports[player.discordId] == ResultReport.Win:
             message = ("Ha-HA! You totally clowned on that loser -- the look on their face! Your fans are absolutely "
@@ -464,6 +465,11 @@ class RatedBattle(Battle):
             if aceLevel >= 4 and action.player_mons_left:
                 unfainted_string = (f"\nYou won, and what's more -- at the end, you had pokemon still standing.\n"
                                     f"Your brand grows as a result: {20 * action.player_mons_left} LP more per turn!")
+            if aceLevel >= 6 and not any(action.actionType == ActionType.RatedBattle and action.result == ResultReport.Win
+                                         for action in currentPlayer.queuedActions):
+                discount_string = "\nYou got a 50% discount on a competitive item! It expires at the end of next turn."
+
+
         else:
             message = ("Well... you lost. Not what you wanted to show your fans -- boy, is losing in public humiliating "
                        "-- but hey, content is content, right?\n"
@@ -472,10 +478,10 @@ class RatedBattle(Battle):
         stipend_string = f"\n\nYou have received your stipend of {stipend} LP!" if stipend else '\n'
         standing_string = f"\nYour Ace Standing has increased by {standingInc}!"
         following_string = f"\nThe following for your stream has increased by {followingInc}!" if followingInc else ''
-        level_string = f"\nYou and your pokemon have all gained one level!" if not action.bonus else ''
+        level_string = "\nYou and your pokemon have all gained one level!" if not action.bonus else ''
         embed = Embed(title="Thanks for a good match",
                       description=f"{message}{stipend_string}{standing_string}{following_string}{level_string}"
-                                  f"{hotshot_string}{unfainted_string}",
+                                  f"{hotshot_string}{unfainted_string}{discount_string}",
                       color=CardType.Battle)
         if self.resultReports[player.discordId] == ResultReport.Win:
             embed.set_thumbnail('https://archives.bulbagarden.net/media/upload/thumb/a/a1/ORAS_Ace_Trainer_M.png/'

@@ -109,11 +109,12 @@ def my_actions_backend(userid):
                    f"{player.baseActions + player.baseProfessionActions + player.baseSummerActions} total actions remaining\n"
                    f"**{player.professionActionsRemaining}**/{player.baseProfessionActions} professional actions remaining\n")
     if currentPlayer.freeCrafts:
-        actionsLeft += f"**{currentPlayer.freeCrafts}** free crafts remaining\n"
+        actionsLeft += f"**{currentPlayer.freeCrafts}** free craft{'s' if currentPlayer.freeCrafts != 1 else ''} remaining\n"
     if currentPlayer.freeBerryCraftAvailable:
         actionsLeft += f"**1** free berry craft remaining{" (double yield)" if currentPlayer.gymTrainerLevel >= 4 else ''}\n"
     if currentPlayer.freeExplores:
-        actionsLeft += f"**{currentPlayer.freeExplores}** free full survey or search actions remaining\n"
+        actionsLeft += (f"**{currentPlayer.freeExplores}** free full survey or search action"
+                        f"{'s' if currentPlayer.freeExplores != 1 else ''} remaining\n")
     if currentPlayer.freeSearchAvailable:
         actionsLeft += "**1** free search action remaining\n"
     if currentPlayer.freeRatedBattleAvailable:
@@ -127,6 +128,9 @@ def my_actions_backend(userid):
         if currentPlayer.citiesDueled:
             refunds_string += f" (dueled in {format_list_with_and([Tile.fromCoords(city).name 
                                                                    for city in currentPlayer.citiesDueled])})"
+    if currentPlayer.aceDiscounts:
+        actionsLeft += (f"**{currentPlayer.aceDiscounts}** "
+                        f"competitive item{'s' if currentPlayer.aceDiscounts != 1 else ''} 50% off\n")
     if currentPlayer.ride:
         movement = (f"**{currentPlayer.movement + (1 if currentPlayer.rideBonusAvailable else 0)}**/"
                     f"{currentPlayer.getBaseMovement(gamestate) + 1} movement remaining (adjusted for ride Pokemon)\n")

@@ -3,7 +3,7 @@ import json
 import os
 from pathlib import Path
 from random import choices
-from coreclasses.Item import Item, InsufficientItemException, NegativeNumberException
+from coreclasses.Item import Item, InsufficientItemException, NegativeNumberException, ItemCatalog
 from coreclasses.Pokemon import Pokemon, SpeciesMap
 from coreclasses.Action import PlayerAction, RatedBattleAction, ChallengeAction, CompletedChallengeAction
 from coreclasses.Battle import BattleResult, ResultReport
@@ -116,7 +116,8 @@ class BasePlayer:
                  turnedInStarter: bool = False,
                  previouslyDeclaredAce: int = 0,
                  execPerkUsed: bool = False,
-                 citiesDueled: list[str] = None):
+                 citiesDueled: list[str] = None,
+                 aceDiscounts: int = 0):
         if currency is None:
             currency = {
                 Currency.LeaguePoints: 0,
@@ -233,6 +234,7 @@ class BasePlayer:
         self.previouslyDeclaredAce = previouslyDeclaredAce
         self.execPerkUsed = execPerkUsed
         self.citiesDueled = citiesDueled
+        self.aceDiscounts = aceDiscounts
 
     @classmethod
     def fromCurrentPlayer(cls, currentPlayer: 'CurrentPlayer'):
@@ -629,6 +631,16 @@ class BasePlayer:
                 payout = int(payout * 1.5)
         return payout
 
+    def calculateDiscount(self, item: str, quantity: int) -> tuple[int, bool]:
+        discount = 0
+        aceDiscountUsed = False
+        if item in ItemCatalog and ItemType.AceStarter in ItemCatalog[item].types and self.aceDiscounts > 0:
+            discount = 50//quantity
+            aceDiscountUsed = True
+        if item in ['poke-ball', 't1-tm-disc', 't2-tm-disc'] and self.labAssistantLevel >= 7:
+            discount = 100
+        return discount, aceDiscountUsed
+
     def queueAction(self, action: PlayerAction):
         """Add a PlayerAction to the player's action queue."""
         self.queuedActions.append(action)
@@ -644,7 +656,7 @@ class BasePlayer:
         for pkmn in (self.team + self.box + self.pendingFromBox):
             if pkmn.id == pokemonId:
                 return pkmn
-        raise PokemonNotFoundException("No Pokemon with this ID was found "
+        raise PokemonNotFoundException(f"No Pokemon with this ID was found "
                                        f"on the team or in the box: {pokemonId}")
 
     # Retrieves this item from the Player's inventory.
@@ -703,7 +715,7 @@ class BasePlayer:
                 break
         if not itemFound:
             raise InsufficientItemException(f"Player does not have any {item.displayName}.")
-        self.items = [item for item in self.inventory if item.quantity > 0]
+        self.inventory = [item for item in self.inventory if item.quantity > 0]
 
     def generateTrainerCard(self) -> Embed:
         gameState = GameState.load()
@@ -886,7 +898,7 @@ class BasePlayer:
         wins = self.ratedWins
         standing_str = f"\nAce Standing: {self.aceStanding}" if self.aceStanding else ''
         following_str = f"\nStream Following: {self.streamerFollowing}" if self.streamerFollowing else ''
-        funding_str = f"\nLP per turn: {60*self.ratedWins + 50*self.aceNewStarCount}" if self.ratedWins else ''
+        funding_str = f"\nLP per turn: {60*self.ratedWins + 20*self.aceNewStarCount}" if self.ratedWins else ''
         if battles >= max(aceBattles2Level) or aceLevel+1 not in aceBattles2Level.values():
             battles2nextRank = ''
         else:
@@ -1041,6 +1053,26 @@ class BasePlayer:
         # Update 2-turn consumable item history
         if gamestate.turn - 2 in updatedPlayer.consumedItems.keys():
             del updatedPlayer.consumedItems[gamestate.turn - 2]
+
+        # Remove expired Ace discounts
+        if 0 > updatedPlayer.aceDiscounts or updatedPlayer.aceDiscounts > 2:
+            raise ValueError(f"{updatedPlayer.playerName} ({updatedPlayer.discordName}) has an invalid number "
+                             f"of ace discounts at turn end: {updatedPlayer.aceDiscounts}.")
+        if (updatedPlayer.aceDiscounts <= 1
+                and not any(action.actionType == ActionType.RatedBattle and action.result == ResultReport.Win
+                            for action in self.queuedActions)):
+            updatedPlayer.aceDiscounts = 0
+        elif updatedPlayer.aceDiscounts == 2:
+            updatedPlayer.aceDiscounts = 1
+
+        # Convert fragments to heart scales
+        if gamestate.turn == 14:
+            fragmentCount = sum(item.quantity for item in updatedPlayer.inventory if 'fragment' in item.name)
+            updatedPlayer.inventory = [item for item in updatedPlayer.inventory if 'fragment' not in item.name]
+            heartScaleCount = fragmentCount//3
+            if heartScaleCount:
+                heartScaleObj = Item(name='heart-scale', quantity=heartScaleCount)
+                updatedPlayer.addItem(heartScaleObj)
 
         # Add turns to Pokemon on the team
         pkmnList = updatedPlayer.team[:]
@@ -1236,6 +1268,8 @@ class BasePlayer:
             jsonObj["execPerkUsed"] = self.execPerkUsed
         if self.citiesDueled:
             jsonObj["citiesDueled"] = self.citiesDueled
+        if self.aceDiscounts:
+            jsonObj["aceDiscounts"] = self.aceDiscounts
         return jsonObj
         
     @classmethod
@@ -1417,6 +1451,7 @@ class BasePlayer:
         previouslyDeclaredAce = jsonObj.get("previouslyDeclaredAce", 0)
         execPerkUsed = jsonObj.get("execPerkUsed", False)
         citiesDueled = jsonObj.get("citiesDueled", [])
+        aceDiscounts = jsonObj.get("aceDiscounts", 0)
         return cls(discordId=discordId,
                    discordName=discordName,
                    playerName=playerName,
@@ -1482,7 +1517,8 @@ class BasePlayer:
                    turnedInStarter=turnedInStarter,
                    previouslyDeclaredAce=previouslyDeclaredAce,
                    execPerkUsed=execPerkUsed,
-                   citiesDueled=citiesDueled)
+                   citiesDueled=citiesDueled,
+                   aceDiscounts=aceDiscounts)
 
 
 class CurrentPlayer(BasePlayer):
