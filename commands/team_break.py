@@ -198,7 +198,7 @@ def ultrabeast_reward_backend(userid: str, draft_code: str):
                            f"needed to get this reward.")
 
     # Make sure the ultra beast event's over
-    if gamestate.turn < 16:
+    if gamestate.turn < 17:
         return error_embed("The Ultra Beasts are still out there! Rewards will have to wait till later.")
 
     # Make sure they haven't already gotten this reward
