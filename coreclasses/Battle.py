@@ -718,10 +718,53 @@ class UnratedMultiBattle(Battle):
         return [messageObj]
 
 
+class Skit(Battle):
+
+    @property
+    def battleType(self) -> BattleType:
+        return BattleType.Skit
+
+    @property
+    def battleTypeString(self) -> str:
+        return "a skit"
+
+    def allReportedMessage(self, player) -> list[PlayerMessage]:
+        currentPlayer = self.currentPlayerBeforeBattle(player)
+        action = self.linkedAction(player)
+
+        stipend = currentPlayer.stipendPayout
+        stipend_string = f"\nYou have received your stipend of {stipend} LP!" if stipend else ""
+
+        packs = 2
+        money = 250
+        if action.result == ResultReport.Win:
+            winloss_string = ("You won! Well, it was just a skit. Though if there was a bit of "
+                              "competitiveness here and there... well, who could say? ")
+        elif action.result == ResultReport.Loss:
+            winloss_string = "You lost. It was just a skit, though. "
+        else:
+            raise unreachableCodeException()
+        packs_string = f"\nYou got {packs} booster packs! Open them and see what you get."
+        money_string = f"\nYou collected {money} LP!"
+        level_string = "\nYour pokemon gained two levels!"
+        description = (f"{winloss_string} Either way, you and {action.opponent_name} put on a "
+                       f"very nice skit! The pokemon, the audience -- everyone was having fun together. "
+                       f"It's so great Team Break can do this so casually now!\n"
+                       f"Not to mention, these skits aren't half bad for \"recruitment\"!\n"
+                       f"{packs_string}{money_string}{level_string}{stipend_string}")
+
+        embed = Embed(title="Bravo!",
+                      description=description,
+                      color=CardType.Battle)
+        messageObj = PlayerMessage(playerId=player.discordId, playerEmbeds=[embed])
+        return [messageObj]
+
+
 Battle._registry = {BattleType.Unrated: UnratedBattle,
                     BattleType.UnratedMulti: UnratedMultiBattle,
                     BattleType.Rated: RatedBattle,
-                    BattleType.Duel: Duel}
+                    BattleType.Duel: Duel,
+                    BattleType.Skit: Skit}
 
 
 class BattleResult:

@@ -7,6 +7,8 @@ class ActionType(StrEnum):
     RatedBattle = "Rated Battle"
     Duel = "Duel"
     DuelReceive = "Receive Duel"
+    Skit = "Skit"
+    SkitReceive = "Receive Skit"
     PromotionDuel = "Promotion Duel"
     Move = "Move"
     Survey = "Survey"
@@ -47,3 +49,4 @@ class ActionType(StrEnum):
     Restore = "Restore"
     UltraExpedition = "Ultra Expedition"
     ExecutivePerk = "Executive Perk"
+    UBReward = "Ultra Beast Reward"

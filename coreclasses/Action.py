@@ -87,6 +87,8 @@ class PlayerAction(ABC):
             return DuelAction.fromJson(jsonObj)
         if actionType == ActionType.DuelReceive:
             return DuelReceiveAction.fromJson(jsonObj)
+        if actionType == ActionType.Skit:
+            return SkitAction.fromJson(jsonObj)
         if actionType == ActionType.PromotionDuel:
             return PromotionDuelAction.fromJson(jsonObj)
         if actionType == ActionType.Move:
@@ -165,6 +167,8 @@ class PlayerAction(ABC):
             return UltraExpeditionAction.fromJson(jsonObj)
         if actionType == ActionType.ExecutivePerk:
             return ExecutivePerkAction.fromJson(jsonObj)
+        if actionType == ActionType.UBReward:
+            return UBRewardAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -784,6 +788,122 @@ class DuelReceiveAction(PlayerAction):
                    actionId=actionId)
 
 
+# Skit
+
+class SkitAction(PlayerAction):
+    def __init__(self,
+                 opponent_id: str,
+                 opponent_name: str,
+                 sender: bool,
+                 turn: int,
+                 battleId: str,
+                 actionId: str = None,
+                 result: ResultReport = ResultReport.Unreported):
+        super().__init__(turn, actionId)
+        self.opponent_id = opponent_id
+        self.opponent_name = opponent_name
+        self.sender = sender
+        self.battleId = battleId
+        self.result = result
+        self.actionType = ActionType.Skit
+
+    @property
+    def actionCost(self) -> int:
+        if self.sender:
+            return 1
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return True
+
+    @property
+    def isActionLocked(self) -> bool:
+        return True
+
+    @property
+    def displayString(self) -> str:
+        if self.sender:
+            if self.result == ResultReport.Unreported:
+                return f"Invited {self.opponent_name} to put on a skit"
+            if self.result == ResultReport.Win:
+                return f"Invited {self.opponent_name} to a skit and won"
+            else:
+                return f"Invited {self.opponent_name} to a skit and lost"
+        else:
+            if self.result == ResultReport.Unreported:
+                return f"{self.opponent_name} invited you to put on a skit"
+            if self.result == ResultReport.Win:
+                return f"Won in the skit {self.opponent_name} invited you to"
+            else:
+                return f"Lost in the skit {self.opponent_name} invited you to"
+
+    def updatePlayer(self, player):
+        if self.result != ResultReport.Unreported:
+            breakLevel = player.teamBreakLevel
+            # Give out stipend if this is the player's first battle this turn
+            stipend = player.stipendPayout
+            player.currency[Currency.LeaguePoints] += stipend
+            player.stipend = True
+
+            # Level up the trainer who initiated
+            if self.sender:
+                player.level += 1
+
+                # Increase the battle count of all battle pokemon in the initiating player's party
+                for pokemon in player.team:
+                    if pokemon.registration == PkmnRegStatus.Battle:
+                        pokemon.battles += 1
+
+            # Base money
+            player.currency[Currency.LeaguePoints] += 250
+
+            # Give the player packs to open
+            player.addItem(Item(name='booster-pack', quantity=2))
+
+            # Add to studyable battles
+            if self.turn in player.studyableTrainers:
+                if self.opponent_name not in player.studyableTrainers[self.turn]:
+                    player.studyableTrainers[self.turn].append(self.opponent_name)
+            else:
+                player.studyableTrainers[self.turn] = [self.opponent_name]
+
+    def toJson(self) -> dict:
+        return {
+            "actionType": self.actionType,
+            "actionId": self.actionId,
+            "opponentID": self.opponent_id,
+            "opponentName": self.opponent_name,
+            "turn": self.turn,
+            "battleId": self.battleId,
+            "result": self.result,
+            "sender": self.sender
+        }
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict) -> SkitAction:
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
+        opponent_id = jsonObj["opponentID"]
+        opponent_name = jsonObj["opponentName"]
+        turn = jsonObj["turn"]
+        battleId = jsonObj["battleId"]
+        result = ResultReport(jsonObj["result"])
+        sender = jsonObj["sender"]
+        return cls(opponent_id=opponent_id,
+                   opponent_name=opponent_name,
+                   turn=turn,
+                   battleId=battleId,
+                   result=result,
+                   sender=sender,
+                   actionId=actionId)
+
+
 # PromotionDuel
 
 class PromotionDuelAction(PlayerAction):
@@ -1371,16 +1491,20 @@ class CompletedChallengeAction(PlayerAction):
             if player.gymTrainerLevel >= 5:
                 player.addItem(Item(name='competitive-item-voucher', quantity=1, untradeableQuantity=1))
 
-            # Grant the Gym's badge
-            player.badges.append(self.badge)
-
             # Grant any plushies awarded
             if self.plushies:
                 for plushie in self.plushies:
-                    player.addItem(Item(name=f"{plushie.name.lower()}-plushie", quantity=1))
+                    plushieName = f"{plushie.name.lower()}-plushie"
+                    if not player.getItem(plushieName):
+                        player.addItem(Item(name=plushieName, quantity=1))
 
-            # Give the player a heart scale
-            player.addItem(Item(name='heart-scale', quantity=1))
+
+            # Grant the Gym's badge (if it's not a rematch)
+            if self.badge not in player.badges:
+                player.badges.append(self.badge)
+
+                # Give the player a heart scale (if it's not a rematch)
+                player.addItem(Item(name='heart-scale', quantity=1))
 
             # Winning your fifth badge gets you a Tera Blast TM
             if len(player.badges) == 5:
@@ -4265,4 +4389,62 @@ class ExecutivePerkAction(PlayerAction):
         turn = jsonObj["turn"]
         return cls(actionId=actionId,
                    cards=cards,
+                   turn=turn)
+
+
+# UB Reward
+
+class UBRewardAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 card: Item,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.card = card
+        self.actionType = ActionType.UBReward
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        return "Got a reward for your aid in the battle against the Ultra Beasts"
+
+    def updatePlayer(self, player):
+        # Add the card to the player's inventory
+        player.addItem(self.card)
+
+        # Mark the player as having used their executive perk
+        player.ubRewardUsed = True
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["card"] = self.card.toJson()
+        jsonObj["turn"] = self.turn
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
+        card = Item.fromJson(jsonObj["card"])
+        turn = jsonObj["turn"]
+        return cls(actionId=actionId,
+                   card=card,
                    turn=turn)
