@@ -1489,16 +1489,20 @@ class CompletedChallengeAction(PlayerAction):
             if player.gymTrainerLevel >= 5:
                 player.addItem(Item(name='competitive-item-voucher', quantity=1, untradeableQuantity=1))
 
-            # Grant the Gym's badge
-            player.badges.append(self.badge)
-
             # Grant any plushies awarded
             if self.plushies:
                 for plushie in self.plushies:
-                    player.addItem(Item(name=f"{plushie.name.lower()}-plushie", quantity=1))
+                    plushieName = f"{plushie.name.lower()}-plushie"
+                    if not player.getItem(plushieName):
+                        player.addItem(Item(name=plushieName, quantity=1))
 
-            # Give the player a heart scale
-            player.addItem(Item(name='heart-scale', quantity=1))
+
+            # Grant the Gym's badge (if it's not a rematch)
+            if self.badge not in player.badges:
+                player.badges.append(self.badge)
+
+                # Give the player a heart scale (if it's not a rematch)
+                player.addItem(Item(name='heart-scale', quantity=1))
 
             # Winning your fifth badge gets you a Tera Blast TM
             if len(player.badges) == 5:
