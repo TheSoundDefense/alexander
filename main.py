@@ -513,11 +513,14 @@ async def actions(ctx: SlashContext):
 
 @dtd.subcommand(sub_cmd_name="action_history",
                 sub_cmd_description="Check all the actions you've ever taken (warning: huge block of text)")
+@slash_option(name="turn", description="Which turn would you like to see your actions for?",
+              opt_type=OptionType.INTEGER, required=False)
 @command_handler
-async def action_history(ctx: SlashContext):
+async def action_history(ctx: SlashContext, turn: int = 0):
     await ctx.defer(ephemeral=True)
 
-    return_fields = action_history_backend(userid=str(ctx.author_id))
+    return_fields = action_history_backend(userid=str(ctx.author_id),
+                                           turn=turn)
 
     await process_return_fields(ctx, return_fields, ephemeral=True)
 
