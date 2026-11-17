@@ -282006,7 +282006,7 @@
         "shinySprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/988.png",
         "types": [
             "Bug",
-            "Grass"
+            "Fighting"
         ],
         "weight": 920,
         "stats": {
