@@ -205,6 +205,10 @@ def ultrabeast_reward_backend(userid: str, draft_code: str):
     if currentPlayer.ubRewardUsed:
         return error_embed("You've already received your reward for fighting the Ultra Beasts.")
 
+    # All Grunts get this reward
+    if currentPlayer.teamBreakLevel < 4:
+        return error_embed("You must be a Team Break Grunt to receive this reward.")
+
     # Parse the cards
     cards = itemizeCards(draft_code, pack=False)
     if isinstance(cards, dict):  # If it's an error embed
