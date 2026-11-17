@@ -148,7 +148,7 @@ def action_history_backend(userid, turn: int = 0):
     ok, errMessage = game_end_check()
     if not ok:
         return error_embed(errMessage)
-    if turn < 1 or turn >= GameState.load().turn:
+    if turn < 0 or turn >= GameState.load().turn:
         return error_embed("You need to specify a real turn before the current "
                            "turn in order to use this option.")
     player = BasePlayer.load(userid)
@@ -158,7 +158,7 @@ def action_history_backend(userid, turn: int = 0):
                         f"**Action History (Turn {turn})**:")
     historyText = (f"**{player.playerName}**\n{historyTitleText}\n"
                    + '\n'.join([f"Turn {a.turn}: {a.displayString}" for a in actionHistory
-                                if turn and a.turn == turn]))
+                                if ((not turn) or a.turn == turn)]))
     return {ReturnField.Message: historyText}
 
 
