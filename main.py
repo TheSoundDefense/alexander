@@ -49,8 +49,8 @@ from commands.team_break import (open_pack_backend, promotion_duel_backend, comp
                                  view_card_backend, breakchallengers4autocomplete, ownedCards4autocomplete,
                                  refund_gimmick_cards_backend, sell_card_backend, ultra_expedition_backend,
                                  ultra_expedition_confirmed, complete_ultra_expedition_backend,
-                                 ultraExpeditions4autocomplete, executive_perk_backend, move_ultra_beasts_backend,
-                                 ubLocations4autocomplete)
+                                 ultraExpeditions4autocomplete, executive_perk_backend, ultrabeast_reward_backend,
+                                 move_ultra_beasts_backend, ubLocations4autocomplete)
 from commands.trade import (trade_item_backend, trade_item_confirmed, trade_money_backend, trade_money_confirmed, trade_pokemon_backend,
                             trade_pokemon_confirmed, receive_pokemon_backend, receive_pokemon_confirmed, receive_pokemon_rejected,
                             tradeableitems4autocomplete, trade_card_backend, trade_card_confirmed, tradeablecards4autocomplete,
@@ -816,6 +816,23 @@ async def duel(ctx: SlashContext, opponent: str):
     await ctx.defer(ephemeral=True)
 
     return_fields = battle_backend(battleType=BattleType.Duel, senderId=str(ctx.author_id), opponentId=opponent)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""skit"""
+
+
+@battle.subcommand(sub_cmd_name="skit",
+                   sub_cmd_description="Invite a trainer to do a skit played through the Pokemon TCG")
+@slash_option(name="opponent", description="Who will you be inviting?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def skit(ctx: SlashContext, opponent: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = battle_backend(battleType=BattleType.Skit, senderId=str(ctx.author_id), opponentId=opponent)
 
     await process_return_fields(ctx, return_fields)
 
@@ -2142,7 +2159,7 @@ async def open_pack(ctx: SlashContext, draft_code: str, quantity: int = 1):
 
 
 @dtd.subcommand(sub_cmd_name="executive_perk",
-                sub_cmd_description="Open a pack of pokemon cards for your Team Break shenanigans")
+                sub_cmd_description="Get extra supplies with your executive privilege")
 @slash_option(name="code", description="Please paste in the 'Text' export output from View Draft -> Export Deck",
               opt_type=OptionType.STRING, required=True)
 @command_handler
@@ -2150,6 +2167,23 @@ async def executive_perk(ctx: SlashContext, code: str):
     await ctx.defer(ephemeral=True)
 
     return_fields = executive_perk_backend(userid=str(ctx.author_id), draft_code=code)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""ultrabeast_reward"""
+
+
+@dtd.subcommand(sub_cmd_name="ultrabeast_reward",
+                sub_cmd_description="Get any one Pokemon card")
+@slash_option(name="code", description="Please paste in the 'Text' export output from View Draft -> Export Deck",
+              opt_type=OptionType.STRING, required=True)
+@command_handler
+async def ultrabeast_reward(ctx: SlashContext, code: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = ultrabeast_reward_backend(userid=str(ctx.author_id), draft_code=code)
 
     await process_return_fields(ctx, return_fields)
 
@@ -3325,6 +3359,7 @@ def autocomplete_currentpokemon(ctx: AutocompleteContext):
 @autocomplete_field(unrated_multi, "ally")
 @autocomplete_field(unrated_multi, "opponent_two")
 @autocomplete_field(duel, "opponent")
+@autocomplete_field(skit, "opponent")
 @autocomplete_field(third_badge_reward, "trainer")
 @autocomplete_field(peek, "player")
 @autocomplete_handler()

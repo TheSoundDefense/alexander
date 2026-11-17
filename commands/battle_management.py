@@ -1,16 +1,16 @@
 from interactions import Embed
 from coreclasses.GameState import GameState
-from coreclasses.Battle import (Battle, UnratedBattle, UnratedMultiBattle, RatedBattle, Duel, RatedPool, BattleResult,
-                                MatchmakingError, ActiveBattles, InvalidBattleException)
+from coreclasses.Battle import (Battle, UnratedBattle, UnratedMultiBattle, RatedBattle, Duel, Skit, RatedPool,
+                                BattleResult, MatchmakingError, ActiveBattles, InvalidBattleException)
 from coreclasses.Player import BasePlayer, CurrentPlayer, PlayerNotFoundException
-from coreclasses.Action import (NormalBattleAction, NormalMultiBattleAction, RatedBattleAction, DuelAction,
+from coreclasses.Action import (NormalBattleAction, NormalMultiBattleAction, RatedBattleAction, SkitAction, DuelAction,
                                 DuelReceiveAction)
 from enums.battle import BattleType, ResultReport
 from enums.actions import ActionType
 from enums.messages import ReturnField
 from enums.player import Currency
 from utils.action_guards import execute_single_player_checks, ActionGuard
-from utils.message_utils import error_embed, CardType, PlayerMessage, format_list_with_and
+from utils.message_utils import error_embed, CardType, PlayerMessage, format_list_with_and, unreachable_code_embed
 from utils.registry import PlayerRegistry
 
 
@@ -35,6 +35,10 @@ def create_battle(battleType: BattleType, turn: int, senderId: str, senderName: 
         battle = Duel(senderId=senderId, senderName=senderName,
                       opponentId=opponentId, opponentName=opponentName,
                       turn=turn)
+    elif battleType == BattleType.Skit:
+        battle = Skit(senderId=senderId, senderName=senderName,
+                      opponentId=opponentId, opponentName=opponentName,
+                      turn=turn)
     else:
         raise ValueError('Invalid battle type')
     battle.save()
@@ -57,6 +61,8 @@ def battle_backend(battleType: BattleType, senderId: str, opponentId: str = None
             or (battleType == BattleType.Duel and not CurrentPlayer.load(senderId).duelRefundableNow)):
         checks += [ActionGuard.ProfessionActionsRemaining,
                    ActionGuard.ActionsRemaining]
+    if battleType == BattleType.Skit:
+        checks += [ActionGuard.ActionsRemaining]
     ok, err = execute_single_player_checks(senderId, checks)
     if not ok:
         return error_embed(err)
@@ -100,7 +106,7 @@ def battle_backend(battleType: BattleType, senderId: str, opponentId: str = None
                 extraCost_string = "\n\nYou have lost 5 Wilds Points."
                 if aceLevel < 4:
                     return error_embed("You've already signed up for a rated battle this turn. You must have an "
-                                       "Ace Trainer Level of 4 or more to sign up for two rated battles in one turn.")
+                                       "Ace Trainer Level of 3 or more to sign up for two rated battles in one turn.")
                 if currentPlayer.currency[Currency.WildsPoints] < 5:
                     return error_embed("You must have at least 5 Wilds Points available to spend to sign up "
                                        "for a second rated battle.")
@@ -164,6 +170,13 @@ def battle_backend(battleType: BattleType, senderId: str, opponentId: str = None
                                       turn=gameState.turn, free=free, battleId=battle.battleId)
             opponentAction = DuelReceiveAction(opponent_id=senderId, opponent_name=sender.playerName,
                                                turn=gameState.turn, battleId=battle.battleId)
+        elif battleType == BattleType.Skit:
+            senderAction = SkitAction(opponent_id=opponentId, opponent_name=opponent.playerName,
+                                      turn=gameState.turn, sender=True, battleId=battle.battleId)
+            opponentAction = SkitAction(opponent_id=senderId, opponent_name=sender.playerName,
+                                        turn=gameState.turn, sender=False, battleId=battle.battleId)
+        else:
+            return unreachable_code_embed()
 
 
         sender.queueAction(senderAction)

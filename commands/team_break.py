@@ -1,7 +1,7 @@
 from interactions import Embed
 
 from coreclasses.Action import OpenPackAction, PromotionDuelAction, RefundGimmickAction, SellCardAction, \
-    UltraExpeditionAction, ExecutivePerkAction
+    UltraExpeditionAction, ExecutivePerkAction, UBRewardAction
 from coreclasses.GameState import GameState
 from coreclasses.Item import Item
 from coreclasses.Player import BasePlayer, CurrentPlayer
@@ -175,6 +175,84 @@ def executive_perk_backend(userid: str, draft_code: str):
                      color=CardType.Explorer)
     card_urls = '\n'.join(card.cardInfoURL for card in cards)
     formattedAdminMessage = PlayerMessage(playerMessage=card_urls, playerEmbeds=[admembed])
+
+    return_fields = {ReturnField.Embeds: resembed,
+                     ReturnField.BreakAdminMessages: [formattedAdminMessage]}
+
+    return return_fields
+
+
+def ultrabeast_reward_backend(userid: str, draft_code: str):
+    player = BasePlayer.load(userid)
+    currentPlayer = CurrentPlayer.load(userid)
+    gamestate = GameState.load()
+
+    ok, err = execute_single_player_checks(userid, [ActionGuard.MidAction(),
+                                                    ActionGuard.AppliesAction])
+    if not ok:
+        return error_embed(err)
+
+    # Make sure the reward is available
+    if gamestate.ubProgress < 20:
+        return error_embed(f"This isn't finished yet! You've just won {gamestate.ubProgress} of the 20 battles "
+                           f"needed to get this reward.")
+
+    # Make sure the ultra beast event's over
+    if gamestate.turn < 17:
+        return error_embed("The Ultra Beasts are still out there! Rewards will have to wait till later.")
+
+    # Make sure they haven't already gotten this reward
+    if currentPlayer.ubRewardUsed:
+        return error_embed("You've already received your reward for fighting the Ultra Beasts.")
+
+    # All Grunts get this reward
+    if currentPlayer.teamBreakLevel < 4:
+        return error_embed("You must be a Team Break Grunt to receive this reward.")
+
+    # Parse the cards
+    cards = itemizeCards(draft_code, pack=False)
+    if isinstance(cards, dict):  # If it's an error embed
+        return cards
+
+    # Make sure there's only one copy of the card
+    for card in cards:
+        if card.quantity != 1:
+            return error_embed("You must select exactly one copy of every card.")
+
+    # Make sure they've got the right number of cards (1)
+    if len(cards) != 1:
+        return error_embed(f"You selected {len(cards)} cards. You must select exactly 1.")
+
+    # Isolate the card and make it untradeable
+    card = cards[0]
+    card.untradeableQuantity = card.quantity
+
+    # Create and queue the action
+    action = UBRewardAction(card=card, turn=gamestate.turn)
+    player.queueAction(action)
+    player.save()
+
+    cardName = card.cardName
+    if cardName.endswith('ex'):
+        cardName = cardName[:-3]
+    # Create an embed to show the user
+    resembed = Embed(title=f"Just wanted to thank you, {player.playerName}",
+                     description= (f"Wyatt takes you aside out of nowhere. With him is, to your surprise, a very "
+                                   f"friendly-looking {cardName}.\n"
+                                   f"He says he wants to thank you for your help with the Ultra Beasts. He met a "
+                                   f"pokemon he thought you'd get on with, and figured he should introduce them.\n"
+                                   f"He was right. You were dying to meet a Pokemon like {cardName}. "
+                                   f"You and they are friends in record time.\n"
+                                   f"...It's just a little creepy that he knew, is all. But that's alright."),
+                     color=CardType.Explorer)
+    resembed.set_thumbnail(card.cardImageURL)
+
+    # Create an embed to report to the Break Admins what cards were gotten
+    admembed = Embed(title=f"{player.playerName} ({player.discordName}) has received their Ultra Beast reward",
+                     description= f"{player.discordName} has been given a {card.card} by Wyatt.",
+                     color=CardType.Explorer)
+    admembed.set_thumbnail(card.cardImageURL)
+    formattedAdminMessage = PlayerMessage(playerEmbeds=[admembed])
 
     return_fields = {ReturnField.Embeds: resembed,
                      ReturnField.BreakAdminMessages: [formattedAdminMessage]}
@@ -432,6 +510,10 @@ def ultra_expedition_checks(userid):
     # Make sure the player has one movement left
     if currentPlayer.totalMovement < 1:
         return False, "You don't have enough movement. Jumping into the Ultra Wormhole requires one movement."
+
+    # Make sure the event is active
+    if not (13 <= GameState.load().turn <= 16):
+        return False, "Wormhole? What wormhole? There's no Ultra Beast event active."
 
     return True, ""
 

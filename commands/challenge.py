@@ -268,13 +268,14 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
         teraString = "\nYou got a Tera Blast TM!" if len(player.badges) == 4 else ''
         compVoucherString = ("\nYou got a Competitive Item Voucher! You can redeem this with the `/voucher` command "
                              "for any one competitive item.") if currentPlayer.gymTrainerLevel >= 6 else ''
+        heartScaleString = "Plus you got a heart scale, too!\n" if badge not in currentPlayer.badges else ''
         challengeLevel = min(len(player.badges) + 1, 8)
         challenger_embed = Embed(title=f"{badge.value} get!",
                                  description=f"Congratulations! By beating {leaderName} in a gym "
                                              f"challenge, you've obtained your {ordinal[len(player.badges) +1]} badge: "
                                              f"the {badge.value}!\n"
                                              f"You got {150 * challengeLevel} LP!\n"
-                                             f"Plus you got a heart scale, too!\n\n"
+                                             f"{heartScaleString}\n"
                                              f"{plushieString}{prizesString}{teraString}{compVoucherString}",
                                  color=CardType.Trainer)
     else:

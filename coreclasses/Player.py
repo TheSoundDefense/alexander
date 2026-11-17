@@ -116,6 +116,7 @@ class BasePlayer:
                  turnedInStarter: bool = False,
                  previouslyDeclaredAce: int = 0,
                  execPerkUsed: bool = False,
+                 ubRewardUsed: bool = False,
                  citiesDueled: list[str] = None,
                  aceDiscounts: int = 0):
         if currency is None:
@@ -233,6 +234,7 @@ class BasePlayer:
         self.turnedInStarter = turnedInStarter
         self.previouslyDeclaredAce = previouslyDeclaredAce
         self.execPerkUsed = execPerkUsed
+        self.ubRewardUsed = ubRewardUsed
         self.citiesDueled = citiesDueled
         self.aceDiscounts = aceDiscounts
 
@@ -1266,6 +1268,8 @@ class BasePlayer:
             jsonObj["previouslyDeclaredAce"] = self.previouslyDeclaredAce
         if self.execPerkUsed:
             jsonObj["execPerkUsed"] = self.execPerkUsed
+        if self.ubRewardUsed:
+            jsonObj["ubRewardUsed"] = self.ubRewardUsed
         if self.citiesDueled:
             jsonObj["citiesDueled"] = self.citiesDueled
         if self.aceDiscounts:
@@ -1450,6 +1454,7 @@ class BasePlayer:
         #if 'previouslyDeclaredAce' in jsonObj:
         previouslyDeclaredAce = jsonObj.get("previouslyDeclaredAce", 0)
         execPerkUsed = jsonObj.get("execPerkUsed", False)
+        ubRewardUsed = jsonObj.get("ubRewardUsed", False)
         citiesDueled = jsonObj.get("citiesDueled", [])
         aceDiscounts = jsonObj.get("aceDiscounts", 0)
         return cls(discordId=discordId,
@@ -1517,6 +1522,7 @@ class BasePlayer:
                    turnedInStarter=turnedInStarter,
                    previouslyDeclaredAce=previouslyDeclaredAce,
                    execPerkUsed=execPerkUsed,
+                   ubRewardUsed=ubRewardUsed,
                    citiesDueled=citiesDueled,
                    aceDiscounts=aceDiscounts)
 
