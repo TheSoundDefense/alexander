@@ -49,3 +49,4 @@ class ActionType(StrEnum):
     Restore = "Restore"
     UltraExpedition = "Ultra Expedition"
     ExecutivePerk = "Executive Perk"
+    UBReward = "Ultra Beast Reward"

@@ -167,6 +167,8 @@ class PlayerAction(ABC):
             return UltraExpeditionAction.fromJson(jsonObj)
         if actionType == ActionType.ExecutivePerk:
             return ExecutivePerkAction.fromJson(jsonObj)
+        if actionType == ActionType.UBReward:
+            return UBRewardAction.fromJson(jsonObj)
         return NotImplemented
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -4387,4 +4389,62 @@ class ExecutivePerkAction(PlayerAction):
         turn = jsonObj["turn"]
         return cls(actionId=actionId,
                    cards=cards,
+                   turn=turn)
+
+
+# UB Reward
+
+class UBRewardAction(PlayerAction):
+    def __init__(self,
+                 turn: int,
+                 card: Item,
+                 actionId: str = None):
+        super().__init__(turn, actionId)
+        self.card = card
+        self.actionType = ActionType.UBReward
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+
+    @property
+    def displayString(self) -> str:
+        return "Got a reward for your aid in the battle against the Ultra Beasts"
+
+    def updatePlayer(self, player):
+        # Add the card to the player's inventory
+        player.addItem(self.card)
+
+        # Mark the player as having used their executive perk
+        player.ubRewardUsed = True
+
+    def toJson(self) -> dict:
+        jsonObj = {}
+        jsonObj["actionType"] = self.actionType
+        jsonObj["actionId"] = self.actionId
+        jsonObj["card"] = self.card.toJson()
+        jsonObj["turn"] = self.turn
+        return jsonObj
+
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = None
+        if "actionId" in jsonObj:
+            actionId = jsonObj["actionId"]
+        card = Item.fromJson(jsonObj["card"])
+        turn = jsonObj["turn"]
+        return cls(actionId=actionId,
+                   card=card,
                    turn=turn)
