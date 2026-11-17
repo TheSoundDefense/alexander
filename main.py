@@ -818,6 +818,23 @@ async def duel(ctx: SlashContext, opponent: str):
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
+"""skit"""
+
+
+@battle.subcommand(sub_cmd_name="skit",
+                   sub_cmd_description="Invite a trainer to do a skit played through the Pokemon TCG")
+@slash_option(name="opponent", description="Who will you be inviting?",
+              opt_type=OptionType.STRING, required=True, autocomplete=True)
+@command_handler
+async def skit(ctx: SlashContext, opponent: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = battle_backend(battleType=BattleType.Skit, senderId=str(ctx.author_id), opponentId=opponent)
+
+    await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
 """rated"""
 
 
@@ -3322,6 +3339,7 @@ def autocomplete_currentpokemon(ctx: AutocompleteContext):
 @autocomplete_field(unrated_multi, "ally")
 @autocomplete_field(unrated_multi, "opponent_two")
 @autocomplete_field(duel, "opponent")
+@autocomplete_field(skit, "opponent")
 @autocomplete_field(third_badge_reward, "trainer")
 @autocomplete_field(peek, "player")
 @autocomplete_handler()

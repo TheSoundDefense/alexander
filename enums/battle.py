@@ -5,6 +5,7 @@ class BattleType(StrEnum):
     UnratedMulti = "unrated multi battle"
     Rated = "rated battle"
     Duel = "Break duel"
+    Skit = "Break skit"
 
 class ResultReport(IntEnum):
     Unreported = 0

@@ -7,6 +7,8 @@ class ActionType(StrEnum):
     RatedBattle = "Rated Battle"
     Duel = "Duel"
     DuelReceive = "Receive Duel"
+    Skit = "Skit"
+    SkitReceive = "Receive Skit"
     PromotionDuel = "Promotion Duel"
     Move = "Move"
     Survey = "Survey"
