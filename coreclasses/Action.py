@@ -491,7 +491,10 @@ class RatedBattleAction(PlayerAction):
 
                 # If it's a win, give the player a discount if they're level 6 or over
                 if aceLevel >= 6:
-                    player.aceDiscounts += 1
+                    thisActionIndex = player.queuedActions.index(self)
+                    if not any(action.actionType == ActionType.RatedBattle and action.result == ResultReport.Win
+                               for action in player.queuedActions[:thisActionIndex]):
+                        player.aceDiscounts += 1
 
             # Increase the battle count of all battle pokemon in the player's party
             for pokemon in player.team:
