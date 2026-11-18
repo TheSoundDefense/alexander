@@ -142,10 +142,13 @@ def pokedex_backend(species: str):
 
 def allpokemon4autocomplete(userid: str):
     listUnsearchable = isAdmin(userid)
+    gameState = GameState.load()
     options = []
     for species, speciesData in SpeciesMap.items():
         if not listUnsearchable and speciesData.unsearchable:
-            continue
+            baseForm = speciesData.getBaseForm()
+            if not gameState.isPokemonInPokedex(baseForm.name):
+                continue
         name = speciesData.displayName
         if "-reward" in species:
             name += " (Reward)"
