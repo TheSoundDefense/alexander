@@ -123,6 +123,9 @@ class GameState:
                 pokemonList.append(pokemon)
         return pokemonList
 
+    def isPokemonInPokedex(self, pokemonName: str) -> bool:
+        return pokemonName in self.pokedex
+
     def getPokedexCount(self) -> int:
         return len(self.pokedex)
 
