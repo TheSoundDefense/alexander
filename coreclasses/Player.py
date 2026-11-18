@@ -342,7 +342,11 @@ class BasePlayer:
                 professionActionsLeft -= action.professionActionCost
             else:
                 actionsLeft -= action.professionActionCost
-        return actionsLeft + professionActionsLeft
+        gymBonusAction = 1 if self.gymTrainerLevel >= 8 and any(action.actionType == ActionType.CompletedChallenge
+                                                                and action.result == ResultReport.Loss
+                                                                for action in self.queuedActions) \
+            else 0
+        return actionsLeft + professionActionsLeft + gymBonusAction
 
     @property
     def professionActionsRemaining(self) -> int:

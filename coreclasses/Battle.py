@@ -862,7 +862,7 @@ class RatedPool:
                         if (slot != player1 and slot != falsePlayer2
                                 and not any(slot in mu and player1 in mu for mu in matchups)
                                 and falsePlayer2 != slotPartner
-                                and not any(slot in mu and falsePlayer2 in mu for mu in matchups)):
+                                and not any(slotPartner in mu and falsePlayer2 in mu for mu in matchups)):
                             pair[i] = falsePlayer2
                             matchups.append([player1, slot])
                             del orderedPool[1]
