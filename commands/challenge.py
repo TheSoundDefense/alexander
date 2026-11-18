@@ -269,6 +269,8 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
         compVoucherString = ("\nYou got a Competitive Item Voucher! You can redeem this with the `/voucher` command "
                              "for any one competitive item.") if currentPlayer.gymTrainerLevel >= 6 else ''
         heartScaleString = "Plus you got a heart scale, too!\n" if badge not in currentPlayer.badges else ''
+        bonusActionString = "\nYou get a bonus regular action to use however you see fit!" \
+            if not success and len(player.badges) == 7 else ""
         challengeLevel = min(len(player.badges) + 1, 8)
         challenger_embed = Embed(title=f"{badge.value} get!",
                                  description=f"Congratulations! By beating {leaderName} in a gym "
@@ -276,7 +278,8 @@ def complete_gym_challenge_backend(badge: Badge, userid: str, success: bool,
                                              f"the {badge.value}!\n"
                                              f"You got {150 * challengeLevel} LP!\n"
                                              f"{heartScaleString}\n"
-                                             f"{plushieString}{prizesString}{teraString}{compVoucherString}",
+                                             f"{plushieString}{prizesString}{teraString}{compVoucherString}"
+                                             f"{bonusActionString}",
                                  color=CardType.Trainer)
     else:
         challenger_embed = Embed(title="Defeat...",
