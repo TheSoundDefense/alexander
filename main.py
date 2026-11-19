@@ -63,6 +63,7 @@ from commands.voucher import voucher_backend, vouchers4autocomplete, voucher_rew
 from commands.wallet import wallet_display
 from commands.choose_second_specialization import choose_second_specialization
 from commands.choose_ace import choose_ace, eligible_ace_pokemon_autocomplete
+from commands.choose_hotshot import choose_hotshot, eligible_hotshot_pokemon_autocomplete
 from coreclasses.GameState import GameState
 from coreclasses.Tile import Tile
 from data_private import (gm_userid, cogm_userids, private_bot_token, leader_alerts_channel, leader_userids_dict,
@@ -421,6 +422,22 @@ async def choose_ace_pokemon(ctx: SlashContext, pokemon: str):
     await ctx.defer(ephemeral=True)
 
     return_fields = choose_ace(userid=str(ctx.author_id), pokemonid=pokemon)
+
+    await process_return_fields(ctx, return_fields)
+
+# -------------------------------------------------------------------------------------------------------------------- #
+
+"choose_hotshot_pokemon"
+
+@team.subcommand(sub_cmd_name="choose_hotshot_pokemon",
+                sub_cmd_description="Choose a pokémon to be your hotshot pokémon! (Ace Rank 7 or above)")
+@slash_option(name="pokemon", description="Which pokémon will be your hotshot?",
+              opt_type=OptionType.STRING, required=True)
+@command_handler
+async def choose_hotshot_pokemon(ctx: SlashContext, pokemon: str):
+    await ctx.defer(ephemeral=True)
+
+    return_fields = choose_hotshot(userid=str(ctx.author_id), pokemonid=pokemon)
 
     await process_return_fields(ctx, return_fields)
 
@@ -3288,6 +3305,16 @@ def autocomplete_eligible_ace_pokemon(ctx: AutocompleteContext):
     eligibleAces = eligible_ace_pokemon_autocomplete(str(ctx.author_id), pendingFromBox=True)
 
     return eligibleAces
+
+@autocomplete_field(choose_hotshot_pokemon, "pokemon")
+@autocomplete_handler()
+def autocomplete_eligible_hotshot_pokemon(ctx: AutocompleteContext):
+    """Fetch a list of all Pokemon in the player's party that are eligible to be chosen as a Hotshot Pokemon."""
+
+    eligibleHotshots = eligible_hotshot_pokemon_autocomplete(str(ctx.author_id), pendingFromBox=True)
+
+    return eligibleHotshots
+
 
 @autocomplete_field(use_tm_command, "pokemon")
 @autocomplete_field(heart_scale_command, "pokemon")

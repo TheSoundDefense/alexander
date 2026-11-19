@@ -45,6 +45,7 @@ class ActionType(StrEnum):
     Summer = "Summer"
     Excavate = "Excavate"
     ChooseAcePokemon = "Choose Ace Pokemon"
+    ChooseHotshotPokemon = "Choose Hotshot Pokemon"
     ExcavateTrade = "Excavate Trade"
     Restore = "Restore"
     UltraExpedition = "Ultra Expedition"
