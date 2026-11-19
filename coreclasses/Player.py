@@ -774,7 +774,7 @@ class BasePlayer:
                             labAssistant_string: labLevel,
                             gymTrainer_string: gymLevel}
         professions_string = ''
-        for level in reversed(range(9)):
+        for level in reversed(range(10)):
             for profession in professions_dict:
                 if professions_dict[profession] == level:
                     professions_string += profession + '\n'
