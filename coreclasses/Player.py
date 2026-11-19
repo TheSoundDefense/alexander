@@ -115,6 +115,7 @@ class BasePlayer:
                  limitedShopBuys: dict[Shop, dict[str, int]] = None,
                  turnedInStarter: bool = False,
                  previouslyDeclaredAce: int = 0,
+                 previouslyDeclaredHotshot: int = 0,
                  execPerkUsed: bool = False,
                  ubRewardUsed: bool = False,
                  citiesDueled: list[str] = None,
@@ -233,6 +234,7 @@ class BasePlayer:
         self.limitedShopBuys = limitedShopBuys
         self.turnedInStarter = turnedInStarter
         self.previouslyDeclaredAce = previouslyDeclaredAce
+        self.previouslyDeclaredHotshot = previouslyDeclaredHotshot
         self.execPerkUsed = execPerkUsed
         self.ubRewardUsed = ubRewardUsed
         self.citiesDueled = citiesDueled
@@ -1270,6 +1272,8 @@ class BasePlayer:
             jsonObj["turnedInStarter"] = self.turnedInStarter
         if self.previouslyDeclaredAce:
             jsonObj["previouslyDeclaredAce"] = self.previouslyDeclaredAce
+        if self.previouslyDeclaredHotshot:
+            jsonObj["previouslyDeclaredHotshot"] = self.previouslyDeclaredHotshot
         if self.execPerkUsed:
             jsonObj["execPerkUsed"] = self.execPerkUsed
         if self.ubRewardUsed:
@@ -1457,6 +1461,7 @@ class BasePlayer:
         turnedInStarter = jsonObj.get('turnedInStarter', False)
         #if 'previouslyDeclaredAce' in jsonObj:
         previouslyDeclaredAce = jsonObj.get("previouslyDeclaredAce", 0)
+        previouslyDeclaredHotshot = jsonObj.get("previouslyDeclaredHotshot", 0)
         execPerkUsed = jsonObj.get("execPerkUsed", False)
         ubRewardUsed = jsonObj.get("ubRewardUsed", False)
         citiesDueled = jsonObj.get("citiesDueled", [])
@@ -1525,6 +1530,7 @@ class BasePlayer:
                    limitedShopBuys=limitedShopBuys,
                    turnedInStarter=turnedInStarter,
                    previouslyDeclaredAce=previouslyDeclaredAce,
+                   previouslyDeclaredHotshot=previouslyDeclaredHotshot,
                    execPerkUsed=execPerkUsed,
                    ubRewardUsed=ubRewardUsed,
                    citiesDueled=citiesDueled,

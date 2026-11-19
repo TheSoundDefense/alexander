@@ -338,6 +338,7 @@ class Pokemon:
                  starter: bool,
                  shiny: bool,
                  ace: bool = False,
+                 hotshot: bool = False,
                  ball: str = "",
                  tmsUsed: int = 0,
                  ivanEventComplete: bool = False,
@@ -356,6 +357,7 @@ class Pokemon:
         self.starter = starter
         self.shiny = shiny
         self.ace = ace
+        self.hotshot = hotshot
         self.ball = ball
         self.tmsUsed = tmsUsed
         self.ivanEventComplete = ivanEventComplete
@@ -389,6 +391,8 @@ class Pokemon:
             details += ', starter'
         if self.ace:
             details += ', ace'
+        if self.hotshot:
+            details += ', hotshot'
         if self.shiny:
             details += ', shiny'
         return details
@@ -541,6 +545,8 @@ class Pokemon:
             title_str += " - Starter"
         elif self.ace:
             title_str += " - Ace"
+        elif self.hotshot:
+            title_str += " - Hotshot"
 
         # Find the url for the image that will serve as the pokemon's sprite
         if not self.spriteOverride:
@@ -574,6 +580,7 @@ class Pokemon:
         jsonObj["starter"] = self.starter
         jsonObj["shiny"] = self.shiny
         jsonObj["ace"] = self.ace
+        jsonObj["hotshot"] = self.hotshot
         if self.ball:
             jsonObj["ball"] = self.ball
         if self.tmsUsed:
@@ -608,6 +615,7 @@ class Pokemon:
             if "shiny" in jsonObj:
                 shiny = jsonObj["shiny"]
             ace = jsonObj["ace"]
+            hotshot = jsonObj.get("hotshot", False)
             ball = ""
             if "ball" in jsonObj:
                 ball = jsonObj["ball"]
@@ -630,6 +638,7 @@ class Pokemon:
                        starter=starter,
                        shiny=shiny,
                        ace=ace,
+                       hotshot=hotshot,
                        ball=ball,
                        tmsUsed=tmsUsed,
                        ivanEventComplete=ivanEventComplete,
@@ -661,6 +670,7 @@ class Pokemon:
                              starter=starter,
                              shiny=shiny,
                              ace=False,
+                             hotshot=False,
                              ball=ball)
         newPokemon.createMoves()
         # If the Pokemon is below level 5, give it level 5 moves anyway.
