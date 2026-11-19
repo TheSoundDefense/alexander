@@ -163,8 +163,10 @@ def craft_backend(userid: str, item1: str, item2: str, item3: str, item4: str = 
     # If the player is lab level 5 or 6, they get pokeballs and empty TMs halfway refunded.
     # At lab level 7+, only ultra balls get refunded
     refund = 0
-    if 5 <= currentPlayer.labAssistantLevel < 7:
+    if currentPlayer.labAssistantLevel >= 5:
         for mat in mats:
+            if currentPlayer.labAssistantLevel >= 7 and mat.name in ['t1-tm-disc', 't2-tm-disc']:
+                continue
             if matchFound(mat.types, [ItemType.PokeBall, ItemType.TMCrafting]):
                 refund += mat.quantity * mat.lpCost//2
     elif currentPlayer.labAssistantLevel >= 7:
