@@ -579,7 +579,7 @@ async def peek(ctx: SlashContext, player: str, info_type: str):
     elif info_type == 'actions':
         return_fields = my_actions_backend(userid=player)
     elif info_type == 'actionHistory':
-        return_fields = action_history_backend(userid=player)
+        return_fields = action_history_backend(userid=player,fullHistory=True)
     elif info_type == 'inventory':
         return_fields = inventory_display(userid=player)
     elif info_type == 'wallet':
