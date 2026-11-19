@@ -28,7 +28,7 @@ def choose_hotshot(userid: string, pokemonid: str):
 
     # Make checks to see if the player is at the required ace rank.
 
-    if player.aceTrainerLevel < 7:
+    if currentPlayer.aceTrainerLevel < 7:
         return error_embed(f"You need to be at least an Ace Trainer Level 7 to choose a Hotshot Pokémon. You are currently at Ace Trainer Level {player.aceTrainerLevel}. "
                            f"Go get more wins!")
 
@@ -41,7 +41,7 @@ def choose_hotshot(userid: string, pokemonid: str):
         if otherPokemon.hotshot:
             return error_embed(f"You already have a Hotshot Pokémon! It's a one-time thing, I'm afraid!")
 
-    if player.previouslyDeclaredHotshot > 1:
+    if currentPlayer.previouslyDeclaredHotshot > 1:
             return error_embed(f"I remember. You released your Hotshot, and cannot declare another. Your viewers remember and ask ""what happened to them?"" and you have no answer. "
                                 f"I'm afraid you need to live with the consequences.")
     
