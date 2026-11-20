@@ -363,7 +363,7 @@
     "weakness-policy": {
         "name": "weakness-policy",
         "displayName": "Weakness Policy",
-        "lpCost": "7000",
+        "lpCost": "5000",
         "wildPointCost": 0,
         "types": [
             "AceStarter",
