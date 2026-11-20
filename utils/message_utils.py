@@ -90,6 +90,7 @@ async def send_message(send_object,
         # total length 6000 or less.
         current_length = 0
         current_index = 0
+        current_group = []
         while current_index < len(embeds):
             current_group = []
             while len(current_group) < 10:
