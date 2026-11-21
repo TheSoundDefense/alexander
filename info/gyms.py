@@ -169,7 +169,8 @@ badge_level_caps = {
     5: 39,
     6: 45,
     7: 52,
-    8: 59
+    8: 59,
+    9: 59
 }
 
 badge_usable_pokemon = {
@@ -180,5 +181,6 @@ badge_usable_pokemon = {
     5: 4,
     6: 5,
     7: 6,
-    8: 6
+    8: 6,
+    9: 6
 }
