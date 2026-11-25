@@ -50,7 +50,7 @@ def challenge_checks(userid):
                        "There's no gym around here, not for miles. Head to a city and try again.")
 
     # Make sure this isn't a gym the user has already beaten (unless they have 8 badges in which case they can rematch)
-    if badge in currentPlayer.badges and Player.gymTrainerLevel < 9:
+    if badge in currentPlayer.badges and currentPlayer.gymTrainerLevel < 9:
         return False, ("You already have this gym's badge! What are you challenging them again for?")
 
     # Cancel the registration if the leader has reached their challenge limit

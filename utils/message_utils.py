@@ -4,6 +4,7 @@ from enums.messages import ReturnField, CardType
 CONTENT_CHAR_LIMIT = 2000
 COMPONENT_LIMIT = 25
 EMBED_LIMIT = 10
+EMBED_LENGTH_LIMIT = 6000
 
 class DiscordMessageException(Exception):
     pass
@@ -85,12 +86,35 @@ async def send_message(send_object,
     if isinstance(embeds, Embed):
         embed_groups = [embeds]
     else:
-        # Split the embeds into groups of ten.
-        start_index = 0
-        while len(embeds[start_index:]) > EMBED_LIMIT:
-            embed_groups.append(embeds[start_index:start_index+10])
-            start_index += 10
-        embed_groups.append(embeds[start_index:])
+        # Split the embeds into groups of ten, or into groups of
+        # total length 6000 or less.
+        current_length = 0
+        current_index = 0
+        current_group = []
+        while current_index < len(embeds):
+            current_group = []
+            while len(current_group) < 10:
+                current_embed = embeds[current_index]
+                current_length += len(current_embed)
+                if current_length > EMBED_LENGTH_LIMIT:
+                    if len(current_group) == 0:
+                        raise DiscordMessageException("Individual embed is larger than 6000 characters.")
+                    embed_groups.append(current_group)
+                    current_group = []
+                    current_length = 0
+                    break
+                else:
+                    current_group.append(current_embed)
+                    current_index += 1
+                    if current_index >= len(embeds):
+                        break
+                if len(current_group) >= 10:
+                    embed_groups.append(current_group)
+                    current_group = []
+                    current_length = 0
+                    break
+        if current_group:
+            embed_groups.append(current_group)
 
     # Group all of our message information into messages.
     messages: list[MessageContents] = []

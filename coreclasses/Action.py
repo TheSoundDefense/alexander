@@ -159,6 +159,8 @@ class PlayerAction(ABC):
             return ExcavateAction.fromJson(jsonObj)
         if actionType == ActionType.ChooseAcePokemon:
             return ChooseAcePokemonAction.fromJson(jsonObj)
+        if actionType == ActionType.ChooseHotshotPokemon:
+            return ChooseHotshotPokemonAction.fromJson(jsonObj)
         if actionType == ActionType.ExcavateTrade:
             return ExcavateTradeAction.fromJson(jsonObj)
         if actionType == ActionType.Restore:
@@ -4083,7 +4085,66 @@ class ChooseAcePokemonAction(PlayerAction):
                     turn=turn,
                     pokemonName=pokemonName,
                     pokemonId=pokemonId)
-      
+
+
+# Choose Hotshot Pokémon
+
+class ChooseHotshotPokemonAction(PlayerAction):
+    def __init__(self,
+                    turn: int,
+                    pokemonName: str,
+                    pokemonId: str,
+                    actionId: str = None):
+            super().__init__(turn, actionId)
+            self.pokemonName = pokemonName
+            self.pokemonId = pokemonId
+            self.actionType = ActionType.ChooseHotshotPokemon
+
+    @property
+    def actionCost(self) -> int:
+        return 0
+
+    @property
+    def professionActionCost(self) -> int:
+        return 0
+
+    @property
+    def skippable(self) -> bool:
+        return False
+
+    @property
+    def isActionLocked(self) -> bool:
+        return False
+            
+    @property
+    def displayString(self) -> str:
+        return f"You have chosen {self.pokemonName} as your Hotshot Pokémon!"
+
+    def updatePlayer(self, player):
+        pokemon: Pokemon = player.getPokemon(self.pokemonId)
+        pokemon.hotshot = True
+        player.previouslyDeclaredHotshot += 1
+        
+    def toJson(self) -> dict:
+        return {
+            "actionType": self.actionType,
+            "actionId": self.actionId,
+            "turn": self.turn,
+            "pokemonName": self.pokemonName,
+            "pokemonId": self.pokemonId,
+        }
+        
+    @classmethod
+    def fromJson(cls, jsonObj: dict):
+        actionId = jsonObj["actionId"]
+        turn = jsonObj["turn"]
+        pokemonName = jsonObj["pokemonName"]
+        pokemonId = jsonObj["pokemonId"]
+        return cls(actionId=actionId,
+                    turn=turn,
+                    pokemonName=pokemonName,
+                    pokemonId=pokemonId)
+
 # Excavate Trade
 
 class ExcavateTradeAction(PlayerAction):
