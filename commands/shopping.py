@@ -86,7 +86,7 @@ def shop_backend(userid: str, shop: Shop, item: str, quantity: int = 1):
                                f"{quantity} more.")
 
     # If the player bought an ex card, make sure they're a high enough break level
-    if shop == Shop.Card and not card.split(' | ')[0].endswith(' BREAK') and player.teamBreakLevel < 4:
+    if shop == Shop.Card and not card.split(' | ')[0].endswith(' BREAK') and currentPlayer.teamBreakLevel < 4:
         return error_embed(f"You must be at least Team Break level 4 to purchase ex cards.")
 
     # Figure out the cost
