@@ -961,6 +961,76 @@ class BasePlayer:
             trainer_embed.set_thumbnail(self.portrait_url)
 
         return trainer_embed
+        
+    def generateTrainerSummary(self) -> Embed:
+        gameState = GameState.load()
+        basePlayer = BasePlayer.load(self.discordId)
+        if any(action.actionType == ActionType.UltraExpedition and not action.resolved
+               for action in basePlayer.queuedActions):
+            location = "The Ultra Jungle"
+        else:
+            location = self.currentTile.getDisplayString()
+        specs = ", ".join([t.value for t in self.types])
+        spec_string = f"Specializations: {specs}"
+        descriptionString = (f"Bond Level {self.pokemonLevel}\n"
+                             f"{spec_string}\n"
+                             f"Win/Loss: {self.totalWins}/{self.totalLosses}")
+
+        # Create a string for listing Monet
+        currency_string = ''
+        for currency in self.currency:
+            currency_string += f"{currency.value}: {self.currency[currency]}\n"
+
+        # Create a string for listing badges earned
+        badges_string = ', '.join([str(b.value).replace(' Badge','') for b in self.badges])
+
+        # Create a string for profession info
+        labLevel = self.labAssistantLevel
+        labAssistant_string = f"Lab Assistant rank {labLevel} - {labTitle[labLevel]}"
+        gymLevel = self.gymTrainerLevel
+        gymTrainer_string = f"Gym Trainer rank {gymLevel} - {gymTitle[gymLevel]}"
+        aceLevel = self.aceTrainerLevel
+        aceTrainer_string = f"Ace Trainer rank {aceLevel} - {aceTitle[aceLevel]}"
+        explorerLevel = self.explorerLevel
+        explorer_string = f"Explorer rank {explorerLevel} - {explorerTitle[explorerLevel]}"
+        breakLevel = self.teamBreakLevel
+        teamBreak_string = f"Team Break rank {breakLevel} - {breakTitle[breakLevel]}"
+
+        professions_dict = {explorer_string: explorerLevel,
+                            teamBreak_string: breakLevel,
+                            aceTrainer_string: aceLevel,
+                            labAssistant_string: labLevel,
+                            gymTrainer_string: gymLevel}
+        professions_string = ''
+        for level in reversed(range(10)):
+            for profession in professions_dict:
+                if professions_dict[profession] == level:
+                    professions_string += profession + '\n'
+                    
+        # Create a string for listing available held items (including consumables iff they've been consumed)
+        items = [item for item in self.inventory if ItemType.HeldItem in item.types and ItemType.Consumable not in item.types]
+        consumedItems = list(self.consumedItems.values())
+        for consumableList in consumedItems:
+            for item in consumableList:
+                items = addItem2List(items, item)
+        items_string = ', '.join([f"{item.quantity} {item.displayName}" for item in items])
+
+        # Create the embed, which summarizes the trainer's status
+        trainer_embed = Embed(
+            title=f"{self.playerName} [Level {self.level}]",
+            description=descriptionString,
+            color=CardType.Trainer)
+        trainer_embed.add_field(name='Currencies', value=currency_string+' ', inline=True)
+        trainer_embed.add_field(name='Professions', value=professions_string+' ', inline=True)
+        if len(self.badges) > 0:
+            trainer_embed.add_field(name='Badges', value=badges_string+' ', inline=True)
+        if len(items_string) > 0:
+            trainer_embed.add_field(name='Available Held Items', value=items_string+' ', inline=True)
+
+        if self.portrait_url:
+            trainer_embed.set_thumbnail(self.portrait_url)
+
+        return trainer_embed
 
     def actionCount(self, actionTypes: list[ActionType], startIndex: int = 0, endIndex: int = None) -> int:
         return sum(1 for action in self.queuedActions[startIndex:endIndex] if action.actionType in actionTypes)
