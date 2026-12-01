@@ -965,11 +965,6 @@ class BasePlayer:
     def generateTrainerSummary(self) -> Embed:
         gameState = GameState.load()
         basePlayer = BasePlayer.load(self.discordId)
-        if any(action.actionType == ActionType.UltraExpedition and not action.resolved
-               for action in basePlayer.queuedActions):
-            location = "The Ultra Jungle"
-        else:
-            location = self.currentTile.getDisplayString()
         specs = ", ".join([t.value for t in self.types])
         spec_string = f"Specializations: {specs}"
         descriptionString = (f"Bond Level {self.pokemonLevel}\n"
@@ -982,7 +977,8 @@ class BasePlayer:
             currency_string += f"{currency.value}: {self.currency[currency]}\n"
 
         # Create a string for listing badges earned
-        badges_string = '\n'.join([str(b.value).replace(' Badge','') for b in self.badges])
+        badges_string = ', '.join([str(b.value).replace(' Badge','') for b in self.badges])
+        badges_count = len(self.badges)
 
         # Create a string for listing plushies earned
         plushies = [item.displayName for item in self.inventory if ItemType.Plushie in item.types]
@@ -1012,7 +1008,34 @@ class BasePlayer:
                 if professions_dict[profession] == level:
                     professions_string += profession + '\n'
 
-        # Create a string for listing available held items (including consumables iff they've been consumed)
+        # Create the embed, which summarizes the trainer's status
+        trainer_embed = Embed(
+            title=f"{self.playerName} [Level {self.level}]",
+            description=descriptionString,
+            color=CardType.Trainer)
+        trainer_embed.add_field(name='Currencies', value=currency_string+' ', inline=True)
+        trainer_embed.add_field(name='Professions', value=professions_string+' ', inline=True)
+        if len(self.badges) > 0:
+            trainer_embed.add_field(name=f'Badges ({badges_count})', value=badges_string+' ', inline=False)
+        if plushies_string:
+            trainer_embed.add_field(name=f'Plushies ({plushie_count})', value=plushies_string+' ', inline=False)
+
+        if self.portrait_url:
+            trainer_embed.set_thumbnail(self.portrait_url)
+
+        return trainer_embed
+
+    def generateTournamentCard(self) -> Embed:
+        specs = ", ".join([t.value for t in self.types])
+        spec_string = f"Specializations: {specs}"
+        descriptionString = (f"{spec_string}\n"
+                             f"Win/Loss: {self.totalWins}/{self.totalLosses}")
+
+        # Create a string for listing badges earned
+        badges_string = ', '.join([str(b.value).replace(' Badge','') for b in self.badges])
+        badges_count = len(self.badges)
+
+        # Create a string for listing available held items (including consumables if they've been consumed)
         items = [item for item in self.inventory if ItemType.HeldItem in item.types and ItemType.Consumable not in item.types]
         consumedItems = list(self.consumedItems.values())
         for consumableList in consumedItems:
@@ -1022,16 +1045,12 @@ class BasePlayer:
 
         # Create the embed, which summarizes the trainer's status
         trainer_embed = Embed(
-            title=f"{self.playerName} [Level {self.level}]",
+            title=self.playerName,
             description=descriptionString,
-            color=CardType.Trainer)
-        trainer_embed.add_field(name='Currencies', value=currency_string+' ', inline=True)
-        trainer_embed.add_field(name='Professions', value=professions_string+' ', inline=True)
-        if len(self.badges) > 0:
-            trainer_embed.add_field(name='Badges', value=badges_string+' ', inline=True)
-        if plushies_string:
-            trainer_embed.add_field(name=f'Plushies ({plushie_count})', value=plushies_string+' ', inline=False)
-        if len(items_string) > 0:
+            color=CardType.Battle)
+        if badges_string:
+            trainer_embed.add_field(name=f'Badges ({badges_count})', value=badges_string+' ', inline=False)
+        if items_string:
             trainer_embed.add_field(name='Available Held Items', value=items_string+' ', inline=False)
 
         if self.portrait_url:

@@ -605,8 +605,10 @@ async def peek(ctx: SlashContext, player: str, info_type: str):
                 sub_cmd_description="Make a permanent copy of your DtD information")
 @slash_option(name="info", description="What would you like to print? This will be seen by everyone; do not spam.",
               opt_type=OptionType.STRING, required=True,
-              choices=[SlashCommandChoice(name='Summary', value='summary'),
+              choices=[SlashCommandChoice(name='Trainer Card', value='trainercard'),
+                       SlashCommandChoice(name='Battle Card', value='battlecard'),
                        SlashCommandChoice(name='Profession Card', value='professioncard'),
+                       SlashCommandChoice(name='Full Summary', value='fullsummary'),
                        SlashCommandChoice(name='Inventory', value='inventory'),
                        SlashCommandChoice(name='Wallet', value='wallet')])
 @command_handler
@@ -615,20 +617,24 @@ async def summary(ctx: SlashContext, info: str):
 
     player = str(ctx.author_id)
     unsuccessful = False
-    if info == 'summary':
-        return_fields = summary_backend(userid=player)
+    if info == 'trainercard':
+        return_fields = summary_backend(userid=player, card_type=CardType.Trainer)
+    elif info == 'battlecard':
+        return_fields = summary_backend(userid=player, card_type=CardType.Battle)
     elif info == 'professioncard':
         return_fields = trainer_card_backend(userid=player, card_type=CardType.Profession)
         return_fields.pop(ReturnField.Message, None)
+    elif info == 'fullsummary':
+        return_fields = summary_backend(userid=player, card_type=CardType.Box)
     elif info == 'inventory':
         return_fields = inventory_display(userid=player)
         defaultEmbeds = []
         embeds = (return_fields[ReturnField.Embeds]
                   if ReturnField.Embeds in return_fields
                   else defaultEmbeds)
-        playername = get_user_name(userid=player)
         if len(embeds) > 0:
-            embeds[0]["title"] = f"{playername}'s Inventory"
+            playername = get_user_name(userid=player)
+            embeds[0].title = f"{playername}'s Inventory"
             return_fields[ReturnField.Embeds] = embeds
     elif info == 'wallet':
         return_fields = wallet_display(userid=player)
@@ -636,9 +642,9 @@ async def summary(ctx: SlashContext, info: str):
         embeds = (return_fields[ReturnField.Embeds]
                   if ReturnField.Embeds in return_fields
                   else defaultEmbeds)
-        playername = get_user_name(userid=player)
         if len(embeds) > 0:
-            embeds[0]["title"] = f"{playername}'s Wallet"
+            playername = get_user_name(userid=player)
+            embeds[0].title = f"{playername}'s Wallet"
             return_fields[ReturnField.Embeds] = embeds
     else:
         unsuccessful = True
