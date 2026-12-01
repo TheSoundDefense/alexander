@@ -76,3 +76,37 @@ def trainer_card_backend(userid, card_type: CardType) -> dict:
     }
 
     return return_fields
+
+
+def summary_backend(userid) -> dict:
+    # Load player file
+    try:
+        player = CurrentPlayer.load(userid)
+    except ValueError:
+        return error_embed("You don't have a character -- please register before using any other commands.")
+
+    # Create the trainer embed
+    trainer_embed = player.generateTrainerSummary()
+
+    # Create embeds_list, which will eventually be returned
+    embeds_list = [trainer_embed]
+
+    # Add the user's battle Pokemon
+    for pkmn in (player.team + player.pendingFromBox + player.box):
+        if pkmn.registration == PkmnRegStatus.Battle:
+            embeds_list.append(pkmn.toEmbed(embedColor=CardType.Trainer,
+                                            trainerLevel=player.level,
+                                            bondLevel=player.pokemonLevel))
+
+    # Add non-battle party pokemon
+    for pkmn in player.team:
+        if pkmn.registration == PkmnRegStatus.Utility:
+            embeds_list.append(pkmn.toEmbed(embedColor=CardType.Explorer,
+                                            trainerLevel=player.level,
+                                            bondLevel=player.pokemonLevel))
+
+    return_fields = {
+        ReturnField.Embeds: embeds_list
+    }
+
+    return return_fields
