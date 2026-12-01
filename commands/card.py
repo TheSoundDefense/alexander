@@ -76,3 +76,48 @@ def trainer_card_backend(userid, card_type: CardType) -> dict:
     }
 
     return return_fields
+
+
+def summary_backend(userid, card_type: CardType) -> dict:
+    # Use CardType.Box as a stand-in for the full summary.
+
+    # Load player file
+    try:
+        player = CurrentPlayer.load(userid)
+    except ValueError:
+        return error_embed("You don't have a character -- please register before using any other commands.")
+
+    # Create the trainer embed
+    if card_type == CardType.Trainer or card_type == CardType.Box:
+        trainer_embed = player.generateTrainerSummary()
+    elif card_type == CardType.Battle:
+        trainer_embed = player.generateTournamentCard()
+
+    # Create embeds_list, which will eventually be returned
+    embeds_list = [trainer_embed]
+
+    # Include Pokemon for Battle Card and Summary:
+    if card_type == CardType.Box or card_type == CardType.Battle:
+        # Add the user's battle Pokemon
+        for pkmn in (player.team + player.pendingFromBox + player.box):
+            if pkmn.registration == PkmnRegStatus.Battle:
+                thisEmbed = pkmn.toEmbed(embedColor=CardType.Trainer,
+                                         trainerLevel=player.level,
+                                         bondLevel=player.pokemonLevel)
+                if card_type == CardType.Battle:
+                    thisEmbed.description = ''
+                    thisEmbed.color = CardType.Battle
+                embeds_list.append(thisEmbed)
+        if card_type == CardType.Box:
+            # Add non-battle party pokemon
+            for pkmn in player.team:
+                if pkmn.registration == PkmnRegStatus.Utility:
+                    embeds_list.append(pkmn.toEmbed(embedColor=CardType.Explorer,
+                                                    trainerLevel=player.level,
+                                                    bondLevel=player.pokemonLevel))
+
+    return_fields = {
+        ReturnField.Embeds: embeds_list
+    }
+
+    return return_fields

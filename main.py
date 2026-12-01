@@ -5,7 +5,7 @@ from interactions.client.errors import HTTPException
 
 
 from commands.register import register_backend, finalize_registration, cancel_registration, starters4autocomplete
-from commands.card import trainer_card_backend
+from commands.card import trainer_card_backend, summary_backend
 from commands.shopping import shop_backend, shopInventory4autocomplete
 from commands.turn_in_starter import turn_in_starter_backend
 from commands.user_updates import (nickname_backend, sprite_override_backend, my_actions_backend, players_backend,
@@ -26,7 +26,7 @@ from commands.excavate import (excavate_backend, excavate_confirmed, excavate_ev
                                excavate_slot_selected, excavate_specialization_selected, fossil_exchange_backend, fossileventitems4autocomplete)
 from commands.files import download_state_file_backend, update_player_file_backend, update_state_file_backend
 from commands.heart_scale import heart_scale_backend, heartscalemoves4autocomplete
-from commands.informative import leaderboard_backend, get_user_json, get_all_challenges, commands_backend
+from commands.informative import leaderboard_backend, get_user_json, get_all_challenges, commands_backend, get_user_name
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lock_all_players_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
 from commands.move import move_backend, movedestinations4autocomplete
 from commands.inventory import inventory_display, mycards_backend
@@ -563,7 +563,8 @@ async def action_history(ctx: SlashContext, turn: int):
                        SlashCommandChoice(name='Player JSON', value='baseJson'),
                        SlashCommandChoice(name='Current Player JSON', value='currentJson'),
                        SlashCommandChoice(name='Action History JSON', value='actionHistoryJson')])
-@check(is_contributor())
+@check(is_member_of(developer_ids, cogm_userids, list(leader_userids_dict.values()), backup_admin_userids,
+                    [gm_userid], spreadsheeters, break_admin_userids))
 @command_handler
 async def peek(ctx: SlashContext, player: str, info_type: str):
     await ctx.defer(ephemeral=True)
@@ -594,6 +595,62 @@ async def peek(ctx: SlashContext, player: str, info_type: str):
         return_fields = {ReturnField.Message: "Something weird has happened. Contact a bot dev"}
 
     await process_return_fields(ctx, return_fields, ephemeral=True)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""print"""
+
+
+@dtd.subcommand(sub_cmd_name="print",
+                sub_cmd_description="Make a permanent copy of your DtD information")
+@slash_option(name="info", description="What would you like to print? This will be seen by everyone; do not spam.",
+              opt_type=OptionType.STRING, required=True,
+              choices=[SlashCommandChoice(name='Trainer Card', value='trainercard'),
+                       SlashCommandChoice(name='Battle Card', value='battlecard'),
+                       SlashCommandChoice(name='Profession Card', value='professioncard'),
+                       SlashCommandChoice(name='Full Summary', value='fullsummary'),
+                       SlashCommandChoice(name='Inventory', value='inventory'),
+                       SlashCommandChoice(name='Wallet', value='wallet')])
+@command_handler
+async def summary(ctx: SlashContext, info: str):
+    await ctx.defer(ephemeral=False)
+
+    player = str(ctx.author_id)
+    unsuccessful = False
+    if info == 'trainercard':
+        return_fields = summary_backend(userid=player, card_type=CardType.Trainer)
+    elif info == 'battlecard':
+        return_fields = summary_backend(userid=player, card_type=CardType.Battle)
+    elif info == 'professioncard':
+        return_fields = trainer_card_backend(userid=player, card_type=CardType.Profession)
+        return_fields.pop(ReturnField.Message, None)
+    elif info == 'fullsummary':
+        return_fields = summary_backend(userid=player, card_type=CardType.Box)
+    elif info == 'inventory':
+        return_fields = inventory_display(userid=player)
+        defaultEmbeds = []
+        embeds = (return_fields[ReturnField.Embeds]
+                  if ReturnField.Embeds in return_fields
+                  else defaultEmbeds)
+        if len(embeds) > 0:
+            playername = get_user_name(userid=player)
+            embeds[0].title = f"{playername}'s Inventory"
+            return_fields[ReturnField.Embeds] = embeds
+    elif info == 'wallet':
+        return_fields = wallet_display(userid=player)
+        defaultEmbeds = []
+        embeds = (return_fields[ReturnField.Embeds]
+                  if ReturnField.Embeds in return_fields
+                  else defaultEmbeds)
+        if len(embeds) > 0:
+            playername = get_user_name(userid=player)
+            embeds[0].title = f"{playername}'s Wallet"
+            return_fields[ReturnField.Embeds] = embeds
+    else:
+        unsuccessful = True
+        return_fields = {ReturnField.Message: "Something weird has happened. Contact a bot dev"}
+
+    await process_return_fields(ctx, return_fields, ephemeral=unsuccessful)
 
 
 # -------------------------------------------------------------------------------------------------------------------- #

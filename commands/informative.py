@@ -97,3 +97,10 @@ def commands_backend(commands: dict) -> dict:
     embedsList.sort(key=lambda m: m.title)
     return_fields = {ReturnField.Embeds: embedsList}
     return return_fields
+
+
+def get_user_name(userid: str) -> str:
+    player = CurrentPlayer.load(userid)
+    playername = player.playerName
+
+    return playername
