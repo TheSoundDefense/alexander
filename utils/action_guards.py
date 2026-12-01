@@ -19,7 +19,7 @@ class ActionGuard(IntEnum):
 # Single-player checks
 
 def execute_single_player_checks(userid: str, checks: list[ActionGuard]) -> tuple[bool, str]:
-    return False, "Destined to Defend is now over. Thank you for playing!"
+    #return False, "Destined to Defend is now over. Thank you for playing!"
     try:
         basic_player = BasePlayer.load(userid)
     except PlayerNotFoundException:
