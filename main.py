@@ -3338,6 +3338,7 @@ def autocomplete_party(ctx: AutocompleteContext):
 
     return party
 
+@autocomplete_field(use_tm_command, "pokemon")
 @autocomplete_field(daycare, "pokemon")
 @autocomplete_handler()
 def autocomplete_current_pokemon_plus_pending(ctx: AutocompleteContext):
@@ -3366,7 +3367,6 @@ def autocomplete_eligible_hotshot_pokemon(ctx: AutocompleteContext):
     return eligibleHotshots
 
 
-@autocomplete_field(use_tm_command, "pokemon")
 @autocomplete_field(heart_scale_command, "pokemon")
 @autocomplete_handler()
 def autocomplete_current_battle_pokemon(ctx: AutocompleteContext):

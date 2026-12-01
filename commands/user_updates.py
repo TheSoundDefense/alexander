@@ -186,7 +186,10 @@ def players_backend():
 def party4autocomplete(userid):
     player = BasePlayer.load(userid)
     party_autocomplete = []
-    for Pkmn in player.team:
+    team = player.team
+    team += player.box
+    team += player.pendingFromBox
+    for Pkmn in team:
         nickname = Pkmn.name if Pkmn.name else "no nickname"
         species_name = Pkmn.speciesName
         autocomplete_name = f"{species_name} ({nickname})"
