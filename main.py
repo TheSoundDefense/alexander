@@ -563,7 +563,8 @@ async def action_history(ctx: SlashContext, turn: int):
                        SlashCommandChoice(name='Player JSON', value='baseJson'),
                        SlashCommandChoice(name='Current Player JSON', value='currentJson'),
                        SlashCommandChoice(name='Action History JSON', value='actionHistoryJson')])
-@check(is_contributor())
+@check(is_member_of(developer_ids, cogm_userids, list(leader_userids_dict.values()), backup_admin_userids,
+                    [gm_userid], spreadsheeters, break_admin_userids))
 @command_handler
 async def peek(ctx: SlashContext, player: str, info_type: str):
     await ctx.defer(ephemeral=True)
