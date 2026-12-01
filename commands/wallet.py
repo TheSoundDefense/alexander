@@ -12,9 +12,9 @@ from interactions import Embed
 
 def wallet_display(userid):
     #1. Check to see if the player has a character registered.
-    ok, err = execute_single_player_checks(userid, checks=[])  
-    if not ok: 
-        return error_embed(err)
+    # ok, err = execute_single_player_checks(userid, checks=[])
+    # if not ok:
+    #     return error_embed(err)
     
     #2. Get the player's data, and store the currency amount in a variable.
     player = CurrentPlayer.load(userid)

@@ -11,9 +11,9 @@ from interactions import Embed
 
 #1. Check to see if the player has a character registered.
 def inventory_display(userid):
-    ok, err = execute_single_player_checks(userid, checks=[])  
-    if not ok: 
-        return error_embed(err)
+    # ok, err = execute_single_player_checks(userid, checks=[])
+    # if not ok:
+    #     return error_embed(err)
 
     #2. Get the player's data
     player = CurrentPlayer.load(userid)
