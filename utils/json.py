@@ -93,11 +93,6 @@ def getStructuredData(key, elem, type_hint):
     raise JSONWriteableException(f"Unknown type for {key}: {type_hint}")
 
 def getDefault(par: inspect.Parameter):
-    if par.default == None:
-        if get_origin(par.annotation) == list:
-            return []
-        if get_origin(par.annotation) == dict:
-            return {}
     if par.default == []:
         raise JSONWriteableException("Illegal default argument: []. Use a "
                                      "default argument of None and convert "
