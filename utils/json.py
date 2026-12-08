@@ -1,10 +1,38 @@
 from enum import IntEnum, StrEnum
 import inspect
 import types
-from typing import get_args, get_origin, get_type_hints
+from typing import get_args, get_origin, get_type_hints, Literal, Union as UnionType
 
 class JSONWriteableException(Exception):
     pass
+
+class TypeSortEnum(IntEnum):
+    # Do not change this enum unless you know exactly
+    # what you are doing!
+    TypeSortLiteral = 1
+    TypeSortIntEnum = 2
+    TypeSortStrEnum = 3
+    TypeSortStr = 4
+    TypeSortBool = 5
+    TypeSortInt = 6
+    TypeSortCollection = 7
+
+def typeSortKey(type_hint) -> TypeSortEnum:
+    if get_origin(type_hint) == Literal:
+        return TypeSortEnum.TypeSortLiteral
+    if issubclass(type_hint, IntEnum):
+        return TypeSortEnum.TypeSortIntEnum
+    if issubclass(type_hint, StrEnum):
+        return TypeSortEnum.TypeSortStrEnum
+    if type_hint == str:
+        return TypeSortEnum.TypeSortStr
+    if type_hint == bool:
+        return TypeSortEnum.TypeSortBool
+    if type_hint == int:
+        return TypeSortEnum.TypeSortInt
+    if type_hint in [list, dict, set, tuple]:
+        return TypeSortEnum.TypeSortCollection
+    raise JSONWriteableException(f"Unknown type hint: {type_hint}")
 
 def getJsonCollection(elem, elemType):
     if elemType == dict:
@@ -35,6 +63,15 @@ def getJsonData(elem):
 def getStructuredCollectionData(key, elem, type_hint):
     collection_type = get_origin(type_hint)
     hint_args = get_args(type_hint)
+    if collection_type == UnionType:
+        sorted_hint_args = sorted(hint_args, key=typeSortKey)
+        for hint_arg in sorted_hint_args:
+            try:
+                return getStructuredData(key, elem, hint_arg)
+            except JSONWriteableException:
+                continue
+        raise JSONWriteableException(f"Union element {key} does not match any "
+                                      "possible union types.")
     if collection_type == dict:
         if len(hint_args) < 2:
             raise JSONWriteableException(f"Dict element {key} is missing a type "
@@ -78,11 +115,23 @@ def getStructuredCollectionData(key, elem, type_hint):
                                  f"{collection_type}")
 
 def getStructuredData(key, elem, type_hint):
+    # Is it a literal?
+    if get_origin(type_hint) == Literal:
+        literalVal = get_args(type_hint)[0]
+        if elem == literalVal:
+            return elem
+        raise JSONWriteableException(f"Literal mismatch: {elem} and {literalVal}")
     # Is it a basic data type?
     if type_hint in [int, str, bool]:
-        return type_hint(elem)
+        # Ensure that the type and the type hint actually match.
+        # When evaluating a Union type, they may not.
+        if type(elem) == type_hint:
+            return type_hint(elem)
     # Is it a collection type?
     if type(type_hint) == types.GenericAlias:
+        return getStructuredCollectionData(key, elem, type_hint)
+    # Is it a union type?
+    if type(type_hint) == UnionType:
         return getStructuredCollectionData(key, elem, type_hint)
     # Is it an enum?
     if issubclass(type_hint, IntEnum) or issubclass(type_hint, StrEnum):
