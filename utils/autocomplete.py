@@ -2,7 +2,7 @@ from collections.abc import Callable
 from functools import wraps
 from threading import Lock
 
-from interactions import AutocompleteContext, SlashCommand, SlashContext
+from interactions import AutocompleteContext, ModalContext, SlashCommand, SlashContext
 
 from utils.cache import autocomplete_lock_handler
 
@@ -36,7 +36,9 @@ def find_in_cache(userid: str, func_name: str, opt_name: str):
 def autocomplete_verify(func: Callable):
     @wraps(func)
     async def wrapper(ctx: SlashContext, *args, **kwargs):
-        if func.__name__ in AUTOCOMPLETE_FIELD_MAP:
+        # If we're dealing with a ModalContext, then the user ran this
+        # command from the menu. No need to verify anything.
+        if not isinstance(ctx, ModalContext) and func.__name__ in AUTOCOMPLETE_FIELD_MAP:
             autocomplete_fields = AUTOCOMPLETE_FIELD_MAP[func.__name__]
             for field_name in kwargs:
                 if field_name in autocomplete_fields:

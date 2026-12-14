@@ -21,4 +21,5 @@ class ReturnField(StrEnum):
     BreakAdminMessages = "breakAdminMessages"
     PreserveLastMessage = "preserveLastMessage"
     Announcement = "announcement"
-    LabAssistantMessages = 'labAssistantMessages'
+    LabAssistantMessages = "labAssistantMessages"
+    Internal = "internal"

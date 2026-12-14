@@ -16,8 +16,8 @@ from info.state_files import GAME_STATE_FILE
 from info.world import AltCatchRates, CatchRates
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.confirmation import createConfirmationMessage
-from utils.easy_button import build_easy_button
-from utils.ez_modal import ModalBuilder
+from utils.button import build_button
+from utils.modal import ModalBuilder
 from utils.locks import GetStateLock
 from utils.message_utils import error_embed, unreachable_code_embed
 
@@ -376,7 +376,7 @@ def catch_prompt_for_evolution(action: CatchAction,
     for species in possibleSpecies:
         evoDisplayName = SpeciesMap[species].displayName
         normalizedSpecies = species.replace("-","_")
-        buttons.append(build_easy_button("catchevolution",
+        buttons.append(build_button("catchevolution",
                                          evoDisplayName,
                                          normalizedSpecies))
     buttonMsg = (f"This {displayName} is at a high enough level to "
@@ -533,13 +533,13 @@ def catch_prompt_for_slot(userid: str, action: CatchAction):
 
     # Prompt the player for which kind of Pokemon this is: battle,
     # utility or trade.
-    battleButton = build_easy_button("catchregistration",
+    battleButton = build_button("catchregistration",
                                      "Battle",
                                      PkmnRegStatus.Battle.value)
-    utilityButton = build_easy_button("catchregistration",
+    utilityButton = build_button("catchregistration",
                                       "Utility",
                                       PkmnRegStatus.Utility.value)
-    tradeButton = build_easy_button("catchregistration",
+    tradeButton = build_button("catchregistration",
                                     "Trade",
                                     PkmnRegStatus.Trade.value)
     buttons = ([battleButton, utilityButton, tradeButton]
@@ -615,11 +615,11 @@ def catch_select_slot(userid: str, regStatus: str):
     buttons = []
     for energyType in allTypes:
         label = f"Specialize in {energyType.value}"
-        newButton = build_easy_button("catchspecialization",
+        newButton = build_button("catchspecialization",
                                       label,
                                       energyType.value)
         buttons.append(newButton)
-    buttons.append(build_easy_button("catchspecialization",
+    buttons.append(build_button("catchspecialization",
                                      "Cancel",
                                      "cancel"))
 

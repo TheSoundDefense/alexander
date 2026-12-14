@@ -1,4 +1,5 @@
-from interactions import ActionRow, BaseComponent, BaseContext, Embed, File, spread_to_rows
+from interactions import (ActionRow, BaseComponent, BaseContext, ComponentContext, ContextMenuContext,
+                          ModalContext, Embed, File, spread_to_rows)
 from enums.messages import ReturnField, CardType
 
 CONTENT_CHAR_LIMIT = 2000
@@ -35,6 +36,19 @@ class MessageContents:
         self.components = components if components else []
         self.embeds = embeds if embeds else []
         self.file = file
+
+def _hasEditOrigin(ctx: BaseContext):
+    return (isinstance(ctx, ContextMenuContext) or
+            isinstance(ctx, ComponentContext) or
+            isinstance(ctx, ModalContext))
+
+async def defer(ctx: BaseContext, ephemeral: bool = True):
+    if _hasEditOrigin(ctx):
+        edit_origin = not not ctx.message
+        ephemeral_final = not edit_origin and ephemeral
+        await ctx.defer(ephemeral=ephemeral_final, edit_origin=edit_origin)
+    else:
+        await ctx.defer(ephemeral=ephemeral)
 
 async def send_message(send_object,
                        content: str = "",

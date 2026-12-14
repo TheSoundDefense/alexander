@@ -12,7 +12,7 @@ from enums.messages import CardType, ReturnField
 from enums.player import Currency
 from enums.pokemon import EnergyType, PkmnRegStatus
 from utils.action_guards import ActionGuard, execute_single_player_checks
-from utils.easy_button import build_easy_button
+from utils.button import build_button
 from utils.message_utils import clean_and_split, error_embed, unreachable_code_embed
 
 plateMap: dict[str, str] = {
@@ -148,13 +148,13 @@ def restore_prompt_for_slot(userid: str, action: RestoreAction):
 
     # Prompt the player for which kind of Pokemon this is: battle,
     # utility or trade.
-    battleButton = build_easy_button("restoreregistration",
+    battleButton = build_button("restoreregistration",
                                      "Battle",
                                      PkmnRegStatus.Battle.value)
-    utilityButton = build_easy_button("restoreregistration",
+    utilityButton = build_button("restoreregistration",
                                       "Utility",
                                       PkmnRegStatus.Utility.value)
-    tradeButton = build_easy_button("restoreregistration",
+    tradeButton = build_button("restoreregistration",
                                     "Trade",
                                     PkmnRegStatus.Trade.value)
     buttons = ([battleButton, utilityButton, tradeButton]
@@ -224,11 +224,11 @@ def restore_prompt_for_specialization(action: RestoreAction):
     allTypes = action.restoredPokemon.getAllTypes()
     for energyType in allTypes:
         label = f"Specialize in {energyType.value}"
-        newButton = build_easy_button("restorespecialization",
+        newButton = build_button("restorespecialization",
                                       label,
                                       energyType.value)
         buttons.append(newButton)
-    buttons.append(build_easy_button("restorespecialization",
+    buttons.append(build_button("restorespecialization",
                                      "Cancel",
                                      "cancel"))
 

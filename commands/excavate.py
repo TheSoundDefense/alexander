@@ -17,8 +17,8 @@ from enums.world import Terrain
 from info.state_files import GAME_STATE_FILE
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.confirmation import createConfirmationMessage
-from utils.easy_button import build_easy_button
-from utils.ez_modal import ModalBuilder
+from utils.button import build_button
+from utils.modal import ModalBuilder
 from utils.locks import GetStateLock
 from utils.message_utils import clean_and_split, error_embed, format_list_with_and, unreachable_code_embed
 
@@ -342,10 +342,10 @@ def excavate_prompt_for_pokemon(action: ExcavateAction):
     normalizedSpecies = species.replace("-","_")
 
     buttons = [
-        build_easy_button("excavateselectpokemon",
+        build_button("excavateselectpokemon",
                             "Yes, catch it",
                             normalizedSpecies),
-        build_easy_button("excavateselectpokemon",
+        build_button("excavateselectpokemon",
                             "No, don't catch it",
                             "no_catch")
     ]
@@ -414,7 +414,7 @@ def excavate_prompt_for_evolution(action: ExcavateAction,
     for species in possibleSpecies:
         evoDisplayName = SpeciesMap[species].displayName
         normalizedSpecies = species.replace("-","_")
-        buttons.append(build_easy_button("excavateevolution",
+        buttons.append(build_button("excavateevolution",
                                          evoDisplayName,
                                          normalizedSpecies))
     buttonMsg = (f"This {displayName} is at a high enough level to "
@@ -565,13 +565,13 @@ def excavate_prompt_for_slot(userid: str, action: ExcavateAction):
 
     # Prompt the player for which kind of Pokemon this is: battle,
     # utility or trade.
-    battleButton = build_easy_button("excavateregistration",
+    battleButton = build_button("excavateregistration",
                                      "Battle",
                                      PkmnRegStatus.Battle.value)
-    utilityButton = build_easy_button("excavateregistration",
+    utilityButton = build_button("excavateregistration",
                                       "Utility",
                                       PkmnRegStatus.Utility.value)
-    tradeButton = build_easy_button("excavateregistration",
+    tradeButton = build_button("excavateregistration",
                                     "Trade",
                                     PkmnRegStatus.Trade.value)
     buttons = ([battleButton, utilityButton, tradeButton]
@@ -644,11 +644,11 @@ def excavate_prompt_for_specialization(action: ExcavateAction):
     allTypes = action.pokemon.getAllTypes()
     for energyType in allTypes:
         label = f"Specialize in {energyType.value}"
-        newButton = build_easy_button("excavatespecialization",
+        newButton = build_button("excavatespecialization",
                                       label,
                                       energyType.value)
         buttons.append(newButton)
-    buttons.append(build_easy_button("excavatespecialization",
+    buttons.append(build_button("excavatespecialization",
                                      "Cancel",
                                      "cancel"))
 

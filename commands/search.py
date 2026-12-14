@@ -14,7 +14,7 @@ from info.state_files import GAME_STATE_FILE
 from info.world import SearchTable
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.confirmation import createConfirmationMessage
-from utils.easy_button import build_easy_button
+from utils.button import build_button
 from utils.locks import GetStateLock
 from utils.message_utils import error_embed
 
@@ -242,7 +242,7 @@ def search_create_buttons(foundItems: list[str], actionId: str):
         if itemCount[item] > 1:
             itemName += (" (1)")
         normalizedItem = item.replace("-","_")
-        itemButton = build_easy_button("searchitemselect",
+        itemButton = build_button("searchitemselect",
                                        itemName,
                                        normalizedItem,
                                        normalizedActionId)

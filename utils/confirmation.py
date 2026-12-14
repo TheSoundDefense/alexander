@@ -10,7 +10,7 @@ from utils.message_utils import ReturnField
 class ConfirmationMessageException(Exception):
     pass
 
-DELIMETER = "_CMB_"
+DELIMITER = "_CMB_"
 
 NO_VALUE = "CMBNONE"
 
@@ -40,7 +40,7 @@ def createConfirmationMessage(id: str,
         if not validationRegex.match(arg):
             raise ConfirmationMessageException(f"Confirmation message argument {arg} "
                                                "contains invalid characters.")
-    mergedArgs = DELIMETER.join(argValues)
+    mergedArgs = DELIMITER.join(argValues)
 
     confirmButton = Button(
         style=ButtonStyle.PRIMARY,
@@ -81,7 +81,7 @@ def confirmation_message_callback(id: str):
                 return
             # If the confirm button was hit, run the callback function.
             argString = match.group(2)
-            args = (argString.split(DELIMETER)
+            args = (argString.split(DELIMITER)
                     if argString != NO_VALUE
                     else [])
             await callbackFn(ctx, *args)

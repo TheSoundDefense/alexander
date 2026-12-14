@@ -8,59 +8,59 @@ from utils.hooks import hook_handler
 
 # How to Use
 #
-# Say you want your Easy Buttons to pass along three pieces of data:
+# Say you want your Buttons to pass along three pieces of data:
 # playerName, location and dayOfWeek.
 #
 # When sending the message with the buttons in it, you would use
-# build_easy_button to build your buttons. You would provide the name of
-# the Easy Button, a label for the specific button you're sending, and a
+# build_button to build your buttons. You would provide the name of
+# the Button, a label for the specific button you're sending, and a
 # list of data values you want to pass along, like so:
 #
 # buttons = [
-#   build_easy_button("my_button", "Jean!", "jean", "egypt", "tuesday"),
-#   build_easy_button("my_button", "Bill!", "bill", "USA", "wednesday"),
-#   build_easy_button("my_button", "Ina!", "ina", "germany", "friday"),
+#   build_button("my_button", "Jean!", "jean", "egypt", "tuesday"),
+#   build_button("my_button", "Bill!", "bill", "USA", "wednesday"),
+#   build_button("my_button", "Ina!", "ina", "germany", "friday"),
 # ]
 #
 # Next, in main, your callback function. Write an async function that takes
 # in your desired data pieces as arguments, and then processes them as you
 # see fit.
 #
-# Decorate it with @easy_button_callback like so, specifying the name
+# Decorate it with @button_callback like so, specifying the name
 # of the button:
 #
-# @easy_button_callback("my_button")
+# @button_callback("my_button")
 # async def callbackFn(ctx, playerName, location, dayOfWeek):
 #   async ctx.defer(edit_origin=True)
 #   message = f"{playerName} is in {location} on {dayOfWeek}."
 #   async sendMessage(ctx, message)
 
 
-class EasyButtonException(Exception):
+class ButtonException(Exception):
     pass
 
 
-DELIMETER = "_EZB_"
+DELIMITER = "_EZB_"
 
 NO_VALUE = "EZBNONE"
 
 
-def build_easy_button(name: str, label: str, *args: str) -> Button:
+def build_button(name: str, label: str, *args: str) -> Button:
     argValues = [a if a else NO_VALUE for a in args]
     validationRegex = re.compile(r"^\w+$")
     for arg in argValues:
         if not validationRegex.match(arg):
-            raise EasyButtonException(f"Easy button argument {arg} "
-                                        "contains invalid characters.")
-    buttonId = f"{name}_{DELIMETER.join(argValues)}"
+            raise ButtonException(f"Button argument {arg} "
+                                  "contains invalid characters.")
+    buttonId = f"{name}_{DELIMITER.join(argValues)}"
     return Button(
         style=ButtonStyle.PRIMARY,
         label=label,
         custom_id=buttonId
     )
 
-def easy_button_callback(buttonName: str):
-    def easy_button_decorator(callbackFn):
+def button_callback(buttonName: str):
+    def button_decorator(callbackFn):
         buttonRegex = re.compile(fr"^{buttonName}_(\w+)$")
 
         @component_callback(buttonRegex)
@@ -73,8 +73,8 @@ def easy_button_callback(buttonName: str):
                 await ctx.send("Invalid selection.",components=[])
                 return
             matchString = match.group(1)
-            matches = matchString.split(DELIMETER)
+            matches = matchString.split(DELIMITER)
             
             await callbackFn(ctx, *matches)
         return wrapper
-    return easy_button_decorator
+    return button_decorator

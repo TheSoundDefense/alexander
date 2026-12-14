@@ -10,7 +10,7 @@ from enums.messages import CardType, ReturnField
 from enums.pokemon import EnergyType, EvolutionMethod, MoveSource, PkmnRegStatus
 from info.pokemon import MoveNameMap
 from utils.action_guards import ActionGuard, execute_single_player_checks
-from utils.easy_button import build_easy_button
+from utils.button import build_button
 from utils.message_utils import error_embed, format_list_with_and
 
 def evolve_checks(userid: str, pkmnId: str):
@@ -86,7 +86,7 @@ def evolve_backend(userid: str, pkmnId: str):
         displayName = SpeciesMap[evo].displayName
         normalizedId = pkmnId.replace("-","_")
         normalizedSpecies = evo.replace("-","_")
-        buttons.append(build_easy_button("evolutionselect",
+        buttons.append(build_button("evolutionselect",
                                          f"Evolve into {displayName}",
                                          normalizedId,
                                          normalizedSpecies))

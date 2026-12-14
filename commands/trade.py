@@ -13,7 +13,7 @@ from enums.pokemon import PkmnRegStatus
 from enums.world import Terrain
 from utils.action_guards import ActionGuard, execute_single_player_checks
 from utils.confirmation import createConfirmationMessage
-from utils.easy_button import build_easy_button
+from utils.button import build_button
 from utils.message_utils import clean_and_split, error_embed, PlayerMessage
 
 def trade_pokemon_checks(userid: str, recipientId: str, pkmnId: str):
@@ -424,15 +424,15 @@ def receive_pokemon_backend(userid: str, actionId: str):
 
     buttons = []
     if canBattle:
-        buttons.append(build_easy_button("pokemontradeaccept",
+        buttons.append(build_button("pokemontradeaccept",
                                          "Accept as Battle Pokemon",
                                          normalizedActionId,
                                          PkmnRegStatus.Battle.value))
-    buttons.append(build_easy_button("pokemontradeaccept",
+    buttons.append(build_button("pokemontradeaccept",
                                      "Accept as Utility Pokemon",
                                      normalizedActionId,
                                      PkmnRegStatus.Utility.value))
-    buttons.append(build_easy_button("pokemontradereject",
+    buttons.append(build_button("pokemontradereject",
                                      "Reject trade",
                                      normalizedActionId))
 

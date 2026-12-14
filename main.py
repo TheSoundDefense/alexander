@@ -1,6 +1,6 @@
 from interactions import (AutocompleteContext, BaseContext, Client, ComponentContext, component_callback, ContextType,
-                          Intents, InteractionContext, ModalContext, listen, OptionType, slash_option, Embed,
-                          SlashCommand, SlashCommandChoice, SlashContext, check, is_owner, Attachment)
+                          Intents, InteractionContext, ModalContext, listen, OptionType, Embed,
+                          SlashCommandChoice, SlashContext, check, is_owner, Attachment)
 from interactions.client.errors import HTTPException
 
 
@@ -28,6 +28,7 @@ from commands.files import download_state_file_backend, update_player_file_backe
 from commands.heart_scale import heart_scale_backend, heartscalemoves4autocomplete
 from commands.informative import leaderboard_backend, get_user_json, get_all_challenges, commands_backend, get_user_name
 from commands.lock import lock_all_caches_backend, lock_file_backend, lock_player_backend, lock_all_players_backend, lockedfiles4autocomplete, lockedplayers4autocomplete
+from commands.menu import menu_backend, menu_command_backend, menu_modal_backend, menu_subcommand_backend
 from commands.move import move_backend, movedestinations4autocomplete
 from commands.inventory import inventory_display, mycards_backend
 from commands.investigate import investigate_backend, investigate_confirmed, investigate_remove_item
@@ -82,10 +83,12 @@ from info.world import Cities
 from utils.autocomplete import autocomplete_field, autocomplete_handler
 from utils.command import command_handler
 from utils.confirmation import confirmation_message_callback
-from utils.easy_button import easy_button_callback
-from utils.ez_modal import easy_modal_callback
+from utils.dropdown import dropdown_callback
+from utils.button import button_callback
+from utils.interactions import SlashCommand, slash_option, SLASH_COMMAND_MAP, SLASH_OPTION_DISPLAY_NAME_MAP, SUB_COMMAND_MAP
+from utils.modal import modal_callback
 from utils.hooks import handleHookButtonCallback, hookCallbackRegex
-from utils.message_utils import send_message
+from utils.message_utils import defer, send_message
 from utils.registry import PlayerRegistry
 from utils.startup import initialize_caches, startup_cleanup, loadWorldData, populateShops, registerHooks
 
@@ -102,51 +105,63 @@ async def on_ready():
 
 dtd = SlashCommand(
     name="dtd",
+    display_name="Player Management",
     description="Basic commands for interacting with the DTD bot.")
 
 battle = SlashCommand(
     name="dtdbattle",
+    display_name="Battle",
     description="Commands for managing battles.")
 
 move = SlashCommand(
     name="dtdmove",
+    display_name="Move",
     description="Commands for movement.")
 
 explore = SlashCommand(
     name="dtdexplore",
+    display_name="Explore",
     description="Commands for exploring.")
 
 trade = SlashCommand(
     name="dtdtrade",
+    display_name="Trade",
     description="Commands for trading.")
 
 shop = SlashCommand(
     name="dtdshop",
+    display_name="Shop",
     description="Commands for shopping.")
 
 info = SlashCommand(
     name="dtdinfo",
+    display_name="Information",
     description="Commands for getting information.")
 
 team = SlashCommand(
     name="dtdteam",
+    display_name="Team Management",
     description="Commands for team management.")
 
 contest = SlashCommand(
     name="dtdcontest",
+    display_name="In-Game Events",
     description="Commands for contests.")
 
 botcmd = SlashCommand(
     name="dtdbot",
-    description="Commands for bot management.")
+    description="Commands for bot management.",
+    hideFromMenu=True)
 
 base_admin_command = SlashCommand(
     name="dtdadmin",
-    description="Admin commands for interacting with the DTD bot.")
+    description="Admin commands for interacting with the DTD bot.",
+    hideFromMenu=True)
 
 tasks_admin = SlashCommand(
     name="dtdtasksadmin",
-    description="Admin commands for creating tasks.")
+    description="Admin commands for creating tasks.",
+    hideFromMenu=True)
 
 
 def is_admin():
@@ -322,11 +337,12 @@ async def process_return_fields(ctx: InteractionContext, return_fields: dict, ep
 
 
 @dtd.subcommand(sub_cmd_name="register",
+                sub_cmd_display_name="Register for Game",
                 sub_cmd_description="Register your character for Destined to Defend!")
-@slash_option(name="player_name", description="What is your character's name?",
+@slash_option(name="player_name", display_name="Player Name", description="What is your character's name?",
               opt_type=OptionType.STRING, required=True, max_length=79)
 @slash_option(name="start", description="How will your character start their journey? "
-                                       "Please select one from the list in the guide.",
+                                        "Please select one from the list in the guide.",
               opt_type=OptionType.STRING, required=True,
               choices=[SlashCommandChoice(name=start.name, value=start.value) for start in Start])
 @slash_option(name="city", description="Which city will your trainer begin their journey in?",
@@ -347,7 +363,7 @@ async def process_return_fields(ctx: InteractionContext, return_fields: dict, ep
 async def register_fn(ctx: SlashContext, player_name: str, start: str, city: str, first_type: str, starter: str,
                       second_type: str =None, second_starter: str =None):
 
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     first_type = EnergyType(first_type)
     if second_type:
@@ -372,7 +388,7 @@ async def register_fn(ctx: SlashContext, player_name: str, start: str, city: str
 @component_callback("registration_confirm")
 @command_handler
 async def reg_confirm_callback(ctx: ComponentContext):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
     return_fields = finalize_registration(user_id=str(ctx.author_id),
                                           user_name=f"{ctx.user.global_name} - {ctx.user.username}")
     # Assign the Players role to this user in Discord.
@@ -391,7 +407,7 @@ async def reg_confirm_callback(ctx: ComponentContext):
 @component_callback("registration_cancel")
 @command_handler
 async def reg_cancel_callback(ctx: ComponentContext):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
     return_fields = cancel_registration(str(ctx.author_id))
     await process_return_fields(ctx, return_fields)
 
@@ -406,7 +422,7 @@ async def reg_cancel_callback(ctx: ComponentContext):
 
 @command_handler
 async def second_specialization(ctx: SlashContext, second_type: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
     return_fields = choose_second_specialization(userid=str(ctx.author_id), second_type=second_type)
     await process_return_fields(ctx, return_fields)
 
@@ -419,7 +435,7 @@ async def second_specialization(ctx: SlashContext, second_type: str):
               opt_type=OptionType.STRING, required=True)
 @command_handler
 async def choose_ace_pokemon(ctx: SlashContext, pokemon: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = choose_ace(userid=str(ctx.author_id), pokemonid=pokemon)
 
@@ -435,7 +451,7 @@ async def choose_ace_pokemon(ctx: SlashContext, pokemon: str):
               opt_type=OptionType.STRING, required=True)
 @command_handler
 async def choose_hotshot_pokemon(ctx: SlashContext, pokemon: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = choose_hotshot(userid=str(ctx.author_id), pokemonid=pokemon)
 
@@ -449,7 +465,7 @@ async def choose_hotshot_pokemon(ctx: SlashContext, pokemon: str):
                 sub_cmd_description="Generate your trainer card. Only you will be able to see it.")
 @command_handler
 async def trainer_card(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = trainer_card_backend(userid=str(ctx.author_id), card_type=CardType.Trainer)
 
@@ -464,7 +480,7 @@ async def trainer_card(ctx: SlashContext):
                 sub_cmd_description="Generate your profession card. Only you will be able to see it.")
 @command_handler
 async def profession_card(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = trainer_card_backend(userid=str(ctx.author_id), card_type=CardType.Profession)
 
@@ -479,7 +495,7 @@ async def profession_card(ctx: SlashContext):
                 sub_cmd_description="Generate your battle card. Only you will be able to see it.")
 @command_handler
 async def battle_card(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = trainer_card_backend(userid=str(ctx.author_id), card_type=CardType.Battle)
 
@@ -492,7 +508,7 @@ async def battle_card(ctx: SlashContext):
                 sub_cmd_description="Check your wallet.")
 @command_handler
 async def wallet(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
     return_fields = wallet_display(userid=str(ctx.author_id))
     await process_return_fields(ctx, return_fields  )
 
@@ -504,7 +520,7 @@ async def wallet(ctx: SlashContext):
                 sub_cmd_description="Check your inventory.")
 @command_handler
 async def inventory(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
     return_fields = inventory_display(userid=str(ctx.author_id))
     await process_return_fields(ctx, return_fields  )
 
@@ -517,7 +533,7 @@ async def inventory(ctx: SlashContext):
                 sub_cmd_description="Check what actions you've taken so far this turn")
 @command_handler
 async def actions(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = my_actions_backend(userid=str(ctx.author_id))
 
@@ -534,7 +550,7 @@ async def actions(ctx: SlashContext):
               opt_type=OptionType.INTEGER, required=True)
 @command_handler
 async def action_history(ctx: SlashContext, turn: int):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = action_history_backend(userid=str(ctx.author_id),
                                            turn=turn)
@@ -567,7 +583,7 @@ async def action_history(ctx: SlashContext, turn: int):
                     [gm_userid], spreadsheeters, break_admin_userids))
 @command_handler
 async def peek(ctx: SlashContext, player: str, info_type: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     if info_type == 'trainercard':
         return_fields = trainer_card_backend(userid=player, card_type=CardType.Trainer)
@@ -661,7 +677,7 @@ async def summary(ctx: SlashContext, info: str):
                 sub_cmd_description="Get information about your fellow adventurers")
 @command_handler
 async def players(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = players_backend()
 
@@ -676,7 +692,7 @@ async def players(ctx: SlashContext):
                 sub_cmd_description="Check the Ace leaderboard to see who's the acest of Aces")
 @command_handler
 async def leaderboard(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = leaderboard_backend()
 
@@ -691,7 +707,7 @@ async def leaderboard(ctx: SlashContext):
                  sub_cmd_description="See all that Alexander can do!")
 @command_handler
 async def commands(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = commands_backend(ctx.bot.interaction_tree[0])
 
@@ -708,7 +724,7 @@ async def commands(ctx: SlashContext):
        [gm_userid], spreadsheeters))
 @command_handler
 async def challenge_history(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = get_all_challenges()
 
@@ -725,7 +741,7 @@ async def challenge_history(ctx: SlashContext):
               opt_type=OptionType.STRING, required=True)
 @command_handler
 async def showdown_command(ctx: SlashContext, username):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = showdown_name_backend(userid=str(ctx.author_id),
                                           showdownName=username)
@@ -745,7 +761,7 @@ async def showdown_command(ctx: SlashContext, username):
               opt_type=OptionType.STRING, required=True, max_length=60)
 @command_handler
 async def nickname(ctx: SlashContext, pokemon, new_name):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
     # Sanitize pokemon selection
     if pokemon not in [p['value'] for p in party4autocomplete(str(ctx.author_id))]:
         error = Embed(title="Something went wrong",
@@ -771,7 +787,7 @@ async def nickname(ctx: SlashContext, pokemon, new_name):
               opt_type=OptionType.STRING, required=True)
 @command_handler
 async def sprite_override(ctx: SlashContext, pokemon: str, image_url: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
     # Sanitize pokemon selection
     if pokemon not in [p['value'] for p in party4autocomplete(str(ctx.author_id))]:
         error = Embed(title="Something went wrong",
@@ -795,7 +811,7 @@ async def sprite_override(ctx: SlashContext, pokemon: str, image_url: str):
               opt_type=OptionType.STRING, required=True)
 @command_handler
 async def change_portrait(ctx: SlashContext, image_url: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = change_portrait_backend(userid=str(ctx.author_id), new_image=image_url)
 
@@ -812,7 +828,7 @@ async def change_portrait(ctx: SlashContext, image_url: str):
               opt_type=OptionType.STRING, required=True)
 @command_handler
 async def daycare(ctx: SlashContext, pokemon: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = daycare_backend(userid=str(ctx.author_id), pokemonid=pokemon)
 
@@ -829,7 +845,7 @@ async def daycare(ctx: SlashContext, pokemon: str):
               opt_type=OptionType.STRING, required=True)
 @command_handler
 async def turn_in_starter(ctx: SlashContext, pokemon: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = turn_in_starter_backend(userid=str(ctx.author_id), pokemonid=pokemon)
 
@@ -846,7 +862,7 @@ async def turn_in_starter(ctx: SlashContext, pokemon: str):
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def unrated(ctx: SlashContext, opponent: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = battle_backend(battleType=BattleType.Unrated,
                                    senderId=str(ctx.author_id), opponentId=opponent)
@@ -868,7 +884,7 @@ async def unrated(ctx: SlashContext, opponent: str):
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def unrated_multi(ctx: SlashContext, opponent: str, ally: str, opponent_two: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = battle_backend(battleType=BattleType.UnratedMulti,
                                    senderId=str(ctx.author_id), opponentId=opponent,
@@ -887,7 +903,7 @@ async def unrated_multi(ctx: SlashContext, opponent: str, ally: str, opponent_tw
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def duel(ctx: SlashContext, opponent: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = battle_backend(battleType=BattleType.Duel, senderId=str(ctx.author_id), opponentId=opponent)
 
@@ -904,7 +920,7 @@ async def duel(ctx: SlashContext, opponent: str):
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def skit(ctx: SlashContext, opponent: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = battle_backend(battleType=BattleType.Skit, senderId=str(ctx.author_id), opponentId=opponent)
 
@@ -919,7 +935,7 @@ async def skit(ctx: SlashContext, opponent: str):
                    sub_cmd_description="Sign up for a rated battle! Matchups announced 24h after turn start")
 @command_handler
 async def rated(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = battle_backend(battleType=BattleType.Rated, senderId=str(ctx.author_id))
 
@@ -940,7 +956,7 @@ async def rated(ctx: SlashContext):
                        SlashCommandChoice(name="Reject the challenge", value="False")])
 @command_handler
 async def respond(ctx: SlashContext, challenge: str, response: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     # Convert the response option to the right type.
     if response == 'True':
@@ -963,7 +979,7 @@ async def respond(ctx: SlashContext, challenge: str, response: str):
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def cancel(ctx: SlashContext, battle: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = cancel_backend(userid=str(ctx.author_id), battleId=battle)
 
@@ -978,7 +994,7 @@ async def cancel(ctx: SlashContext, battle: str):
                    sub_cmd_description="Cancel all your rated battles. Cannot be done after matchups are set")
 @command_handler
 async def cancel_rated(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = cancel_rated_backend(userid=str(ctx.author_id))
 
@@ -1005,7 +1021,7 @@ async def cancel_rated(ctx: SlashContext):
 @command_handler
 async def report_result(ctx: SlashContext, battle: str, win_loss: str,
                         my_unfainted_pkmn: int = None, opp_unfainted_pkmn: int = None):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     # Convert the win_loss option to the right type.
     if win_loss == 'True':
@@ -1029,7 +1045,7 @@ async def report_result(ctx: SlashContext, battle: str, win_loss: str,
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def study(ctx: SlashContext, opponent: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = study_backend(userid=str(ctx.author_id), opponent=opponent)
 
@@ -1044,7 +1060,7 @@ async def study(ctx: SlashContext, opponent: str):
                    sub_cmd_description="Close signups for rated battles, calculate matchups and announce them")
 @command_handler
 async def close_rated_signups(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = close_rated_signups_backend()
 
@@ -1059,7 +1075,7 @@ async def close_rated_signups(ctx: SlashContext):
                                sub_cmd_description="Close signups for rated battles, calculate matchups and announce them")
 @command_handler
 async def reset_rated_signups(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = reset_rated_signups_backend()
 
@@ -1080,7 +1096,7 @@ async def reset_rated_signups(ctx: SlashContext):
               opt_type=OptionType.INTEGER, required=True)
 @command_handler
 async def leader_ratedBattle_input(ctx: SlashContext, player_won: str, player_mons_left: int):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     # Convert the player_won option to the right type.
     if player_won == 'True':
@@ -1101,7 +1117,7 @@ async def leader_ratedBattle_input(ctx: SlashContext, player_won: str, player_mo
                    sub_cmd_description="Take on a Break Admin in a battle for a promotion.")
 @command_handler
 async def promotion_duel(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = promotion_duel_backend(userid=str(ctx.author_id))
 
@@ -1123,7 +1139,7 @@ async def promotion_duel(ctx: SlashContext):
 @check(is_break_admin())
 @command_handler
 async def complete_promotion_duel(ctx: SlashContext, challenge: str, success: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     if success == 'True':
         success = True
@@ -1143,7 +1159,7 @@ async def complete_promotion_duel(ctx: SlashContext, challenge: str, success: st
                    sub_cmd_description="Enter an ultra wormhole to take on the fearsome beasts lurking within...")
 @command_handler
 async def ultra_expedition(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = ultra_expedition_backend(userid=str(ctx.author_id))
 
@@ -1152,7 +1168,7 @@ async def ultra_expedition(ctx: SlashContext):
 
 @confirmation_message_callback("ultraexpeditionconfirmation")
 async def ultra_expedition_callback(ctx: ComponentContext, normalizedCoords: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     coords = normalizedCoords.replace("__",",").replace("_","-")
     return_fields = ultra_expedition_confirmed(userid=str(ctx.author_id),
@@ -1176,7 +1192,7 @@ async def ultra_expedition_callback(ctx: ComponentContext, normalizedCoords: str
 @check(is_break_admin())
 @command_handler
 async def complete_ultra_expedition(ctx: SlashContext, expedition: str, success: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     if success == 'True':
         success = True
@@ -1203,7 +1219,7 @@ async def complete_ultra_expedition(ctx: SlashContext, expedition: str, success:
 @check(is_admin())
 @command_handler
 async def move_ultra_beasts(ctx: SlashContext, old_coordinates: str, new_coordinates: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = move_ultra_beasts_backend(oldCoords=old_coordinates, newCoords=new_coordinates)
 
@@ -1218,7 +1234,7 @@ async def move_ultra_beasts(ctx: SlashContext, old_coordinates: str, new_coordin
                      sub_cmd_description="Take on a gym leader in a battle for a badge.")
 @command_handler
 async def challenge(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = challenge_backend(userid=str(ctx.author_id))
 
@@ -1227,7 +1243,7 @@ async def challenge(ctx: SlashContext):
 
 @confirmation_message_callback("challengeconfirmation")
 async def challenge_callback(ctx: ComponentContext, normalizedCoords: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     coords = normalizedCoords.replace("__",",").replace("_","-")
     return_fields = challenge_confirmed(userid=str(ctx.author_id),
@@ -1261,7 +1277,7 @@ async def challenge_callback(ctx: ComponentContext, normalizedCoords: str):
 @command_handler
 async def complete_gym_challenge(ctx: SlashContext, trainer: str, badge: str, success: str,
                                  plushie1: str = None, plushie2: str = None, plushie3: str = None):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     if success == 'True':
         success = True
@@ -1288,7 +1304,7 @@ async def complete_gym_challenge(ctx: SlashContext, trainer: str, badge: str, su
               choices=[SlashCommandChoice(name=b.name, value=b.value) for b in Badge])
 @command_handler
 async def override_challenge_limit(ctx: SlashContext, badge: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = override_challenge_limit_backend(badge=Badge(badge))
 
@@ -1316,7 +1332,7 @@ async def override_challenge_limit(ctx: SlashContext, badge: str):
 @check(is_gym_leader())
 @command_handler
 async def third_badge_reward(ctx: SlashContext, badge: str, trainer: str, pokemon: str, wants_info: str = False):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     if wants_info == 'True':
         wants_info = True
@@ -1340,7 +1356,7 @@ async def third_badge_reward(ctx: SlashContext, badge: str, trainer: str, pokemo
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def prize_pokemon(ctx: SlashContext, pokemon: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = professionLv2_reward_backend(userid=str(ctx.author_id), pokemon=pokemon)
 
@@ -1360,7 +1376,7 @@ async def prize_pokemon(ctx: SlashContext, pokemon: str):
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def voucher(ctx: SlashContext, voucher: str, reward: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = voucher_backend(userid=str(ctx.author_id), voucher=voucher, reward=reward)
 
@@ -1385,7 +1401,7 @@ async def voucher(ctx: SlashContext, voucher: str, reward: str):
                        SlashCommandChoice(name="No", value="False")])
 @command_handler
 async def travel_command(ctx: SlashContext, destination: int, force_normal_movement: str = "False", force_route_movement: str = "False"):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     forceNormal = True if force_normal_movement == "True" else False
     forceRoute = True if force_route_movement == "True" else False
@@ -1407,7 +1423,7 @@ async def travel_command(ctx: SlashContext, destination: int, force_normal_movem
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def transit(ctx: SlashContext, destination: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = transit_backend(userid=str(ctx.author_id),
                                     destination=destination)
@@ -1427,7 +1443,7 @@ async def transit(ctx: SlashContext, destination: str):
                        SlashCommandChoice(name="No", value="False")])
 @command_handler
 async def survey_command(ctx: SlashContext, free: str = "False"):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     freeAction = True if free == "True" else False
     return_fields = survey_backend(userid=str(ctx.author_id),
@@ -1438,7 +1454,7 @@ async def survey_command(ctx: SlashContext, free: str = "False"):
 
 @confirmation_message_callback("surveyconfirmation")
 async def survey_callback(ctx: ComponentContext, normalizedCoords: str, freeAction: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     coords = normalizedCoords.replace("__",",").replace("_","-")
     freeAction = True if freeAction == "True" else False
@@ -1462,7 +1478,7 @@ async def survey_callback(ctx: ComponentContext, normalizedCoords: str, freeActi
               choices=[SlashCommandChoice(name=t.value, value=t.value) for t in EnergyType])
 @command_handler
 async def surveylist_command(ctx: SlashContext, biome: str = "", type: str = ""):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = surveylist_backend(biome=biome, type=type)
 
@@ -1481,7 +1497,7 @@ async def surveylist_command(ctx: SlashContext, biome: str = "", type: str = "")
                        SlashCommandChoice(name="No", value="False")])
 @command_handler
 async def search_command(ctx: SlashContext, free: str = "False"):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     freeAction = True if free == "True" else False
     return_fields = search_backend(userid=str(ctx.author_id),
@@ -1492,7 +1508,7 @@ async def search_command(ctx: SlashContext, free: str = "False"):
 
 @confirmation_message_callback("searchconfirmation")
 async def search_callback(ctx: ComponentContext, normalizedCoords: str, freeAction: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     coords = normalizedCoords.replace("__",",").replace("_","-")
     freeAction = True if freeAction == "True" else False
@@ -1503,9 +1519,9 @@ async def search_callback(ctx: ComponentContext, normalizedCoords: str, freeActi
     await process_return_fields(ctx, return_fields)
 
 
-@easy_button_callback("searchitemselect")
+@button_callback("searchitemselect")
 async def search_remove_item_callback(ctx: ComponentContext, normalizedItem: str, normalizedActionId: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     removedItem = normalizedItem.replace("_","-")
     actionId = normalizedActionId.replace("_","-")
@@ -1533,14 +1549,14 @@ async def excavate_command(ctx: SlashContext, profession: str = False):
     return_fields = excavate_backend(userid=str(ctx.author_id),
                                      profession=profession)
     if ReturnField.Modal not in return_fields:
-        await ctx.defer(ephemeral=True)
+        await defer(ctx)
 
     await process_return_fields(ctx, return_fields)
 
 
 @confirmation_message_callback("excavateconfirmation")
 async def excavate_callback(ctx: ComponentContext, normalizedCoords: str, profession: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     coords = normalizedCoords.replace("__",",").replace("_","-")
     profession = True if profession == "True" else False
@@ -1551,9 +1567,9 @@ async def excavate_callback(ctx: ComponentContext, normalizedCoords: str, profes
     await process_return_fields(ctx, return_fields)
 
 
-@easy_button_callback("excavateselectpokemon")
+@button_callback("excavateselectpokemon")
 async def excavate_pokemon_callback(ctx: ComponentContext, speciesOrNone: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     if speciesOrNone != "no_catch":
         speciesOrNone = speciesOrNone.replace("_","-")
@@ -1563,7 +1579,7 @@ async def excavate_pokemon_callback(ctx: ComponentContext, speciesOrNone: str):
     await process_return_fields(ctx, return_fields)
 
 
-@easy_button_callback("excavateevolution")
+@button_callback("excavateevolution")
 async def excavate_evolution_callback(ctx: ComponentContext, evolution: str):
     # Do not defer immediately, as modals don't work well with deferring.
     evoSpecies = evolution.replace("_","-")
@@ -1571,16 +1587,16 @@ async def excavate_evolution_callback(ctx: ComponentContext, evolution: str):
                                                 evolution=evoSpecies)
     # Now determine if we defer.
     if ReturnField.Modal not in return_fields:
-        await ctx.defer(edit_origin=True)
+        await defer(ctx)
 
     await process_return_fields(ctx, return_fields)
 
 
-@easy_modal_callback("excavateevolevels")
-async def excavate_evo_modal_callback(ctx: ModalContext, evolevel1: str, evolevel2: str = ""):
-    evoLevels = [int(evolevel1)]
-    if evolevel2:
-        evoLevels.append(int(evolevel2))
+@modal_callback("excavateevolevels")
+async def excavate_evo_modal_callback(ctx: ModalContext, responses: dict):
+    evoLevels = [int(responses["evolevel1"])]
+    if "evolevel2" in responses:
+        evoLevels.append(int(responses["evolevel2"]))
 
     return_fields = excavate_evo_levels_selected(userid=str(ctx.author_id),
                                                  evoLevels=evoLevels)
@@ -1588,9 +1604,9 @@ async def excavate_evo_modal_callback(ctx: ModalContext, evolevel1: str, evoleve
     await process_return_fields(ctx, return_fields)
 
 
-@easy_button_callback("excavateregistration")
+@button_callback("excavateregistration")
 async def excavate_registration_callback(ctx: ComponentContext, regStatus: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     return_fields = excavate_slot_selected(userid=str(ctx.author_id),
                                            regStatus=regStatus)
@@ -1598,9 +1614,9 @@ async def excavate_registration_callback(ctx: ComponentContext, regStatus: str):
     await process_return_fields(ctx, return_fields)
 
 
-@easy_button_callback("excavatespecialization")
+@button_callback("excavatespecialization")
 async def excavate_specialization_callback(ctx: ComponentContext, selection: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     return_fields = excavate_specialization_selected(userid=str(ctx.author_id),
                                                      selection=selection)
@@ -1616,7 +1632,7 @@ async def excavate_specialization_callback(ctx: ComponentContext, selection: str
               opt_type=OptionType.INTEGER, required=False)
 @command_handler
 async def excavate_redeem_command(ctx: SlashContext, item: str, quantity: int = 1):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = fossil_exchange_backend(userid=str(ctx.author_id),
                                             exchangeItem=item,
@@ -1635,7 +1651,7 @@ async def excavate_redeem_command(ctx: SlashContext, item: str, quantity: int = 
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def restore_command(ctx: SlashContext, item: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = restore_backend(userid=str(ctx.author_id),
                                     itemName=item)
@@ -1643,9 +1659,9 @@ async def restore_command(ctx: SlashContext, item: str):
     await process_return_fields(ctx, return_fields)
 
 
-@easy_button_callback("restoreregistration")
+@button_callback("restoreregistration")
 async def restore_registration_callback(ctx: ComponentContext, regStatus: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     return_fields = restore_slot_selected(userid=str(ctx.author_id),
                                           regStatus=regStatus)
@@ -1653,9 +1669,9 @@ async def restore_registration_callback(ctx: ComponentContext, regStatus: str):
     await process_return_fields(ctx, return_fields)
 
 
-@easy_button_callback("restorespecialization")
+@button_callback("restorespecialization")
 async def restore_specialization_callback(ctx: ComponentContext, selection: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     return_fields = restore_specialization_selected(userid=str(ctx.author_id),
                                                     selection=selection)
@@ -1671,7 +1687,7 @@ async def restore_specialization_callback(ctx: ComponentContext, selection: str)
                     sub_cmd_description="Look for useful items and new Pokemon in your current location.")
 @command_handler
 async def investigate_command(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = investigate_backend(userid=str(ctx.author_id))
 
@@ -1680,7 +1696,7 @@ async def investigate_command(ctx: SlashContext):
 
 @confirmation_message_callback("investigateconfirmation")
 async def investigate_callback(ctx: ComponentContext, normalizedCoords: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     coords = normalizedCoords.replace("__",",").replace("_","-")
     return_fields = investigate_confirmed(userid=str(ctx.author_id),
@@ -1689,9 +1705,9 @@ async def investigate_callback(ctx: ComponentContext, normalizedCoords: str):
     await process_return_fields(ctx, return_fields)
 
 
-@easy_button_callback("investigateitemselect")
+@button_callback("investigateitemselect")
 async def investigate_remove_item_callback(ctx: ComponentContext, normalizedItem: str, normalizedActionId: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     removedItem = normalizedItem.replace("_","-")
     actionId = normalizedActionId.replace("_","-")
@@ -1719,7 +1735,7 @@ async def catch_command(ctx: SlashContext, pokemon: str, ball: str):
                                   pokemon=pokemon,
                                   ball=ball)
     if ReturnField.Modal not in return_fields:
-        await ctx.defer(ephemeral=True)
+        await defer(ctx)
 
     await process_return_fields(ctx, return_fields)
 
@@ -1742,14 +1758,14 @@ async def bug_catch_command(ctx: SlashContext, pokemon: str, profession: str = "
                                   contest=True,
                                   profession=profession)
     if ReturnField.Modal not in return_fields:
-        await ctx.defer(ephemeral=True)
+        await defer(ctx)
 
     await process_return_fields(ctx, return_fields)
 
 
 @confirmation_message_callback("catchconfirmation")
 async def catch_callback(ctx: ComponentContext, normalizedPokemon: str, normalizedBall: str, contest: str, profession: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     pokemon = normalizedPokemon.replace("_","-")
     ball = normalizedBall.replace("_","-")
@@ -1765,7 +1781,7 @@ async def catch_callback(ctx: ComponentContext, normalizedPokemon: str, normaliz
     await process_return_fields(ctx, return_fields)
 
 
-@easy_button_callback("catchevolution")
+@button_callback("catchevolution")
 async def catch_evolution_callback(ctx: ComponentContext, evolution: str):
     # Do not defer immediately, as modals don't work well with deferring.
     evoSpecies = evolution.replace("_","-")
@@ -1773,16 +1789,17 @@ async def catch_evolution_callback(ctx: ComponentContext, evolution: str):
                                              evolution=evoSpecies)
     # Now determine if we defer.
     if ReturnField.Modal not in return_fields:
-        await ctx.defer(edit_origin=True)
+        await defer(ctx)
 
     await process_return_fields(ctx, return_fields)
 
 
-@easy_modal_callback("catchevolevels")
-async def catch_evo_modal_callback(ctx: ModalContext, evolevel1: str, evolevel2: str = ""):
-    evoLevels = [int(evolevel1)]
-    if evolevel2:
-        evoLevels.append(int(evolevel2))
+@modal_callback("catchevolevels")
+async def catch_evo_modal_callback(ctx: ModalContext, responses: dict):
+
+    evoLevels = [int(responses["evolevel1"])]
+    if "evolevel2" in responses:
+        evoLevels.append(int(responses["evolevel2"]))
 
     return_fields = catch_evo_levels_selected(userid=str(ctx.author_id),
                                               evoLevels=evoLevels)
@@ -1790,9 +1807,9 @@ async def catch_evo_modal_callback(ctx: ModalContext, evolevel1: str, evolevel2:
     await process_return_fields(ctx, return_fields)
 
 
-@easy_button_callback("catchregistration")
+@button_callback("catchregistration")
 async def catch_registration_callback(ctx: ComponentContext, regStatus: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     return_fields = catch_select_slot(userid=str(ctx.author_id),
                                       regStatus=regStatus)
@@ -1800,9 +1817,9 @@ async def catch_registration_callback(ctx: ComponentContext, regStatus: str):
     await process_return_fields(ctx, return_fields)
 
 
-@easy_button_callback("catchspecialization")
+@button_callback("catchspecialization")
 async def catch_specialization_callback(ctx: ComponentContext, selection: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     return_fields = catch_select_specialization(userid=str(ctx.author_id),
                                                 selection=selection)
@@ -1814,7 +1831,7 @@ async def catch_specialization_callback(ctx: ComponentContext, selection: str):
                     sub_cmd_description="See the most recent catches for the Bug Catching Contest.")
 @command_handler
 async def bug_contest_catches_command(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = bug_contest_history_backend()
 
@@ -1835,7 +1852,7 @@ async def bug_contest_catches_command(ctx: SlashContext):
                        SlashCommandChoice(name="No", value="False")])
 @command_handler
 async def fishing_command(ctx: SlashContext, tile: str, free: str = "False"):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     freeAction = True if free == "True" else False
     return_fields = fishing_backend(userid=str(ctx.author_id),
@@ -1847,7 +1864,7 @@ async def fishing_command(ctx: SlashContext, tile: str, free: str = "False"):
 
 @confirmation_message_callback("fishingconfirmation")
 async def fishing_callback(ctx: ComponentContext, normalizedCoords: str, free: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     coords = normalizedCoords.replace("__",",").replace("_","-")
     freeAction = True if free == "True" else False
@@ -1872,7 +1889,7 @@ async def fishing_callback(ctx: ComponentContext, normalizedCoords: str, free: s
                        SlashCommandChoice(name="No", value="False")])
 @command_handler
 async def haul_command(ctx: SlashContext, tile: str, profession: str = "False"):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     profession = True if profession == "True" else False
     return_fields = haul_backend(userid=str(ctx.author_id),
@@ -1884,7 +1901,7 @@ async def haul_command(ctx: SlashContext, tile: str, profession: str = "False"):
 
 @confirmation_message_callback("haulconfirmation")
 async def haul_callback(ctx: ComponentContext, normalizedCoords: str, profession: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     coords = normalizedCoords.replace("__",",").replace("_","-")
     profession = True if profession == "True" else False
@@ -1906,7 +1923,7 @@ async def haul_callback(ctx: ComponentContext, normalizedCoords: str, profession
 @check(is_gym_leader())
 @command_handler
 async def finish_wild_battle_command(ctx: SlashContext, player: str, success: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     success = True if success == "True" else False
     return_fields = resolve_gyarados_backend(actionAndUser=player,
@@ -1961,7 +1978,7 @@ async def craft(ctx: SlashContext, item1: str, item2: str, item3: str, item4: st
                 task_free_craft: str = "False", gym_free_berry_craft: str = "False",
                 refunded_resource: str = None, move_sharing_tms: str = "0",
                 prefer_support_shards: str = "False"):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     if task_free_craft == 'True':
         task_free_craft = True
@@ -2009,7 +2026,7 @@ async def craft(ctx: SlashContext, item1: str, item2: str, item3: str, item4: st
               opt_type=OptionType.INTEGER, required=False)
 @command_handler
 async def wilds_shop(ctx: SlashContext, item: str, quantity: int = 1):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = shop_backend(userid=str(ctx.author_id), shop=Shop.Wilds, item=item, quantity=quantity)
 
@@ -2028,7 +2045,7 @@ async def wilds_shop(ctx: SlashContext, item: str, quantity: int = 1):
               opt_type=OptionType.INTEGER, required=False)
 @command_handler
 async def item_market(ctx: SlashContext, item: str, quantity: int = 1):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = shop_backend(userid=str(ctx.author_id), shop=Shop.Item, item=item, quantity=quantity)
 
@@ -2045,7 +2062,7 @@ async def item_market(ctx: SlashContext, item: str, quantity: int = 1):
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def card_market(ctx: SlashContext, card: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = shop_backend(userid=str(ctx.author_id), shop=Shop.Card, item=card, quantity=1)
 
@@ -2064,7 +2081,7 @@ async def card_market(ctx: SlashContext, card: str):
               opt_type=OptionType.INTEGER, required=False)
 @command_handler
 async def angler_store(ctx: SlashContext, item: str, quantity: int = 1):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = shop_backend(userid=str(ctx.author_id), shop=Shop.Fishing, item=item, quantity=quantity)
 
@@ -2083,7 +2100,7 @@ async def angler_store(ctx: SlashContext, item: str, quantity: int = 1):
               opt_type=OptionType.INTEGER, required=False)
 @command_handler
 async def bugcatcher_emporium(ctx: SlashContext, item: str, quantity: int = 1):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = shop_backend(userid=str(ctx.author_id), shop=Shop.Bug, item=item, quantity=quantity)
 
@@ -2102,7 +2119,7 @@ async def bugcatcher_emporium(ctx: SlashContext, item: str, quantity: int = 1):
               opt_type=OptionType.INTEGER, required=False)
 @command_handler
 async def archaeologist_exchange(ctx: SlashContext, item: str, quantity: int = 1):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = shop_backend(userid=str(ctx.author_id), shop=Shop.Fossil, item=item, quantity=quantity)
 
@@ -2122,7 +2139,7 @@ async def archaeologist_exchange(ctx: SlashContext, item: str, quantity: int = 1
               opt_type=OptionType.INTEGER, required=False)
 @command_handler
 async def ace_battleware(ctx: SlashContext, item: str, quantity: int = 1):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = shop_backend(userid=str(ctx.author_id), shop=Shop.Ace, item=item, quantity=quantity)
 
@@ -2141,7 +2158,7 @@ async def ace_battleware(ctx: SlashContext, item: str, quantity: int = 1):
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def heart_scale_command(ctx: SlashContext, pokemon: str, move: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = heart_scale_backend(userid=str(ctx.author_id),
                                         pkmnId=pokemon,
@@ -2162,7 +2179,7 @@ async def heart_scale_command(ctx: SlashContext, pokemon: str, move: str):
               opt_type=OptionType.INTEGER, required=False)
 @command_handler
 async def sell_card(ctx: SlashContext, card: str, quantity: int = 1):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = sell_card_backend(userid=str(ctx.author_id), card=card, quantity=quantity)
 
@@ -2179,16 +2196,16 @@ async def sell_card(ctx: SlashContext, card: str, quantity: int = 1):
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def evolve_command(ctx: SlashContext, pokemon: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = evolve_backend(userid=str(ctx.author_id), pkmnId=pokemon)
 
     await process_return_fields(ctx, return_fields)
 
 
-@easy_button_callback("evolutionselect")
+@button_callback("evolutionselect")
 async def evolve_callback(ctx: ComponentContext, normalizedId: str, normalizedSpecies: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     pkmnId = normalizedId.replace("_","-")
     species = normalizedSpecies.replace("_","-")
@@ -2202,7 +2219,7 @@ async def evolve_callback(ctx: ComponentContext, normalizedId: str, normalizedSp
 @component_callback("evolutioncancel")
 @command_handler
 async def evolve_cancel_callback(ctx: ComponentContext):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     return_fields = {ReturnField.Message: "This action has been cancelled."}
 
@@ -2221,7 +2238,7 @@ async def evolve_cancel_callback(ctx: ComponentContext):
               opt_type=OptionType.INTEGER, required=False)
 @command_handler
 async def open_pack(ctx: SlashContext, draft_code: str, quantity: int = 1):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = open_pack_backend(userid=str(ctx.author_id), draft_code=draft_code, quantity=quantity)
 
@@ -2238,7 +2255,7 @@ async def open_pack(ctx: SlashContext, draft_code: str, quantity: int = 1):
               opt_type=OptionType.STRING, required=True)
 @command_handler
 async def executive_perk(ctx: SlashContext, code: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = executive_perk_backend(userid=str(ctx.author_id), draft_code=code)
 
@@ -2255,7 +2272,7 @@ async def executive_perk(ctx: SlashContext, code: str):
               opt_type=OptionType.STRING, required=True)
 @command_handler
 async def ultrabeast_reward(ctx: SlashContext, code: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = ultrabeast_reward_backend(userid=str(ctx.author_id), draft_code=code)
 
@@ -2278,7 +2295,7 @@ async def ultrabeast_reward(ctx: SlashContext, code: str):
               opt_type=OptionType.STRING, required=True)
 @command_handler
 async def refund_gimmick_cards(ctx: SlashContext, card1: str, card2: str, card3: str, card4: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = refund_gimmick_cards_backend(userid=str(ctx.author_id),
                                                  card1=card1,
@@ -2297,7 +2314,7 @@ async def refund_gimmick_cards(ctx: SlashContext, card1: str, card2: str, card3:
                 sub_cmd_description="Take inventory of all the Pokemon TCG cards you have for Team Break shenanigans")
 @command_handler
 async def mycards(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = mycards_backend(userid=str(ctx.author_id))
 
@@ -2314,7 +2331,7 @@ async def mycards(ctx: SlashContext):
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def view_card(ctx: SlashContext, card: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = view_card_backend(card=card)
 
@@ -2333,7 +2350,7 @@ async def view_card(ctx: SlashContext, card: str):
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def use_tm_command(ctx: SlashContext, tm: str, pokemon: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = use_tm_backend(userid=str(ctx.author_id),
                                    tmName=tm,
@@ -2352,7 +2369,7 @@ async def use_tm_command(ctx: SlashContext, tm: str, pokemon: str):
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def use_consumable_command(ctx: SlashContext, item: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = use_consumable_backend(userid=str(ctx.author_id),
                                            consumable=item)
@@ -2370,7 +2387,7 @@ async def use_consumable_command(ctx: SlashContext, item: str):
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def store_command(ctx: SlashContext, pokemon: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = box_backend(userid=str(ctx.author_id),
                                 pkmnId=pokemon,
@@ -2385,7 +2402,7 @@ async def store_command(ctx: SlashContext, pokemon: str):
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def retrieve_command(ctx: SlashContext, pokemon: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = box_backend(userid=str(ctx.author_id),
                                 pkmnId=pokemon,
@@ -2400,7 +2417,7 @@ async def retrieve_command(ctx: SlashContext, pokemon: str):
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def release_command(ctx: SlashContext, pokemon: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = release_backend(userid=str(ctx.author_id),
                                     pkmnId=pokemon)
@@ -2410,7 +2427,7 @@ async def release_command(ctx: SlashContext, pokemon: str):
 
 @confirmation_message_callback("releaseconfirmation")
 async def release_callback(ctx: ComponentContext, normalizedId: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     pkmnId = normalizedId.replace("_","-")
     return_fields = release_confirmed(userid=str(ctx.author_id),
@@ -2433,7 +2450,7 @@ async def release_callback(ctx: ComponentContext, normalizedId: str):
               opt_type=OptionType.INTEGER, required=True)
 @command_handler
 async def trade_item_command(ctx: SlashContext, recipient: str, item: str, quantity: int):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = trade_item_backend(userid=str(ctx.author_id),
                                        recipientId=recipient,
@@ -2445,7 +2462,7 @@ async def trade_item_command(ctx: SlashContext, recipient: str, item: str, quant
 
 @confirmation_message_callback("itemtradeconfirmation")
 async def trade_item_callback(ctx: ComponentContext, recipientId: str, normalizedItemName: str, quantity: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     itemName = normalizedItemName.replace("_","-")
     quantity = int(quantity)
@@ -2467,7 +2484,7 @@ async def trade_item_callback(ctx: ComponentContext, recipientId: str, normalize
               opt_type=OptionType.INTEGER, required=True)
 @command_handler
 async def trade_card_command(ctx: SlashContext, recipient: str, card: str, quantity: int):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = trade_card_backend(userid=str(ctx.author_id),
                                        recipientId=recipient,
@@ -2479,7 +2496,7 @@ async def trade_card_command(ctx: SlashContext, recipient: str, card: str, quant
 
 @confirmation_message_callback("cardtradeconfirmation")
 async def trade_card_callback(ctx: ComponentContext, recipientId: str, normalizedCardId: str, quantity: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     cardId = normalizedCardId.replace("_","-")
     quantity = int(quantity)
@@ -2499,7 +2516,7 @@ async def trade_card_callback(ctx: ComponentContext, recipientId: str, normalize
               opt_type=OptionType.INTEGER, required=True)
 @command_handler
 async def trade_money_command(ctx: SlashContext, recipient: str, amount: int):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = trade_money_backend(userid=str(ctx.author_id),
                                        recipientId=recipient,
@@ -2510,7 +2527,7 @@ async def trade_money_command(ctx: SlashContext, recipient: str, amount: int):
 
 @confirmation_message_callback("moneytradeconfirmation")
 async def trade_money_callback(ctx: ComponentContext, recipientId: str, amount: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     amount = int(amount)
     return_fields = trade_money_confirmed(userid=str(ctx.author_id),
@@ -2528,7 +2545,7 @@ async def trade_money_callback(ctx: ComponentContext, recipientId: str, amount: 
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def trade_pokemon_command(ctx: SlashContext, recipient: str, pokemon: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = trade_pokemon_backend(userid=str(ctx.author_id),
                                           recipientId=recipient,
@@ -2539,7 +2556,7 @@ async def trade_pokemon_command(ctx: SlashContext, recipient: str, pokemon: str)
 
 @confirmation_message_callback("pokemontradeconfirmation")
 async def trade_pokemon_callback(ctx: ComponentContext, recipientId: str, normalizedPkmnId: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     pkmnId = normalizedPkmnId.replace("_","-")
     return_fields = trade_pokemon_confirmed(userid=str(ctx.author_id),
@@ -2555,7 +2572,7 @@ async def trade_pokemon_callback(ctx: ComponentContext, recipientId: str, normal
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def receive_pokemon_command(ctx: SlashContext, pokemon: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = receive_pokemon_backend(userid=str(ctx.author_id),
                                             actionId=pokemon)
@@ -2563,9 +2580,9 @@ async def receive_pokemon_command(ctx: SlashContext, pokemon: str):
     await process_return_fields(ctx, return_fields)
 
 
-@easy_button_callback("pokemontradeaccept")
+@button_callback("pokemontradeaccept")
 async def receive_pokemon_accept_callback(ctx: ComponentContext, normalizedActionId: str, regStatus: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     actionId = normalizedActionId.replace("_","-")
     return_fields = receive_pokemon_confirmed(userid=str(ctx.author_id),
@@ -2575,9 +2592,9 @@ async def receive_pokemon_accept_callback(ctx: ComponentContext, normalizedActio
     await process_return_fields(ctx, return_fields)
 
 
-@easy_button_callback("pokemontradereject")
+@button_callback("pokemontradereject")
 async def receive_pokemon_reject_callback(ctx: ComponentContext, normalizedActionId: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     actionId = normalizedActionId.replace("_","-")
     return_fields = receive_pokemon_rejected(userid=str(ctx.author_id),
@@ -2611,7 +2628,7 @@ async def receive_pokemon_reject_callback(ctx: ComponentContext, normalizedActio
 @command_handler
 async def turn_in_task(ctx: SlashContext, task: str, pokemon1: str = None, pokemon2: str = None, pokemon3: str = None,
                        pokemon4: str = None, pokemon5: str = None, pokemon6: str = None, pokemon7: str = None):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = turn_in_task_backend(userid=str(ctx.author_id),
                                          taskId=task,
@@ -2628,7 +2645,7 @@ async def turn_in_task(ctx: SlashContext, task: str, pokemon1: str = None, pokem
 
 @confirmation_message_callback("tasksubconfirmation")
 async def turn_in_task_callback(ctx: ComponentContext, task: str, saveId: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     taskId = task.replace("_"," ")
     return_fields = turn_in_task_confirmed(userid=str(ctx.author_id),
@@ -2706,7 +2723,7 @@ async def create_survey_search_task(ctx: SlashContext, survey_or_search:str, tas
                                     specific_tile4: str = '', specific_tile5: str = '',
                                     force_once_on_each_tile: str = 'no',
                                     generate_flyway: str = 'no', generate_ferry: str = 'no'):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     if force_once_on_each_tile == "yes":
         force_once_on_each_tile = True
@@ -2792,7 +2809,7 @@ async def create_survey_search_task(ctx: SlashContext, survey_or_search:str, tas
 async def create_catch_task(ctx: SlashContext, task_id: str, turn_available: int, difficulty: str, quantity: int,
                             type1: str, instructions: str = None, force_one_of_each_type: str = "no",
                             type2: str = None, type3: str = None, type4: str = None, type5: str = None):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     if force_one_of_each_type == "yes":
         force_one_of_each_type = True
@@ -2854,7 +2871,7 @@ async def create_catch_task(ctx: SlashContext, task_id: str, turn_available: int
 async def create_species_catch_task(ctx: SlashContext, task_id: str, turn_available: int, difficulty: str, quantity: int,
                             species1: str, instructions: str = None, force_one_of_each_species: str = "no",
                             species2: str = None, species3: str = None, species4: str = None, species5: str = None):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     if force_one_of_each_species == "yes":
         force_one_of_each_species = True
@@ -2920,7 +2937,7 @@ async def create_craft_task(ctx: SlashContext, task_id: str, turn_available: int
                             item1: str, item1_quantity: int, instructions: str = None,
                             item2: str = None, item2_quantity: int = 0, item3: str = None, item3_quantity: int = 0,
                             item4: str = None, item4_quantity: int = 0, item5: str = None, item5_quantity: int = 0):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = create_craft_task_backend(taskId=task_id,
                                               turn_available=turn_available,
@@ -2948,7 +2965,7 @@ async def create_craft_task(ctx: SlashContext, task_id: str, turn_available: int
                 sub_cmd_description="Check on the completion status of your lab assistant tasks")
 @command_handler
 async def lab_journal(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = lab_journal_backend(userid=str(ctx.author_id))
 
@@ -2964,7 +2981,7 @@ async def lab_journal(ctx: SlashContext):
 @command_handler
 @check(is_admin())
 async def endturn(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = endturn_backend()
 
@@ -2973,7 +2990,7 @@ async def endturn(ctx: SlashContext):
 
 @confirmation_message_callback("endturnconfirmation")
 async def endturn_callback(ctx: ComponentContext):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     return_fields = endturn_confirmed()
 
@@ -2989,7 +3006,7 @@ async def endturn_callback(ctx: ComponentContext):
 @command_handler
 @check(is_admin())
 async def summer(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = summer_backend()
 
@@ -2998,7 +3015,7 @@ async def summer(ctx: SlashContext):
 
 @confirmation_message_callback("summerconfirmation")
 async def summer_callback(ctx: ComponentContext):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     return_fields = summer_confirmed()
 
@@ -3013,7 +3030,7 @@ async def summer_callback(ctx: ComponentContext):
                 sub_cmd_description="Undo the last action you took.")
 @command_handler
 async def undo_command(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = undo_backend(userid=str(ctx.author_id))
 
@@ -3022,13 +3039,60 @@ async def undo_command(ctx: SlashContext):
 
 @confirmation_message_callback("undoconfirmation")
 async def undo_callback(ctx: ComponentContext, normalizedId: str):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
 
     actionId = normalizedId.replace("_","-")
     return_fields = undo_confirmed(userid=str(ctx.author_id),
                                    actionId=actionId)
 
     await process_return_fields(ctx, return_fields)
+
+
+# -------------------------------------------------------------------------------------------------------------------- #
+"""menu"""
+
+@dtd.subcommand(sub_cmd_name="menu",
+                sub_cmd_description="Display a menu of your available commands.",
+                hideFromMenu=True)
+@command_handler
+async def menu_command(ctx: SlashContext):
+    await defer(ctx)
+
+    return_fields = menu_backend()
+
+    await process_return_fields(ctx, return_fields)
+
+
+@button_callback("menucommand")
+async def menu_button_callback(ctx: ComponentContext, commandName: str):
+    await defer(ctx)
+
+    return_fields = menu_command_backend(commandName)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@button_callback("menusubcommand")
+async def menu_subcommand_callback(ctx: ComponentContext, commandName: str, subcommandName: str):
+    # Only defer if there's no modal in the return_fields.
+    return_fields = menu_subcommand_backend(ctx, commandName, subcommandName)
+
+    if ReturnField.Internal in return_fields:
+        await menu_modal_backend(ctx,
+                                 return_fields[ReturnField.Internal],
+                                 {})
+        return
+
+    if ReturnField.Modal not in return_fields:
+        await defer(ctx)
+
+    await process_return_fields(ctx, return_fields)
+
+
+@modal_callback("commandmodal")
+async def menu_modal_callback(ctx: ModalContext, funcName: str, responses: dict):
+    # Don't defer at all. Another function will handle deferring.
+    await menu_modal_backend(ctx, funcName, responses)
 
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -3042,7 +3106,7 @@ async def undo_callback(ctx: ComponentContext, normalizedId: str):
 @check(is_developer())
 @command_handler
 async def lock_player(ctx: SlashContext, player: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = lock_player_backend(userid=player, lockingPlayer=True)
 
@@ -3056,7 +3120,7 @@ async def lock_player(ctx: SlashContext, player: str):
 @check(is_developer())
 @command_handler
 async def unlock_player(ctx: SlashContext, player: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = lock_player_backend(userid=player, lockingPlayer=False)
 
@@ -3067,7 +3131,7 @@ async def unlock_player(ctx: SlashContext, player: str):
                 sub_cmd_description="Lock all player for editing, so they cannot take any actions.")
 @check(is_developer())
 async def lock_all_players(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = lock_all_players_backend(lockingPlayers=True)
 
@@ -3078,7 +3142,7 @@ async def lock_all_players(ctx: SlashContext):
                 sub_cmd_description="Unlock all player for editing, so they can take actions again.")
 @check(is_developer())
 async def unlock_all_players(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = lock_all_players_backend(lockingPlayers=False)
 
@@ -3092,7 +3156,7 @@ async def unlock_all_players(ctx: SlashContext):
 @check(is_developer())
 @command_handler
 async def lock_state(ctx: SlashContext, state_file: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = lock_file_backend(filename=state_file, lockingFile=True)
 
@@ -3106,7 +3170,7 @@ async def lock_state(ctx: SlashContext, state_file: str):
 @check(is_developer())
 @command_handler
 async def unlock_state(ctx: SlashContext, state_file: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = lock_file_backend(filename=state_file, lockingFile=False)
 
@@ -3118,7 +3182,7 @@ async def unlock_state(ctx: SlashContext, state_file: str):
 @check(is_developer())
 @command_handler
 async def lock_all_caches(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = lock_all_caches_backend(lockingCaches=True)
 
@@ -3130,7 +3194,7 @@ async def lock_all_caches(ctx: SlashContext):
 @check(is_developer())
 @command_handler
 async def unlock_all_caches(ctx: SlashContext):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = lock_all_caches_backend(lockingCaches=False)
 
@@ -3148,7 +3212,7 @@ async def unlock_all_caches(ctx: SlashContext):
 @check(is_developer())
 @command_handler
 async def download_state_file_command(ctx: SlashContext, state_file: str):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = download_state_file_backend(state_file)
 
@@ -3168,7 +3232,7 @@ async def download_state_file_command(ctx: SlashContext, state_file: str):
 @check(is_developer())
 @command_handler
 async def update_player_file(ctx: SlashContext, player: str, file: Attachment):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = await update_player_file_backend(player, file)
 
@@ -3184,7 +3248,7 @@ async def update_player_file(ctx: SlashContext, player: str, file: Attachment):
 @check(is_developer())
 @command_handler
 async def update_state_file(ctx: SlashContext, state: str, file: Attachment):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = await update_state_file_backend(state, file)
 
@@ -3201,7 +3265,7 @@ async def update_state_file(ctx: SlashContext, state: str, file: Attachment):
               opt_type=OptionType.STRING, required=True, autocomplete=True)
 @command_handler
 async def pokedex_command(ctx: SlashContext, pokemon: str=None):
-    await ctx.defer(ephemeral=True)
+    await defer(ctx)
 
     return_fields = pokedex_backend(species=pokemon)
 
@@ -3869,7 +3933,7 @@ def autocomplete_restore_ancient_items(ctx: AutocompleteContext):
 
 @component_callback(hookCallbackRegex)
 async def hook_button_callback(ctx: ComponentContext):
-    await ctx.defer(edit_origin=True)
+    await defer(ctx)
     
     await handleHookButtonCallback(ctx)
 
